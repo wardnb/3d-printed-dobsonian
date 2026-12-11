@@ -4,6 +4,53 @@ The local session (Nick's desktop: Aspire CAM, Voron Trident, DobStuff archive, 
 here; the cloud session owns the model code and `goto-rebuild/out/` and answers by committing. Newest first.
 Mark a line `[done <date>]` when it lands; keep done items until the next tidy.
 
+## 2026-12-11 — collimation: disc-spring preload, push screw as the adjuster (Nick: "model it and incorporate it into the plan")
+
+**Request (open):** change the cell's collimation joint in `cell.py` and carry it into the Mirror cell row of
+CLAUDE.md, the design doc, `docs/predictions.md`, `BUY` and the drawings. Nick wants the adjustment to feel smooth
+without giving up stiffness; he agreed to this on 2026-12-11 on condition that reliability and accuracy hold.
+Study: `local/collimation_preload.py` → `local/collimation_preload.json` (pure python, reads only
+`out/cell/fit_report.json`; move it into `goto-rebuild/` if you want it with the other studies).
+
+What changes (the layout stays push-pull at r 6.5, 90/210/330°, no coil springs):
+
+1. **Disc-spring stack under each 5/16-24 bolt head: 2 × DIN 2093 18 × 8.2 × 0.8 in series** (l0 1.30 mm; the
+   dimensions are from memory of the DIN table, check the supplier's sheet), on a hardened washer over the
+   bushing flange. The bolt is snugged once and left; the 1/4-20 push screw, which carries the weight and is
+   always loaded one way, becomes the adjuster.
+2. **Push screws ball-tipped, bearing on hardened steel pads let into the frame underside** (bare cast plate
+   would dent and creep). Their position on the frame arm is not in `cell.py` yet: please place them (the
+   study assumes they act at the bolt circle).
+3. **Bronze threads:** rolled-thread steel screws in bronze threaded inserts, in the frame for the bolts
+   (instead of the steel inserts) and in the board for the push screws. The board insert must be **flanged on
+   the frame side**: the push load (up to ~200 lb) tries to drive it out of the back of the board.
+4. Damping grease on the threads (Nyogel 767A or similar), 2" or larger knobs on the push screws.
+
+Numbers from the study (29.1 lb cell + mirror; mirror CG 4.26" above the board top, from the cell report):
+
+| Quantity | Value | Note |
+| --- | --- | --- |
+| Unloading of the 90° point at the horizon | 10.6 lb at 1 g | overturning moment / 9.75" lever |
+| Preload floor | 65 lb | larger of: no lift-off at 3 g + 25 % (40 lb); friction alone holds the cell sideways at μ 0.15 ASSUMED (65 lb) |
+| Preload window, 2 × 18 × 8.2 × 0.8 | 65–203 lb (90 % of flat) | Almen-László |
+| Fine range without touching the bolt | 0.026" of push-screw travel = ±2.1 mm at focus | |
+| Friction hold at mid-window | 2.2 × the sideways load | 1.33 × with 16 × 8.2 × 0.6, which is why the stiffer washer |
+| Push-screw torque at mid-window | ~7 in-lb | K 0.2; less with bronze + grease |
+| Joint tilt term, horizon → zenith | 0.025 mm at focus vs 0.013 for the rigid lock | k_push = k_bolt = 1e5 lb/in ASSUMED |
+| Same, k_push 3e4 / 3e5 | 0.066 vs 0.020 / 0.008 vs 0.006 | the push path (insert in ply) is the input that matters |
+| Board swelling 1 % moisture (0.002") | preload changes ~11 lb | a rigid lock goes slack or crushes the ply |
+| Sensitivity, 1/16 turn | push 1/4-20 0.51 mm, 1/4-28 0.36 mm, bolt 5/16-24 0.42 mm (matches M3) | |
+
+Things to settle in the model: (a) neither the rigid nor the sprung joint compliance is in the error budget
+today (`mcage_fe` attaches the cell at the studs); add it as a predictions row with the push-path stiffness
+flagged ASSUMED and a bench measurement (indicator on the frame corner, known load). (b) Failure mode to guard:
+a push screw backed off past the window leaves that point without preload and the cell can rock near the
+horizon. Snugging rule for the docs: tighten the bolt until the stack is flat, back off ~1/4 turn (0.27 turn =
+mid-window for this stack), and re-snug after any push-screw move of more than ~1/4 turn. (c) Lift-out: the
+push screws still hold collimation with the bolts out; reinstalling means re-snugging three bolts by the rule.
+(d) Bench check before the frame is cut: one bolt + stack + push screw in a scrap of the 18 mm birch, measure
+the preload window by turns and the push-path stiffness.
+
 ## 2026-11-04 — wedge fixtures
 
 - **Status (no action needed), updated after the README landed:** the eight fixtures from the regenerated STLs

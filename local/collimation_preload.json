@@ -1,0 +1,207 @@
+{
+ "inputs": {
+  "W_lb": 29.1,
+  "lever_in": 9.75,
+  "arm_friction_in": 3.66,
+  "arm_bushing_in": 4.26,
+  "mu_tip": 0.15,
+  "k_push": 100000.0,
+  "k_bolt": 100000.0
+ },
+ "loads": {
+  "friction": {
+   "moment_inlb": 86.0,
+   "unload_90_lb": 8.8,
+   "gain_210_330_lb": 4.4
+  },
+  "bushing": {
+   "moment_inlb": 103.4,
+   "unload_90_lb": 10.6,
+   "gain_210_330_lb": 5.3
+  },
+  "zenith_each_lb": 9.7
+ },
+ "preload_min_lb": {
+  "no_liftoff_3g": 39.8,
+  "friction_hold": 64.7,
+  "governing": 64.7
+ },
+ "sensitivity_mm_per_16th_turn": {
+  "push_1_4_20": 0.51,
+  "push_1_4_28": 0.36,
+  "bolt_5_16_24": 0.42
+ },
+ "stacks": [
+  {
+   "stack": "1 x 16x8.2x0.6",
+   "preload_lb": [
+    65.0,
+    86.0,
+    105.0
+   ],
+   "screw_travel_in": 0.0077,
+   "fine_range_pm_mm": 0.63,
+   "k_lbin": 5126,
+   "tilt_mm": 0.025,
+   "friction_hold_x": 1.33,
+   "knob_inlb": 4.3,
+   "ply_1pct_lb": 10.9,
+   "flat_lb": 113,
+   "snug_back_off_turns": 0.13
+  },
+  {
+   "stack": "2 x 16x8.2x0.6",
+   "preload_lb": [
+    65.0,
+    86.0,
+    105.0
+   ],
+   "screw_travel_in": 0.0154,
+   "fine_range_pm_mm": 1.25,
+   "k_lbin": 2563,
+   "tilt_mm": 0.025,
+   "friction_hold_x": 1.33,
+   "knob_inlb": 4.3,
+   "ply_1pct_lb": 5.5,
+   "flat_lb": 113,
+   "snug_back_off_turns": 0.27
+  },
+  {
+   "stack": "3 x 16x8.2x0.6",
+   "preload_lb": [
+    65.0,
+    86.0,
+    105.0
+   ],
+   "screw_travel_in": 0.0231,
+   "fine_range_pm_mm": 1.88,
+   "k_lbin": 1709,
+   "tilt_mm": 0.025,
+   "friction_hold_x": 1.33,
+   "knob_inlb": 4.3,
+   "ply_1pct_lb": 3.6,
+   "flat_lb": 113,
+   "snug_back_off_turns": 0.4
+  },
+  {
+   "stack": "1 x 16x8.2x0.9",
+   "preload_lb": [
+    65.0,
+    171.0,
+    269.0
+   ],
+   "screw_travel_in": 0.0097,
+   "fine_range_pm_mm": 0.79,
+   "k_lbin": 20894,
+   "tilt_mm": 0.022,
+   "friction_hold_x": 2.64,
+   "knob_inlb": 8.5,
+   "ply_1pct_lb": 44.5,
+   "flat_lb": 297,
+   "snug_back_off_turns": 0.15
+  },
+  {
+   "stack": "2 x 16x8.2x0.9",
+   "preload_lb": [
+    65.0,
+    171.0,
+    269.0
+   ],
+   "screw_travel_in": 0.0194,
+   "fine_range_pm_mm": 1.58,
+   "k_lbin": 10447,
+   "tilt_mm": 0.024,
+   "friction_hold_x": 2.64,
+   "knob_inlb": 8.5,
+   "ply_1pct_lb": 22.3,
+   "flat_lb": 297,
+   "snug_back_off_turns": 0.3
+  },
+  {
+   "stack": "3 x 16x8.2x0.9",
+   "preload_lb": [
+    65.0,
+    171.0,
+    269.0
+   ],
+   "screw_travel_in": 0.0291,
+   "fine_range_pm_mm": 2.36,
+   "k_lbin": 6965,
+   "tilt_mm": 0.024,
+   "friction_hold_x": 2.64,
+   "knob_inlb": 8.5,
+   "ply_1pct_lb": 14.8,
+   "flat_lb": 297,
+   "snug_back_off_turns": 0.45
+  },
+  {
+   "stack": "1 x 18x8.2x0.8",
+   "preload_lb": [
+    65.0,
+    140.0,
+    203.0
+   ],
+   "screw_travel_in": 0.0132,
+   "fine_range_pm_mm": 1.07,
+   "k_lbin": 10281,
+   "tilt_mm": 0.024,
+   "friction_hold_x": 2.17,
+   "knob_inlb": 7.0,
+   "ply_1pct_lb": 21.9,
+   "flat_lb": 221,
+   "snug_back_off_turns": 0.21
+  },
+  {
+   "stack": "2 x 18x8.2x0.8",
+   "preload_lb": [
+    65.0,
+    140.0,
+    203.0
+   ],
+   "screw_travel_in": 0.0263,
+   "fine_range_pm_mm": 2.14,
+   "k_lbin": 5141,
+   "tilt_mm": 0.025,
+   "friction_hold_x": 2.17,
+   "knob_inlb": 7.0,
+   "ply_1pct_lb": 10.9,
+   "flat_lb": 221,
+   "snug_back_off_turns": 0.41
+  },
+  {
+   "stack": "3 x 18x8.2x0.8",
+   "preload_lb": [
+    65.0,
+    140.0,
+    203.0
+   ],
+   "screw_travel_in": 0.0395,
+   "fine_range_pm_mm": 3.21,
+   "k_lbin": 3427,
+   "tilt_mm": 0.025,
+   "friction_hold_x": 2.17,
+   "knob_inlb": 7.0,
+   "ply_1pct_lb": 7.3,
+   "flat_lb": 221,
+   "snug_back_off_turns": 0.62
+  }
+ ],
+ "tilt_rigid_lock_mm": 0.013,
+ "k_push_sweep": [
+  {
+   "k_push": 30000.0,
+   "rigid_mm": 0.02,
+   "spring_mm": 0.066
+  },
+  {
+   "k_push": 100000.0,
+   "rigid_mm": 0.013,
+   "spring_mm": 0.024
+  },
+  {
+   "k_push": 300000.0,
+   "rigid_mm": 0.006,
+   "spring_mm": 0.008
+  }
+ ]
+}
