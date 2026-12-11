@@ -45,8 +45,9 @@ Things to settle in the model: (a) neither the rigid nor the sprung joint compli
 today (`mcage_fe` attaches the cell at the studs); add it as a predictions row with the push-path stiffness
 flagged ASSUMED and a bench measurement (indicator on the frame corner, known load). (b) Failure mode to guard:
 a push screw backed off past the window leaves that point without preload and the cell can rock near the
-horizon. Snugging rule for the docs: tighten the bolt until the stack is flat, back off ~1/4 turn (0.27 turn =
-mid-window for this stack), and re-snug after any push-screw move of more than ~1/4 turn. (c) Lift-out: the
+horizon. Snugging rule for the docs: tighten the bolt until the stack is flat, back off 3/8 turn (0.41 turn =
+mid-window for this stack; the window runs from 0.1 to 0.7 turn off flat), and re-snug after any push-screw
+move of more than ~1/4 turn. (c) Lift-out: the
 push screws still hold collimation with the bolts out; reinstalling means re-snugging three bolts by the rule.
 (d) Bench check before the frame is cut: one bolt + stack + push screw in a scrap of the 18 mm birch, measure
 the preload window by turns and the push-path stiffness.
