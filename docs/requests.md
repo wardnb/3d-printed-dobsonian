@@ -4,6 +4,43 @@ The local session (Nick's desktop: Aspire CAM, Voron Trident, DobStuff archive, 
 here; the cloud session owns the model code and `goto-rebuild/out/` and answers by committing. Newest first.
 Mark a line `[done <date>]` when it lands; keep done items until the next tidy.
 
+## 2026-12-11 — secondary holder: three knobs in radial vees, sprung centre bolt (Nick: "do it")
+
+**Request (open):** change the hub-to-holder joint in `secondary_holder.py` / `upper_cage.py` (quad hub) and carry
+it into the Secondary holder row of CLAUDE.md, the design doc, `docs/predictions.md`, `BUY`, the DXFs and the
+drawings. Same idea as the primary request below: nothing to lock during normal collimation.
+Study: `local/secondary_preload.py` → `local/secondary_preload.json` (pure python; masses and CG were read from
+`secondary_holder.build()` on 2026-12-11: mirror 0.77 lb, carrier 0.27, body 0.85, + 0.10 ASSUMED for heater and
+hardware = 1.99 lb hanging, CG 1.74" below the joint and 0.51" off the axis).
+
+What changes:
+
+1. **The 1/4-20 centre retainer becomes the only pull**, on **3 × DIN 2093 14 × 7.2 × 0.5 disc springs in
+   series** (l0 0.90 mm; dimensions from memory of the DIN table, check the sheet) with a spherical washer pair so
+   it does not bind as the holder tilts. **The three #10-32 pull screws and their arc slots in the hub go away.**
+2. **Three push screws with 1/4" hardened ball ends, each in a radial 90° vee with FLAT hardened flanks** (three
+   vees at 120° = Kelvin clamp: the holder is located sideways and in rotation without friction, and returns to
+   the same place after removal). A 1/4" ball does not fit a #10-32 screw: use 1/4-28 or 1/4-32 screws at
+   r ~1.05 (check the edge distance in the 2.6" hub) or a pressed ball on a #10 cup point. Knobs on top.
+3. **Clocking moves to a set-once vee plate**: a hardened (O1) or insert-carrying plate with the three vees,
+   bolted to the body top through ±4° arc slots; set at first collimation, then locked.
+4. **Pocket the body** (0.85 lb solid as drawn): halving it drops the preload floor from 32 to 27 lb.
+
+| Quantity | Value | Note |
+| --- | --- | --- |
+| Preload floor | 32 lb (27 with the body pocketed) | no ball below 25 % of its share at 3 g at any altitude; sideways/normal < 0.5 in the vee |
+| Preload ceiling | 50 lb | Hertz ≤ 350 ksi on a 1/4" ball against a flat flank |
+| Fine range, one screw, centre bolt untouched | ±0.53 turn = ±6 mm at focus (±0.69 turn pocketed) | one screw moves the centre by a third |
+| Snugging rule | centre bolt until the stack is flat, back off 1/2 turn | 0.54 turn = mid-window |
+| Knob torque | ~0.5 in-lb | ~15 lb per screw |
+| Sensitivity, 1/16 turn | #10-32 or 1/4-32 0.75 mm at focus; 1/4-28 0.86; M5 × 0.5 0.47 | 2 × tilt × L 12.5" |
+| Joint tilt term, horizon → zenith | ~0.035 mm at focus | set by the screws in the hub plate, 5e4 lb/in ASSUMED; the as-drawn joint has the same screws, and `cage_fe` treats the joint as rigid, so this is a new predictions row either way |
+
+**Rejected by the numbers:** dowel-pin vees (3/16" ball on 1/8" pins 639 ksi, 1/4" ball on 3/16" pins 516 ksi at
+the top of the spring window) and a 3/16" ball on flat flanks (no usable window under 350 ksi). A 5/16" ball on
+flat flanks would allow the full 32–71 lb window (±1.35 turn) if there is room for it.
+Bench check: one ball/vee pair under 50 lb in the arbor press or with a hanging weight, look for a brinell mark.
+
 ## 2026-12-11 — telescope computer bought
 
 **Request (open):** add to `BUY` and `docs/drive_bringup.md`. Nick ordered 2026-12-11 (Amazon): two **MeLE SE Grade

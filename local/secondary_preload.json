@@ -1,0 +1,322 @@
+{
+ "cases": [
+  {
+   "case": "body solid as drawn",
+   "hanging_lb": 1.99,
+   "cg_below_joint_in": 1.74,
+   "cg_off_axis_in": 0.51,
+   "contact_1g_horizon": [
+    8.6,
+    11.7,
+    11.7
+   ],
+   "contact_1g_zenith": [
+    10.0,
+    9.5,
+    10.5
+   ],
+   "preload_floor_lb": 32.0,
+   "stacks": [
+    {
+     "stack": "2 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      54,
+      71
+     ],
+     "one_screw_pm_turns": 0.9,
+     "range_pm_mm": 10.8,
+     "knob_inlb": 0.68,
+     "back_off_turns_20tpi": 0.25
+    },
+    {
+     "stack": "3 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      54,
+      71
+     ],
+     "one_screw_pm_turns": 1.35,
+     "range_pm_mm": 16.2,
+     "knob_inlb": 0.68,
+     "back_off_turns_20tpi": 0.38
+    },
+    {
+     "stack": "4 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      54,
+      71
+     ],
+     "one_screw_pm_turns": 1.8,
+     "range_pm_mm": 21.6,
+     "knob_inlb": 0.68,
+     "back_off_turns_20tpi": 0.5
+    }
+   ],
+   "balls": [
+    {
+     "contact": "3/16 ball on 1/8 dowel pins",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 639,
+     "ok": false,
+     "k_flank_lbin": 105433,
+     "tilt_mm": 0.0371
+    },
+    {
+     "contact": "3/16 ball on flat hardened flanks",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 471,
+     "ok": false,
+     "k_flank_lbin": 122829,
+     "tilt_mm": 0.0355
+    },
+    {
+     "contact": "1/4 ball on flat hardened flanks",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 389,
+     "ok": false,
+     "k_flank_lbin": 135191,
+     "tilt_mm": 0.0345
+    },
+    {
+     "contact": "1/4 ball on 3/16 dowel pins",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 516,
+     "ok": false,
+     "k_flank_lbin": 117386,
+     "tilt_mm": 0.0359
+    }
+   ],
+   "capped": [
+    {
+     "contact": "3/16 ball on flat hardened flanks",
+     "usable": false
+    },
+    {
+     "contact": "1/4 ball on flat hardened flanks",
+     "stack": "3 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      50
+     ],
+     "one_screw_pm_turns": 0.53,
+     "range_pm_mm": 6.4,
+     "back_off_turns_20tpi": 0.54
+    },
+    {
+     "contact": "1/4 ball on flat hardened flanks",
+     "stack": "4 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      50
+     ],
+     "one_screw_pm_turns": 0.71,
+     "range_pm_mm": 8.6,
+     "back_off_turns_20tpi": 0.73
+    },
+    {
+     "contact": "5/16 ball on flat hardened flanks",
+     "stack": "3 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      71
+     ],
+     "one_screw_pm_turns": 1.35,
+     "range_pm_mm": 16.3,
+     "back_off_turns_20tpi": 0.37
+    },
+    {
+     "contact": "5/16 ball on flat hardened flanks",
+     "stack": "4 x 14x7.2x0.5",
+     "preload_lb": [
+      32.0,
+      71
+     ],
+     "one_screw_pm_turns": 1.8,
+     "range_pm_mm": 21.7,
+     "back_off_turns_20tpi": 0.5
+    }
+   ]
+  },
+  {
+   "case": "body pocketed to half",
+   "hanging_lb": 1.56,
+   "cg_below_joint_in": 1.98,
+   "cg_off_axis_in": 0.52,
+   "contact_1g_horizon": [
+    7.1,
+    9.9,
+    9.9
+   ],
+   "contact_1g_zenith": [
+    8.5,
+    8.1,
+    8.9
+   ],
+   "preload_floor_lb": 27.0,
+   "stacks": [
+    {
+     "stack": "2 x 14x7.2x0.35",
+     "preload_lb": [
+      27.0,
+      28,
+      29
+     ],
+     "one_screw_pm_turns": 0.37,
+     "range_pm_mm": 4.4,
+     "knob_inlb": 0.36,
+     "back_off_turns_20tpi": 0.15
+    },
+    {
+     "stack": "3 x 14x7.2x0.35",
+     "preload_lb": [
+      27.0,
+      28,
+      29
+     ],
+     "one_screw_pm_turns": 0.55,
+     "range_pm_mm": 6.6,
+     "knob_inlb": 0.36,
+     "back_off_turns_20tpi": 0.22
+    },
+    {
+     "stack": "4 x 14x7.2x0.35",
+     "preload_lb": [
+      27.0,
+      28,
+      29
+     ],
+     "one_screw_pm_turns": 0.73,
+     "range_pm_mm": 8.8,
+     "knob_inlb": 0.36,
+     "back_off_turns_20tpi": 0.29
+    },
+    {
+     "stack": "2 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      52,
+      71
+     ],
+     "one_screw_pm_turns": 0.98,
+     "range_pm_mm": 11.8,
+     "knob_inlb": 0.66,
+     "back_off_turns_20tpi": 0.27
+    },
+    {
+     "stack": "3 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      52,
+      71
+     ],
+     "one_screw_pm_turns": 1.47,
+     "range_pm_mm": 17.7,
+     "knob_inlb": 0.66,
+     "back_off_turns_20tpi": 0.4
+    },
+    {
+     "stack": "4 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      52,
+      71
+     ],
+     "one_screw_pm_turns": 1.97,
+     "range_pm_mm": 23.6,
+     "knob_inlb": 0.66,
+     "back_off_turns_20tpi": 0.54
+    }
+   ],
+   "balls": [
+    {
+     "contact": "3/16 ball on 1/8 dowel pins",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 638,
+     "ok": false,
+     "k_flank_lbin": 103697,
+     "tilt_mm": 0.0332
+    },
+    {
+     "contact": "3/16 ball on flat hardened flanks",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 470,
+     "ok": false,
+     "k_flank_lbin": 120806,
+     "tilt_mm": 0.0317
+    },
+    {
+     "contact": "1/4 ball on flat hardened flanks",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 388,
+     "ok": false,
+     "k_flank_lbin": 132964,
+     "tilt_mm": 0.0308
+    },
+    {
+     "contact": "1/4 ball on 3/16 dowel pins",
+     "flank_lb_max": 17.4,
+     "hertz_ksi": 515,
+     "ok": false,
+     "k_flank_lbin": 115453,
+     "tilt_mm": 0.0321
+    }
+   ],
+   "capped": [
+    {
+     "contact": "3/16 ball on flat hardened flanks",
+     "usable": false
+    },
+    {
+     "contact": "1/4 ball on flat hardened flanks",
+     "stack": "3 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      51
+     ],
+     "one_screw_pm_turns": 0.69,
+     "range_pm_mm": 8.4,
+     "back_off_turns_20tpi": 0.56
+    },
+    {
+     "contact": "1/4 ball on flat hardened flanks",
+     "stack": "4 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      51
+     ],
+     "one_screw_pm_turns": 0.93,
+     "range_pm_mm": 11.1,
+     "back_off_turns_20tpi": 0.75
+    },
+    {
+     "contact": "5/16 ball on flat hardened flanks",
+     "stack": "3 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      71
+     ],
+     "one_screw_pm_turns": 1.48,
+     "range_pm_mm": 17.8,
+     "back_off_turns_20tpi": 0.4
+    },
+    {
+     "contact": "5/16 ball on flat hardened flanks",
+     "stack": "4 x 14x7.2x0.5",
+     "preload_lb": [
+      27.0,
+      71
+     ],
+     "one_screw_pm_turns": 1.97,
+     "range_pm_mm": 23.7,
+     "back_off_turns_20tpi": 0.53
+    }
+   ]
+  }
+ ],
+ "sensitivity_mm_per_16th_turn": {
+  "n10_32": 0.75,
+  "m5x0p5": 0.47
+ }
+}
