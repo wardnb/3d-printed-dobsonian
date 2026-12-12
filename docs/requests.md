@@ -1,9 +1,28 @@
 # Open items log (was: requests from the local session to the cloud session)
 
-Until 2026-12-12 the local session wrote requests here for a cloud session that owned the model code. That
-session no longer exists and Nick dropped the split on 2026-12-12: one session now edits the model and
-regenerates `goto-rebuild/out/`. This file stays as the log of open items. Newest first.
-Mark a line `[done <date>]` when it lands; keep done items until the next tidy.
+Until 2026-12-12 the local session wrote requests here for a cloud session that owned the model code. Nick
+dropped the split on 2026-12-12: the local session on beast now edits the model and regenerates
+`goto-rebuild/out/`; the cloud session (found again the same day) must not. This file stays as the log of open
+items. Newest first. Mark a line `[done <date>]` when it lands; keep done items until the next tidy.
+
+## 2026-12-12 — open items
+
+- **Cell frame too soft: decide the fix before cutting it.** `cell_frame_fe.py`: 0.31 mm at focus horizon→zenith as
+  drawn. Options: (a) 1/2 × 3/4" 6061 bars on edge, bonded + screwed, on top of the three arms and from the 210/330
+  arms to the load posts → 0.091 mm, +0.9 lb, keeps the 1/2 × 17 × 18 plate already bought; (b) a 3/4" plate →
+  0.092 mm, +1.6 lb, new plate; (c) 1" plate → 0.040 mm, +3.3 lb. Then draw it in `cell.py` (with (a) the pivot
+  posts get 0.75" shorter and stand on the bars).
+- Case locating pins: two 5/16" pins are drawn going into the frame's threaded 5/16-24 holes. Make them 1/4" pins
+  or give them their own holes.
+- `dob_model.py` still carries `cell_lb=4.9`; `cell.report()` says 6.2. Update once the frame fix is drawn (it
+  moves the balance solve).
+- Carried over from the cloud session's list (2026-11-11), status unknown: the Zoro/McMaster tooling order (Sowa
+  101022 × 2, taps, drills, reamers, dowels, cutting fluid); carbon tube OD and the other five tube ends; az
+  encoder disc thickness, boss and hub bore.
+- AltMill (not the scope, but it gates all the cutting): SuperLongBoard failed at an E-stop (5 V regulator
+  inductor), the gControl PC died later the same day. New board and power supply on the way (Nick, 2026-12-12).
+  Before powering the new board: check the E-stop and accessory wiring for a short; put a USB isolator between
+  the new MeLE and the controller.
 
 ## 2026-12-11 — secondary holder: three knobs in radial vees, sprung centre bolt (Nick: "do it")
 
