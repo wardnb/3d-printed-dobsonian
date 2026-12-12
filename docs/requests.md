@@ -4,6 +4,17 @@ The local session (Nick's desktop: Aspire CAM, Voron Trident, DobStuff archive, 
 here; the cloud session owns the model code and `goto-rebuild/out/` and answers by committing. Newest first.
 Mark a line `[done <date>]` when it lands; keep done items until the next tidy.
 
+## 2026-12-11 — telescope computer bought
+
+**Request (open):** add to `BUY` and `docs/drive_bringup.md`. Nick ordered 2026-12-11 (Amazon): two **MeLE SE Grade
+Quieter 4C, N100, 16 GB / 512 GB SSD** (ASIN B0HFHW3TBQ, $352.99 each when checked), fanless, 131 × 81 × 18.3 mm,
+203 g. One is the telescope's mini PC (SiTechExe / ASCOM / plate solving, in the electronics box on the rocker); the
+other is for the CNC (gSender, with a 24" Edgequora touch monitor), so the two are interchangeable spares.
+Power per the MeLE listings: USB-C PD 3.0 input, 12–20 V, 24–36 W minimum, ~7 W typical, so on the scope's 12 V
+bus it needs a **12 V-input USB-C PD adapter (≥ 36 W), still to buy**; a bare 12 V lead will not work. Ports: 2 ×
+USB-A 3.2, 1 × USB 2.0, GbE, Wi-Fi 5, 2 × HDMI. To check on arrival: Windows 11 Pro installed and activated (the
+SE Grade listing did not say so; SiTechExe needs Windows), and cold start below 0 °C.
+
 ## 2026-12-11 — collimation: disc-spring preload, push screw as the adjuster (Nick: "model it and incorporate it into the plan")
 
 **Request (open):** change the cell's collimation joint in `cell.py` and carry it into the Mirror cell row of
