@@ -17,7 +17,10 @@ P, L = cell.build()
 rep = cell.report()
 
 # --- fit checks (inside the cell; the ball-in-seat and bolt-in-thread overlaps are by design)
-skip = [{"triangles", "pivots"}, {"frame", "collimation_bolts"}]
+skip = [{"triangles", "pivots"}, {"frame", "collimation_bolts"}, {"frame", "push_pads"}, {"collimation_bolts", "disc_springs"},
+        {"push_pads", "push_screws"}]
+# knob vs bolt head: a socket must reach the bolt head past the push-screw knob
+rep["push_knob_to_bolt_head_in"] = round(c["push_r"] - c["push_knob_d"] / 2 - (c["r_bolt"] + 0.28), 3)
 rep["clashes_in3"] = [(a, b, round(pa.intersect(pb).val().Volume() / IN ** 3, 4))
                       for (a, pa), (b, pb) in itertools.combinations(P.items(), 2)
                       if "fan" not in (a, b) and {a, b} not in skip
@@ -62,7 +65,8 @@ secs = dict(
 asm = cq.Assembly(name="mirror_cell")
 cols = dict(frame=(0.74, 0.76, 0.79), triangles=(0.6, 0.62, 0.65), pads=(0.95, 0.95, 0.9), pivots=(0.3, 0.3, 0.3),
             edge_posts=(0.74, 0.76, 0.79), guard_posts=(0.6, 0.62, 0.65), collimation_bolts=(0.2, 0.2, 0.2),
-            fan=(0.1, 0.1, 0.1), mirror=(0.75, 0.85, 0.95))
+            fan=(0.1, 0.1, 0.1), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
+            push_screws=(0.2, 0.2, 0.2))
 for k, p in P.items():
     asm.add(p, name=k, color=cq.Color(*cols[k]))
 asm.save(os.path.join(OUT, "mirror_cell.step"))
@@ -88,7 +92,8 @@ def draw(ax, sec, title, notes):
 fig, axs = plt.subplots(1, 3, figsize=(17, 8.5), gridspec_kw=dict(width_ratios=[1.5, 0.8, 0.6]))
 draw(axs[0], secs["frame"], "Cell frame (1 off)",
      "1/2\" 6061, or MIC-6 cast plate (stays flat after pocketing)\n"
-     f"3× 5/16-24 tap at r {c['r_bolt']}\" (90/210/330°, next to the truss stubs): collimation bolts\n"
+     f"3× 5/16-24 (steel insert) at r {c['r_bolt']}\" (90/210/330°, next to the truss stubs): collimation bolts\n"
+     f"3× Ø{c['pad_shank_d']} ream at r {c['push_r']}\" + Ø{c['pad_cbore_d']} × {c['pad_h']} c'bore from the UNDERSIDE: hardened rest buttons, flush\n"
      f"3× 1/4-20 tap at r {rep['pivot_r']}\": pivot posts · 4× #6 for the 80 mm fan\n"
      "radial slots: 2 per load gusset (225/315°), 1 per guard post (90/210/330°)")
 draw(axs[1], secs["triangle"], "Flotation triangle (3 off)",
@@ -98,7 +103,7 @@ draw(axs[1], secs["triangle"], "Flotation triangle (3 off)",
 draw(axs[2], secs["gusset"], "Edge gusset (2 off)",
      "1/2\" 6061, stands on edge\n2× 1/4-20 tap 0.6\" deep in the bottom edge\n"
      "1/8\" Delrin face on the inner edge,\n1.4\" tall, centred on the mirror's mid-thickness")
-fig.suptitle("16\" mirror cell — 9-point flotation, edge gussets at ±45° from down, push-pull in bushings", fontsize=13, x=0.01, ha="left")
+fig.suptitle("16\" mirror cell — 9-point flotation, edge gussets at ±45° from down, push screws on rest buttons, sprung bolts in bushings", fontsize=13, x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.08, 1, 0.95), w_pad=3)
 fig.savefig(os.path.join(OUT, "cut_sheet_cell.png"), dpi=150)
 

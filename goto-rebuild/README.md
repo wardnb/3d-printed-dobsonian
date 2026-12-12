@@ -12,7 +12,10 @@ Design doc: [`../docs/design.md`](../docs/design.md) (exported) · living doc: h
     pip install cadquery numpy matplotlib shapely
     python dob_model.py        # whole scope -> out/*.glb, out/dob16_alt45.step, out/params.json
     python export_cage.py      # upper cage fit checks + DXF/STEP -> out/upper_cage/
-    python export_holder.py    # secondary holder, carrier, gluing jig -> out/secondary_holder/
+    python export_holder.py    # secondary holder, carrier, vee plate, gluing jig, joint fit check -> out/secondary_holder/
+    python holder_joint_study.py   # secondary joint: preload window, Hertz, tilt -> out/secondary_holder/joint_study.json
+    python export_cell.py      # mirror cell fit checks + DXF/STEP -> out/cell/
+    python cell_joint_study.py     # primary joint: disc-spring window, tilt, frame-bending estimate -> out/cell/joint_study.json
     python export_rocker.py    # rocker, ground board, bearing layers: fit checks + DXFs + cut layout on 24.4 x 48 AltMill blanks -> out/rocker/
     python cage_fe.py quad     # cage + spider collimation-drift FE
     python truss_fe.py         # truss FE (layouts, joint stiffness)

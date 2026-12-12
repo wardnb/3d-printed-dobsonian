@@ -16,10 +16,13 @@ sideways by knob friction). The mirror is debonded and floats on nine pads.
     Delrin faces span BOTH glass plates of the sandwich, centred on the mirror's mid-thickness; set touching
     (radial slots), then clamped. Guard posts at 0, 90, 180 deg sit 0.5 mm off the edge and carry safety
     tabs 1 mm above the face (they never touch the glass in use).
-  * collimation: three 5/16-24 bolts through close-fit flanged bronze bushings in the mirror board,
-    threaded into the frame corners; three 1/4-20 push screws in threaded inserts in the board bear on the
-    frame. No springs. The bolts hold the cell sideways; friction under the push screws takes the first
-    load, the bushing clearance (0.001-0.002") is the worst case.
+  * collimation (2026-12-12, cell_joint_study.py): three 5/16-24 bolts through close-fit flanged bronze
+    bushings in the mirror board, threaded into steel inserts in the frame corners, each on TWO DIN 2093
+    18 x 8.2 x 0.8 disc springs in series under its head: snugged once and left. Three ball-tipped 1/4-20
+    push screws in flanged brass inserts in the board (flange on the frame side) bear on hardened rest
+    buttons let flush into the frame underside at r_push: they carry the weight, are always loaded one way,
+    and are the adjusters (1.5" knobs under the board). No coil springs. The bolts hold the cell sideways;
+    friction under the push screws takes the first load, the bushing clearance (0.001-0.002") is the worst case.
   * an 80 mm fan under the frame's centre hole blows on the back plate.
 
 Frame: tube axis +Y toward the sky, mirror face at y = 0 here (dob_model translates by y_mirror);
@@ -54,6 +57,13 @@ C = dict(
     edge_pad_t=0.125, edge_pad_h=1.4,     # Delrin face on the load posts, spans both plates
     guard_gap=0.02, tab_over=0.2, tab_gap=0.04, tab_t=0.125,
     board_gap=0.6,                         # frame underside to mirror-board top (push-pull range +/-0.25)
+    board_t=0.709,                         # mirror board (18 mm ply)
+    # collimation joint (2026-12-12): push screws outboard of the bolts on the same arms, so a 1.5" knob clears
+    # the bolt head and its disc springs (inner edge r 6.95 vs spring r 6.85; a 1/2" socket fits) and the pad clears the case's support blocks (r 5.7-7.3)
+    push_r=7.7, push_knob_d=1.5, push_knob_h=0.5,
+    pad_d=0.5, pad_h=0.25, pad_shank_d=0.25,        # hardened rest button (Carr Lane type): sizes ASSUMED, check the catalogue
+    pad_cbore_d=0.56,
+    spring_od=0.709, spring_stack=0.102, spring_washer=0.06,   # 2 x DIN 2093 18 x 8.2 x 0.8 (l0 1.30 mm) on a hardened washer
 )
 
 
@@ -142,7 +152,10 @@ def frame_holes(c=C):
         h.append((px, pz, 0.201, "1/4-20 tap: pivot post"))
     for a in c["tri_angles"]:
         x, z = pol(c["r_bolt"], a)
-        h.append((x, z, 0.272, "5/16-24 tap: collimation bolt (or a steel insert)"))
+        h.append((x, z, 0.272, "5/16-24 tap: collimation bolt (steel thread insert in cast plate)"))
+        x, z = pol(c["push_r"], a)
+        h.append((x, z, c["pad_shank_d"], "ream for the rest-button shank; counterbore %.2f x %.2f deep from the UNDERSIDE (button face flush)"
+                  % (c["pad_cbore_d"], c["pad_h"])))
     for k in range(4):
         x, z = pol(c["fan_holes"] / math.sqrt(2), 45 + 90 * k)
         h.append((x, z, 0.144, "#6 clearance: 80 mm fan"))
@@ -175,6 +188,10 @@ def frame_flat(c=C):
     f = _poly_to_wp(frame_poly(c), c["frame_t"])
     for x, z, d, _ in frame_holes(c):
         f = f.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(d / 2 * IN).extrude(c["frame_t"] * IN))
+    for a in c["tri_angles"]:                 # rest-button counterbores in the underside (sketch Z = t is the underside)
+        x, z = pol(c["push_r"], a)
+        f = f.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(c["pad_cbore_d"] / 2 * IN)
+                  .extrude(c["pad_h"] * IN).translate((0, 0, (c["frame_t"] - c["pad_h"]) * IN)))
     for r0, a, d, L, w in post_slots(c):
         tx, tz = pol(1, a + 90)
         x, z = pol(r0, a)
@@ -274,13 +291,27 @@ def build(c=C):
         b = b.union(tab)
         gp = b if gp is None else gp.union(b)
     P["guard_posts"] = gp
-    bolts = None
+    bolts = springs = pads_ = push = None
+    board_bot = L["board_top"] - c["board_t"]
     for a in c["tri_angles"]:
         x, z = pol(c["r_bolt"], a)
-        y0 = L["board_top"] - 0.709 - 0.25                # head under the mirror board
-        b = cyl(x, z, y0, L["frame_top"] - 0.05 - y0, 0.156)
+        y0 = board_bot - 0.25                             # head under the mirror board
+        b = cyl(x, z, y0, L["frame_top"] - 0.05 - y0, 0.156).union(cyl(x, z, y0 - 0.2, 0.2, 0.28))
         bolts = b if bolts is None else bolts.union(b)
-    P["collimation_bolts"] = bolts
+        # bushing flange 0.06, then the hardened washer and the two disc springs, then the head
+        sp = (cq.Workplane("XZ").center(x * IN, z * IN).circle(c["spring_od"] / 2 * IN).circle(0.161 * IN)
+              .extrude(-(c["spring_stack"] + c["spring_washer"]) * IN)
+              .translate((0, (board_bot - 0.06 - c["spring_stack"] - c["spring_washer"]) * IN, 0)))
+        springs = sp if springs is None else springs.union(sp)
+        x, z = pol(c["push_r"], a)
+        pd_ = cyl(x, z, L["frame_bot"], c["pad_h"], c["pad_d"] / 2).union(
+            cyl(x, z, L["frame_bot"] + c["pad_h"], c["frame_t"] - c["pad_h"] + 0.1, c["pad_shank_d"] / 2))
+        pads_ = pd_ if pads_ is None else pads_.union(pd_)
+        y_knob = board_bot - 0.15 - c["push_knob_h"]
+        ps = cyl(x, z, y_knob, L["frame_bot"] - y_knob, 0.125).union(
+            cyl(x, z, y_knob, c["push_knob_h"], c["push_knob_d"] / 2))
+        push = ps if push is None else push.union(ps)
+    P["collimation_bolts"], P["disc_springs"], P["push_pads"], P["push_screws"] = bolts, springs, pads_, push
     P["fan"] = cq.Workplane("XZ").rect(3.15 * IN, 3.15 * IN).extrude(1.0 * IN).translate((0, (L["frame_bot"]) * IN, 0))
     P["mirror"] = cyl(0, 0, L["back"], c["mirror_thick"], R)
     return P, L
@@ -289,7 +320,7 @@ def build(c=C):
 def report(c=C):
     P, L = build(c)
     dens = dict(frame=0.0975, triangles=0.0975, pivots=0.0975, edge_posts=0.0975, guard_posts=0.0975,
-                pads=0.051, collimation_bolts=0.283, fan=0.0)
+                pads=0.051, collimation_bolts=0.283, fan=0.0, push_pads=0.283)   # push screws and springs stay on the board
     wt = {k: round(P[k].val().Volume() / IN ** 3 * d, 2) for k, d in dens.items()}
     R = c["mirror_dia"] / 2
     E = 10e6
@@ -306,7 +337,8 @@ def report(c=C):
     k_post = 1 / (flex + 1 / 150000)      # + the bolted root (two 1/4-20 at 1.7", ASSUMED 150,000 lb/in)
     k_lat = 2 * k_post * math.cos(math.radians(45)) ** 2
     return dict(levels={k: round(v, 3) for k, v in L.items()}, weights_lb=wt, cell_lb=round(sum(wt.values()) + 0.4, 2),
-                pivot_r=round(math.hypot(*pivot_xy(pads(c)[0])), 3),
+                pivot_r=round(math.hypot(*pivot_xy(pads(c)[0])), 3), push_r=c["push_r"], r_bolt=c["r_bolt"],
+                hub_r=c["hub_r"], arm_w=c["arm_w"], frame_t=c["frame_t"],
                 pads_in=[[(round(x, 3), round(z, 3)) for x, z in t] for t in pads(c)],
                 edge_post_k_lbin=round(k_post), edge_support_k_lbin=round(k_lat),
                 mirror_shift_horizon_mm=round(23.1 / k_lat * 25.4, 4))

@@ -1,26 +1,31 @@
 """
-Collimation joint with a disc-spring preload (local-session study, 2026-12-11).
+Primary collimation joint with a disc-spring preload (2026-12-11 as a local study; moved here and tied to
+cell.py 2026-12-12).
 
-Proposal: keep the push-pull cell of cell.py, but put a disc-spring (Belleville) stack under the head of each
-5/16-24 collimation bolt so the bolt stays snug while the 1/4-20 push screw (which carries the weight) is the
-adjuster. This script answers: which washer stack, what preload window, how much fine range, and what it costs
-in tilt and sideways hold compared with the rigid lock as drawn.
+The push-pull cell of cell.py with a disc-spring (Belleville) stack under the head of each 5/16-24 collimation
+bolt, so the bolt stays snug while the 1/4-20 push screw (which carries the weight) is the adjuster. This script
+answers: which washer stack, what preload window, how much fine range, and what it costs in tilt and sideways
+hold compared with a rigid lock. It also estimates the frame's own bending between the hub and the push points,
+which no other model covers.
 
-Reads nothing from out/ except the cell report (weights, levels). Pure python. Run:  python3 local/collimation_preload.py
-Everything marked ASSUMED is a guess to be replaced by a catalogue value or a bench measurement.
+Reads cell.report() (weights, levels, radii). Run from goto-rebuild/:  python cell_joint_study.py
+-> out/cell/joint_study.json.  Everything marked ASSUMED is a guess to be replaced by a catalogue value or a
+bench measurement.
 """
 import json
 import math
 import os
 
+import cell
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-REP = json.load(open(os.path.join(HERE, "..", "goto-rebuild", "out", "cell", "fit_report.json")))
+REP = cell.report()
 
 LB = 4.4482          # N per lbf
 IN = 25.4
 F_IN = 62.4          # focal length, in (f/3.9 ASSUMED until the ROC is read)
-R_BOLT = REP["bolt_circle_r_in"]
-LEVER = 1.5 * R_BOLT                 # one point to the line through the other two
+R_BOLT, R_PUSH = REP["r_bolt"], REP["push_r"]
+LEVER = 1.5 * R_PUSH                 # one push point to the line through the other two
 MIRROR_LB = 23.0
 CELL_LB = REP["cell_lb"]
 W = MIRROR_LB + CELL_LB
@@ -33,6 +38,7 @@ MU_TIP = 0.15                                 # steel ball on a hardened steel p
 K_PUSH = 1.0e5                                # 1/4-20 push screw + insert in the ply board, lb/in, ASSUMED
 K_BOLT = 1.0e5                                # bolt + head seat on the bushing flange (rigid lock), lb/in, ASSUMED
 PLY_T = 0.71
+CHOSEN = "2 x 18x8.2x0.8"
 
 # DIN 2093 disc springs with an 8.2 mm bore (fits 5/16" = 7.94 mm). De, Di, t, l0 in mm.
 # Dimensions from memory of the DIN table: CHECK against the supplier's sheet before buying.
@@ -85,13 +91,26 @@ def tilt_mm(k_joint, unload):
     return slope * F_IN * IN
 
 
+def frame_flex(r_support):
+    """Rough estimate, NOT an FE: each frame arm as a cantilever (arm_w x frame_t 6061) from the hub rim, loaded at
+    its support by the horizon's differential reaction (-a at 90 deg, +a/2 at 210/330); the mirror follows the
+    triangle pivots at pivot_r. The branches to the edge posts and the hub's own flex are ignored."""
+    ei = 10e6 * REP["arm_w"] * REP["frame_t"] ** 3 / 12
+    m = MIRROR_LB * ARM_BUSHING + CELL_LB * CELL_ARM
+    a = m / (1.5 * r_support)
+    Lc, x = r_support - REP["hub_r"], REP["pivot_r"] - REP["hub_r"]
+    d = a * x ** 2 * (3 * Lc - x) / (6 * ei)          # pivot deflection on the 90 deg arm
+    slope = 1.5 * d / (1.5 * REP["pivot_r"])          # +d on one arm, -d/2 on the other two
+    return dict(support_r_in=r_support, tip_load_lb=round(a, 1), pivot_defl_in=round(d, 5), focus_mm=round(slope * F_IN * IN, 3))
+
+
 def main():
     ld = loads()
     unload = ld["bushing"]["unload_90_lb"]           # the larger of the two arms
     p_liftoff = 3 * unload * 1.25                    # 3 g jolt with 25 % margin
     p_friction = W / (3 * MU_TIP)                    # friction alone holds the cell sideways at the horizon
     p_min = max(p_liftoff, p_friction)
-    res = dict(inputs=dict(W_lb=round(W, 1), lever_in=LEVER, arm_friction_in=round(ARM_FRICTION, 2),
+    res = dict(inputs=dict(W_lb=round(W, 1), lever_in=LEVER, r_push_in=R_PUSH, r_bolt_in=R_BOLT, arm_friction_in=round(ARM_FRICTION, 2),
                            arm_bushing_in=round(ARM_BUSHING, 2), mu_tip=MU_TIP, k_push=K_PUSH, k_bolt=K_BOLT),
                loads=ld, preload_min_lb=dict(no_liftoff_3g=round(p_liftoff, 1), friction_hold=round(p_friction, 1),
                                              governing=round(p_min, 1)),
@@ -132,8 +151,13 @@ def main():
                            n * (h0 - s_mid) / IN * 24, 2))
             res["stacks"].append(row)
             print(f"{row['stack']:<16}{p_min:>6.0f}-{p_hi:<7.0f}{travel:>11.4f}{rng:>9.2f} {k:>9.0f}{t:>9.3f}{hold:>9.2f}{knob:>11.1f}{ply:>10.1f}")
-    print("\nsweep of the ASSUMED push-path stiffness (tilt mm, rigid lock vs 2 x 16x8.2x0.9):")
-    w = WASHERS["16x8.2x0.9"]
+    res["chosen"] = next(r for r in res["stacks"] if r["stack"] == CHOSEN)
+    res["frame_flex_estimate"] = dict(push_at_r_push=frame_flex(R_PUSH), push_at_bolt_circle=frame_flex(R_BOLT))
+    ff = res["frame_flex_estimate"]
+    print(f"\nframe bending estimate (cantilever arms, not an FE): {ff['push_at_r_push']['focus_mm']} mm at focus horizon -> zenith"
+          f" with the supports at r {R_PUSH}; {ff['push_at_bolt_circle']['focus_mm']} mm if they were at r {R_BOLT}")
+    print("\nsweep of the ASSUMED push-path stiffness (tilt mm, rigid lock vs the chosen stack):")
+    w = WASHERS["18x8.2x0.8"]
     sw = []
     for kp in (3e4, 1e5, 3e5):
         s_lo = defl_at(w, p_min * LB)
@@ -143,7 +167,7 @@ def main():
         sw.append(dict(k_push=kp, rigid_mm=round(a, 3), spring_mm=round(b, 3)))
         print(f"  k_push {kp:>8.0f}: rigid {a:.3f}  spring {b:.3f}")
     res["k_push_sweep"] = sw
-    out = os.path.join(HERE, "collimation_preload.json")
+    out = os.path.join(HERE, "out", "cell", "joint_study.json")
     json.dump(res, open(out, "w"), indent=1)
     print("\nwrote", out)
 

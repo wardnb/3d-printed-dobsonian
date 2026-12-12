@@ -1,0 +1,66 @@
+{
+ "parts": {
+  "secondary_mirror": {
+   "lb": 0.768,
+   "cg_x": 0.472,
+   "cg_y": 0.023
+  },
+  "carrier": {
+   "lb": 0.267,
+   "cg_x": 0.818,
+   "cg_y": 0.367
+  },
+  "body": {
+   "lb": 0.48,
+   "cg_x": 0.536,
+   "cg_y": 1.44
+  },
+  "vee_plate": {
+   "lb": 0.254,
+   "cg_x": 0.198,
+   "cg_y": 2.315
+  },
+  "balls": {
+   "lb": 0.007,
+   "cg_x": -0.0,
+   "cg_y": 2.477
+  },
+  "push_screws": {
+   "lb": 0.142,
+   "cg_x": -0.0,
+   "cg_y": 3.607
+  },
+  "plate_screws": {
+   "lb": 0.008,
+   "cg_x": -0.0,
+   "cg_y": 2.492
+  },
+  "centre_bolt": {
+   "lb": 0.031,
+   "cg_x": 0.0,
+   "cg_y": 2.736
+  },
+  "bolt_stack": {
+   "lb": 0.019,
+   "cg_x": -0.0,
+   "cg_y": 3.135
+  }
+ },
+ "hanging_lb": 1.858,
+ "hanging_cg_x": 0.49,
+ "hanging_cg_y": 0.834,
+ "extra_lb_assumed": 0.05,
+ "ball_plane_y": 2.4768,
+ "r_push": 1.05,
+ "push_ang": [
+  0,
+  120,
+  240
+ ],
+ "body_top_y": 2.2225,
+ "vee_plate_top_y": 2.41,
+ "clashes_in3": [],
+ "knob_r_max_in": 1.425,
+ "shadow_r_min_in": 1.526,
+ "knobs_in_shadow": true
+}

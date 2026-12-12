@@ -27,7 +27,7 @@ The electronics and focuser are already owned; the open purchases are the second
 | 1800Destiny 180 Series curved-vane spider | Owned | 10–18" range; ¼-20 center |
 | Feather Touch 2" Crayford | Owned | 1.405" racked-in height; travel version TBD |
 | 3.5" secondary mirror | To buy | 1/20 wave, enhanced aluminum |
-| 3.5" secondary holder (own design, see below) | To buy | ¼-20 center bolt, 3 push-pull tilt screws |
+| 3.5" secondary holder (own design, see below) | To buy | ¼-20 center bolt, on disc springs (the only pull), 3 ball-tipped push screws in radial vees |
 | Axis encoders ×2 | To buy | For SiTech S.E. inputs; 8k–32k steps/rev |
 | Nexus–SiTech serial cable | Check | RJ11 to RJ22 |
 | 12V LiFePO4, 10Ah+ | To buy | Must supply 5A; powers both units |
@@ -245,12 +245,12 @@ Steps 1–3 are one-time; nightly collimation is steps 4–5. File: `alignment_t
 
 ## Secondary holder and gluing jig
 
-The mirror is bonded to a flat carrier in a jig, never straight onto the 45° body, so it cannot be glued twisted, tilted or off-centre, and the 0.20" offset is built in.
+The mirror is bonded to a flat carrier in a jig, never straight onto the 45° body, so it cannot be glued twisted, tilted or off-centre, and the 0.20" offset is built in. Hub joint (2026-12-12): the 1/4-20 centre bolt is the only pull, on three DIN 2093 14 × 7.2 × 0.5 disc springs with a spherical washer pair, snugged once (flat, then back off 5/8 turn, 27–45 lb). Three 1/4-28 push screws at r 1.05" (0/120/240°) run through the spider hub's wall with 3/4" knobs on top and a 1/4" hardened ball bonded in each tip; the balls sit in the vee plate's three radial vees, a kinematic clamp that locates the holder sideways and in rotation with nothing to lock. One knob covers ±0.44 turn (±6 mm at focus) without touching the centre bolt; 1/16 turn is 0.9 mm at focus. The joint costs about 0.035 mm of drift, on an assumed screw stiffness. Disc-spring sizes are from memory and need checking against a supplier sheet; test one ball and vee at 45 lb before making the plate.
 
 | Part | Stock | Key features |
 | --- | --- | --- |
 | Carrier | 1/4" 6061 | 4.35" × 3.26" ellipse for the 3.5" secondary (inside the mirror's shadow); 3 pads 0.012" proud set the glue gap; 3 RTV wells; 3× #8 screws and two 1/8" dowels (hole + slot) on the holder axis, 0.317" from the mirror centre along the major axis |
-| Body | 3.0" dia 6061 bar | Cut at 45°, matching #8 taps and 1/8" dowel holes on the face; 1/4-20 centre tap and 3 push-pull pairs on top. Needs a 45° fixture on the AltMill, or start from a bought holder body and drill to the carrier pattern |
+| Body | 3.0" dia 6061 bar | Cut at 45°, matching #8 taps and 1/8" dowel holes on the face; 1/4-20 centre tap on top; top face at y 2.22", pocketed between the vee lands (0.48 lb); carries the 3/16" O1 vee plate (three radial 90° vees with flat flanks, hardened 58–60 HRC) on three #8-32 through ±4° arc slots, which is the set-once clocking. Needs a 45° fixture on the AltMill, or start from a bought holder body and drill to the carrier pattern |
 | Jig base | 1/2" birch or 6061 | Mirror-outline pocket 0.375" deep with finger notches; 2 standoffs |
 | Jig bridge | 1/4" plate | Two 1/8" pins on the carrier's dowel pattern, on 5/8" standoffs (0.038" above the 0.70" thick mirror's carrier; standoff = mirror thickness − 0.11") |
 
@@ -545,7 +545,7 @@ The magnitudes assume a plate as stiff as the 42 mm sandwich (D ≈ 4×10⁵ N·
 - **Pads:** nine, 1" Delrin × 1/4" with a 1/16" cork face, screwed from below.
 - **Edge support:** two gussets cut from 1/2" 6061 standing on edge, at 225° and 315° (±45° from straight down at the horizon). Their 1/8" Delrin faces are 1.4" tall, centred on the mirror's mid-thickness, so they bear on both glass plates of the sandwich. They slide in radial slots until they just touch the edge, then clamp. Stiffness is about 74,000 lb/in, so the mirror shifts about 0.008 mm horizon to zenith (the glue was 0.04–0.43 mm).
 - **Guard posts:** three, at 90/210/330°, standing 0.5 mm off the edge. They stop the mirror sliding along the altitude axis in transport, and carry safety tabs 1 mm above the face that never touch the glass in use.
-- **Collimation:** three 5/16-24 bolts through flanged SAE 841 bronze bushings (5/16 ID × 1/2 OD) pressed into the mirror board, threaded into the frame. Three 1/4-20 push screws in threaded inserts in the board bear on the frame. No springs. One sixteenth of a turn moves the focal-plane axis about 0.4 mm, so fit large knobs and expect 1/32-turn moves when collimating.
+- **Collimation:** three 5/16-24 bolts through flanged SAE 841 bronze bushings (5/16 ID × 1/2 OD) pressed into the mirror board, threaded into the frame. Each bolt sits on two DIN 2093 18 × 8.2 × 0.8 disc springs under its head and is snugged once (flat, then back off 3/8 turn, mid-window of 65–203 lb). Three ball-tipped 1/4-20 push screws at r 7.7", in flanged brass inserts in the board, bear on hardened rest buttons let flush into the frame underside: they carry the weight and are the adjusters, with 1.5" knobs. No coil springs. The joint adds about 0.018 mm of drift (0.009 for a rigid lock), on an assumed push-path stiffness to be bench-tested. Open: a cantilever estimate puts the frame arms' own bending near 0.15 mm at focus, which needs a frame FE before the frame is cut. One sixteenth of a turn moves the focal-plane axis about 0.43 mm, so use the knobs gently and expect 1/32-turn moves when collimating.
 
 **Fit:** no clashes inside the cell; the frame clears the stubs and spacers. The mirror face stays where it was (the new stack lands on the board's top face to 0.01"). Cell weight 4.9 lb, against 6.0 lb assumed for the old one. The balance re-solve puts the mirror face 12.63" below the axis and the rocker 15.17" overall, with rocker checks and AltMill layout passing; eyepiece 63.7" at zenith. Cut files are in `out/cell/`: the frame, one triangle (×3) and one gusset (×2) as DXFs, the STEP and a cut sheet.
 

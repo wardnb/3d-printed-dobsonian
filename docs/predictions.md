@@ -4,7 +4,7 @@ Every number the simulations have produced that a measurement on the real scope 
 **Measured** column as tests happen (date + value + how); a prediction that misses by more than its stated uncertainty is a
 reason to look at the model's assumptions, listed with each item. Units: focal-plane motion in mm (0.5 mm is the coma budget
 for the whole scope), angles in arcsec (") or arcmin (′), stiffness in lb/in. "0→90" means the change as the tube goes from the
-horizon to the zenith. Last model run: 2026-11-07.
+horizon to the zenith. Last model run: 2026-12-12 (collimation joints).
 
 Conventions for the tests: collimate at 45°, then read at 15°, 45° and 90°; a Barlowed laser or a Cheshire with a reticle
 eyepiece gives focal-plane shift directly (1 mm at the focal plane of this f/3.9 ≈ 0.4° of secondary tilt-equivalent — read
@@ -24,9 +24,14 @@ motion; a star drift or plate-solve series measures pointing.
 | C7 | Mirror box with the cell studs clocked away from the stubs (60° off) | 0.17–0.23 mm | Shows why the new cell's collimation bolts sit next to the stubs at 90/210/330° | `mcage_fe.py cell_angles` | n/a (design choice) | |
 | C8 | Primary mirror lateral shift at the horizon in the new cell | 0.021 mm (lift-out posts; 0.008 with the earlier tapered gussets) | Two 0.6 × 2.0" edge posts at 225/315°, 28,000 lb/in, set touching; 23 lb mirror | `cell.py report()` | Dial indicator on the mirror's edge (through the box) horizon vs zenith; was 0.2–0.8 mm possible on the old spring-knob cell | |
 | C9 | Collimation-bolt bushing play at the focal plane | ≤ 0.05 mm | 5/16 bolt in SAE 841 bushing, 0.001–0.002" clearance, r 6.5" bolt circle | geometry | Push the cell sideways with the box horizontal; indicator on the mirror edge | |
-| C10 | Whole-scope drift 0→90 | ≈ 0.2–0.25 mm (sum of C1 + C5 + C6 + C8 + C9 with margins) | | budget | Barlowed laser at 15/45/90 after collimating at 45°; repeat after three cage off/on cycles | |
+| C10 | Whole-scope drift 0→90 | ≈ 0.25–0.3 mm (sum of C1 + C5 + C6 + C8 + C9 + C14 + C16 with margins); C18, if real, adds ~0.15 | | budget | Barlowed laser at 15/45/90 after collimating at 45°; repeat after three cage off/on cycles | |
 | C11 | Secondary mirror tilt from spider vane thermal change, 20 °C drop | ≈ 0 (vane tension falls 2.6 lb, geometry unchanged) | 0.020" stainless vanes, 4 studs | hand calc | Laser spot at dusk vs 2 h later, tube stationary | |
 | C13 | Truss lateral natural frequency (1 lb at the cage CG) | 93 Hz carbon; 74 Hz if 1.25" Al; 35 Hz with 20,000 lb/in joints | Cage and box rigid | `truss_fe.py` | Rap the cage and time the wobble on a star at high power (or phone accelerometer on the cage); ≥ 50 Hz means the joints are doing their job | |
+| C14 | Primary collimation joint (sprung bolts, push screws as adjusters), tilt term 0→90 | 0.018 mm (0.009 for a rigid lock) | Push path (1/4-20 + brass insert in 18 mm birch) 1e5 lb/in ASSUMED: 0.053 mm at 3e4, 0.006 at 3e5; 9 lb unloads the 90° point at the horizon | `cell_joint_study.py` | Bench: one bolt + 2 disc springs + push screw in scrap birch, indicator beside the push point, hang a known load → lb/in. On the scope: indicator on a frame corner, horizon vs zenith | |
+| C15 | Primary joint preload window by turns | flat at 221 lb; window = 0.1–0.7 turn of the 5/16-24 off flat (65–203 lb); 3/8 turn = mid | DIN 2093 18 × 8.2 × 0.8 × 2 in series, dimensions from memory | `cell_joint_study.py` | Bench: tighten to flat, back off, feel where the cell goes loose (should be near 0.7 turn) | |
+| C16 | Secondary joint tilt term 0→90 | 0.035 mm (0.016 if the screws are 2e5 lb/in) | 1/4-28 push screws in the hub, 5e4 lb/in ASSUMED; 1.86 lb hanging 1.64" below the balls | `holder_joint_study.py` | Laser return spot with the cage on a rigid stand, minus C1 | |
+| C17 | Secondary joint: preload window and ball contact | 27–45 lb; snug = flat then back off 5/8 turn of the 1/4-20; Hertz 350 ksi at 45 lb | 1/4" ball on flat O1 flanks at 58–60 HRC; 3 × DIN 2093 14 × 7.2 × 0.5 (from memory) | `holder_joint_study.py` | Bench: one ball/vee at 45 lb in the arbor press, look for a mark under a loupe | |
+| C18 | Cell frame bending (arms between hub and push points), 0→90 | ~0.15 mm (ESTIMATE, cantilever arms; 0.13 with supports at r 6.5) | 1/2 × 1.5" 6061 arms from a rigid hub; edge-post branches and hub flex ignored; not an FE | `cell_joint_study.py frame_flex()` | Indicator on a triangle pivot vs the board, horizon vs zenith; or a frame FE first | |
 | C12 | Hub sag (secondary centre, gravity) at 0° / 90° | 0.008 / 0.009 mm (v3; the v2 post-only cage was 0.07–0.08) | | `cage_fe.py` | Not separately measurable; included in C1 | |
 
 ## 2. Finder (Waypoint plate-solving guide scope) pointing
@@ -98,7 +103,7 @@ motion; a star drift or plate-solve series measures pointing.
 | --- | --- | --- | --- |
 | W1 | Upper cage metal (rings, posts, diagonals, board, rails) | 9.3 lb (12.2 lb with focuser, finder cradle, spider) | |
 | W2 | Each D bearing (two 18 mm layers) | 6.6 lb | |
-| W3 | New mirror cell | 6.1 lb (lift-out version with handle lugs) | |
+| W3 | New mirror cell | 6.2 lb (lift-out version with handle lugs; rest buttons and bolt heads counted) | |
 | W4 | Drive arm plates per axis | 0.43 lb | |
 | W5 | Tube total (everything that tilts) | 74.3 lb | |
 | W6 | Rocker (birch, drives, electronics) | 28 lb ASSUMED | |

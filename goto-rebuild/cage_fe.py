@@ -280,7 +280,7 @@ def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
         masses += [(hub, 0.45), (cg, 1.6)]
         Av, Ib, Ih, Jv = rect_props(uc.QUAD_VANE["t"], uc.QUAD_VANE["h"])
         vane = dict(E=29e6, G=11e6, A=Av, Iy=Ib, Iz=Ih, J=Jv)
-        r_in = uc.QUAD_HUB_BORE / 2 + 0.05
+        r_in = uc.QUAD_VANE_R0
         for a in uc.STRUTS:
             hx, hz = uc.pol(r_in, a); prev = fr.node(hx, y_c, hz); fr.beam(hub, prev, RIGID)
             for s in np.linspace(0, 1, 7)[1:]:

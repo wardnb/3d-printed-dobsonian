@@ -21,6 +21,12 @@ module bolted to it later. This file is the plan and the numbers; `drive.py` is 
 Bench alternative for stage 0–2: a 12 V bench supply. At 12 V the 24 V motors run at half speed (~140 rpm at the gearbox
 output, ~6°/s slew) with full torque authority at our loads; that is enough to prove everything except the top slew rate.
 
+**Mini PC (ordered 2026-12-11):** MeLE SE Grade Quieter 4C, N100, 16 GB / 512 GB SSD, fanless, 131 × 81 × 18.3 mm, 203 g
+(a second identical one runs gSender at the CNC, so each is the other's spare). Per the listings: USB-C PD 3.0 input only,
+12–20 V, 24–36 W minimum, ~7 W typical, so on the 12 V bus it needs a 12 V-input USB-C PD adapter of ≥ 36 W (to buy); a
+bare 12 V lead will not work. 2 × USB-A 3.2, 1 × USB 2.0, GbE, Wi-Fi 5, 2 × HDMI. On arrival: confirm Windows 11 Pro is
+installed and activated (SiTechExe needs Windows) and test a cold start below 0 °C. Driven from the phone by Remote Desktop.
+
 ## 2. SiTech numbers (from the model; confirm with ServoConfig's tick determination)
 
 Motor encoder 500 CPR × 4 (quadrature) = **2,000 counts per motor rev**; gearbox nominal 19.7:1 but the true tooth ratio is

@@ -151,7 +151,7 @@
   "quad_spider_internal": [],
   "quad_vanes_in_focuser_cone": false,
   "quad_spider_weights_lb": {
-    "hub": 0.3,
+    "hub": 0.39,
     "vanes": 0.27,
     "studs": 0.06
   },

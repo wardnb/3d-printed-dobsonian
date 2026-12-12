@@ -273,7 +273,8 @@ tube.add(cyl_y(y_mirror - P["mirror_thick"], P["mirror_thick"], P["mirror_dia"] 
 import cell as _cell                                     # new 9-point flotation cell (cell.py)
 _cp, _ = _cell.build()
 for _k, _col in (("frame", ALU), ("triangles", ALU), ("edge_posts", ALU), ("guard_posts", ALU),
-                 ("pivots", BLACK), ("pads", cq.Color(0.95, 0.95, 0.9)), ("collimation_bolts", BLACK), ("fan", BLACK)):
+                 ("pivots", BLACK), ("pads", cq.Color(0.95, 0.95, 0.9)), ("collimation_bolts", BLACK), ("fan", BLACK),
+                 ("disc_springs", cq.Color(0.8, 0.5, 0.1)), ("push_pads", BLACK), ("push_screws", BLACK)):
     tube.add(_cp[_k].translate(v(0, y_mirror, 0)), name="cell_" + _k, color=_col)
 
 # mirror cage as DobStuff built it (measured 2026-10-18): an 18 mm shield-shaped top ring and mirror board,
@@ -396,6 +397,9 @@ hparts = sh.build()
 tube.add(hparts["secondary_mirror"].translate(v(0, y_sec, 0)), name="secondary_mirror", color=MIRROR)
 tube.add(hparts["carrier"].translate(v(0, y_sec, 0)), name="secondary_carrier", color=ALU)
 tube.add(hparts["body"].translate(v(0, y_sec, 0)), name="secondary_body", color=BLACK)
+for _k, _col in (("vee_plate", cq.Color(0.45, 0.47, 0.5)), ("balls", cq.Color(0.85, 0.86, 0.88)), ("push_screws", BLACK),
+                 ("plate_screws", BLACK), ("centre_bolt", cq.Color(0.55, 0.57, 0.6)), ("bolt_stack", cq.Color(0.8, 0.5, 0.1))):
+    tube.add(hparts[_k].translate(v(0, y_sec, 0)), name="secondary_" + _k, color=_col)   # hub joint (secondary_holder.J)
 # Destiny option only: a 3/4" stalk from the holder body up to the spider hub (a 1/4" stalk
 # this long would flex ~0.4 mm at the focal plane between horizon and zenith)
 _stalk = cyl_y(y_sec + sh.P["body_top"], y_ring_hi + 0.875 - y_sec - sh.P["body_top"], 0.375)

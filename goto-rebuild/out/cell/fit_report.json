@@ -11,17 +11,23 @@
   "cg": -0.825
  },
  "weights_lb": {
-  "frame": 3.23,
+  "frame": 3.21,
   "triangles": 0.89,
   "pivots": 0.1,
   "edge_posts": 0.96,
   "guard_posts": 0.31,
   "pads": 0.11,
-  "collimation_bolts": 0.13,
-  "fan": 0.0
+  "collimation_bolts": 0.17,
+  "fan": 0.0,
+  "push_pads": 0.06
  },
- "cell_lb": 6.13,
+ "cell_lb": 6.21,
  "pivot_r": 4.143,
+ "push_r": 7.7,
+ "r_bolt": 6.5,
+ "hub_r": 2.45,
+ "arm_w": 1.5,
+ "frame_t": 0.5,
  "pads_in": [
   [
    [
@@ -69,6 +75,7 @@
  "edge_post_k_lbin": 27922,
  "edge_support_k_lbin": 27922,
  "mirror_shift_horizon_mm": 0.021,
+ "push_knob_to_bolt_head_in": 0.17,
  "clashes_in3": [],
  "box_clashes": [],
  "frame_r_max_in": 8.75,

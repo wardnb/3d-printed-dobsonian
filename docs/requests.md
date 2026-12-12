@@ -1,12 +1,17 @@
-# Requests from the local session to the cloud session
+# Open items log (was: requests from the local session to the cloud session)
 
-The local session (Nick's desktop: Aspire CAM, Voron Trident, DobStuff archive, measurements) writes requests
-here; the cloud session owns the model code and `goto-rebuild/out/` and answers by committing. Newest first.
+Until 2026-12-12 the local session wrote requests here for a cloud session that owned the model code. That
+session no longer exists and Nick dropped the split on 2026-12-12: one session now edits the model and
+regenerates `goto-rebuild/out/`. This file stays as the log of open items. Newest first.
 Mark a line `[done <date>]` when it lands; keep done items until the next tidy.
 
 ## 2026-12-11 — secondary holder: three knobs in radial vees, sprung centre bolt (Nick: "do it")
 
-**Request (open):** change the hub-to-holder joint in `secondary_holder.py` / `upper_cage.py` (quad hub) and carry
+**[done 2026-12-12]** In the model, CLAUDE.md, predictions (C16, C17), BUY and `out/secondary_holder/` (vee-plate DXF,
+`joint_section.png`, `joint_study.json`). As built in the model it differs from the text below: push screws 1/4-28 at
+r 1.05, 0/120/240° (not 90/210/330), running the full height of the hub wall with 3/4" knobs on top; hub bore 1.5";
+body top lowered to y 2.22; hanging weight 1.86 lb, so the window is 27–45 lb, ±0.44 turn, back off 5/8 turn,
+1/16 turn = 0.9 mm at focus. The study moved to `goto-rebuild/holder_joint_study.py`. Original request: change the hub-to-holder joint in `secondary_holder.py` / `upper_cage.py` (quad hub) and carry
 it into the Secondary holder row of CLAUDE.md, the design doc, `docs/predictions.md`, `BUY`, the DXFs and the
 drawings. Same idea as the primary request below: nothing to lock during normal collimation.
 Study: `local/secondary_preload.py` → `local/secondary_preload.json` (pure python; masses and CG were read from
@@ -43,7 +48,7 @@ Bench check: one ball/vee pair under 50 lb in the arbor press or with a hanging 
 
 ## 2026-12-11 — telescope computer bought
 
-**Request (open):** add to `BUY` and `docs/drive_bringup.md`. Nick ordered 2026-12-11 (Amazon): two **MeLE SE Grade
+**[done 2026-12-12]** Added to `BUY` and `docs/drive_bringup.md` §1. Nick ordered 2026-12-11 (Amazon): two **MeLE SE Grade
 Quieter 4C, N100, 16 GB / 512 GB SSD** (ASIN B0HFHW3TBQ, $352.99 each when checked), fanless, 131 × 81 × 18.3 mm,
 203 g. One is the telescope's mini PC (SiTechExe / ASCOM / plate solving, in the electronics box on the rocker); the
 other is for the CNC (gSender, with a 24" Edgequora touch monitor), so the two are interchangeable spares.
@@ -54,7 +59,13 @@ SE Grade listing did not say so; SiTechExe needs Windows), and cold start below 
 
 ## 2026-12-11 — collimation: disc-spring preload, push screw as the adjuster (Nick: "model it and incorporate it into the plan")
 
-**Request (open):** change the cell's collimation joint in `cell.py` and carry it into the Mirror cell row of
+**[done 2026-12-12]** In `cell.py`, CLAUDE.md, predictions (C14, C15, C18), BUY and `out/cell/`. Differences from the
+text below: push screws at r 7.7" (outboard of the bolts on the same arms) on hardened rest buttons flush in the frame
+underside, so 1/16 turn = 0.43 mm, the horizon unloads 9.0 lb and the tilt term is 0.018 mm (0.009 rigid); the bolt
+keeps its STEEL insert in the frame (it is no longer the adjuster, so bronze there buys nothing); brass flanged insert
+in the board for the push screw; 1.5" knobs (2" fouls the bolt's disc springs). The study moved to
+`goto-rebuild/cell_joint_study.py` and now also estimates the frame's bending: ~0.15 mm at focus, unverified, the new
+top open item for the cell. Original request: change the cell's collimation joint in `cell.py` and carry it into the Mirror cell row of
 CLAUDE.md, the design doc, `docs/predictions.md`, `BUY` and the drawings. Nick wants the adjustment to feel smooth
 without giving up stiffness; he agreed to this on 2026-12-11 on condition that reliability and accuracy hold.
 Study: `local/collimation_preload.py` → `local/collimation_preload.json` (pure python, reads only

@@ -17,6 +17,15 @@ in. On the scope, the carrier bolts to the body's 45-degree face on the same two
 (one round hole, one slot), so it only fits one way and returns to the same place.
 Carrier and body stay inside the mirror's shadow, so they add no obstruction.
 
+Hub joint (2026-12-12, replaces three push + three pull screws + centre retainer; study: holder_joint_study.py):
+  * the 1/4-20 centre bolt is the ONLY pull, on a disc-spring stack with a spherical washer pair, snugged once;
+  * three 1/4-28 push screws in the spider hub (upper_cage.quad_spider) carry 1/4" hardened balls that sit in
+    three radial 90-degree vees with flat hardened flanks (Kelvin clamp: locates the holder sideways and in
+    rotation with no friction and nothing to lock); knobs above the hub top;
+  * the vees are in a hardened O1 plate screwed to the body top through +/-4 deg arc slots: clocking is set
+    once at first collimation;
+  * the body top is 0.44" lower to make room, and pocketed from the top between the vee lands.
+
 Frame: inches in, mm out. Origin = where the tube axis meets the mirror's front surface;
 tube axis = +Y toward the sky; focuser on -X; mirror front faces -X-Y.
 """
@@ -34,10 +43,27 @@ P = dict(
     inset_major=0.30,     # ...and along the major axis (it sits deeper, so needs more to stay in the shadow)
     carrier_t=0.25,       # carrier plate (1/4" 6061)
     body_r=1.50,          # body cylinder radius: inside the mirror's shadow even with the offset
-    body_top=2.6,         # body top face height above the origin (along Y)
+    body_top=2.2225,      # body top face height above the origin (along Y) = hub underside - gap - vee plate (see J)
     dowel_dx=1.35,        # dowels at holder axis +/- this along the major axis
     jig_clear=0.010,      # jig pocket clearance per side
     jig_pocket=0.375,     # jig pocket depth (mirror sits face down in it)
+)
+# hub joint (2026-12-12). Angles in the x-z plane from +X toward +Z, as in upper_cage.py.
+J = dict(
+    hub_y0=2.66,          # underside of the spider hub's bottom plate (upper_cage.quad_spider)
+    hub_plate=0.30,       # hub bottom plate thickness
+    hub_top=3.70,         # hub top (just under the upper ring)
+    gap=0.25,             # hub underside to vee-plate top (the screws' free length; tilt room)
+    plate_t=0.1875,       # vee plate: 3/16" O1, hardened 58-60 HRC after milling
+    plate_r=1.38, plate_flat_x=-0.80,     # D outline: the 45-degree face cuts the body top off at x = -0.86
+    vee_depth=0.11, vee_r=(0.78, 1.32),   # 90-degree vee, radial, flat flanks
+    ball_d=0.25,          # hardened chrome-steel ball bonded in a cone seat in the screw tip
+    r_push=1.05, push_ang=(0, 120, 240),  # 1/4-28 push screws; 90/210/330 would put a vee off the body top
+    knob_d=0.75, knob_h=0.25,             # stays inside the secondary's shadow (r 1.43 < 1.526) and under the centring gauge bars
+    clock_deg=4, clamp_r=0.45, clamp_ang=(60, 180, 300),   # 3x #8-32 SHCS through arc slots into the body
+    tap_depth=0.60,       # 1/4-20 centre tap (the 45-degree face is 0.86" below the top on the axis)
+    spring=(0.551, 0.106), sph_washer=(0.56, 0.25),        # 3x DIN 2093 14 x 7.2 x 0.5 (OD, stack h); spherical pair: sizes ASSUMED
+    pocket_r=(0.72, 1.30), pocket_floor=0.40, rib_w=0.50,  # body pockets from the top, floor >= 0.40" off the 45-deg face
 )
 MAJOR = P["minor"] * math.sqrt(2)
 OFFSET = P["minor"] / (4 * P["focal_ratio"])          # per-axis offset (toward primary, away from focuser)
@@ -112,6 +138,46 @@ def place(solid_local, n0, mirror_centred=True):
     return cq.Workplane("XY").add(solid_local.val().moved(cq.Location(plane)))
 
 
+def _pol(r, a):
+    return r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+
+
+def _ycyl(x, z, y0, h, r):
+    """Cylinder along +Y from y0, height h."""
+    return cq.Workplane("XZ").center(x * IN, z * IN).circle(r * IN).extrude(-h * IN).translate((0, y0 * IN, 0))
+
+
+def vee_plate_flat():
+    """Vee plate, sketch XY = tube (x, z), Z up from the plate's underside. Three radial 90-degree vees in the
+    top face, centre clearance hole, three arc slots for the clamp screws (clocking +/- clock_deg)."""
+    t = J["plate_t"]
+    p = cq.Workplane("XY").circle(J["plate_r"] * IN).extrude(t * IN)
+    p = p.intersect(cq.Workplane("XY").box(10 * IN, 10 * IN, 10 * IN).translate(((J["plate_flat_x"] + 5) * IN, 0, 0)))
+    p = p.cut(cq.Workplane("XY").circle(0.281 / 2 * IN).extrude(t * IN))
+    d, (r0, r1) = J["vee_depth"], J["vee_r"]
+    for a in J["push_ang"]:
+        # triangle in the (tangential, Z) plane, swept along the radius
+        prism = (cq.Workplane("YZ").polyline([(-(d + 0.02) * IN, (t + 0.02) * IN), ((d + 0.02) * IN, (t + 0.02) * IN),
+                                              (0, (t - d) * IN)]).close().extrude((r1 - r0) * IN)
+                 .translate((r0 * IN, 0, 0)).rotate((0, 0, 0), (0, 0, 1), a))
+        p = p.cut(prism)
+    for a0 in J["clamp_ang"]:
+        for k in range(-2 * J["clock_deg"], 2 * J["clock_deg"] + 1):
+            x, z = _pol(J["clamp_r"], a0 + k * 0.5)
+            p = p.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(0.177 / 2 * IN).extrude(t * IN))
+    return p
+
+
+def _flat_to_tube(flat, y0):
+    """sketch (X, Y, Z up) -> tube (x, z, y up from y0). Mirrors Y so sketch +Y lands on tube +Z."""
+    return flat.mirror("XZ").rotate((0, 0, 0), (1, 0, 0), -90).translate((0, y0 * IN, 0))
+
+
+def ball_y():
+    """Ball centre height: a ball of radius r in a 90-degree vee sits r*sqrt(2) above the apex."""
+    return P["body_top"] + J["plate_t"] - J["vee_depth"] + J["ball_d"] / 2 * math.sqrt(2)
+
+
 def build():
     t = P["thick"]
     parts = {}
@@ -119,20 +185,78 @@ def build():
     parts["secondary_mirror"] = place(m, 0.0)
     parts["carrier"] = place(carrier_flat(), t)
     n_back = t + P["pad_h"] + P["carrier_t"]
-    cyl = (cq.Workplane("XZ").circle(P["body_r"] * IN).extrude(-(P["body_top"] + 4.0) * IN)
+    top = P["body_top"]
+    cyl = (cq.Workplane("XZ").circle(P["body_r"] * IN).extrude(-(top + 4.0) * IN)
            .translate((0, -4.0 * IN, 0)))
     cutter = place(cq.Workplane("XY").box(30 * IN, 30 * IN, 30 * IN).translate((0, 0, -15 * IN)),
                    n_back, mirror_centred=False)
     body = cyl.cut(cutter)
-    for k in range(3):                                   # pull-screw taps (r 0.7); push screws (r 1.0)
-        a = math.radians(90 + 120 * k)                   # bear on the plain top face, so it can rotate
-        hx, hz = 0.7 * math.cos(a), 0.7 * math.sin(a)
-        body = body.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.159 / 2 * IN)
-                        .extrude(0.6 * IN).translate((0, P["body_top"] * IN, 0)))
-    body = body.cut(cq.Workplane("XZ").circle(0.201 / 2 * IN).extrude(1.0 * IN)
-                    .translate((0, P["body_top"] * IN, 0)))        # 1/4-20 centre tap
+    # pockets from the top between the vee lands; the floor follows the 45-degree face (step it when machining)
+    r0, r1 = J["pocket_r"]
+    ring = (cq.Workplane("XZ").circle(r1 * IN).circle(r0 * IN).extrude(-(top + 4.0) * IN).translate((0, -4.0 * IN, 0)))
+    for a in J["push_ang"]:                               # solid lands under the three vees
+        rib = (cq.Workplane("XY").box((r1 + 0.2) * IN, 20 * IN, J["rib_w"] * IN)
+               .translate(((r1 + 0.2) / 2 * IN, 0, 0)).rotate((0, 0, 0), (0, 1, 0), -a))
+        ring = ring.cut(rib)
+    keep = place(cq.Workplane("XY").box(30 * IN, 30 * IN, 30 * IN).translate((0, 0, -15 * IN)),
+                 n_back + J["pocket_floor"], mirror_centred=False)
+    body = body.cut(ring.cut(keep))
+    for a in J["clamp_ang"]:                              # #8-32 taps for the vee-plate clamp screws
+        x, z = _pol(J["clamp_r"], a)
+        body = body.cut(_ycyl(x, z, top - 0.25, 0.25, 0.136 / 2))
+    body = body.cut(_ycyl(0, 0, top - J["tap_depth"], J["tap_depth"], 0.201 / 2))     # 1/4-20 centre tap
     parts["body"] = body
+    y_pt = top + J["plate_t"]                             # vee-plate top
+    parts["vee_plate"] = _flat_to_tube(vee_plate_flat(), top)
+    yb = ball_y()
+    balls = screws = clamps = None
+    for a in J["push_ang"]:
+        x, z = _pol(J["r_push"], a)
+        b = cq.Workplane("XY").sphere(J["ball_d"] / 2 * IN).translate((x * IN, yb * IN, z * IN))
+        balls = b if balls is None else balls.union(b)
+        y_tip = yb + 0.088                                # screw end face (ball seated in a 118-degree cone)
+        sc = _ycyl(x, z, y_tip, J["hub_top"] + 0.02 - y_tip, 0.125).union(
+            _ycyl(x, z, J["hub_top"] + 0.02, J["knob_h"], J["knob_d"] / 2))
+        screws = sc if screws is None else screws.union(sc)
+    for a in J["clamp_ang"]:
+        x, z = _pol(J["clamp_r"], a)
+        c = _ycyl(x, z, y_pt, 0.164, 0.135)
+        clamps = c if clamps is None else clamps.union(c)
+    parts["balls"], parts["push_screws"], parts["plate_screws"] = balls, screws, clamps
+    y_hp = J["hub_y0"] + J["hub_plate"]                   # top of the hub's bottom plate
+    sw_d, sw_h = J["sph_washer"]
+    sp_d, sp_h = J["spring"]
+    bolt = (_ycyl(0, 0, top - J["tap_depth"] + 0.05, y_hp + sw_h + sp_h - (top - J["tap_depth"] + 0.05), 0.125)
+            .union(_ycyl(0, 0, y_hp + sw_h + sp_h, 0.25, 0.1875)))
+    parts["centre_bolt"] = bolt
+    parts["bolt_stack"] = (cq.Workplane("XZ").circle(sw_d / 2 * IN).circle(0.135 * IN).extrude(-sw_h * IN)
+                           .translate((0, y_hp * IN, 0))
+                           .union(cq.Workplane("XZ").circle(sp_d / 2 * IN).circle(0.142 * IN).extrude(-sp_h * IN)
+                                  .translate((0, (y_hp + sw_h) * IN, 0))))
     return parts
+
+
+DENS = dict(secondary_mirror=0.0806, carrier=0.0975, body=0.0975, vee_plate=0.283, balls=0.283, push_screws=0.283,
+            plate_screws=0.283, centre_bolt=0.283, bolt_stack=0.283)      # lb/in3 (glass 2.23 g/cc)
+HUNG = ("secondary_mirror", "carrier", "body", "vee_plate", "plate_screws", "centre_bolt")   # what hangs on the balls
+EXTRA_LB = (0.05, 0.45, 1.0)   # heater, NTC, carrier screws, dowels: lb, x, y ASSUMED
+
+
+def report(parts=None):
+    """Weights (lb) and CG (x, y in the tube frame, y above the secondary centre) of each part and of what hangs
+    on the balls; joint geometry for holder_joint_study.py."""
+    parts = parts or build()
+    rows = {}
+    for k, p in parts.items():
+        v = p.val()
+        c = v.Center()
+        rows[k] = dict(lb=round(v.Volume() / IN ** 3 * DENS[k], 3), cg_x=round(c.x / IN, 3), cg_y=round(c.y / IN, 3))
+    items = [(rows[k]["lb"], rows[k]["cg_x"], rows[k]["cg_y"]) for k in HUNG] + [EXTRA_LB]
+    w = sum(i[0] for i in items)
+    return dict(parts=rows, hanging_lb=round(w, 3), hanging_cg_x=round(sum(i[0] * i[1] for i in items) / w, 3),
+                hanging_cg_y=round(sum(i[0] * i[2] for i in items) / w, 3), extra_lb_assumed=EXTRA_LB[0],
+                ball_plane_y=round(ball_y(), 4), r_push=J["r_push"], push_ang=list(J["push_ang"]),
+                body_top_y=P["body_top"], vee_plate_top_y=round(P["body_top"] + J["plate_t"], 4))
 
 
 def shadow_check(parts):
@@ -151,3 +275,5 @@ if __name__ == "__main__":
     print("mirror/carrier", round(parts["secondary_mirror"].intersect(parts["carrier"]).val().Volume(), 3),
           "carrier/body", round(parts["carrier"].intersect(parts["body"]).val().Volume(), 3))
     print("offset per axis", round(OFFSET, 3), "along major", round(OFF_MAJOR, 3))
+    import json
+    print(json.dumps(report(parts), indent=1))

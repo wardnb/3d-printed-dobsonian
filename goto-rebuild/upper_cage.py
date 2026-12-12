@@ -10,6 +10,8 @@ Every value in INPUTS marked INPUT is a placeholder until Nick confirms it.
 import math
 import cadquery as cq
 
+import secondary_holder as _sh       # hub joint geometry (push-screw circle and angles) lives with the holder
+
 IN = 25.4
 
 INPUTS = dict(
@@ -44,7 +46,7 @@ DIAG_LO = [0, 90, 270]               # v3 diagonals: lower-ring nodes (mid-bay);
 DIAG_OD, DIAG_WALL = 0.625, 0.058    # 5/8" x 0.058" 6061 tube
 APEX = [30, 150, 270]                # truss pair blocks (lower ring): bases at +/-60 land on the mirror cage's stub tubes at 90/210/330
 STRUTS = [45, 135, 225, 315]         # 3/4" square posts between the rings; also the wire-spider anchors
-CLOCK_DEG = 4                        # secondary clocking range (+/- deg) from the hub's pull-screw slots
+CLOCK_DEG = 4                        # secondary clocking range (+/- deg): wire-spider hub's pull-screw slots (the quad hub clocks at the holder's vee plate)
 STRUT_SQ = 0.75
 QUAD = [0, 90, 180, 270]             # straight 4-vane spider blocks (0 deg shared with the curved set)
 FINDER = 150                         # Waypoint finder (UniGuide 50) cradle, spanning both rings
@@ -325,7 +327,8 @@ def wire_spider(wire_dia=0.025, hub_dia=2.4, hub_wall=0.25, hub_y0=2.66, hub_top
 
 QUAD_VANE = dict(t=0.020, h=1.5)                     # 0.5 mm stainless, 1.5" tall
 QUAD_HUB_DIA = 2.6                                   # inside the 3.5" secondary's shadow with the offset
-QUAD_HUB_BORE = 2.0                                  # hollow upper part; the centring gauge plug drops into it
+QUAD_HUB_BORE = 1.5                                  # hollow upper part; the centring gauge plug drops into it (was 2.0 until 2026-12-12: the wall now carries the three push screws at r 1.05)
+QUAD_VANE_R0 = 1.05                                  # vane inner end (slot 0.25" into the hub wall)
 
 
 def quad_spider(hub_y0=2.66):
@@ -337,9 +340,11 @@ def quad_spider(hub_y0=2.66):
     pull lands on a beam bolted to both rings, not on a block cantilevered off one ring.
     Inner end: the vane enters a 0.025" saw slot in the hub wall and is pinned by two #4-40
     screws. Hub: 2.6" dia 6061 from the holder's top plate (y = 2.66) to just under the ring;
-    the bottom 0.3" is the holder's top plate (centre retainer, 3 push screws at r 1.1,
-    3 pull screws in +/-4 deg clocking slots at r 0.8), reached from the sky end through the
-    2.0" bore. Spikes at 45 deg to the altitude axis. Cage FE: see cage_fe.py spider='quad'."""
+    the bottom 0.3" is the holder's top plate. Joint (2026-12-12, secondary_holder.J): a 1/4-20
+    centre bolt on disc springs is the only pull; three 1/4-28 push screws at r 1.05, 0/120/240 deg,
+    run the full height of the hub wall (tapped in the bottom 0.5", clearance above) with knobs
+    above the hub top and 1/4" balls in the holder's vee plate. The 1.5" bore gives a socket
+    room on the centre bolt. Spikes at 45 deg to the altitude axis. Cage FE: see cage_fe.py spider='quad'."""
     t, h = QUAD_VANE["t"], QUAD_VANE["h"]
     y_top = y_hi_in - 0.05                             # vane top just under the upper ring
     y_c = y_top - h / 2
@@ -350,20 +355,17 @@ def quad_spider(hub_y0=2.66):
     hub = hub.cut(cq.Workplane("XZ").circle(QUAD_HUB_BORE / 2 * IN).extrude(-(hub_h - plate_h) * IN)
                   .translate((0, (hub_y0 + plate_h) * IN, 0)))
     hub = hub.cut(cq.Workplane("XZ").circle(0.135 * IN).extrude(-hub_h * IN).translate((0, hub_y0 * IN, 0)))
-    for k in range(3):
-        a0 = 90 + 120 * k
-        hx, hz = pol(1.1, a0)
-        hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.159 / 2 * IN)
-                      .extrude(-plate_h * IN).translate((0, hub_y0 * IN, 0)))
-        for d in [x * 0.5 for x in range(-2 * CLOCK_DEG, 2 * CLOCK_DEG + 1)]:
-            hx, hz = pol(0.8, a0 + d)
-            hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.1 * IN)
-                          .extrude(-plate_h * IN).translate((0, hub_y0 * IN, 0)))
+    for a0 in _sh.J["push_ang"]:
+        hx, hz = pol(_sh.J["r_push"], a0)
+        hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.213 / 2 * IN)      # 1/4-28 tap drill
+                      .extrude(-0.5 * IN).translate((0, hub_y0 * IN, 0)))
+        hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.266 / 2 * IN)      # clearance above
+                      .extrude(-(hub_h - 0.5) * IN).translate((0, (hub_y0 + 0.5) * IN, 0)))
     r_face = R_BOLT - STRUT_SQ / 2
     vanes = studs = None
     for a in STRUTS:
         ux, uz = pol(1.0, a)
-        r0, r1 = QUAD_HUB_BORE / 2 + 0.05, r_face - 0.05   # slot 0.25" into the hub wall; ends just short of the post face
+        r0, r1 = QUAD_VANE_R0, r_face - 0.05               # slot 0.25" into the hub wall; ends just short of the post face
         L = r1 - r0
         v = (cq.Workplane("XY").box(L * IN, h * IN, t * IN)
              .translate(((r0 + L / 2) * IN, y_c * IN, 0))
@@ -406,7 +408,7 @@ def alignment_bar():
 
 
 GAUGE_ARMS = (45, 135)     # the two bars of the X gauge (deg), over the posts: clear of the quad vanes, towers and finder
-GAUGE_PLUG = 1.95          # drops into the quad hub's 2.0" bore (the hub sits just under the ring)
+GAUGE_PLUG = QUAD_HUB_BORE - 0.05   # drops into the quad hub's bore (the hub sits just under the ring); hollow, to clear the centre bolt and its spring stack
 
 
 def centering_gauge():
@@ -430,9 +432,10 @@ def centering_gauge():
         x, z = pol(R_BOLT, a)
         g = g.cut(cq.Workplane("XY").box(1.0 * IN, 0.6 * IN, 1.6 * IN).rotate((0, 0, 0), (0, 1, 0), -a)
                   .translate((x * IN, y0 * IN, z * IN)))
-    plug = (cq.Workplane("XZ").circle(GAUGE_PLUG / 2 * IN).extrude(1.0 * IN)
-            .translate((0, y0 * IN, 0)))                  # hangs 1.0" below the bar bottom, into the hub bore
+    plug = (cq.Workplane("XZ").circle(GAUGE_PLUG / 2 * IN).extrude(0.9 * IN)
+            .translate((0, y0 * IN, 0)))                  # hangs 0.9" below the bar bottom, 0.6" into the hub bore
     g = g.union(plug)
+    g = g.cut(cq.Workplane("XZ").circle(0.45 * IN).extrude(1.6 * IN).translate((0, (y0 + 0.5) * IN, 0)))   # over the centre bolt head and springs
     return g, None
 
 
