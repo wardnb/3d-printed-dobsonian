@@ -12,6 +12,13 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
   arms to the load posts → 0.091 mm, +0.9 lb, keeps the 1/2 × 17 × 18 plate already bought; (b) a 3/4" plate →
   0.092 mm, +1.6 lb, new plate; (c) 1" plate → 0.040 mm, +3.3 lb. Then draw it in `cell.py` (with (a) the pivot
   posts get 0.75" shorter and stand on the bars).
+- **Ground ring too soft for GoTo pointing** (`ground_ring_fe.py`): the azimuth axis leans up to 3.6′ and swings 6.8′
+  every 30° as the scope turns. Options: second glued 18 mm layer (0.9′; needs another ring blank), or bond + screw
+  the 1/8" track as a composite (3.4′). Not decided; the birch is not cut.
+- Focuser board (`focuser_board_fe.py`): 0.05 mm as drawn, acceptable; 3/8" would give 0.015. No action unless the
+  budget gets tight.
+- Parts still with no stiffness model: D bearings / side strips / rocker walls sideways; rocker floor; cage + truss
+  combined; socket-block joints (bench test); drive-arm windup.
 - Case locating pins: two 5/16" pins are drawn going into the frame's threaded 5/16-24 holes. Make them 1/4" pins
   or give them their own holes.
 - `dob_model.py` still carries `cell_lb=4.9`; `cell.report()` says 6.2. Update once the frame fix is drawn (it

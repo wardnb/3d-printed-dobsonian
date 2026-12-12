@@ -16,6 +16,8 @@ Design doc: [`../docs/design.md`](../docs/design.md) (exported) · living doc: h
     python holder_joint_study.py   # secondary joint: preload window, Hertz, tilt -> out/secondary_holder/joint_study.json
     python export_cell.py      # mirror cell fit checks + DXF/STEP -> out/cell/
     python cell_joint_study.py     # primary joint: disc-spring window, tilt, frame-bending estimate -> out/cell/joint_study.json
+    python focuser_board_fe.py     # plate FE of the focuser board -> out/upper_cage/focuser_board_fe.json
+    python ground_ring_fe.py       # ground ring under the az rollers: axis lean vs azimuth -> out/rocker/ground_ring_fe.json (~35 s)
     python cell_frame_fe.py        # plate FE of the cell frame: tilt + decentre horizon->zenith, rib/thickness variants -> out/cell/frame_fe.json
     python export_rocker.py    # rocker, ground board, bearing layers: fit checks + DXFs + cut layout on 24.4 x 48 AltMill blanks -> out/rocker/
     python cage_fe.py quad     # cage + spider collimation-drift FE
