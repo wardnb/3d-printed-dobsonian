@@ -1,0 +1,31 @@
+{
+ "pole": {
+  "od": 1.24,
+  "wall": 0.058,
+  "E": 13300000.0,
+  "G": 600000.0
+ },
+ "cases": [
+  {
+   "name": "cage on carbon truss, pair blocks rigid",
+   "drift_mm": 0.0797,
+   "after_45_mm": 0.0557,
+   "lateral_hz": 48.5,
+   "mass_lb": 21.4
+  },
+  {
+   "name": "the same with 1 in solid rings (cage ~rigid, heavier)",
+   "drift_mm": 0.0953,
+   "after_45_mm": 0.0678,
+   "lateral_hz": 48.1,
+   "mass_lb": 35.5
+  },
+  {
+   "name": "cage on 1.25 Al truss, pair blocks rigid",
+   "drift_mm": 0.096,
+   "after_45_mm": 0.0674,
+   "lateral_hz": 43.5,
+   "mass_lb": 23.6
+  }
+ ]
+}

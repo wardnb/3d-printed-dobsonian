@@ -1,0 +1,38 @@
+{
+ "inputs": {
+  "E": 1300000.0,
+  "tube_lb": 74.3
+ },
+ "cases": [
+  {
+   "t_in": 0.709,
+   "clamped_floor_edge": false,
+   "block_height_in": 8.8,
+   "k_sway_lbin": 1134,
+   "k_yaw_lbin": 3528,
+   "sway_hz": 24.4,
+   "yaw_hz": 19.9,
+   "name": "18 mm wall, floor edge hinged"
+  },
+  {
+   "t_in": 0.709,
+   "clamped_floor_edge": true,
+   "block_height_in": 8.8,
+   "k_sway_lbin": 2845,
+   "k_yaw_lbin": 4303,
+   "sway_hz": 38.7,
+   "yaw_hz": 22.0,
+   "name": "18 mm wall, floor edge clamped"
+  },
+  {
+   "t_in": 1.418,
+   "clamped_floor_edge": false,
+   "block_height_in": 8.8,
+   "k_sway_lbin": 9069,
+   "k_yaw_lbin": 28224,
+   "sway_hz": 69.1,
+   "yaw_hz": 56.3,
+   "name": "36 mm wall, hinged"
+  }
+ ]
+}

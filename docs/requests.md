@@ -17,8 +17,11 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
   the 1/8" track as a composite (3.4′). Not decided; the birch is not cut.
 - Focuser board (`focuser_board_fe.py`): 0.05 mm as drawn, acceptable; 3/8" would give 0.015. No action unless the
   budget gets tight.
-- Parts still with no stiffness model: D bearings / side strips / rocker walls sideways; rocker floor; cage + truss
-  combined; socket-block joints (bench test); drive-arm windup.
+- Audit finished 2026-12-12: cage + truss combined 0.080 mm (`cage_truss_fe.py`), rocker walls fine
+  (`rocker_wall_fe.py`), drive arms / floor / D rim sideways small by hand. Only the socket-block joints still rest
+  on an assumed stiffness (bench test). Rule added to CLAUDE.md: no part is cut without a model behind its stiffness.
+- Tube sideways location: only the roller-block tabs (0.05" gaps), so up to ~25′ of yaw play between tabs. Consider
+  making one D the datum (closer tab gap on one side) when the roller blocks are next touched.
 - Case locating pins: two 5/16" pins are drawn going into the frame's threaded 5/16-24 holes. Make them 1/4" pins
   or give them their own holes.
 - `dob_model.py` still carries `cell_lb=4.9`; `cell.report()` says 6.2. Update once the frame fix is drawn (it
