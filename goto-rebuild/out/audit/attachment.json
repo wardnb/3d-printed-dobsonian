@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 365,
+ "solids": 363,
  "tol_in": 0.02,
- "distance_checks": 1289,
- "seconds": 300,
- "connected_to_ground": 365,
+ "distance_checks": 1285,
+ "seconds": 298,
+ "connected_to_ground": 363,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -885,6 +885,12 @@
    "shared_in3": 0
   },
   {
+   "a": "az_motor_GM9000",
+   "b": "cable_az_motor",
+   "gap_in": 0.0085,
+   "shared_in3": 0
+  },
+  {
    "a": "az_motor_flange",
    "b": "az_motor_screw_0",
    "gap_in": 0.0,
@@ -1248,7 +1254,13 @@
    "a": "cage_board_rails",
    "b": "cage_board_screws",
    "gap_in": 0.0,
-   "shared_in3": 0.1161
+   "shared_in3": 0.098
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "cage_focuser_board",
+   "gap_in": 0.0,
+   "shared_in3": 0
   },
   {
    "a": "cage_board_rails",
@@ -1266,7 +1278,7 @@
    "a": "cage_board_screws",
    "b": "cage_focuser_board",
    "gap_in": 0.0,
-   "shared_in3": 0.0369
+   "shared_in3": 0.0172
   },
   {
    "a": "cage_diagonal_nodes",
@@ -1578,7 +1590,7 @@
    "a": "gib_clamps",
    "b": "head_screws_and_board_pins",
    "gap_in": 0.0,
-   "shared_in3": 0.0126
+   "shared_in3": 0.0132
   },
   {
    "a": "gib_clamps",
@@ -1755,12 +1767,6 @@
    "shared_in3": 0
   },
   {
-   "a": "quad_vanes",
-   "b": "secondary_push_screws",
-   "gap_in": 0.02,
-   "shared_in3": 0
-  },
-  {
    "a": "rocker_ends",
    "b": "rocker_floor",
    "gap_in": 0.0,
@@ -1929,15 +1935,15 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_board_rails",
-   "b": "cage_board_screws",
-   "in3": 0.1161,
+   "a": "electronics_bolts",
+   "b": "electronics_standoffs",
+   "in3": 0.098,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "electronics_bolts",
-   "b": "electronics_standoffs",
+   "a": "cage_board_rails",
+   "b": "cage_board_screws",
    "in3": 0.098,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
@@ -2044,13 +2050,6 @@
    "a": "az_pivot_bolt",
    "b": "az_pivot_spacer",
    "in3": 0.0387,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "cage_board_screws",
-   "b": "cage_focuser_board",
-   "in3": 0.0369,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2181,6 +2180,13 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
+   "a": "cage_board_screws",
+   "b": "cage_focuser_board",
+   "in3": 0.0172,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
    "a": "alt_pivot_bolt",
    "b": "alt_pivot_spacer",
    "in3": 0.0153,
@@ -2218,7 +2224,7 @@
   {
    "a": "gib_clamps",
    "b": "head_screws_and_board_pins",
-   "in3": 0.0126,
+   "in3": 0.0132,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

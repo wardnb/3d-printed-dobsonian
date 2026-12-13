@@ -2,7 +2,7 @@
  "inputs": {
   "focuser_lb": 6.0,
   "arm_in": 3.5,
-  "focal_plane_out_in": 2.65,
+  "focal_plane_out_in": 4.199999999999999,
   "bolt_sq_in": 2.75,
   "board": [
    7.3,
@@ -20,10 +20,27 @@
    [
     3.0,
     2.6
+   ],
+   [
+    3.0,
+    -2.6
    ]
   ]
  },
  "cases": [
+  {
+   "t_in": 0.25,
+   "slope_zenith_urad": [
+    86,
+    0
+   ],
+   "slope_horizon_urad": [
+    0,
+    104
+   ],
+   "focal_plane_mm": 0.0144,
+   "name": "as drawn: 1/4 in bolted at 4 points"
+  },
   {
    "t_in": 0.25,
    "slope_zenith_urad": [
@@ -34,8 +51,8 @@
     -233,
     373
    ],
-   "focal_plane_mm": 0.0538,
-   "name": "as drawn: 1/4 in, 3 points"
+   "focal_plane_mm": 0.0853,
+   "name": "1/4 in, 3 push-pull points (old)"
   },
   {
    "t_in": 0.375,
@@ -47,7 +64,7 @@
     -69,
     111
    ],
-   "focal_plane_mm": 0.016,
+   "focal_plane_mm": 0.0253,
    "name": "3/8 in, 3 points"
   },
   {
@@ -60,7 +77,7 @@
     -29,
     47
    ],
-   "focal_plane_mm": 0.0067,
+   "focal_plane_mm": 0.0107,
    "name": "1/2 in, 3 points"
   },
   {
@@ -73,7 +90,7 @@
     -233,
     324
    ],
-   "focal_plane_mm": 0.0494,
+   "focal_plane_mm": 0.0782,
    "name": "1/4 in, base screws on a 3.5 in square"
   },
   {
@@ -86,7 +103,7 @@
     0,
     104
    ],
-   "focal_plane_mm": 0.0091,
+   "focal_plane_mm": 0.0144,
    "name": "1/4 in, a 4th point at the empty corner"
   },
   {
@@ -99,7 +116,7 @@
     0,
     31
    ],
-   "focal_plane_mm": 0.0027,
+   "focal_plane_mm": 0.0043,
    "name": "3/8 in, 4 points"
   }
  ]

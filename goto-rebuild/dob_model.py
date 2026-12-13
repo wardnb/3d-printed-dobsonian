@@ -27,7 +27,8 @@ P = dict(
     aperture=16.0,
     focal_ratio=3.9,          # Nick: mirror is about f/3.9 (confirm from Hubble test report ROC)
     secondary_minor=3.5,
-    L_secondary_to_focus=12.5,    # 2026-10-31: was 11.9; moved out 0.6" so the ES HR corrector (focus ~35 mm outward, barrel 85 mm) has >= 13 mm of in-travel and its nose stays (nearly) out of the beam; Paracorr / no corrector need a 2" extension tube
+    L_secondary_to_focus=13.2,    # PROVISIONAL 2026-12-13: the real Feather Touch stands 2.94 in above the board racked in (model had 1.4), so at 12.5 no corrector reached focus. 13.2 = mid-bracket for the ES HR, fine for a Paracorr 2, cone at the secondary 3.38 in (full aperture needs <= 13.65 with the 3.5 in mirror). FIX after the corrector is bought and measured; DO NOT CUT THE POLES before.
+    #   was 12.5 from 2026-10-31 to 2026-12-13:     # 2026-10-31: was 11.9; moved out 0.6" so the ES HR corrector (focus ~35 mm outward, barrel 85 mm) has >= 13 mm of in-travel and its nose stays (nearly) out of the beam; Paracorr / no corrector need a 2" extension tube
     # Primary mirror (ASSUMED until measured)
     mirror_dia=16.0,          # Hubble Optics 16" f/4 sandwich: 406 mm
     mirror_thick=1.65,        # 42 mm (Hubble Optics spec)
@@ -66,7 +67,8 @@ P = dict(
     ring_thick=0.25,              # from upper_cage.py (v3: 1/4" slotted rings + inverted-V diagonals)
     ring_spacing=8.0,
     board_inner_from_axis=8.75,
-    focuser_racked_in=1.405,      # Feather Touch 2" spec
+    focuser_racked_in=2.9375,     # drawtube top above the BOARD, racked in: 3/16 base + 2.75 MEASURED 2026-12-13 (was 1.405 "spec")
+    focuser_travel=2.0,           # MEASURED 2026-12-13 (2.75 -> 4.75 above the base); was 1.5
     # Truss (design)
     truss_pole_od=1.24,           # ORDERED 2026-11-03: Rock West 45562, 1.125 ID x 1.24 OD x 72", UD (was 1.25 x 0.062 nominal)
     truss_pole_id=1.117,          # MEASURED 2026-11-09 (tube 1: 1.10-1.12 around the bore, mostly 1.115-1.119; spec 1.125). Re-measure all 6 ends ≥ 1" deep
@@ -92,7 +94,7 @@ P = dict(
     poles_lb=7.5, poles_cg_frac=0.577,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage
     upper_cage_lb=10.8, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, baffle (finder and hub moved to the box 2026-12-13)
     finder_box_lb=2.2, finder_box_above_mid=0.9,     # Waypoint + cradle + USB hub on the belly side of the mirror box (upper_cage.FINDER_ON = "box")
-    focuser_lb=3.0,                                  # FTF2015BCR
+    focuser_lb=2.15,                                 # Feather Touch + BA20FL base + screws: 974 g MEASURED 2026-12-13 (was 3.0)
     eyepiece_lb=3.3,                                 # HEAVIEST eyepiece + ES corrector (1.0)
     eyepiece_light_lb=2.5,                           # 1.5 lb (lightest 1.25 in eyepiece + corrector, ASSUMED) + a 1 lb BALLAST on the 2 in-1.25 in adapter (Nick 2026-12-13); the balance is solved with this one...
     balance_bias_in_lb=15.0,                         # ...to this much top-heavy, so every eyepiece keeps the alt train loaded one way (Backlash decision)
@@ -402,7 +404,8 @@ if upper_cage.FINDER_ON == "box":                  # Waypoint cradle between the
 # Feather Touch on the board (board inner face at x = -8.75)
 bx = -(P["board_inner_from_axis"] + 0.125)
 foc = cyl_x(bx - 0.125 - 0.1875, 0.1875, 1.85, y=y_sec)             # base: 3/16 in thick MEASURED 2026-12-13 (BA20FL; drawn round, really a 2.75 in-pattern square)
-foc = foc.union(box(bx - 0.125 - 0.1875 - 0.75, y_sec, 0, 1.5, 3.3, 3.3))  # body
+_bh = P["focuser_racked_in"] - 0.3 - 0.1875                             # body: from the base to the drawtube collar
+foc = foc.union(box(bx - 0.125 - 0.1875 - _bh / 2, y_sec, 0, _bh, 3.3, 3.3))  # body
 foc = foc.union(cyl_x(bx - 0.125 - P["focuser_racked_in"] - 0.3, 0.6, 1.2, y=y_sec))  # drawtube
 KNOB_X = 0.1875 + 0.75 + 0.875   # knob shaft above the board: base (3/16 MEASURED) + 0.75 from the base to the coarse knob's lower edge (Nick 2026-12-13, confirmed) + knob radius
 # knob shaft through the pinion housing on the body's side; 6-1/8 in tip to tip (Nick, by eye): coarse knob each end, fine knob outside one
@@ -520,8 +523,8 @@ checks = dict(
 # coma corrector fit at the focuser (2026-10-31): distances from the tube axis, inches
 _L = P["L_secondary_to_focus"]
 _rack_in = P["board_inner_from_axis"] + 0.25 + P["focuser_racked_in"]      # drawtube top, racked in
-_rack_out = _rack_in + 1.5
-_dt_len = P["focuser_racked_in"] + 1.55                                      # drawtube length (FTF2015)
+_rack_out = _rack_in + P["focuser_travel"]
+_dt_len = P["focuser_racked_in"] + 1.55                                      # drawtube length: 1.55 in below the mounting face racked in is a SPEC figure, NOT measured
 _beam_r = P["mirror_dia"] / 2
 _cc = {}
 for _H in (57, 67, 76):          # ES HR: focal plane height above the barrel shoulder, mm (not published; bracketed)

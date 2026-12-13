@@ -100,7 +100,7 @@ ul.meas li > span:first-child { min-width: 0; }
 <div class="wrap">
   <header>
     <h1>16-inch Dob Rebuild</h1>
-    <p class="sub">Model v6 (rocker, ground board and 14″ bearings 19 Oct; triangulated upper cage, adjustable finder cradle and 9-point flotation cell 30 Oct; cone truss joints, stub collars and board pins, bearing back wings and focus moved to 12.5″ for the ES corrector 31 Oct; roller bearings, lift-out mirror cell and gib-clamped cones 7–8 Nov) · Hubble Optics 16″ f/3.9 · SiTech + Nexus GoTo · <b>box weight, mirror board opening and puck map still to measure</b></p>
+    <p class="sub">Model v7, 13 Dec: finder and USB hub on the mirror box, focuser measured (taller than drawn: focus provisionally 13.2″ from the secondary until a corrector is bought and measured), focuser board bolted solid, 1 lb ballast for light eyepieces · Hubble Optics 16″ f/3.9 · SiTech + Nexus GoTo · <b>poles, Ds and rocker walls not to be cut yet: corrector and tube weight first</b></p>
   </header>
 
   <div class="grid">
@@ -139,6 +139,12 @@ ul.meas li > span:first-child { min-width: 0; }
           <label><input type="radio" name="spider" value="wire"> Wire</label>
         </div>
         <p class="note" id="spiderNote"></p>
+        <div class="seg" role="radiogroup" aria-label="Finish">
+          <span class="seg-l">Finish</span>
+          <label><input type="radio" name="finish" value="drawn" checked> As drawn</label>
+          <label><input type="radio" name="finish" value="antique"> Antique</label>
+        </div>
+        <p class="note" id="finishNote"></p>
         <div class="toggles">
           <label><input id="beam" type="checkbox" checked> Light path</label>
           <label><input id="tags" type="checkbox" checked> Labels</label>
@@ -174,8 +180,8 @@ ul.meas li > span:first-child { min-width: 0; }
           <span style="--c:#bcc2c9">6061 aluminum</span>
           <span style="--c:#1f1f21">Poles, focuser, vanes</span>
           <span style="--c:#4d4f54">Pittman motors</span>
-          <span style="--c:#cc7333">Encoder strips</span>
-          <span style="--c:#335a8c">SiTech box, read head</span>
+          <span style="--c:#cc7333">Cables, encoder ring</span>
+          <span style="--c:#335a8c">Electronics, battery</span>
         </div>
       </section>
     </aside>
@@ -191,6 +197,7 @@ ul.meas li > span:first-child { min-width: 0; }
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const D = __PARAMS__;
@@ -213,6 +220,8 @@ const rows = [
   ["Tube weight", "≈ " + Math.round(C.tube_weight_lb) + " lb", "Everything that tilts"],
   ["Altitude drive", Math.round(C.alt_external_ratio) + ":1", "GT2 belt glued on the " + F.R + "″ bearing rim, 20T pinion, 2:1 stage, GM9413"],
   ["Azimuth drive", Math.round(C.az_external_ratio) + ":1", "GT2 belt on the 30″ ground ring, 20T pinion, 2:1 stage, GM9213 on the rocker; four R10 rollers on a 1/8″ 6061 track ring"],
+  ["Focus from the secondary", P.L_secondary_to_focus + "″", "PROVISIONAL until a corrector is bought and measured · full aperture needs 13.65″ or less with the 3.5″ secondary"],
+  ["Balance", "+" + Math.round(P.balance_bias_in_lb) + " in-lb nose-heavy", "With the lightest load (" + P.eyepiece_light_lb + " lb incl. a 1 lb ballast) · all weights but the focuser are assumed: weigh the tube before cutting the Ds"],
   ["Secondary", P.secondary_minor + "″ minor axis", "Centre " + (P.aperture * P.focal_ratio - P.L_secondary_to_focus).toFixed(1) + "″ above the mirror"],
 ];
 document.getElementById("checks").innerHTML = rows.map(([a, b, c]) =>
@@ -225,7 +234,8 @@ const measured = [
   ["Existing bearing", "12 3/16″ running radius, 18 mm ply + lip"],
   ["Existing rocker", "22 1/4 × 23″ inside, pads 15 3/8″ apart"],
   ["Ground board", "10″ foot radius, 3/8″ pivot"],
-  ["Encoders", "Astro Devices HD Sensor + 2″ ring"],
+  ["Azimuth encoder", "Astro Devices HD ring on the pivot, 311,296 steps; none on altitude"],
+  ["Focuser", "Feather Touch on a BA20FL base: drawtube top 2.75″ above the base racked in, 4.75″ out; four #8-32 on a 2.75″ square; 974 g"],
 ];
 document.getElementById("measured").innerHTML = measured.map(([a, b]) =>
   `<li><span>${a}<span class="chip ok">measured</span></span><span class="val">${b}</span></li>`).join("");
@@ -239,7 +249,8 @@ const meas = [
   ["Baffle liner", "must clear the cell's edge posts at r 8.0–10.8″"],
   ["Mirror ROC", "from the Hubble test report"],
   ["Mirror board opening", "about 10″ from a photo; the new cell's bolts sit at r 6.5″ on the board"],
-  ["FTF2015 base bolt circle", "when the focuser is out"],
+  ["Drawtube below the base", "racked fully in: how far it sticks out under the base plate"],
+  ["Coma corrector", "buy, then measure barrel shoulder to focal plane: fixes the pole length"],
 ];
 document.getElementById("meas").innerHTML = meas.map(([a, b]) =>
   `<li><span>${a}<span class="chip">open</span></span><span class="val">${b}</span></li>`).join("");
@@ -313,12 +324,13 @@ const tags = [
   { t: "Feather Touch 2″", p: cad(F.focuser_x - 0.5, F.y_sec, 1.6), g: pivot },
   { t: "6-pole truss", p: cad(6.0, 20, 6.5), g: pivot },
   { t: "Socket · gib-clamped cones", p: cad(9.2, F.y_mcage_top + 2.4, -5.3), g: pivot },
-  { t: "Drive bearing · tape + belt", p: cad(F.bearing_x + 0.6, -F.R * 0.7, -F.R * 0.7), g: pivot },
+  { t: "Drive bearing · roller track + belt", p: cad(F.bearing_x + 0.6, -F.R * 0.7, -F.R * 0.7), g: pivot },
   { t: "Mirror cage", p: cad(-10.9, -6, 5), g: pivot },
   { t: "9-point flotation cell", p: cad(0, F.y_mirror - 4.5, -9.5), g: pivot },
   { t: "Alt pinion + GM9413", p: cad(F.bearing_x + 3.5, 0, F.z_alt - F.R - 3.2), g: scene },
   { t: "Az pinion + GM9213 (on the rocker)", p: cad(14.5, 8.5, 4.5), g: scene },
-  { t: "SiTech box", p: cad(-13.4, 7, 6.5), g: scene },
+  { t: "Electronics panel", p: cad(-13.4, 7, 6.5), g: scene },
+  { t: "Waypoint finder · on the mirror box", p: cad(14.0 * Math.cos(255 * Math.PI / 180), F.y_mcage_top - 3.5, 14.0 * Math.sin(255 * Math.PI / 180)), g: pivot },
 ];
 const labelHost = document.getElementById("labels");
 for (const tg of tags) {
@@ -360,6 +372,50 @@ function tune(obj) {
     mat.roughness = isMirror ? 0.12 : isAlu ? 0.38 : 0.7;
   });
 }
+// ---------- finish study: the same solids, re-coloured by part name ----------
+const envMap = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const FIN = {
+  walnut: { color: 0x4b2a17, metalness: 0.0, roughness: 0.42 },    // birch, dark walnut stain + oil-varnish
+  satin:  { color: 0xc6c9cc, metalness: 0.9, roughness: 0.38 },    // bead-blasted, clear anodized 6061
+  brass:  { color: 0xb5893a, metalness: 1.0, roughness: 0.28 },    // knobs, levers, collars, bushings
+  blued:  { color: 0x23262c, metalness: 0.85, roughness: 0.42 },   // screws, shafts, springs
+  black:  { color: 0x0b0b0d, metalness: 0.2, roughness: 0.55 },    // carbon, belts, motors, focuser
+  cloth:  { color: 0x3b2a1c, metalness: 0.0, roughness: 0.9 },     // cloth-braided cable
+  leather:{ color: 0x5a3520, metalness: 0.0, roughness: 0.75 },
+};
+const FIN_RULES = [
+  [/mirror$/, null],                                               // glass stays as drawn
+  [/^cable|battery$|^elec_(?!tronics)/, "cloth"],
+  [/knob|lever|handle|cam(?!_bracket)|collar|bushing|insert|_clips|park_pin|pulley|pinion|enc_ring|lateral_tabs|cell_pads|feet$|boxfinder_adjuster|secondary_balls/, "brass"],
+  [/screw|bolt|stud|spring|shaft|axle|rollers$|guide_rod|_pin|_nut|standoff|spacer|bearing_[AB]$|vanes|wires|stack/, "blued"],
+  [/ground_|rocker_|mirror_cage$|alt_bearing|battery_shelf|electronics_panel/, "walnut"],
+  [/poles|belt|motor|fan|baffle|feather_touch|eyepiece|switch|brake_pad|waypoint|cover|secondary_body|quad_hub|wire_hub|diagonal_tubes/, "black"],
+  [/./, "satin"],
+];
+function partName(m) { for (let o = m; o; o = o.parent) if (o.name && /[a-z]{3}/.test(o.name) && !/^(mesh|scene|root|assembly)/i.test(o.name)) return o.name; return ""; }
+const finishMeshes = [];
+function prepFinish(obj) {
+  obj.traverse(m => {
+    if (!m.isMesh) return;
+    const n = partName(m), rule = FIN_RULES.find(([re]) => re.test(n));
+    m.userData.drawn = m.material;
+    m.userData.antique = rule && rule[1]
+      ? new THREE.MeshStandardMaterial({ ...FIN[rule[1]], side: THREE.DoubleSide, envMap, envMapIntensity: 0.9 })
+      : m.material;
+    finishMeshes.push(m);
+  });
+}
+const finishInfo = {
+  drawn: "Colours as the model draws them: bare birch, grey aluminium, black hardware.",
+  antique: "A finish study on the same parts, nothing re-shaped: birch stained dark walnut, aluminium bead-blasted and clear anodized, brass for everything the hand touches (knobs, levers, collars, pulleys), blued steel screws, cloth-braided cable. Not shown because they are not drawn yet: a spoked D bearing, an engraved altitude scale, the waxed-canvas shroud, leather handles.",
+};
+function setFinish(kind) {
+  for (const m of finishMeshes) m.material = m.userData[kind];
+  document.getElementById("finishNote").textContent = finishInfo[kind];
+}
+document.querySelectorAll('input[name="finish"]').forEach(r => r.addEventListener("change", () => setFinish(r.value)));
+if (new URLSearchParams(location.search).get("finish") === "antique" || location.hash === "#antique")
+  document.querySelector('input[name="finish"][value="antique"]').checked = true;
 const trussInfo = {
   zigzag: { len: C.truss_zigzag_pole_length_in, note: "1.24″ × 0.058″ carbon (Rock West 45562), three pre-joined pairs on a ±60° base, cone sockets on the 45 mm stubs",
     text: "Chosen after the truss review. Each pre-joined pair meets at one block under the lower ring and spreads 120° to two cone sockets on the mirror cage; neighbouring pairs share a socket block, so the six poles form a fully triangulated octahedron. Twice as stiff as the narrow layout (0.04 vs 0.09 mm of focal-point drift with ideal joints at the measured 38.5″); the joints, not the poles, decide the rest. Each cone is pulled into its cup by a gib clamp (a knob on the socket's outside face drives a wedge under a cap screw in the plug nose), because two poles go into tension (up to 27 lb) near the horizon; collars on the stubs at the top ring and a cross pin at the mirror board take the 46 lb uplift. Three units to carry; six gib knobs and three knobs at setup." },
@@ -378,6 +434,8 @@ document.querySelectorAll('input[name="truss"]').forEach(r => r.addEventListener
 setTruss("zigzag");
 Promise.all(["base", "tube", "truss_pairs", "truss_zigzag", "spider_curved", "spider_wire", "spider_quad"].map(n => load(n + ".glb.txt"))).then(([base, tube, tp, tz, sc, sw, sq]) => {
   [base, tube, tp, tz, sc, sw, sq].forEach(tune);
+  [base, tube, tp, tz, sc, sw, sq].forEach(prepFinish);
+  setFinish(document.querySelector('input[name="finish"]:checked').value);
   scene.add(base);
   pivot.add(tube, tp, tz, sc, sw, sq);
   trussModels.pairs = tp; trussModels.zigzag = tz;

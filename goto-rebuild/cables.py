@@ -73,7 +73,7 @@ def routes(D, tj=None):
     r = R_MOTOR
     zc, xdv, yf = 7.0, xo + GAP + r, G["floor_l"] / 2 + GAP + r   # height of the run round the front end board; drive wall face; front face
     zc2 = zc + 2 * r + GAP
-    base["cable_az_motor"] = ([(xw - r, 6.0, zc), (xw - r, yf, zc), (xdv, yf, zc), (xdv, 4.12, zc), (xdv, 4.12, 9.45), (14.92, 4.12, 9.75),
+    base["cable_az_motor"] = ([(xw - r, 6.0, zc), (xw - r, yf, zc), (xdv, yf, zc), (xdv, 4.12, zc), (xdv, 4.12, 8.6), (13.95, 4.12, 9.26 + r + GAP),   # leaves the wall at z 8.6: the alt base plate above follows z_alt (its bottom edge came down to 9.52)
                                (14.92, 4.12, 9.26 + r + GAP)], r)
     base["cable_alt_motor"] = ([(xw - r, 6.0, zc2), (xw - r, yf, zc2), (xdv, yf, zc2), (xdv, 5.0, zc2), (xdv, 5.0, 9.9 + dz), (xdv, 2.05, 9.9 + dz),
                                 (18.6, 2.05, 10.6 + dz), (18.6, 2.05, 12.35 + dz), (18.32 + r + GAP, 2.05, 12.35 + dz)], r)

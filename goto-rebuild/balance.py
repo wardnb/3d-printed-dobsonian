@@ -34,7 +34,7 @@ RULES = [
     (r"cage_baffle$", 0.049, None, "Kydex"),
     (r"(cage|box)_usb_hub", None, 0.30, "ASSUMED"),
     (r"cage_.*screws|boxfinder_screws|quad_studs|quad_vanes|secondary_(vee_plate|balls|push_screws|plate_screws|centre_bolt|bolt_stack)|head_screws_and_board_pins|pair_dowels", STEEL, None, ""),
-    (r"feather_touch", None, 3.0, "FTF2015BCR"),
+    (r"feather_touch", None, 2.15, "Feather Touch + BA20FL base + screws, 974 g MEASURED 2026-12-13"),
     (r"eyepiece", None, PP["eyepiece_lb"], "eyepiece + ES coma corrector (P['eyepiece_lb'])"),
     (r"secondary_mirror", GLASS, None, ""),
     (r"cable_trunk", 0.04, None, "ASSUMED"),

@@ -25,7 +25,9 @@ import upper_cage as uc
 from cell_frame_fe import mesh
 
 E, NU, IN = 10e6, 0.33, 25.4
-FOCUSER_LB, ARM, FP_OUT = 6.0, 3.5, 2.65          # as cage_fe.py
+import json as _json
+FOCUSER_LB, ARM = 6.0, 3.5                          # as cage_fe.py
+FP_OUT = _json.load(open("out/params.json"))["params"]["L_secondary_to_focus"] - (uc.R_IN + uc.TB)   # focal plane above the board (was a fixed 2.65)
 BOLT_SQ = uc.I["ft_bolt_circle"] / 2 ** 0.5          # focuser base screw square: 2.75 in, Starlight BA20FL (2026-12-13; was 3.0 ASSUMED)
 PP = [(y, z) for y, z in uc.PP]
 
@@ -70,9 +72,12 @@ def run(t=uc.TB, pts=PP, bolt_sq=BOLT_SQ, strip=None):
 
 if __name__ == "__main__":
     res = []
-    four = PP + [(3.0, -uc.RAIL_Z)]
-    for name, kw in (("as drawn: 1/4 in, 3 points", {}), ("3/8 in, 3 points", dict(t=0.375)), ("1/2 in, 3 points", dict(t=0.5)),
-                     ("1/4 in, base screws on a 3.5 in square", dict(bolt_sq=3.5)),
+    four = PP[:3] + [(3.0, -uc.RAIL_Z)]
+    three = PP[:3]
+    SOLID = uc.BOARD_MOUNT == "solid"
+    for name, kw in ((("as drawn: 1/4 in bolted at 4 points", dict(pts=four)) if SOLID else ("as drawn: 1/4 in, 3 points", {})),
+                     ("1/4 in, 3 push-pull points (old)", dict(pts=three)), ("3/8 in, 3 points", dict(t=0.375, pts=three)), ("1/2 in, 3 points", dict(t=0.5, pts=three)),
+                     ("1/4 in, base screws on a 3.5 in square", dict(bolt_sq=3.5, pts=three)),
                      ("1/4 in, a 4th point at the empty corner", dict(pts=four)),
                      ("3/8 in, 4 points", dict(t=0.375, pts=four))):
         r = run(**kw)

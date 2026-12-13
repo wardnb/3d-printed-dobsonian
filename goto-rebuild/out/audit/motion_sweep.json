@@ -7,13 +7,13 @@
  ],
  "alt_step_deg": 3,
  "az_step_deg": 5,
- "tube_solids": 192,
+ "tube_solids": 190,
  "base_solids": 173,
- "seconds": 433,
- "undrawn_heads": 144,
+ "seconds": 432,
+ "undrawn_heads": 141,
  "heads_older_than_step": false,
  "cable_free_span": {
-  "span_in": 15.5,
+  "span_in": 15.4,
   "slack_in": 0.31,
   "sag_in": 1.54
  },
@@ -116,6 +116,19 @@
     90
    ],
    "why": "home switch roller rides the D's outer face",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_pinion_hub",
+   "min_gap_in": 0.1,
+   "at": 51,
+   "sweep": "altitude",
+   "from_to": [
+    39,
+    51
+   ],
+   "why": "pinion and hub under the rim",
    "kind": "expected"
   },
   {
@@ -538,7 +551,7 @@
    "moving": "track_drive",
    "fixed": "alt_pinion_hub",
    "min_gap_in": 0.037,
-   "at": 33,
+   "at": 39,
    "sweep": "altitude",
    "from_to": [
     15,

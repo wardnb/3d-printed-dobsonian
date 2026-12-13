@@ -264,7 +264,7 @@ def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
         fr.beam(board, rail_nodes[zz][yy - 0.3], RIGID)
     foc = fr.node(xb - focuser_arm, 0, 0)
     fr.beam(board, foc, RIGID)
-    eyep = fr.node(xb - 2.65, 0, 0)                       # focal plane centre on the eyepiece axis
+    eyep = fr.node(-L_FOCUS, 0, 0)                        # focal plane centre on the eyepiece axis (was a fixed 2.65 in off the board)
     fr.beam(board, eyep, RIGID)
     masses += [(board, 1.0), (foc, focuser_lb)]
 

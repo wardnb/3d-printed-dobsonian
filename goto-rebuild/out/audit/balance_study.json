@@ -1,7 +1,7 @@
 {
- "tube_lb": 93.1,
- "A_heavy": 43.6,
- "B_across": 49.6,
+ "tube_lb": 92.2,
+ "A_heavy": 42.8,
+ "B_across": 49.3,
  "friction_in_lb": 11.7,
  "brake_hold_in_lb": 140.0,
  "loads": [
@@ -9,16 +9,16 @@
    "load": "1.25in eyepiece WITHOUT its ballast",
    "lb": 1.5,
    "moment": [
-    -10.5,
-    3.9,
-    18.0,
-    30.9,
-    41.7,
-    49.6
+    -11.1,
+    3.2,
+    17.4,
+    30.3,
+    41.2,
+    49.3
    ],
    "train_loaded_everywhere": false,
    "brake_holds": true,
-   "brake_margin": 3.06,
+   "brake_margin": 3.08,
    "push_down_lb": 2.7,
    "push_up_lb": 5.4
   },
@@ -26,16 +26,16 @@
    "load": "1.25in eyepiece + 1 lb ballast",
    "lb": 2.5,
    "moment": [
-    25.9,
-    36.5,
-    44.6,
-    49.7,
-    51.4,
-    49.6
+    25.1,
+    35.7,
+    43.9,
+    49.1,
+    50.9,
+    49.3
    ],
    "train_loaded_everywhere": true,
    "brake_holds": true,
-   "brake_margin": 2.95,
+   "brake_margin": 2.98,
    "push_down_lb": 2.7,
    "push_up_lb": 5.4
   },
@@ -43,16 +43,16 @@
    "load": "2in E-Lux class",
    "lb": 2.0,
    "moment": [
-    7.7,
-    20.2,
-    31.3,
-    40.3,
-    46.5,
-    49.6
+    7.0,
+    19.5,
+    30.6,
+    39.7,
+    46.1,
+    49.3
    ],
    "train_loaded_everywhere": false,
    "brake_holds": true,
-   "brake_margin": 3.06,
+   "brake_margin": 3.08,
    "push_down_lb": 2.7,
    "push_up_lb": 5.4
   },
@@ -60,16 +60,16 @@
    "load": "camera: ASI533 + OAG",
    "lb": 2.4,
    "moment": [
-    22.2,
-    33.2,
-    42.0,
-    47.8,
-    50.4,
-    49.6
+    21.5,
+    32.5,
+    41.3,
+    47.2,
+    50.0,
+    49.3
    ],
    "train_loaded_everywhere": true,
    "brake_holds": true,
-   "brake_margin": 3.01,
+   "brake_margin": 3.04,
    "push_down_lb": 2.7,
    "push_up_lb": 5.4
   },
@@ -77,16 +77,16 @@
    "load": "heaviest 2in (Panorama 28)",
    "lb": 3.3,
    "moment": [
-    55.0,
-    62.6,
-    65.9,
-    64.8,
-    59.2,
-    49.6
+    54.1,
+    61.7,
+    65.1,
+    64.1,
+    58.7,
+    49.3
    ],
    "train_loaded_everywhere": true,
    "brake_holds": true,
-   "brake_margin": 2.3,
+   "brake_margin": 2.33,
    "push_down_lb": 2.3,
    "push_up_lb": 5.8
   },
@@ -94,34 +94,34 @@
    "load": "heaviest 2in + 2x extender",
    "lb": 4.2,
    "moment": [
-    87.7,
-    91.9,
-    89.8,
-    81.7,
-    68.0,
-    49.6
+    86.7,
+    91.0,
+    89.0,
+    81.0,
+    67.4,
+    49.3
    ],
    "train_loaded_everywhere": true,
    "brake_holds": true,
-   "brake_margin": 1.65,
+   "brake_margin": 1.67,
    "push_down_lb": 1.6,
    "push_up_lb": 6.5
   }
  ],
- "eyepiece_span_in_lb": 30.1,
+ "eyepiece_span_in_lb": 30.0,
  "model_uncertainty": {
   "rss_in_lb": 54,
   "worst_in_lb": 128,
   "rss_axis_in": 0.58,
-  "worst_axis_in": 1.38
+  "worst_axis_in": 1.39
  },
  "two_scale": {
   "span_in": 51.0,
-  "hang_lb": 32.9,
+  "hang_lb": 32.5,
   "sigma_cg_in": 0.13,
   "sigma_in_lb": 12
  },
- "trim_to_provide_in_lb": 24,
+ "trim_to_provide_in_lb": 23,
  "trim": [
   {
    "place": "under the mirror board, on the tube axis",
@@ -152,8 +152,8 @@
  ],
  "side": {
   "rim_force_lb": 5.5,
-  "ratchet_margin": 1.72,
-  "backdrive_at_motor_oz_in": 0.48,
+  "ratchet_margin": 1.74,
+  "backdrive_at_motor_oz_in": 0.47,
   "motor_friction_oz_in_assumed": 0.6
  }
 }

@@ -77,9 +77,15 @@ FCB = dict(FC, angle=255, yh=5.691, T=0.709,          # half the gap between the
            finder_y=2.0)                              # finder slid 2 in toward the sky in its shoe: camera end clear of the rocker
 FOCUSER = 180
 RAIL_Z = 2.6                         # focuser board rails at z = +/-2.6
-PP_GAP = 0.06                        # nominal push-pull gap between board and rails
+# Board mount (Nick, 2026-12-13: "I accept your recommendation"): "solid" = the board bolted flat to the rails on four
+# 1/4-20 screws, the focuser squared with the BA20FL base's own levelling screws (focuser_board_fe.py: bending ~1/6 of the
+# three-point board). "pushpull" = the old three push-pull pairs with a 0.06 in gap.
+BOARD_MOUNT = "solid"
+PP_GAP = 0.0 if BOARD_MOUNT == "solid" else 0.06   # gap between board and rails
 BOARD_Y, BOARD_Z = 7.3, 6.4
-PP = [(-3.0, +RAIL_Z), (-3.0, -RAIL_Z), (+3.0, +RAIL_Z)]   # push-pull points (y, z) on the board
+PP = [(-3.0, +RAIL_Z), (-3.0, -RAIL_Z), (+3.0, +RAIL_Z)]   # board fixing points (y, z)
+if BOARD_MOUNT == "solid":
+    PP.append((+3.0, -RAIL_Z))
 
 TB = I["board_t"]
 RAIL_X = -(R_IN + TB + PP_GAP + 0.25)
@@ -244,7 +250,10 @@ def board_plate():
         x, y = pol(I["ft_bolt_circle"] / 2, a)
         b = b.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(0.136 / 2 * IN).extrude(TB * IN))  # #8-32 tap
     for yy, zz in PP:
-        b = b.cut(cq.Workplane("XY").center((yy - 0.3) * IN, -zz * IN).circle(TAP_10 / 2 * IN).extrude(TB * IN))  # pull (tapped)
+        if BOARD_MOUNT == "solid":
+            b = b.cut(cq.Workplane("XY").center(yy * IN, -zz * IN).circle(0.201 / 2 * IN).extrude(TB * IN))       # 1/4-20 tap drill (#7)
+        else:
+            b = b.cut(cq.Workplane("XY").center((yy - 0.3) * IN, -zz * IN).circle(TAP_10 / 2 * IN).extrude(TB * IN))  # pull (tapped)
     return b
 
 
@@ -708,7 +717,7 @@ def build():
     # the three points a 1/4-20 pull screw from the rail's outer face into the board, and a push set screw beside it
     bs = None
     for yy, zz in PP:
-        for dy, r_, x_in in ((0.0, 0.125, R_IN), (0.45, 0.095, R_IN + TB)):
+        for dy, r_, x_in in (((0.0, 0.125, R_IN),) if BOARD_MOUNT == "solid" else ((0.0, 0.125, R_IN), (0.45, 0.095, R_IN + TB))):
             q = cq.Workplane("XY").add(cq.Solid.makeCylinder(r_ * IN, (-(rx - 0.25) - x_in) * IN,
                                        cq.Vector((rx - 0.25) * IN, (yy + (dy if yy < 0 else -dy)) * IN, zz * IN), cq.Vector(1, 0, 0)))
             bs = q if bs is None else bs.union(q)

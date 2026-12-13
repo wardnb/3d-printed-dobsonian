@@ -75,7 +75,7 @@ BUY = [
         B("epoxy", "Structural epoxy + gun + nozzles", 1, "3M DP420 or DP460 (50 ml cartridges, 3): plugs in poles, poles in pair blocks, spigots in blocks and stubs, and the 1/16\" roller track strips on the D rims", "now", ""),
     ]),
     dict(group="Upper cage, spider, finder", items=[
-        B("cage14", "1/4-20 stainless FHCS / SHCS assortment", 1, "~24 screws: 8 ring-to-post, 6 diagonal node, 4 focuser rails, 3 focuser push-pull pairs; buy 5/8\" and 3/4\" lengths", "now", "McMaster / Bolt Depot"),
+        B("cage14", "1/4-20 stainless FHCS / SHCS assortment", 1, "~24 screws: 8 ring-to-post, 6 diagonal node, 4 focuser rails, 4 focuser board screws; buy 5/8\" and 3/4\" lengths", "now", "McMaster / Bolt Depot"),
         B("cage10", "#10-32 stainless assortment", 1, "~30: 4 vane tension studs (+ nuts, washers), 12 diagonal clevis pins/bolts with nyloc nuts, 6 clevis-to-post, 4 finder cradle FHCS through the mirror box boards (#10-32 x 1-1/4) + cradle screws", "now", ""),
         B("setscr", "#10-32 ball-point set screws", 6, "Finder tilt plate (3) and yaw yoke (2) + spare", "now", "McMaster"),
         B("shoe", "Synta-style metal finder shoe", 1, "For the Waypoint (WO slide base); drill the tilt plate to the shoe you get", "now", ""),

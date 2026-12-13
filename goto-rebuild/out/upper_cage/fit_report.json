@@ -1,20 +1,7 @@
 {
   "clashes_in3": [],
   "beam_hits": [],
-  "board_pull_holes_yz": [
-    [
-      -3.3,
-      -2.6
-    ],
-    [
-      -3.3,
-      2.6
-    ],
-    [
-      2.7,
-      2.6
-    ]
-  ],
+  "board_pull_holes_yz": [],
   "rails_at_z": [
     2.6,
     -2.6

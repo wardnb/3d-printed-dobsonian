@@ -1,11 +1,11 @@
 {
  "alt": {
-  "roller_load_lb": 26.8,
-  "hertz_MPa": 84,
-  "hertz_3g_MPa": 145,
+  "roller_load_lb": 26.6,
+  "hertz_MPa": 83,
+  "hertz_3g_MPa": 144,
   "al_yield_MPa": 276,
-  "foundation_MPa": 1.6,
-  "strip_deflection_in": 0.00023,
+  "foundation_MPa": 1.59,
+  "strip_deflection_in": 0.00022,
   "strip_char_length_in": 0.17,
   "roller_support_stiffness_lb_in": 119000.0,
   "friction_in_lb": 11.7,
@@ -14,7 +14,7 @@
   "drive_old_in_lb": 190.0
  },
  "az": {
-  "roller_load_lb": 30.2,
+  "roller_load_lb": 30.0,
   "hertz_MPa": 89,
   "foundation_MPa": 0.6,
   "friction_in_lb": 6.6,

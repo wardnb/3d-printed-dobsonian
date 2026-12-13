@@ -85,7 +85,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Diagonal node and clevis blocks | 1/4-20 to the ring; clevis blocks to the post side faces. At 270° the two node-block screws are FLAT HEADS countersunk flush in the lower ring's underside: the 270° pair block seats over them | Holes only |
 | Diagonal tubes in their blocks | Ends seated in the blocks, cross-pinned or bonded | Seats drawn; pin or bond not decided |
 | Board rails to rings | 1/4-20 into the rail ends, 4 screws | Holes only |
-| Focuser board to rails | Three push-pull pairs (1/4-20 pull + set-screw push) | Drawn since 2026-12-12 |
+| Focuser board to rails | Four 1/4-20 screws from the rails' outer faces into the board (tapped), board flat on the rails; squaring is done at the focuser base's levelling screws (2026-12-13; was three push-pull pairs) | Drawn |
 | Focuser to board | Base screws | NOT DESIGNED (bolt circle unmeasured) |
 | Finder cradle blocks to the mirror box (2026-12-13; was the cage rings at 153°) | Angle block on the inner face of each board at 255°, two #10-32 FHCS through the 18 mm board into the block (holes at r 9.5 / 10.2), countersunk flush with a finish washer; bar to blocks 4 × #10 FHCS | Holes drawn, screws not; spacer-tube angles ASSUMED |
 | Cradle bar to blocks | #10 FHCS, two per end | Holes only |

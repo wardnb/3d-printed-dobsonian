@@ -5,7 +5,7 @@
    "part": "cable_rocker_lead",
    "route": "behind the panel - up the plain wall - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
    "length_in": 24,
-   "free_span_in": 15.5,
+   "free_span_in": 15.4,
    "twist_deg": 75,
    "note": "cut the free span 0.31 in over (2 %): it twists, it does not stretch. Stays on the rocker"
   },
@@ -13,7 +13,7 @@
    "name": "Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage",
    "part": "cable_trunk",
    "route": "axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps each night) - cage lower ring, ends under the focuser (the hub is on the mirror box now)",
-   "length_in": 65,
+   "length_in": 64,
    "note": "travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"
   },
   {
@@ -34,7 +34,7 @@
    "name": "Az motor + encoder (SiTech standard cable)",
    "part": "cable_az_motor",
    "route": "with the alt cable to the drive wall, then out to the top of the az motor",
-   "length_in": 52,
+   "length_in": 51,
    "note": "free loop from the wall to the motor"
   },
   {
@@ -48,7 +48,7 @@
    "name": "Finder cable: USB3 + 12 V pair, altitude axis to the hub on the finder cradle",
    "part": "cable_finder",
    "route": "axis post - down the outer face of the D's web - through the lightening window below the back wing - under the box's top ring - down the cradle bar",
-   "length_in": 39,
+   "length_in": 40,
    "note": "stays on the mirror box; unplug at the axis post"
   },
   {
@@ -76,10 +76,10 @@
  "shroud": {
   "top_circumference_in": 64.4,
   "bottom_perimeter_in": 71.4,
-  "length_in": 38.9,
+  "length_in": 38.2,
   "cut_top_in": 58.0,
   "cut_bottom_in": 64.3,
-  "cut_length_in": 41.9,
+  "cut_length_in": 41.2,
   "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the two hems stays outside the poles and the 8 in beam",
   "bottom_outline_extent_in": [
    -10.9,
@@ -93,7 +93,7 @@
   "tube_end": "tip of a 2 in standoff post on the plain-side D's outer face, on the altitude axis",
   "rocker_end": "2 in standoff post on the plain wall under the front horn tip",
   "length_change_in": 0.0,
-  "span_in": 15.5,
+  "span_in": 15.4,
   "slack_in": 0.31,
   "sag_in": 1.54
  }

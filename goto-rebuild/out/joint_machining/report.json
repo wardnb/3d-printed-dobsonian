@@ -6,36 +6,36 @@
    "part": "socket_point",
    "kind": "cup",
    "axis_in_block_t_u_r": [
-    0.1907,
-    0.9733,
-    -0.1276
+    0.1943,
+    0.9723,
+    -0.1299
    ],
-   "tilt_deg": 13.27,
+   "tilt_deg": 13.52,
    "lean_az_deg_from_t": -33.77,
    "point_in_block_t_u_r": [
     0.8,
     1.0,
     -0.0
    ],
-   "fixture_tilt_deg": 13.266,
+   "fixture_tilt_deg": 13.517,
    "block_rotation_deg": -56.23,
    "feature_xyz_from_post_corner": [
     4.0469,
-    3.7511,
-    0.0375
+    3.7677,
+    0.0295
    ],
-   "block_top_highest_z": 1.426,
-   "fixture_bottom_z": -2.198,
-   "block_top_z_at_feature_xy": 1.1676,
+   "block_top_highest_z": 1.423,
+   "fixture_bottom_z": -2.221,
+   "block_top_z_at_feature_xy": 1.1608,
    "block_fence_corner_xyz": [
     1.7704,
-    5.0842,
-    -1.3042
+    5.0949,
+    -1.318
    ],
    "block_top_high_vertex_xyz": [
     3.7715,
-    2.6534,
-    1.4264
+    2.6761,
+    1.4232
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -44,51 +44,51 @@
     ],
     [
      6.024,
-     6.729
+     6.737
     ],
     [
      0.43,
-     6.729
+     6.737
     ]
    ],
    "gcode": "socket_point_L.nc",
-   "gcode_lines": 31796
+   "gcode_lines": 31946
   },
   {
    "station": "socket_point_R",
    "part": "socket_point",
    "kind": "cup",
    "axis_in_block_t_u_r": [
-    -0.1907,
-    0.9733,
-    -0.1276
+    -0.1943,
+    0.9723,
+    -0.1299
    ],
-   "tilt_deg": 13.27,
+   "tilt_deg": 13.52,
    "lean_az_deg_from_t": -146.23,
    "point_in_block_t_u_r": [
     -0.8,
     1.0,
     0.0
    ],
-   "fixture_tilt_deg": 13.266,
+   "fixture_tilt_deg": 13.517,
    "block_rotation_deg": 56.23,
    "feature_xyz_from_post_corner": [
     3.1575,
-    3.7511,
-    0.0375
+    3.7677,
+    0.0295
    ],
-   "block_top_highest_z": 1.426,
-   "fixture_bottom_z": -2.198,
-   "block_top_z_at_feature_xy": 1.1676,
+   "block_top_highest_z": 1.423,
+   "fixture_bottom_z": -2.221,
+   "block_top_z_at_feature_xy": 1.1608,
    "block_fence_corner_xyz": [
     3.4329,
-    2.1715,
-    -0.6176
+    2.1852,
+    -0.6186
    ],
    "block_top_high_vertex_xyz": [
     3.4329,
-    2.6534,
-    1.4264
+    2.6761,
+    1.4232
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -97,51 +97,51 @@
     ],
     [
      6.024,
-     6.729
+     6.737
     ],
     [
      0.43,
-     6.729
+     6.737
     ]
    ],
    "gcode": "socket_point_R.nc",
-   "gcode_lines": 31796
+   "gcode_lines": 31946
   },
   {
    "station": "socket_back_L",
    "part": "socket_back",
    "kind": "cup",
    "axis_in_block_t_u_r": [
-    0.1905,
-    0.972,
-    -0.1374
+    0.194,
+    0.971,
+    -0.14
    ],
-   "tilt_deg": 13.59,
+   "tilt_deg": 13.84,
    "lean_az_deg_from_t": -35.81,
    "point_in_block_t_u_r": [
     0.8,
     1.0,
     -0.0
    ],
-   "fixture_tilt_deg": 13.585,
+   "fixture_tilt_deg": 13.842,
    "block_rotation_deg": -54.19,
    "feature_xyz_from_post_corner": [
     4.1092,
-    3.7873,
-    0.0247
+    3.8045,
+    0.0165
    ],
-   "block_top_highest_z": 1.422,
-   "fixture_bottom_z": -2.226,
-   "block_top_z_at_feature_xy": 1.1564,
+   "block_top_highest_z": 1.419,
+   "fixture_bottom_z": -2.249,
+   "block_top_z_at_feature_xy": 1.1494,
    "block_fence_corner_xyz": [
     1.777,
-    5.0333,
-    -1.3052
+    5.0445,
+    -1.3189
    ],
    "block_top_high_vertex_xyz": [
     3.8833,
-    2.6887,
-    1.4219
+    2.7121,
+    1.4186
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -150,51 +150,51 @@
     ],
     [
      6.102,
-     6.738
+     6.747
     ],
     [
      0.43,
-     6.738
+     6.747
     ]
    ],
    "gcode": "socket_back_L.nc",
-   "gcode_lines": 32018
+   "gcode_lines": 32092
   },
   {
    "station": "socket_back_R",
    "part": "socket_back",
    "kind": "cup",
    "axis_in_block_t_u_r": [
-    -0.1905,
-    0.972,
-    -0.1374
+    -0.194,
+    0.971,
+    -0.14
    ],
-   "tilt_deg": 13.59,
+   "tilt_deg": 13.84,
    "lean_az_deg_from_t": -144.19,
    "point_in_block_t_u_r": [
     -0.8,
     1.0,
     0.0
    ],
-   "fixture_tilt_deg": 13.585,
+   "fixture_tilt_deg": 13.842,
    "block_rotation_deg": 54.19,
    "feature_xyz_from_post_corner": [
     3.1731,
-    3.7873,
-    0.0247
+    3.8045,
+    0.0165
    ],
-   "block_top_highest_z": 1.422,
-   "fixture_bottom_z": -2.226,
-   "block_top_z_at_feature_xy": 1.1564,
+   "block_top_highest_z": 1.419,
+   "fixture_bottom_z": -2.249,
+   "block_top_z_at_feature_xy": 1.1494,
    "block_fence_corner_xyz": [
     3.399,
-    2.1954,
-    -0.6194
+    2.2097,
+    -0.6204
    ],
    "block_top_high_vertex_xyz": [
     3.399,
-    2.6887,
-    1.4219
+    2.7121,
+    1.4186
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -203,51 +203,51 @@
     ],
     [
      6.102,
-     6.738
+     6.747
     ],
     [
      0.43,
-     6.738
+     6.747
     ]
    ],
    "gcode": "socket_back_R.nc",
-   "gcode_lines": 32018
+   "gcode_lines": 32092
   },
   {
    "station": "pair_30_L",
    "part": "pair_30",
    "kind": "bore",
    "axis_in_block_t_u_r": [
-    -0.2143,
-    -0.972,
-    -0.0963
+    -0.2182,
+    -0.971,
+    -0.098
    ],
-   "tilt_deg": 13.59,
+   "tilt_deg": 13.84,
    "lean_az_deg_from_t": -155.81,
    "point_in_block_t_u_r": [
     -0.789,
     -0.551,
     0.005
    ],
-   "fixture_tilt_deg": 13.585,
+   "fixture_tilt_deg": 13.842,
    "block_rotation_deg": -245.81,
    "feature_xyz_from_post_corner": [
     3.5167,
-    3.4728,
-    -0.349
+    3.4879,
+    -0.3556
    ],
-   "block_top_highest_z": 0.964,
-   "fixture_bottom_z": -2.149,
-   "block_top_z_at_feature_xy": 0.7298,
+   "block_top_highest_z": 0.962,
+   "fixture_bottom_z": -2.171,
+   "block_top_z_at_feature_xy": 0.7243,
    "block_fence_corner_xyz": [
     4.6562,
-    2.7639,
-    -0.745
+    2.777,
+    -0.7484
    ],
    "block_top_high_vertex_xyz": [
     3.1967,
-    2.5024,
-    0.9643
+    2.5232,
+    0.962
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -256,11 +256,11 @@
     ],
     [
      5.198,
-     6.47
+     6.478
     ],
     [
      0.43,
-     6.47
+     6.478
     ]
    ],
    "gcode": "pair_30_L.nc",
@@ -271,36 +271,36 @@
    "part": "pair_30",
    "kind": "bore",
    "axis_in_block_t_u_r": [
-    0.2058,
-    -0.9733,
-    -0.1014
+    0.2097,
+    -0.9723,
+    -0.1033
    ],
-   "tilt_deg": 13.27,
+   "tilt_deg": 13.52,
    "lean_az_deg_from_t": -26.23,
    "point_in_block_t_u_r": [
     0.79,
     -0.551,
     0.005
    ],
-   "fixture_tilt_deg": 13.266,
+   "fixture_tilt_deg": 13.517,
    "block_rotation_deg": -116.23,
    "feature_xyz_from_post_corner": [
     2.8938,
-    3.4783,
-    -0.1802
+    3.4928,
+    -0.1836
    ],
-   "block_top_highest_z": 1.13,
-   "fixture_bottom_z": -1.961,
-   "block_top_z_at_feature_xy": 0.8972,
+   "block_top_highest_z": 1.131,
+   "fixture_bottom_z": -1.979,
+   "block_top_z_at_feature_xy": 0.8949,
    "block_fence_corner_xyz": [
     3.3253,
-    5.9548,
-    -1.3305
+    5.964,
+    -1.3448
    ],
    "block_top_high_vertex_xyz": [
     3.1695,
-    2.4905,
-    1.1301
+    2.5106,
+    1.131
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -309,11 +309,11 @@
     ],
     [
      5.315,
-     6.482
+     6.49
     ],
     [
      0.43,
-     6.482
+     6.49
     ]
    ],
    "gcode": "pair_30_R.nc",
@@ -324,36 +324,36 @@
    "part": "pair_150",
    "kind": "bore",
    "axis_in_block_t_u_r": [
-    -0.2058,
-    -0.9733,
-    -0.1014
+    -0.2097,
+    -0.9723,
+    -0.1033
    ],
-   "tilt_deg": 13.27,
+   "tilt_deg": 13.52,
    "lean_az_deg_from_t": -153.77,
    "point_in_block_t_u_r": [
     -0.79,
     -0.551,
     0.005
    ],
-   "fixture_tilt_deg": 13.266,
+   "fixture_tilt_deg": 13.517,
    "block_rotation_deg": -243.77,
    "feature_xyz_from_post_corner": [
     3.6009,
-    3.4783,
-    -0.3424
+    3.4928,
+    -0.3489
    ],
-   "block_top_highest_z": 0.968,
-   "fixture_bottom_z": -2.123,
-   "block_top_z_at_feature_xy": 0.735,
+   "block_top_highest_z": 0.966,
+   "fixture_bottom_z": -2.145,
+   "block_top_z_at_feature_xy": 0.7296,
    "block_fence_corner_xyz": [
     4.7605,
-    2.8116,
-    -0.7517
+    2.8241,
+    -0.7552
    ],
    "block_top_high_vertex_xyz": [
     3.3253,
-    2.4905,
-    0.9679
+    2.5106,
+    0.9657
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -362,11 +362,11 @@
     ],
     [
      5.315,
-     6.482
+     6.49
     ],
     [
      0.43,
-     6.482
+     6.49
     ]
    ],
    "gcode": "pair_150_L.nc",
@@ -377,36 +377,36 @@
    "part": "pair_150",
    "kind": "bore",
    "axis_in_block_t_u_r": [
-    0.2143,
-    -0.972,
-    -0.0963
+    0.2182,
+    -0.971,
+    -0.098
    ],
-   "tilt_deg": 13.59,
+   "tilt_deg": 13.84,
    "lean_az_deg_from_t": -24.19,
    "point_in_block_t_u_r": [
     0.789,
     -0.551,
     0.005
    ],
-   "fixture_tilt_deg": 13.585,
+   "fixture_tilt_deg": 13.842,
    "block_rotation_deg": -114.19,
    "feature_xyz_from_post_corner": [
     2.861,
-    3.4728,
-    -0.195
+    3.4879,
+    -0.1987
    ],
-   "block_top_highest_z": 1.118,
-   "fixture_bottom_z": -1.995,
-   "block_top_z_at_feature_xy": 0.8838,
+   "block_top_highest_z": 1.119,
+   "fixture_bottom_z": -2.014,
+   "block_top_z_at_feature_xy": 0.8812,
    "block_fence_corner_xyz": [
     3.1967,
-    5.9559,
-    -1.3623
+    5.9655,
+    -1.3771
    ],
    "block_top_high_vertex_xyz": [
     3.181,
-    2.5024,
-    1.1183
+    2.5232,
+    1.1189
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -415,11 +415,11 @@
     ],
     [
      5.198,
-     6.47
+     6.478
     ],
     [
      0.43,
-     6.47
+     6.478
     ]
    ],
    "gcode": "pair_150_R.nc",
@@ -430,36 +430,36 @@
    "part": "pair_270",
    "kind": "bore",
    "axis_in_block_t_u_r": [
-    -0.2143,
-    -0.972,
-    -0.0963
+    -0.2182,
+    -0.971,
+    -0.098
    ],
-   "tilt_deg": 13.59,
+   "tilt_deg": 13.84,
    "lean_az_deg_from_t": -155.81,
    "point_in_block_t_u_r": [
     -0.789,
     -0.551,
     0.005
    ],
-   "fixture_tilt_deg": 13.585,
+   "fixture_tilt_deg": 13.842,
    "block_rotation_deg": -245.81,
    "feature_xyz_from_post_corner": [
     3.5167,
-    3.4728,
-    -0.349
+    3.4879,
+    -0.3556
    ],
-   "block_top_highest_z": 0.964,
-   "fixture_bottom_z": -2.149,
-   "block_top_z_at_feature_xy": 0.7298,
+   "block_top_highest_z": 0.962,
+   "fixture_bottom_z": -2.171,
+   "block_top_z_at_feature_xy": 0.7243,
    "block_fence_corner_xyz": [
     4.6562,
-    2.7639,
-    -0.745
+    2.777,
+    -0.7484
    ],
    "block_top_high_vertex_xyz": [
     3.1967,
-    2.5024,
-    0.9643
+    2.5232,
+    0.962
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -468,11 +468,11 @@
     ],
     [
      5.198,
-     6.47
+     6.478
     ],
     [
      0.43,
-     6.47
+     6.478
     ]
    ],
    "gcode": "pair_270_L.nc",
@@ -483,36 +483,36 @@
    "part": "pair_270",
    "kind": "bore",
    "axis_in_block_t_u_r": [
-    0.2143,
-    -0.972,
-    -0.0963
+    0.2182,
+    -0.971,
+    -0.098
    ],
-   "tilt_deg": 13.59,
+   "tilt_deg": 13.84,
    "lean_az_deg_from_t": -24.19,
    "point_in_block_t_u_r": [
     0.789,
     -0.551,
     0.005
    ],
-   "fixture_tilt_deg": 13.585,
+   "fixture_tilt_deg": 13.842,
    "block_rotation_deg": -114.19,
    "feature_xyz_from_post_corner": [
     2.861,
-    3.4728,
-    -0.195
+    3.4879,
+    -0.1987
    ],
-   "block_top_highest_z": 1.118,
-   "fixture_bottom_z": -1.995,
-   "block_top_z_at_feature_xy": 0.8838,
+   "block_top_highest_z": 1.119,
+   "fixture_bottom_z": -2.014,
+   "block_top_z_at_feature_xy": 0.8812,
    "block_fence_corner_xyz": [
     3.1967,
-    5.9559,
-    -1.3623
+    5.9655,
+    -1.3771
    ],
    "block_top_high_vertex_xyz": [
     3.181,
-    2.5024,
-    1.1183
+    2.5232,
+    1.1189
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -521,11 +521,11 @@
     ],
     [
      5.198,
-     6.47
+     6.478
     ],
     [
      0.43,
-     6.47
+     6.478
     ]
    ],
    "gcode": "pair_270_R.nc",
