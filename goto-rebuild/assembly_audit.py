@@ -58,13 +58,22 @@ OPEN = {
 }
 
 
+# 4. fastener overlaps are accepted only for pairs that have been looked at (2026-12-13: the blanket rule let a screw in
+#    the wrong part pass). audit_fasteners.json is the reviewed list; a pair that is not on it is reported as a clash
+#    until someone checks it and runs `assembly_audit.py --pairs --accept-fasteners`.
+REVIEWED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit_fasteners.json")
+REVIEWED = set(tuple(p) for p in json.load(open(REVIEWED_FILE))) if os.path.exists(REVIEWED_FILE) else None
+
+
 def explain(a, b):
     if (a, b) in OPEN:
         return "open", OPEN[(a, b)]
     if (a, b) in BY_DESIGN:
         return "by_design", BY_DESIGN[(a, b)]
     if FASTENER.search(a) or FASTENER.search(b):
-        return "by_design", "fastener, shaft or spring through a part drawn without its hole"
+        if REVIEWED is None or (a, b) in REVIEWED or "--accept-fasteners" in sys.argv:
+            return "by_design", "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+        return "clash", "fastener overlap that is not on the reviewed list (audit_fasteners.json)"
     return "clash", None
 
 
@@ -167,6 +176,10 @@ def main():
         out["clashes"] = [o for o in out["shared_volume"] if o["kind"] == "clash"]
         out["open"] = [o for o in out["shared_volume"] if o["kind"] == "open"]
         out["ok"] = out["ok"] and not out["clashes"]
+        if "--accept-fasteners" in sys.argv:
+            fp = sorted([o["a"], o["b"]] for o in out["shared_volume"] if o["kind"] == "by_design" and (o["a"], o["b"]) not in BY_DESIGN)
+            json.dump(fp, open(REVIEWED_FILE, "w"), indent=0)
+            print(f"wrote {len(fp)} reviewed fastener pairs to {os.path.basename(REVIEWED_FILE)}")
     os.makedirs(os.path.join(HERE, "out", "audit"), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, "out", "audit", "attachment.json"), "w"), indent=1)
     print(f"{len(items)} solids, {n} distance checks, {out['seconds']} s: {len(ground[0])} connected to the ground, "

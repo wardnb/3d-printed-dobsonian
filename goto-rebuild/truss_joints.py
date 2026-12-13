@@ -83,6 +83,7 @@ PIN_EDGE_R = {90: 12.125, 210: 12.5, 330: 12.5}
 PAIR_T, PAIR_R, PAIR_H = 3.6, 1.6, 1.6         # pair block under the ring
 PAIR_STUD_R = -0.45                            # knob stud 0.45 inboard of the block centre: on the centre it broke into both bores
 PAIR_DOWEL_R = 0.35                            # one 1/4 dowel 0.35 outboard (t = 0), 0.5 deep; dowels at +/-1.35 t hit the bores' high rims
+PAIR_KNOB_DROP = 2.75                          # knob this far under the block on a 1/2" extension (clear of the poles)
 PAIR_DOWEL = 0.0                               # (tangential position of the dowel)
 
 
@@ -255,8 +256,13 @@ def pair_block(t):
     blk = blk.cut(cyl(0.14, PAIR_H + 1, (sx, Y_RING_LO + 0.5, sz), (0, -1, 0)))
     # stud ends flush with the ring's top face (was 0.05 proud: it ran into the diagonal node block at 270 and the
     # finder's angle block at 150, found by assembly_audit.py 2026-12-12)
-    knob = cyl(0.125, PAIR_H + 0.85, (sx, Y_RING_LO + 0.25, sz), (0, -1, 0)).union(
-        cyl(0.45, 0.5, (sx, Y_RING_LO - PAIR_H - 0.05, sz), (0, -1, 0)))
+    # 2026-12-13 (reach_check.py): a knob straight under the block was pinched between the two poles (0.00-0.01" to each:
+    # no room for fingers, barely room to turn). It now hangs PAIR_KNOB_DROP lower on a 1/2" extension, where the poles
+    # have spread enough for a hand.
+    yk = Y_RING_LO - PAIR_H - 0.05
+    knob = (cyl(0.125, PAIR_H + 0.85, (sx, Y_RING_LO + 0.25, sz), (0, -1, 0))
+            .union(cyl(0.25, PAIR_KNOB_DROP, (sx, yk, sz), (0, -1, 0)))
+            .union(cyl(0.45, 0.5, (sx, yk - PAIR_KNOB_DROP, sz), (0, -1, 0))))
     p = (ax + rd[0] * PAIR_DOWEL_R, Y_RING_LO - 0.5, az + rd[2] * PAIR_DOWEL_R)
     blk = blk.cut(cyl(0.125, 0.5, p, (0, 1, 0)))
     dowels = cyl(0.125, 0.75, p, (0, 1, 0))

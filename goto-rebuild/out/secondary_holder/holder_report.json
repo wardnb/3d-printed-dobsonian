@@ -31,9 +31,9 @@
    "cg_y": 3.607
   },
   "plate_screws": {
-   "lb": 0.008,
-   "cg_x": -0.0,
-   "cg_y": 2.492
+   "lb": 0.016,
+   "cg_x": 0.0,
+   "cg_y": 2.343
   },
   "centre_bolt": {
    "lb": 0.031,
@@ -46,9 +46,9 @@
    "cg_y": 3.135
   }
  },
- "hanging_lb": 1.858,
- "hanging_cg_x": 0.49,
- "hanging_cg_y": 0.834,
+ "hanging_lb": 1.866,
+ "hanging_cg_x": 0.488,
+ "hanging_cg_y": 0.84,
  "extra_lb_assumed": 0.05,
  "ball_plane_y": 2.4768,
  "r_push": 1.05,

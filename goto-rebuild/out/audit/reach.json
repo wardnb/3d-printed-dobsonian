@@ -1,0 +1,139 @@
+{
+ "step": "dob16_alt45.step",
+ "pose": "altitude 45 deg",
+ "checked": 55,
+ "skipped": "not hand-tool fasteners or fitted once on the bench before the neighbours exist: pivot post (pressed), collimation bolts and push screws (their knobs are checked), socket spigot bolts and motor screws (sub-assemblies), dowels and pressed pins, the retracted parking plunger, feet and under-floor screws (rocker upside down on the bench)",
+ "accepted": {
+  "az_cam_lever": "lies 0.45 in off the wall in drive: hooked outward with a finger (the way it moves), pushed back with the palm"
+ },
+ "summary": [
+  {
+   "part": "alt_brake_pivot_screw",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "alt_brake_shoe_screw_0",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "alt_brake_shoe_screw_1",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "alt_cam_lever",
+   "result": "hand",
+   "count": 1
+  },
+  {
+   "part": "alt_park_knob",
+   "result": "hand",
+   "count": 1
+  },
+  {
+   "part": "alt_pivot_bolt",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "az_brake_pivot_screw",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "az_brake_shoe_screw_0",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "az_brake_shoe_screw_1",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "az_cam_lever",
+   "result": "tight",
+   "count": 1
+  },
+  {
+   "part": "az_enc_anchor",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "az_pivot_bolt",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "cage_baffle_screws",
+   "result": "driver",
+   "count": 7
+  },
+  {
+   "part": "cage_baffle_screws",
+   "result": "short key",
+   "count": 1
+  },
+  {
+   "part": "cage_board_screws",
+   "result": "driver",
+   "count": 6
+  },
+  {
+   "part": "cage_finder_screws",
+   "result": "driver",
+   "count": 8
+  },
+  {
+   "part": "cell_push_screws",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "cell_push_screws",
+   "result": "short key",
+   "count": 2
+  },
+  {
+   "part": "gib_clamps",
+   "result": "hand",
+   "count": 3
+  },
+  {
+   "part": "pair_knobs",
+   "result": "hand",
+   "count": 3
+  },
+  {
+   "part": "quad_studs",
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "part": "secondary_bolt_stack",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "secondary_centre_bolt",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "part": "secondary_plate_screws",
+   "result": "driver",
+   "count": 3
+  },
+  {
+   "part": "secondary_push_screws",
+   "result": "driver",
+   "count": 3
+  }
+ ],
+ "findings": [],
+ "seconds": 81,
+ "ok": true
+}

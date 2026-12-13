@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 346,
+ "solids": 354,
  "tol_in": 0.02,
- "distance_checks": 1151,
- "seconds": 248,
- "connected_to_ground": 346,
+ "distance_checks": 1186,
+ "seconds": 255,
+ "connected_to_ground": 354,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -243,6 +243,12 @@
    "shared_in3": 0
   },
   {
+   "a": "alt_brake_return_spring",
+   "b": "alt_brake_rocker",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
    "a": "alt_brake_rocker",
    "b": "alt_brake_shoe",
    "gap_in": 0.0,
@@ -250,9 +256,33 @@
   },
   {
    "a": "alt_brake_rocker",
+   "b": "alt_brake_shoe_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0053
+  },
+  {
+   "a": "alt_brake_rocker",
+   "b": "alt_brake_shoe_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0053
+  },
+  {
+   "a": "alt_brake_rocker",
    "b": "alt_brake_spring",
    "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "alt_brake_shoe",
+   "b": "alt_brake_shoe_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0033
+  },
+  {
+   "a": "alt_brake_shoe",
+   "b": "alt_brake_shoe_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0033
   },
   {
    "a": "alt_cam_lever",
@@ -567,12 +597,6 @@
    "shared_in3": 0.422
   },
   {
-   "a": "az_axles",
-   "b": "rocker_floor",
-   "gap_in": 0.0,
-   "shared_in3": 0.0668
-  },
-  {
    "a": "az_base_bracket",
    "b": "az_bracket_leg",
    "gap_in": 0.0,
@@ -657,10 +681,28 @@
    "shared_in3": 0.0123
   },
   {
+   "a": "az_brake_return_spring",
+   "b": "az_brake_rocker",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
    "a": "az_brake_rocker",
    "b": "az_brake_shoe",
    "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "az_brake_rocker",
+   "b": "az_brake_shoe_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0053
+  },
+  {
+   "a": "az_brake_rocker",
+   "b": "az_brake_shoe_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0053
   },
   {
    "a": "az_brake_rocker",
@@ -669,10 +711,22 @@
    "shared_in3": 0
   },
   {
+   "a": "az_brake_shoe",
+   "b": "az_brake_shoe_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0226
+  },
+  {
+   "a": "az_brake_shoe",
+   "b": "az_brake_shoe_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0226
+  },
+  {
    "a": "az_cam",
    "b": "az_cam_shaft",
    "gap_in": 0.0,
-   "shared_in3": 0.0331
+   "shared_in3": 0.0276
   },
   {
    "a": "az_cam_bracket",
@@ -1263,6 +1317,12 @@
    "shared_in3": 0
   },
   {
+   "a": "elec_pd_adapter",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
    "a": "elec_powerbox",
    "b": "electronics_bolts",
    "gap_in": 0.0,
@@ -1302,6 +1362,12 @@
    "a": "electronics_bolts",
    "b": "rocker_wall_plain",
    "gap_in": 0.005,
+   "shared_in3": 0
+  },
+  {
+   "a": "electronics_cover",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
    "shared_in3": 0
   },
   {
@@ -1449,12 +1515,6 @@
    "shared_in3": 0
   },
   {
-   "a": "pair_knobs",
-   "b": "truss_poles",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
    "a": "pivot_housing",
    "b": "rocker_floor",
    "gap_in": 0.0,
@@ -1582,6 +1642,12 @@
   },
   {
    "a": "secondary_body",
+   "b": "secondary_plate_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0048
+  },
+  {
+   "a": "secondary_body",
    "b": "secondary_vee_plate",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -1652,28 +1718,28 @@
    "b": "alt_rollers",
    "in3": 0.422,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_axles",
    "b": "az_rollers",
    "in3": 0.422,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "head_screws_and_board_pins",
    "b": "mirror_cage",
    "in3": 0.4093,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "head_screws_and_board_pins",
    "b": "mirror_cage_tubes",
    "in3": 0.2604,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_enc_disc",
@@ -1687,224 +1753,217 @@
    "b": "ground_board",
    "in3": 0.1821,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_board_rails",
    "b": "cage_board_screws",
    "in3": 0.1161,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "electronics_bolts",
    "b": "electronics_standoffs",
    "in3": 0.098,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_pivot_bolt",
    "b": "alt_pivot_spacer_AB",
    "in3": 0.0884,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_pivot_bolt",
    "b": "az_pivot_spacer_AB",
    "in3": 0.0884,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_struts",
    "b": "quad_studs",
    "in3": 0.0852,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_cam_bracket",
    "b": "az_cam_shaft",
    "in3": 0.0828,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "feet",
    "b": "foot_studs",
    "in3": 0.0828,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_park_block",
    "b": "alt_park_pin",
    "in3": 0.0675,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
-  },
-  {
-   "a": "az_axles",
-   "b": "rocker_floor",
-   "in3": 0.0668,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "pivot_plate",
    "b": "pivot_plate_screws",
    "in3": 0.0568,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "ground_board",
    "b": "pivot_plate_screws",
    "in3": 0.0568,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "pivot_plate",
    "b": "pivot_stud",
    "in3": 0.0552,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "electronics_bolts",
    "b": "electronics_panel",
    "in3": 0.0492,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_baffle_clips",
    "b": "cage_baffle_screws",
    "in3": 0.048,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_enc_disc",
    "b": "pivot_stud",
    "in3": 0.0478,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_jackshaft_8mm",
    "b": "alt_pulley_32T",
    "in3": 0.0429,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_jackshaft_8mm",
    "b": "az_pulley_32T",
    "in3": 0.0429,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_pivot_bolt",
    "b": "az_pivot_spacer",
    "in3": 0.0387,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_board_screws",
    "b": "cage_focuser_board",
    "in3": 0.0369,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
-  },
-  {
-   "a": "az_cam",
-   "b": "az_cam_shaft",
-   "in3": 0.0331,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_pivot_bolt",
    "b": "az_pivot_head",
    "in3": 0.0331,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_jackshaft_8mm",
    "b": "alt_pinion_20T",
    "in3": 0.0312,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_jackshaft_8mm",
    "b": "az_pinion_20T",
    "in3": 0.0312,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_guide_rod",
    "b": "alt_tail_block",
    "in3": 0.0295,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_brake_bracket_screws",
    "b": "rocker_floor",
    "in3": 0.0284,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "az_cam",
+   "b": "az_cam_shaft",
+   "in3": 0.0276,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_cam_lever",
    "b": "az_cam_shaft",
    "in3": 0.0276,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_base_plate",
    "b": "alt_pivot_bolt",
    "in3": 0.0276,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cell_collimation_bolts",
    "b": "cell_frame",
    "in3": 0.0249,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_guide_rod",
    "b": "alt_spring_block",
    "in3": 0.0245,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_pivot_bolt",
    "b": "alt_pivot_nut",
    "in3": 0.0243,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_pivot_bolt",
    "b": "az_pivot_nut",
    "in3": 0.0243,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_board_rails",
@@ -1914,18 +1973,32 @@
    "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
   },
   {
+   "a": "az_brake_shoe",
+   "b": "az_brake_shoe_screw_0",
+   "in3": 0.0226,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "az_brake_shoe",
+   "b": "az_brake_shoe_screw_1",
+   "in3": 0.0226,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
    "a": "alt_jackshaft_8mm",
    "b": "alt_pinion_hub",
    "in3": 0.0218,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_jackshaft_8mm",
    "b": "az_pinion_hub",
    "in3": 0.0218,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_enc_reader",
@@ -1939,119 +2012,119 @@
    "b": "secondary_push_screws",
    "in3": 0.0201,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_motor_shaft",
    "b": "alt_pulley_16T",
    "in3": 0.0179,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_motor_shaft",
    "b": "az_pulley_16T",
    "in3": 0.0179,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_pivot_bolt",
    "b": "alt_pivot_spacer",
    "in3": 0.0153,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_finder_adjuster",
    "b": "cage_finder_screws",
    "in3": 0.0143,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_base_bracket",
    "b": "az_pivot_bolt",
    "in3": 0.0138,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "gib_clamps",
    "b": "head_screws_and_board_pins",
    "in3": 0.0126,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_cam_lever",
    "b": "alt_cam_pin",
    "in3": 0.0123,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_brake_pivot_screw",
    "b": "alt_brake_rocker",
    "in3": 0.0123,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_brake_pivot_screw",
    "b": "az_brake_rocker",
    "in3": 0.0123,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_base_plate",
    "b": "alt_brake_pivot_screw",
    "in3": 0.0123,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_brake_bracket",
    "b": "az_brake_bracket_screws",
    "in3": 0.0108,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_cam_pin",
    "b": "alt_guide_rod",
    "in3": 0.0104,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_enc_boss",
    "b": "pivot_stud",
    "in3": 0.0104,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_enc_anchor",
    "b": "rocker_floor",
    "in3": 0.0102,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "secondary_body",
    "b": "secondary_centre_bolt",
    "in3": 0.0095,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_brake_bracket",
    "b": "az_brake_pivot_screw",
    "in3": 0.0093,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cell_pivots",
@@ -2065,196 +2138,245 @@
    "b": "alt_brake_pivot_spacer",
    "in3": 0.0068,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cell_bushings",
    "b": "mirror_cage",
    "in3": 0.0063,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_motor_flange",
    "b": "alt_motor_screw_0",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_motor_flange",
    "b": "alt_motor_screw_1",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_motor_flange",
    "b": "alt_motor_screw_2",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_motor_flange",
    "b": "alt_motor_screw_3",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_motor_flange",
    "b": "az_motor_screw_0",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_motor_flange",
    "b": "az_motor_screw_1",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_motor_flange",
    "b": "az_motor_screw_2",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_motor_flange",
    "b": "az_motor_screw_3",
    "in3": 0.0061,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_spring",
    "b": "az_spring_post",
    "in3": 0.006,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_baffle_screws",
    "b": "cage_ring_lower",
    "in3": 0.006,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_baffle_screws",
    "b": "cage_ring_upper",
    "in3": 0.006,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "alt_brake_rocker",
+   "b": "alt_brake_shoe_screw_0",
+   "in3": 0.0053,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "alt_brake_rocker",
+   "b": "alt_brake_shoe_screw_1",
+   "in3": 0.0053,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "az_brake_rocker",
+   "b": "az_brake_shoe_screw_0",
+   "in3": 0.0053,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "az_brake_rocker",
+   "b": "az_brake_shoe_screw_1",
+   "in3": 0.0053,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_plate_screws",
+   "in3": 0.0048,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_jack_bearing_A",
    "b": "alt_jackshaft_8mm",
    "in3": 0.0047,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_jack_bearing_B",
    "b": "alt_jackshaft_8mm",
    "in3": 0.0047,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_jack_bearing_A",
    "b": "az_jackshaft_8mm",
    "in3": 0.0047,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_jack_bearing_B",
    "b": "az_jackshaft_8mm",
    "in3": 0.0047,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "cage_finder_cradle",
    "b": "cage_finder_screws",
    "in3": 0.0042,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "alt_brake_shoe",
+   "b": "alt_brake_shoe_screw_0",
+   "in3": 0.0033,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "alt_brake_shoe",
+   "b": "alt_brake_shoe_screw_1",
+   "in3": 0.0033,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_pivot_bolt",
    "b": "rocker_wall_drive",
    "in3": 0.0022,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_arm_plate_B",
    "b": "az_motor_screw_2",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_arm_plate_B",
    "b": "az_motor_screw_3",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_arm_plate_B",
    "b": "az_motor_screw_0",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "az_arm_plate_B",
    "b": "az_motor_screw_1",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_arm_plate_B",
    "b": "alt_motor_screw_0",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_arm_plate_B",
    "b": "alt_motor_screw_1",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_arm_plate_B",
    "b": "alt_motor_screw_2",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "alt_arm_plate_B",
    "b": "alt_motor_screw_3",
    "in3": 0.0019,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
    "a": "secondary_balls",
    "b": "secondary_push_screws",
    "in3": 0.0015,
    "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   }
  ],
  "clashes": [],

@@ -257,7 +257,7 @@ def cam_points(engaged, handle_offset_deg):
     return P, C, H
 
 
-def brake(F, pl, sgn, axis, Rr, w0, s_rock, s_rim, tw):
+def brake(F, pl, sgn, axis, Rr, w0, s_rock, s_rim, tw, s_ret):
     """Brake rocker (1/4" plate at s_rock), shoe, pad and foot spring. s_rim = (s0, s1) of the rim band the pad runs on."""
     S = {}
     pv, sh, n, t = _brake_geo(Rr, w0)
@@ -271,6 +271,16 @@ def brake(F, pl, sgn, axis, Rr, w0, s_rock, s_rim, tw):
     S[f"{axis}_brake_shoe"] = (_poly(pl, sgn, _arc(Rr, w0, Rr + BRAKE_GAP + 0.125, Rr + 0.5, d0, d1), lo, s_rock - lo), "ALU")
     S[f"{axis}_brake_pad"] = (_poly(pl, sgn, _arc(Rr, w0, Rr + BRAKE_GAP, Rr + BRAKE_GAP + 0.125, d0, d1), lo, hi - lo), "BLACK")
     S[f"{axis}_brake_spring"] = (_cyl_w(F, U_TAIL, BRAKE_FOOT_W + 0.2, -R_LOBE["tail"] - 0.06 + tw, s_rock + PLATE_T / 2, 0.15), "BLACK")
+    # adjustment: the shoe block's two #8 screws pass through radial slots in the rocker; set the pad 0.06" off the rim
+    # with a feeler gauge in drive (0.01" of gap = 6 % of the hold). (A set screw under the foot spring was drawn first:
+    # reach_check.py showed it buried between the tail and the spring block.)
+    for i_, d_ in enumerate((14.5, 17.0)):
+        q = _rim(Rr, w0, Rr + 0.42, d_)
+        s_a, s_b = (min(s_rim), s_rock + PLATE_T + 0.12) if s_rock > max(s_rim) else (s_rock - 0.12, max(s_rim))
+        S[f"{axis}_brake_shoe_screw_{i_}"] = (_cyl(pl, sgn, q[0], q[1], s_a + 0.2, s_b - s_a - 0.2, 0.082), "BLACK")
+    # return: a light torsion spring round the pivot screw's head holds the shoe off the rim in drive (on az gravity does
+    # not act in the rocker's plane, so it cannot be left to the shoe's weight)
+    S[f"{axis}_brake_return_spring"] = (_cyl(pl, sgn, pv[0], pv[1], s_ret, 0.08, 0.36).cut(_cyl(pl, sgn, pv[0], pv[1], s_ret - 0.01, 0.1, 0.27)), "BLACK")
     return S, pv
 
 
@@ -371,7 +381,7 @@ def module(G, axis, ratio="2:1", engaged=True):
                            .cut(_cyl_w(F, U_TAIL, -1.65, -0.25 + tw, sm, SPRING_R - SPRING_WIRE)), "BLACK")
         b = G["bands"]["tape"]
         s_rim = (G["bearing_x_in"] + b[0] + 0.07 - F["O"][0], G["bearing_x_in"] + b[1] - 0.01 - F["O"][0])   # clear of the wall face
-        bk, pv = brake(F, pl, sgn, "alt", Rr, w0, sA, s_rim, tw)
+        bk, pv = brake(F, pl, sgn, "alt", Rr, w0, sA, s_rim, tw, sA + PLATE_T)
         S.update(bk)
         # forked cam lever on the rod's cross pin: two 1/8" cheeks either side of the rod, handle up at 60 deg in drive,
         # thrown to horizontal (toward the mirror end) for hand pushing
@@ -426,7 +436,7 @@ def module(G, axis, ratio="2:1", engaged=True):
         wall_deg = math.degrees(math.atan2(sy * ew[1], sy * eu[1])) % 360       # (the arm's tangent is ~23 deg off the wall)
         Pc, Cc, Hc = cam_points(engaged, wall_deg - (270.0 - CAM_THROW_DEG))
         S["az_tail_block"] = (_box(pl, sgn, U_TAIL, tw, sT, 0.6, 0.6, 0.35), "ALU")
-        S["az_cam"] = (_cyl(pl, sgn, Cc[0], Cc[1], sT + 0.03, 0.3, CAM_RC), "BLACK")
+        S["az_cam"] = (_cyl(pl, sgn, Cc[0], Cc[1], sT + 0.03, PLATE_T, CAM_RC), "BLACK")
         foot = cq.Workplane("XY").box(0.6 * IN, 1.1 * IN, 0.75 * IN).translate(cq.Vector(
             (G["wall_out"] + 0.3) * IN, (Oy + U_TAIL * eu[1] + twl * ew[1]) * IN, (F["O"][2] + sT + 0.40 + 0.375) * IN))
         S["az_cam_bracket"] = (_box(pl, sgn, U_TAIL, (0.35 + twl - 0.25) / 2, sT + 0.40, 0.9, twl - 0.25 - 0.35, 0.75)
@@ -442,7 +452,7 @@ def module(G, axis, ratio="2:1", engaged=True):
         s_fl = G["floor_z0"] - F["O"][2]
         s_rock = s_fl - 0.19 - 0.02 - PLATE_T
         s_rim = (G["ring_z0"] + 0.13 - F["O"][2], G["ground_top"] - 0.36 - 0.03 - F["O"][2])
-        bk, pv = brake(F, pl, sgn, "az", Rr, w0, s_rock, s_rim, tw)
+        bk, pv = brake(F, pl, sgn, "az", Rr, w0, s_rock, s_rim, tw, s_rock - 0.08)
         S.update(bk)
         S["az_brake_striker"] = (_box(pl, sgn, U_TAIL, -R_LOBE["tail"] + 0.15, s_rock, 0.4, 0.3, sA - s_rock), "ALU")   # under plate A's tail
         dxl = (-eu[0], -ew[0])                                                   # world -x (in under the floor) in (u, w)
@@ -477,10 +487,98 @@ def wall_holes(G):
     return hol
 
 
-def flats():
-    """2D flats for the DXFs: the arm plates (same for both axes: 2 x A, 2 x B)."""
-    return {"drive_arm_plate_A": dict(solid=arm_flat("A"), qty=2, size=_size()),
-            "drive_arm_plate_B": dict(solid=arm_flat("B"), qty=2, size=_size())}
+def _cam_shape(P, C):
+    """Cam disc about C with the detent flat: 0.006 deep where the cam bears on the tail block with the lever thrown, so
+    the lever snaps 8 deg over centre and stops there. (P, C) as drawn in the drive position."""
+    from shapely.geometry import Polygon
+    from shapely import affinity
+    disc = Point(C).buffer(CAM_RC, 96)
+    a = math.radians(270.0 - (CAM_THROW_DEG + CAM_OVER_DEG))             # thrown contact direction, turned back to the drive pose
+    d = CAM_RC - 0.006
+    cut = Polygon([(d, -1), (d + 1, -1), (d + 1, 1), (d, 1)])
+    cut = affinity.translate(affinity.rotate(cut, math.degrees(a), origin=(0, 0)), C[0], C[1])
+    return disc.difference(cut)
+
+
+def _extrude(shape, holes, thick=0.1):
+    wp = cq.Workplane("XY").polyline([(x * IN, y * IN) for x, y in list(shape.exterior.coords)[:-1]]).close().extrude(thick * IN)
+    for ring in shape.interiors:
+        wp = wp.cut(cq.Workplane("XY").polyline([(x * IN, y * IN) for x, y in list(ring.coords)[:-1]]).close().extrude(thick * IN))
+    for u, w, d in holes:
+        wp = wp.cut(cq.Workplane("XY").center(u * IN, w * IN).circle(d / 2 * IN).extrude(thick * IN))
+    return wp
+
+
+def _bsize(shape):
+    x0, y0, x1, y1 = shape.bounds
+    return (round(x1 - x0, 2), round(y1 - y0, 2))
+
+
+def detail_flats(G):
+    """Shop-made clutch and brake plates as flats (2026-12-12/13): one DXF each, holes as noted."""
+    from shapely.geometry import Polygon, LineString
+    out = {}
+    Fr = frames(G)
+    rims = dict(alt=(G["R"], G["z_alt"] - G["R"] - Fr["alt"]["O"][2]),
+                az=(G["ring_od"] / 2, math.hypot(*G["az_pinion_xy"]) - G["ring_od"] / 2))
+    for axis, (Rr, w0) in rims.items():
+        pv = _brake_geo(Rr, w0)[0]
+        d1 = BRAKE_SHOE_DEG[1]
+        K, A = (pv[0] + 0.15, BRAKE_FOOT_W), (U_TAIL + 0.25, BRAKE_FOOT_W)
+        shp = unary_union([Polygon(_arc(Rr, w0, Rr + 0.2, Rr + 0.85, BRAKE_PIVOT_DEG - 2.0, d1)),
+                           LineString([pv, K]).buffer(0.225, cap_style=2), LineString([(K[0] - 0.22, K[1]), A]).buffer(0.2, cap_style=2)])
+        for d in (14.5, 17.0):                                       # radial slots for the shoe screws (gap adjustment)
+            shp = shp.difference(LineString([_rim(Rr, w0, Rr + 0.36, d), _rim(Rr, w0, Rr + 0.48, d)]).buffer(0.085))
+        holes = [(pv[0], pv[1], 0.3125)]
+        out[f"brake_rocker_{axis}"] = dict(solid=_extrude(shp, holes), qty=1, size=_bsize(shp), stock="quarter-inch-6061",
+                                           note="pivot 5/16 for a 1/4 x 5/16 bronze bushing; two radial #8 slots for the shoe block (pad gap adjustment)")
+    # alt base plate (wall bolts as drive.wall_holes)
+    Rr, w0 = rims["alt"]
+    pv = _brake_geo(Rr, w0)[0]
+    ear = w0 + Rr - math.sqrt(Rr ** 2 - (pv[0] + 0.5) ** 2) - 0.20
+    base = Polygon([(pv[0] - 0.5, -2.2), (4.8, -2.2), (4.8, 0.45), (3.0, 0.45), (3.0, -0.3), (pv[0] + 0.5, -0.3), (pv[0] + 0.5, ear), (pv[0] - 0.5, ear)])
+    holes = [(u, w, 0.26) for u in (-0.75, 3.45) for w in (-0.75, -1.85)] + [(U_PIVOT, 0, 0.375), (pv[0], pv[1], 0.1495)]
+    holes += [(U_TAIL + du, -1.85, 0.201) for du in (-0.25, 0.25)]
+    out["alt_base_plate"] = dict(solid=_extrude(base, holes), qty=1, size=_bsize(base), stock="quarter-inch-6061",
+                                 note="four 1/4 wall bolts; 3/8 arm pivot; 10-24 tapped for the brake rocker's shoulder screw; two #10 for the spring block")
+    # alt cam cheek (two, 1/8"): cam with detent flat + handle
+    Pc, Cc, Hc = cam_points(True, -90.0)
+    chk = unary_union([_cam_shape(Pc, Cc), LineString([Cc, Hc]).buffer(0.2, cap_style=2), Point(Hc).buffer(0.25, 32)])
+    out["alt_cam_cheek"] = dict(solid=_extrude(chk, [(Pc[0], Pc[1], 0.25), (Hc[0], Hc[1], 0.19)]), qty=2, size=_bsize(chk),
+                                stock="eighth-inch-6061", note="1/4 cross-pin hole 0.13 off the cam centre; #10 for the grip spacer")
+    # az cam disc and handle (1/4")
+    cam = _cam_shape(Pc, Cc)
+    out["az_cam_disc"] = dict(solid=_extrude(cam, [(Pc[0], Pc[1], 0.375)]), qty=1, size=_bsize(cam), stock="quarter-inch-6061",
+                              note="3/8 shaft hole 0.13 off centre, cross-pinned or set-screwed to the shaft")
+    hdl = unary_union([LineString([(0, 0), (CAM_HANDLE, 0)]).buffer(0.25, cap_style=2), Point(0, 0).buffer(0.3, 32)])
+    out["az_cam_handle"] = dict(solid=_extrude(hdl, [(0, 0, 0.375)]), qty=1, size=_bsize(hdl), stock="quarter-inch-6061",
+                                note="3/8 shaft hole; clamp slot or set screw")
+    return out
+
+
+def park_numbers(G):
+    """Where the parking bushing and the home dimple go in the drive-side D (D frame = tube frame y, z), and how far the
+    bushing is from the D's own dowel and bolt holes."""
+    import rocker
+    Fr = frames(G)["alt"]
+    def d_frame(u, w):                                      # at the zenith the tube frame is turned 90 deg about X
+        return (Fr["O"][2] + w - G["z_alt"], -u)
+    b = d_frame(PARK_U, PARK_W)
+    h = d_frame(PARK_U - 0.575, PARK_W)
+    near = min((math.hypot(b[0] - y, b[1] - z) - d / 2 - 0.25, k) for y, z, d, k in rocker.BEARING_HOLES)
+    return dict(bushing_yz_in=[round(b[0], 3), round(b[1], 3)], radius_from_axis_in=round(math.hypot(*b), 2),
+                home_dimple_yz_in=[round(h[0], 3), round(h[1], 3)],
+                wall_to_nearest_D_hole_in=round(near[0], 2), nearest_is=near[1], ok=near[0] > 0.25,
+                note="1/4 ID x 1/2 OD drill bushing, outer face of the drive-side D only; drill with the tube locked plumb")
+
+
+def flats(G=None):
+    """2D flats for the DXFs: the arm plates (same for both axes: 2 x A, 2 x B) + the clutch and brake plates."""
+    out = {"drive_arm_plate_A": dict(solid=arm_flat("A"), qty=2, size=_size(), stock="quarter-inch-6061"),
+           "drive_arm_plate_B": dict(solid=arm_flat("B"), qty=2, size=_size(), stock="quarter-inch-6061")}
+    if G is not None:
+        out.update(detail_flats(G))
+    return out
 
 
 def _size():

@@ -12,7 +12,10 @@ A pair is reported when the two solids come closer than NEAR at any step. Pairs 
 their tracks, pinions on their belts, the pivot) are listed in EXPECTED with the reason; anything else closer than NEAR
 is a finding, and anything at zero gap is a collision.
 
-Limits: the brakes and clutch levers are swept in the DRIVE position only; cables are not modelled; bolt heads that
+  3. HAND POSITION: both sweeps again for the two drive modules with the clutch levers thrown and the arms dropped
+     (the brake rockers are drawn in one position: their pads are then 0.06 in nearer the rims than drawn).
+
+Limits: cables are not modelled; bolt heads that
 are not drawn (D bearing bolts, roller-block cross bolts) cannot collide here. Run after dob_model.py (~3 min):
   .venv/bin/python motion_sweep.py        -> out/audit/motion_sweep.json, exit 1 on a collision or an unexplained near miss
 """
@@ -58,6 +61,10 @@ EXPECTED = {
     ("az_brake_pad", "ground_ring"): "brake pad hangs 0.06 in off the ring rim in drive",
     ("az_brake_pad", "az_belt_on_rim"): "brake pad just under the belt",
     ("az_brake_shoe", "az_belt_on_rim"): "brake shoe body passes outside the belt",
+    ("az_cam_bracket", "rocker_wall_drive"): "cam bracket foot bolted to the wall",
+    ("az_cam_shaft", "rocker_wall_drive"): "cam shaft in its bracket beside the wall",
+    ("alt_bearing", "alt_arm_plate"): "arm plates 0.16 in off the D's outer face (nearer by the arm's swing with the lever thrown)",
+    ("alt_bearing", "alt_jack_bearing"): "jackshaft bearing flange beside the D",
 }
 
 
@@ -138,6 +145,20 @@ def main():
     zg = max(s.BoundingBox().zmax for _, s in ground)
     low = [(n, s) for n, s in rocker if s.BoundingBox().zmin < zg + NEAR]
     res += sweep(low, ground, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), list(range(0, 360, AZ_STEP)), "azimuth")
+    # 3. the same with the clutch levers thrown (drive.module(engaged=False)): these solids replace the STEP's drive modules
+    import drive
+    hand = []
+    for ax in ("alt", "az"):
+        for k, (wp, _) in drive.module(P["rocker"], ax, engaged=False).items():
+            hand += [(k, sol) for sol in wp.solids().vals()]
+    r3 = sweep(tube, hand, cq.Vector(0, 0, z_alt), cq.Vector(1, 0, z_alt), [a - 45 for a in range(alt_min, 91, ALT_STEP)], "altitude, levers thrown")
+    for r in r3:
+        r["at"], r["from_to"] = r["at"] + 45, [x + 45 for x in r["from_to"]]
+    r3 += sweep([(n, s_) for n, s_ in hand if s_.BoundingBox().zmin < zg + NEAR], ground, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1),
+                list(range(0, 360, AZ_STEP)), "azimuth, levers thrown")
+    static = [(n, s_) for n, s_ in rocker if not (n.startswith("alt_") or n.startswith("az_")) or n in ("alt_rollers", "az_rollers", "alt_lateral_tabs")]
+    r3 += sweep([(n, s_) for n, s_ in hand if "lever" in n or "cam" in n], static, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), [0], "levers thrown vs rocker")
+    res += r3
     bad = [r for r in res if r["kind"] != "expected"]
     out = dict(step=os.path.basename(STEP), near_in=NEAR / IN, alt_range_deg=[alt_min, 90], alt_step_deg=ALT_STEP, az_step_deg=AZ_STEP,
                tube_solids=len(tube), base_solids=len(base), seconds=round(time.time() - t0),
@@ -149,7 +170,7 @@ def main():
           f"{len(ground)} ground solids, az every {AZ_STEP} deg; {out['seconds']} s")
     print(f"{len(res) - len(bad)} expected close pairs, {len(bad)} finding(s)")
     for r in out["findings"]:
-        print(f"  {r['kind']:9s} {r['sweep']:8s} gap {r['min_gap_in']:6.3f} in at {r['at']:4d} deg  {r['moving']} / {r['fixed']}")
+        print(f"  {r['kind']:9s} {r['sweep']:24s} gap {r['min_gap_in']:6.3f} in at {r['at']:4d} deg  {r['moving']} / {r['fixed']}")
     print("OK" if not bad else "FAIL")
     return 0 if not bad else 1
 

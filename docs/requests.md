@@ -7,6 +7,17 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 ## 2026-12-12 — open items
 
+- DONE 2026-12-13 (Nick: "let's knock out the rest of this"): brake and clutch **detail plates as DXFs**
+  (`out/drive/`: rockers, alt base plate, cam cheeks, az cam disc and handle; in the cut plan, they fit the bought
+  discs); brake adjustment moved to slots under the shoe, return spring added; **parking bushing position** checked
+  against the D's holes (0.4" of wood to the rim dowel); **electronics cover** and PD adapter drawn;
+  **`reach_check.py`** (tool and hand access) and its three fixes (pair knobs dropped 2-3/4", access holes in the hub
+  for the clocking screws, brake adjuster); motion sweep also run with the **levers thrown**; audit's fastener rule
+  replaced by a **reviewed list**, whose review found the az roller bolt heads in the floor (fixed);
+  **`soft_parts.py`**: cable schedule and shroud pattern; field setup order in `docs/joints.md`.
+- Still open: FTF2015 measurements (Nick, today); real sizes of the bought electronics; drawings for six small
+  blocks (see the register); balance re-solve after weighing (cell +2 lb low, baffle +0.3 lb high); SiTech motor
+  cable length (the route needs ~61").
 - DONE 2026-12-12 (Nick: "Let's tackle these open items"), all in the model, audit and sweep passing:
   **pair-block stud** screws into a 1/4-20 Helicoil in the ring; **pivot post** = 3/8" precision shaft in a plate under
   the hub; **levelling feet** on 3/8-16 studs; **case pins** 1/4"; **baffle** moved to `upper_cage.baffle()` at r 8.38

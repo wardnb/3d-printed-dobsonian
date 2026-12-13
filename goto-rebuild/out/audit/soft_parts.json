@@ -1,0 +1,70 @@
+{
+ "cables": [
+  {
+   "name": "Trunk: USB3 + 12 V pair, panel to the cage hub",
+   "route": "panel - up the plain wall to the horn tip - free span to the clip on the D at the altitude axis - D web to the box top ring - up the 210/150 pole - cage lower ring to the focuser side",
+   "length_in": 99,
+   "free_span_in": 14.4,
+   "twist_deg": 75,
+   "note": "USB3 passive limit 3 m: a powered hub at the cage end. The free span twists, it does not stretch; leave it 10 % slack"
+  },
+  {
+   "name": "Secondary heater + NTC lead (in the trunk to the cage, then along a vane)",
+   "route": "as the trunk, then down the 135 deg vane's trailing edge to the hub and through the hub bore",
+   "length_in": 113,
+   "note": "flat ribbon or 28 AWG pair taped to the vane edge-on so it adds no diffraction"
+  },
+  {
+   "name": "Alt motor + encoder (SiTech standard cable)",
+   "route": "panel - along the plain wall - round the front end board - along the drive wall to the motor",
+   "length_in": 61,
+   "note": "the motor rides on the arm: leave a 3 in loop at the arm pivot"
+  },
+  {
+   "name": "Az motor + encoder (SiTech standard cable)",
+   "route": "as the alt cable, to the az motor at the front of the drive wall",
+   "length_in": 60,
+   "note": "3 in loop at the arm pivot"
+  },
+  {
+   "name": "Az scope encoder reader",
+   "route": "reader under the floor - through a 1/2 in hole in the floor by the plain wall - up to the panel",
+   "length_in": 31,
+   "note": "the reader turns with the rocker: no slack loop needed"
+  },
+  {
+   "name": "Home switch",
+   "route": "lock block on the drive wall - with the alt motor cable to the panel",
+   "length_in": 60,
+   "note": ""
+  },
+  {
+   "name": "Battery lead (fused at the battery)",
+   "route": "battery shelf (plain wall, rear) - along the wall to the panel",
+   "length_in": 21,
+   "note": "14 AWG, 15 A fuse"
+  }
+ ],
+ "shroud": {
+  "top_circumference_in": 64.4,
+  "bottom_perimeter_in": 71.4,
+  "length_in": 38.9,
+  "cut_top_in": 58.0,
+  "cut_bottom_in": 64.3,
+  "cut_length_in": 41.9,
+  "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and inside the D bearings; slit and Velcro at the finder cradle's lower block (150 deg) if it rides up; the hull between the two hems stays outside the poles and the 8 in beam",
+  "bottom_outline_extent_in": [
+   -10.9,
+   -10.7,
+   10.9,
+   12.1
+  ]
+ },
+ "allowance": 1.15,
+ "altitude_crossing": {
+  "tube_clip": "plain-side D outer face, on the altitude axis",
+  "rocker_clip": "plain wall horn tip, outer face",
+  "free_span_in": 14.4,
+  "length_change_in": 0.0
+ }
+}

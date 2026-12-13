@@ -336,7 +336,9 @@ def roller_parts(G):
         def place(p):
             # block frame has the roller side at z = 0 and the body at -z: flip it so the roller faces DOWN, then the
             # block's -h face (now up) sits flush with the floor top and the roller hangs below the floor onto the track
-            p = p.rotate((0, 0, 0), (0, 1, 0), 180).translate(v(0, 0, -G["blk_h_az"]))
+            # (turned about X, not Y, since 2026-12-13: about Y the shoulder bolt's head ended up INBOARD, 0.1" into the
+            # floor, while the cutout's head pocket is outboard; found when the audit's fastener overlaps were reviewed)
+            p = p.rotate((0, 0, 0), (1, 0, 0), 180).translate(v(0, 0, -G["blk_h_az"]))
             return p.rotate((0, 0, 0), (0, 0, 1), a).translate(v(x, y, z_top))
         bw, rw, aw = place(b), place(r), place(ax)
         pl = (box(0, 0, 0.125, G["blk_w"] + 1.0, G["blk_l"] + 1.0, 0.25)                        # flange plate on the floor top
@@ -516,6 +518,13 @@ def build(G):
     S["elec_powerbox"] = (_el(9.9, 2.2, 3.9, 2.6, 1.0), "ELEC")            # Pegasus Pocket Powerbox  ASSUMED size
     S["elec_sitech"] = (_el(4.9, 5.55, 5.0, 2.6, 1.25), "ELEC")            # Servo II                  ASSUMED size
     S["elec_boost"] = (_el(9.9, 5.55, 2.9, 2.9, 1.3), "ELEC")              # 12 -> 24 V boost, >= 6 A  ASSUMED size
+    S["elec_pd_adapter"] = (_el(7.92, 5.55, 0.9, 2.6, 0.8), "ELEC")        # 12 V -> USB-C PD for the mini PC  ASSUMED size
+    # cover: a five-sided 0.08" shell (printed ASA or bent aluminium) over the panel, open along the bottom edge, which is
+    # where every cable leaves (drip loop); two screws into the panel's top edge (not drawn). Inline blade fuses at the
+    # battery lead and at each branch, inside the cover.
+    cov = (box(xw - 0.75 - 0.775, 7.0, ft + 3.9, 1.55, 10.5, 7.2)
+           .cut(box(xw - 0.75 - 0.735, 7.0, ft + 3.9 - 0.08, 1.47, 10.34, 7.2)))
+    S["electronics_cover"] = (cov, "BLACK")
     # battery: 12.8 V 20 Ah LiFePO4 (181 x 77 x 170 mm ASSUMED, ~5.5 lb). NOT on the floor: motion_sweep.py found the
     # mirror box sweeps down to 1.5" above the floor at the centre and 3.0" at y = +/-9, so only a strip 3.8" long by the
     # end boards is 3" high (the bring-up plan said "floor, front"). It stands on a 1/2" shelf on the plain wall's outer

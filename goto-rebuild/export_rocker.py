@@ -96,9 +96,14 @@ report["bearing_lb_each"] = round(rocker.bearing_area_in2(G) * G["bearing_t"] * 
 import drive
 DOUT = os.path.join("out", "drive")
 os.makedirs(DOUT, exist_ok=True)
-for name, fl in drive.flats().items():
-    cq.exporters.export(fl["solid"].section(0.05 * IN), os.path.join(DOUT, f"{name}_x{fl['qty']}_quarter-inch-6061.dxf"))
+dflats = drive.flats(G)
+for name, fl in dflats.items():
+    cq.exporters.export(fl["solid"].section(0.05 * IN), os.path.join(DOUT, f"{name}_x{fl['qty']}_{fl['stock']}.dxf"))
 drep = drive.numbers()
+drep["detail_plates"] = {k: dict(qty=f["qty"], size_in=f["size"], stock=f["stock"], note=f.get("note", "")) for k, f in dflats.items()}
+drep["brake"] = dict(alt=drive.brake_numbers(G["R"], G["z_alt"] - G["R"] - drive.frames(G)["alt"]["O"][2]),
+                     az=drive.brake_numbers(G["ring_od"] / 2, math.hypot(*G["az_pinion_xy"]) - G["ring_od"] / 2, "az"))
+drep["parking_lock"] = drive.park_numbers(G)
 drep["arm_plates_lb_per_axis"] = drive.arm_lb()
 drep["arm_plate_size_in"] = drive._size()
 drep["holes_A"] = [(round(u, 3), round(w, 3), round(d, 3), k) for u, w, d, k in drive.arm_holes("A")]

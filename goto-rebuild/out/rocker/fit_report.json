@@ -240,6 +240,123 @@
       "needed_in": 0.189,
       "ok": true
     },
+    "detail_plates": {
+      "drive_arm_plate_A": {
+        "qty": 2,
+        "size_in": [
+          6.22,
+          2.64
+        ],
+        "stock": "quarter-inch-6061",
+        "note": ""
+      },
+      "drive_arm_plate_B": {
+        "qty": 2,
+        "size_in": [
+          6.22,
+          2.64
+        ],
+        "stock": "quarter-inch-6061",
+        "note": ""
+      },
+      "brake_rocker_alt": {
+        "qty": 1,
+        "size_in": [
+          3.66,
+          2.22
+        ],
+        "stock": "quarter-inch-6061",
+        "note": "pivot 5/16 for a 1/4 x 5/16 bronze bushing; two radial #8 slots for the shoe block (pad gap adjustment)"
+      },
+      "brake_rocker_az": {
+        "qty": 1,
+        "size_in": [
+          3.98,
+          2.28
+        ],
+        "stock": "quarter-inch-6061",
+        "note": "pivot 5/16 for a 1/4 x 5/16 bronze bushing; two radial #8 slots for the shoe block (pad gap adjustment)"
+      },
+      "alt_base_plate": {
+        "qty": 1,
+        "size_in": [
+          7.58,
+          2.65
+        ],
+        "stock": "quarter-inch-6061",
+        "note": "four 1/4 wall bolts; 3/8 arm pivot; 10-24 tapped for the brake rocker's shoulder screw; two #10 for the spring block"
+      },
+      "alt_cam_cheek": {
+        "qty": 2,
+        "size_in": [
+          1.97,
+          2.92
+        ],
+        "stock": "eighth-inch-6061",
+        "note": "1/4 cross-pin hole 0.13 off the cam centre; #10 for the grip spacer"
+      },
+      "az_cam_disc": {
+        "qty": 1,
+        "size_in": [
+          0.84,
+          0.84
+        ],
+        "stock": "quarter-inch-6061",
+        "note": "3/8 shaft hole 0.13 off centre, cross-pinned or set-screwed to the shaft"
+      },
+      "az_cam_handle": {
+        "qty": 1,
+        "size_in": [
+          2.9,
+          0.6
+        ],
+        "stock": "quarter-inch-6061",
+        "note": "3/8 shaft hole; clamp slot or set screw"
+      }
+    },
+    "brake": {
+      "alt": {
+        "shoe_normal_lb": 14.3,
+        "foot_lb": 25.0,
+        "ratio_shoe_per_foot": 0.57,
+        "self_energising_pct": 13,
+        "spring_compression_in": 0.101,
+        "spring_rate_lb_in": 248,
+        "hold_change_per_0p01in_pct": 10,
+        "cam_force_lb": 47.0,
+        "handle_lb": 3.5,
+        "hold_inlb": 100.0,
+        "mu_assumed": 0.5
+      },
+      "az": {
+        "shoe_normal_lb": 16.0,
+        "foot_lb": 25.8,
+        "ratio_shoe_per_foot": 0.62,
+        "self_energising_pct": 12,
+        "spring_compression_in": 0.098,
+        "spring_rate_lb_in": 264,
+        "hold_change_per_0p01in_pct": 10,
+        "cam_force_lb": 47.8,
+        "handle_lb": 3.5,
+        "hold_inlb": 120.0,
+        "mu_assumed": 0.5
+      }
+    },
+    "parking_lock": {
+      "bushing_yz_in": [
+        -12.24,
+        -5.575
+      ],
+      "radius_from_axis_in": 13.45,
+      "home_dimple_yz_in": [
+        -12.24,
+        -5.0
+      ],
+      "wall_to_nearest_D_hole_in": 0.4,
+      "nearest_is": "dowel",
+      "ok": true,
+      "note": "1/4 ID x 1/2 OD drill bushing, outer face of the drive-side D only; drill with the tube locked plumb"
+    },
     "arm_plates_lb_per_axis": 0.52,
     "arm_plate_size_in": [
       6.22,

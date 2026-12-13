@@ -409,6 +409,12 @@ def quad_spider(hub_y0=2.66):
                       .extrude(-0.5 * IN).translate((0, hub_y0 * IN, 0)))
         hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.266 / 2 * IN)      # clearance above
                       .extrude(-(hub_h - 0.5) * IN).translate((0, (hub_y0 + 0.5) * IN, 0)))
+    # access holes through the hub's bottom plate over the vee plate's three #8-32 clocking screws (2026-12-13,
+    # reach_check.py: with the holder hung on the hub the screws sat under solid plate and could not be loosened to clock
+    # the secondary). A 9/64 hex key goes down the 1.5" bore; 5/16 holes cover the +/-4 deg of clocking.
+    for a0 in _sh.J["clamp_ang"]:
+        hx, hz = pol(_sh.J["clamp_r"], a0)
+        hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.3125 / 2 * IN).extrude(-plate_h * IN).translate((0, hub_y0 * IN, 0)))
     r_face = R_BOLT - STRUT_SQ / 2
     vanes = studs = None
     for a in STRUTS:

@@ -220,7 +220,7 @@ def build():
         screws = sc if screws is None else screws.union(sc)
     for a in J["clamp_ang"]:
         x, z = _pol(J["clamp_r"], a)
-        c = _ycyl(x, z, y_pt, 0.164, 0.135)
+        c = _ycyl(x, z, y_pt, 0.164, 0.135).union(_ycyl(x, z, top - 0.25, y_pt - top + 0.25, 0.082))   # head + shank into the body
         clamps = c if clamps is None else clamps.union(c)
     parts["balls"], parts["push_screws"], parts["plate_screws"] = balls, screws, clamps
     y_hp = J["hub_y0"] + J["hub_plate"]                   # top of the hub's bottom plate
