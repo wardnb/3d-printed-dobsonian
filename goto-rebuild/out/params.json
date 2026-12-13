@@ -16,6 +16,7 @@
     "mcage_point_radius": 12.125,
     "mcage_flat_half_width": 10.13,
     "mcage_ring_id": 18.0,
+    "mboard_opening": 10.0,
     "mcage_top_above_mirror": 7.0,
     "mcage_height": 12.8,
     "cell_depth": 3.0,

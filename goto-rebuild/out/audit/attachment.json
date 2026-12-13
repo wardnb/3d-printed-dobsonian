@@ -1,0 +1,1872 @@
+{
+ "step": "dob16_alt45.step",
+ "solids": 286,
+ "tol_in": 0.02,
+ "distance_checks": 1019,
+ "seconds": 229,
+ "connected_to_ground": 286,
+ "floating": [],
+ "ok": true,
+ "touching_pairs": [
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_jack_bearing_A",
+   "gap_in": 0.0031,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_pivot_spacer_AB",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_standoff_+3.10",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_standoff_-0.55",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_tail_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_jack_bearing_B",
+   "gap_in": 0.0031,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_flange",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_2",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_3",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_pivot_nut",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_pivot_spacer_AB",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_standoff_+3.10",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_standoff_-0.55",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_tail_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_axles",
+   "b": "alt_lateral_tabs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_axles",
+   "b": "alt_roller_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_axles",
+   "b": "alt_rollers",
+   "gap_in": 0.0,
+   "shared_in3": 0.422
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "alt_pivot_bolt",
+   "gap_in": 0.0,
+   "shared_in3": 0.0276
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "alt_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "alt_spring_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
+   "b": "alt_belt_on_rim",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
+   "b": "track_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "track_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_belt_on_rim",
+   "b": "alt_pinion_20T",
+   "gap_in": 0.0094,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_belt_on_rim",
+   "b": "track_drive",
+   "gap_in": 0.0025,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_guide_rod",
+   "gap_in": 0.0,
+   "shared_in3": 0.0196
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_pulley_32T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0214
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_standoff_-0.55",
+   "gap_in": 0.0,
+   "shared_in3": 0.0535
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_tail_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_guide_rod",
+   "b": "alt_spring_block",
+   "gap_in": 0.0,
+   "shared_in3": 0.0245
+  },
+  {
+   "a": "alt_guide_rod",
+   "b": "alt_tail_block",
+   "gap_in": 0.0,
+   "shared_in3": 0.0295
+  },
+  {
+   "a": "alt_jack_bearing_A",
+   "b": "alt_jackshaft_8mm",
+   "gap_in": 0.0,
+   "shared_in3": 0.0047
+  },
+  {
+   "a": "alt_jack_bearing_B",
+   "b": "alt_jackshaft_8mm",
+   "gap_in": 0.0,
+   "shared_in3": 0.0047
+  },
+  {
+   "a": "alt_jack_bearing_B",
+   "b": "alt_pulley_32T",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_jackshaft_8mm",
+   "b": "alt_pinion_20T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0312
+  },
+  {
+   "a": "alt_jackshaft_8mm",
+   "b": "alt_pinion_hub",
+   "gap_in": 0.0,
+   "shared_in3": 0.0218
+  },
+  {
+   "a": "alt_jackshaft_8mm",
+   "b": "alt_pulley_32T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0429
+  },
+  {
+   "a": "alt_motor_GM9000",
+   "b": "alt_motor_flange",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_2",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_3",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_shaft",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_motor_shaft",
+   "b": "alt_pulley_16T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0179
+  },
+  {
+   "a": "alt_pinion_20T",
+   "b": "alt_pinion_hub",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "alt_pivot_nut",
+   "gap_in": 0.0,
+   "shared_in3": 0.0243
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "alt_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0.0153
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "alt_pivot_spacer_AB",
+   "gap_in": 0.0,
+   "shared_in3": 0.0884
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0.0022
+  },
+  {
+   "a": "alt_roller_blocks",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_roller_blocks",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_rollers",
+   "b": "track_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_rollers",
+   "b": "track_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_spring",
+   "b": "alt_spring_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_spring",
+   "b": "alt_tail_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_A",
+   "b": "az_jack_bearing_A",
+   "gap_in": 0.0031,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_A",
+   "b": "az_pivot_head",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_A",
+   "b": "az_pivot_spacer_AB",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_A",
+   "b": "az_standoff_+3.10",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_A",
+   "b": "az_standoff_-0.55",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_cam_lever",
+   "gap_in": 0.0099,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_jack_bearing_B",
+   "gap_in": 0.0031,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_flange",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_2",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_3",
+   "gap_in": 0.0,
+   "shared_in3": 0.0019
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_pivot_spacer_AB",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_standoff_+3.10",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_standoff_-0.55",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_axles",
+   "b": "az_roller_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_axles",
+   "b": "az_rollers",
+   "gap_in": 0.0,
+   "shared_in3": 0.422
+  },
+  {
+   "a": "az_axles",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0.0668
+  },
+  {
+   "a": "az_base_bracket",
+   "b": "az_bracket_leg",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_base_bracket",
+   "b": "az_pivot_bolt",
+   "gap_in": 0.0,
+   "shared_in3": 0.0138
+  },
+  {
+   "a": "az_base_bracket",
+   "b": "az_pivot_nut",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_base_bracket",
+   "b": "az_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_belt_on_rim",
+   "b": "az_pinion_20T",
+   "gap_in": 0.0094,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_belt_on_rim",
+   "b": "ground_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_bracket_leg",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_enc_anchor",
+   "b": "az_enc_plate",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_enc_anchor",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0.0102
+  },
+  {
+   "a": "az_enc_boss",
+   "b": "az_enc_disc",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_enc_boss",
+   "b": "pivot_stud",
+   "gap_in": 0.0,
+   "shared_in3": 0.0104
+  },
+  {
+   "a": "az_enc_disc",
+   "b": "az_enc_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0.2222
+  },
+  {
+   "a": "az_enc_disc",
+   "b": "pivot_stud",
+   "gap_in": 0.0,
+   "shared_in3": 0.0478
+  },
+  {
+   "a": "az_enc_plate",
+   "b": "az_enc_reader",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_enc_reader",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0.0203
+  },
+  {
+   "a": "az_flange_plates",
+   "b": "az_roller_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_flange_plates",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_jack_bearing_A",
+   "b": "az_jackshaft_8mm",
+   "gap_in": 0.0,
+   "shared_in3": 0.0047
+  },
+  {
+   "a": "az_jack_bearing_B",
+   "b": "az_jackshaft_8mm",
+   "gap_in": 0.0,
+   "shared_in3": 0.0047
+  },
+  {
+   "a": "az_jack_bearing_B",
+   "b": "az_pulley_32T",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_jackshaft_8mm",
+   "b": "az_pinion_20T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0312
+  },
+  {
+   "a": "az_jackshaft_8mm",
+   "b": "az_pinion_hub",
+   "gap_in": 0.0,
+   "shared_in3": 0.0218
+  },
+  {
+   "a": "az_jackshaft_8mm",
+   "b": "az_pulley_32T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0429
+  },
+  {
+   "a": "az_motor_GM9000",
+   "b": "az_motor_flange",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_0",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_1",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_2",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_3",
+   "gap_in": 0.0,
+   "shared_in3": 0.0061
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_shaft",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_motor_shaft",
+   "b": "az_pulley_16T",
+   "gap_in": 0.0,
+   "shared_in3": 0.0179
+  },
+  {
+   "a": "az_pinion_20T",
+   "b": "az_pinion_hub",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_head",
+   "gap_in": 0.0,
+   "shared_in3": 0.0331
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_nut",
+   "gap_in": 0.0,
+   "shared_in3": 0.0243
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0.0387
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_spacer_AB",
+   "gap_in": 0.0,
+   "shared_in3": 0.0884
+  },
+  {
+   "a": "az_roller_blocks",
+   "b": "rocker_floor",
+   "gap_in": 0.02,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_rollers",
+   "b": "az_track",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_spring",
+   "b": "az_spring_post",
+   "gap_in": 0.0,
+   "shared_in3": 0.006
+  },
+  {
+   "a": "az_spring_post",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_spring_post",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_track",
+   "b": "ground_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "baffle",
+   "b": "cage_diagonal_tubes",
+   "gap_in": 0.0,
+   "shared_in3": -0.021
+  },
+  {
+   "a": "baffle",
+   "b": "quad_vanes",
+   "gap_in": 0.0,
+   "shared_in3": 0.0018
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "cage_board_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.1161
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "cage_ring_upper",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "feather_touch",
+   "gap_in": 0.0,
+   "shared_in3": 0.0234
+  },
+  {
+   "a": "cage_board_screws",
+   "b": "cage_focuser_board",
+   "gap_in": 0.0,
+   "shared_in3": 0.0369
+  },
+  {
+   "a": "cage_board_screws",
+   "b": "feather_touch",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "cage_diagonal_tubes",
+   "gap_in": 0.0,
+   "shared_in3": 0.5544
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "cage_ring_upper",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "cage_struts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "pair_dowels",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "pair_knobs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_adjuster",
+   "b": "cage_finder_cradle",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_adjuster",
+   "b": "cage_finder_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0143
+  },
+  {
+   "a": "cage_finder_adjuster",
+   "b": "cage_waypoint_finder",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "cage_finder_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0042
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "cage_ring_upper",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "pair_blocks",
+   "gap_in": 0.0071,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "pair_dowels",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "pair_knobs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_focuser_board",
+   "b": "feather_touch",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ring_lower",
+   "b": "cage_struts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ring_lower",
+   "b": "pair_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ring_lower",
+   "b": "pair_dowels",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ring_lower",
+   "b": "pair_knobs",
+   "gap_in": 0.0035,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ring_upper",
+   "b": "cage_struts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_struts",
+   "b": "quad_studs",
+   "gap_in": 0.0,
+   "shared_in3": 0.0852
+  },
+  {
+   "a": "cell_bushings",
+   "b": "cell_collimation_bolts",
+   "gap_in": 0.002,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_bushings",
+   "b": "cell_disc_springs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_bushings",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
+   "shared_in3": 0.0063
+  },
+  {
+   "a": "cell_collimation_bolts",
+   "b": "cell_disc_springs",
+   "gap_in": 0.005,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_collimation_bolts",
+   "b": "cell_frame",
+   "gap_in": 0.0,
+   "shared_in3": 0.0249
+  },
+  {
+   "a": "cell_edge_posts",
+   "b": "cell_frame",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_edge_posts",
+   "b": "primary_mirror",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_fan",
+   "b": "cell_frame",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_frame",
+   "b": "cell_guard_posts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_frame",
+   "b": "cell_push_pads",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_frame",
+   "b": "cell_ribs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_guard_posts",
+   "b": "primary_mirror",
+   "gap_in": 0.02,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_pads",
+   "b": "cell_triangles",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_pads",
+   "b": "primary_mirror",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_pivots",
+   "b": "cell_ribs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_pivots",
+   "b": "cell_triangles",
+   "gap_in": 0.0,
+   "shared_in3": 0.0069
+  },
+  {
+   "a": "cell_push_inserts",
+   "b": "cell_push_screws",
+   "gap_in": 0.001,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_push_inserts",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_push_pads",
+   "b": "cell_push_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_push_pads",
+   "b": "cell_ribs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "electronics_box_mount",
+   "b": "electronics_box_sitech",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "electronics_box_mount",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "eyepiece",
+   "b": "feather_touch",
+   "gap_in": 0.0,
+   "shared_in3": 0.9313
+  },
+  {
+   "a": "feet",
+   "b": "ground_board",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "gib_clamps",
+   "b": "head_screws_and_board_pins",
+   "gap_in": 0.0,
+   "shared_in3": 0.0126
+  },
+  {
+   "a": "gib_clamps",
+   "b": "socket_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "ground_board",
+   "b": "ground_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "ground_board",
+   "b": "ground_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "ground_board",
+   "b": "pivot_stud",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "ground_ring",
+   "b": "ground_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "head_screws_and_board_pins",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
+   "shared_in3": 0.4093
+  },
+  {
+   "a": "head_screws_and_board_pins",
+   "b": "mirror_cage_tubes",
+   "gap_in": 0.0,
+   "shared_in3": 0.2604
+  },
+  {
+   "a": "head_screws_and_board_pins",
+   "b": "pole_plugs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage",
+   "b": "mirror_cage_tubes",
+   "gap_in": 0.0,
+   "shared_in3": 10.491
+  },
+  {
+   "a": "mirror_cage",
+   "b": "socket_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 2.7708
+  },
+  {
+   "a": "mirror_cage",
+   "b": "stub_collars",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage_tubes",
+   "b": "socket_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 8.4117
+  },
+  {
+   "a": "mirror_cage_tubes",
+   "b": "stub_collars",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "pair_blocks",
+   "b": "pair_dowels",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "pair_blocks",
+   "b": "pair_knobs",
+   "gap_in": 0.015,
+   "shared_in3": 0
+  },
+  {
+   "a": "pair_blocks",
+   "b": "truss_poles",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "pair_knobs",
+   "b": "truss_poles",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "pivot_housing",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "pivot_stud",
+   "b": "rocker_floor",
+   "gap_in": 0.02,
+   "shared_in3": 0
+  },
+  {
+   "a": "pole_plugs",
+   "b": "socket_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "pole_plugs",
+   "b": "truss_poles",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_hub",
+   "b": "quad_vanes",
+   "gap_in": 0.0025,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_hub",
+   "b": "secondary_bolt_stack",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_hub",
+   "b": "secondary_centre_bolt",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_hub",
+   "b": "secondary_push_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0201
+  },
+  {
+   "a": "quad_studs",
+   "b": "quad_vanes",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_vanes",
+   "b": "secondary_push_screws",
+   "gap_in": 0.02,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_ends",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_ends",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_ends",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_floor",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_floor",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_balls",
+   "b": "secondary_push_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0015
+  },
+  {
+   "a": "secondary_balls",
+   "b": "secondary_vee_plate",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_carrier",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_centre_bolt",
+   "gap_in": 0.0,
+   "shared_in3": 0.0095
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_vee_plate",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_bolt_stack",
+   "b": "secondary_centre_bolt",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_carrier",
+   "b": "secondary_mirror",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_centre_bolt",
+   "b": "secondary_vee_plate",
+   "gap_in": 0.0155,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_plate_screws",
+   "b": "secondary_vee_plate",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  }
+ ],
+ "shared_volume": [
+  {
+   "a": "mirror_cage",
+   "b": "mirror_cage_tubes",
+   "in3": 10.491,
+   "kind": "by_design",
+   "why": "stub and spacer tubes drawn solid through boards drawn without their holes"
+  },
+  {
+   "a": "mirror_cage_tubes",
+   "b": "socket_blocks",
+   "in3": 8.4117,
+   "kind": "by_design",
+   "why": "socket spigot inside the stub, which is drawn as a solid bar"
+  },
+  {
+   "a": "mirror_cage",
+   "b": "socket_blocks",
+   "in3": 2.7708,
+   "kind": "by_design",
+   "why": "spigot passes the top ring, which is drawn without its 45 mm holes"
+  },
+  {
+   "a": "eyepiece",
+   "b": "feather_touch",
+   "in3": 0.9313,
+   "kind": "by_design",
+   "why": "eyepiece barrel in the drawtube"
+  },
+  {
+   "a": "cage_diagonal_nodes",
+   "b": "cage_diagonal_tubes",
+   "in3": 0.5544,
+   "kind": "by_design",
+   "why": "tube ends seat in the node and clevis blocks"
+  },
+  {
+   "a": "alt_axles",
+   "b": "alt_rollers",
+   "in3": 0.422,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_axles",
+   "b": "az_rollers",
+   "in3": 0.422,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "head_screws_and_board_pins",
+   "b": "mirror_cage",
+   "in3": 0.4093,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "head_screws_and_board_pins",
+   "b": "mirror_cage_tubes",
+   "in3": 0.2604,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_enc_disc",
+   "b": "az_enc_ring",
+   "in3": 0.2222,
+   "kind": "by_design",
+   "why": "magnetic ring on its disc"
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "cage_board_screws",
+   "in3": 0.1161,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "alt_pivot_spacer_AB",
+   "in3": 0.0884,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_spacer_AB",
+   "in3": 0.0884,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_struts",
+   "b": "quad_studs",
+   "in3": 0.0852,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_axles",
+   "b": "rocker_floor",
+   "in3": 0.0668,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_standoff_-0.55",
+   "in3": 0.0535,
+   "kind": "open",
+   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
+  },
+  {
+   "a": "az_enc_disc",
+   "b": "pivot_stud",
+   "in3": 0.0478,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_jackshaft_8mm",
+   "b": "alt_pulley_32T",
+   "in3": 0.0429,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_jackshaft_8mm",
+   "b": "az_pulley_32T",
+   "in3": 0.0429,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_spacer",
+   "in3": 0.0387,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_board_screws",
+   "b": "cage_focuser_board",
+   "in3": 0.0369,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_head",
+   "in3": 0.0331,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_jackshaft_8mm",
+   "b": "alt_pinion_20T",
+   "in3": 0.0312,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_jackshaft_8mm",
+   "b": "az_pinion_20T",
+   "in3": 0.0312,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_guide_rod",
+   "b": "alt_tail_block",
+   "in3": 0.0295,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "alt_pivot_bolt",
+   "in3": 0.0276,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cell_collimation_bolts",
+   "b": "cell_frame",
+   "in3": 0.0249,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_guide_rod",
+   "b": "alt_spring_block",
+   "in3": 0.0245,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "alt_pivot_nut",
+   "in3": 0.0243,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_pivot_bolt",
+   "b": "az_pivot_nut",
+   "in3": 0.0243,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "feather_touch",
+   "in3": 0.0234,
+   "kind": "open",
+   "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
+  },
+  {
+   "a": "alt_jackshaft_8mm",
+   "b": "alt_pinion_hub",
+   "in3": 0.0218,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_jackshaft_8mm",
+   "b": "az_pinion_hub",
+   "in3": 0.0218,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_pulley_32T",
+   "in3": 0.0214,
+   "kind": "open",
+   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
+  },
+  {
+   "a": "baffle",
+   "b": "cage_diagonal_tubes",
+   "in3": -0.021,
+   "kind": "open",
+   "why": "baffle panel is a placeholder shell: check it against the diagonals at 0 deg"
+  },
+  {
+   "a": "az_enc_reader",
+   "b": "rocker_floor",
+   "in3": 0.0203,
+   "kind": "by_design",
+   "why": "reader block in the floor's relief pocket (G az_enc_floor_pocket), which is not cut in the drawn floor"
+  },
+  {
+   "a": "quad_hub",
+   "b": "secondary_push_screws",
+   "in3": 0.0201,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_guide_rod",
+   "in3": 0.0196,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_motor_shaft",
+   "b": "alt_pulley_16T",
+   "in3": 0.0179,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_motor_shaft",
+   "b": "az_pulley_16T",
+   "in3": 0.0179,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "alt_pivot_spacer",
+   "in3": 0.0153,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_finder_adjuster",
+   "b": "cage_finder_screws",
+   "in3": 0.0143,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_base_bracket",
+   "b": "az_pivot_bolt",
+   "in3": 0.0138,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "gib_clamps",
+   "b": "head_screws_and_board_pins",
+   "in3": 0.0126,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_enc_boss",
+   "b": "pivot_stud",
+   "in3": 0.0104,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_enc_anchor",
+   "b": "rocker_floor",
+   "in3": 0.0102,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_centre_bolt",
+   "in3": 0.0095,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cell_pivots",
+   "b": "cell_triangles",
+   "in3": 0.0069,
+   "kind": "by_design",
+   "why": "pivot ball in its conical seat"
+  },
+  {
+   "a": "cell_bushings",
+   "b": "mirror_cage",
+   "in3": 0.0063,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_0",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_1",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_2",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_motor_flange",
+   "b": "alt_motor_screw_3",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_0",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_1",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_2",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_motor_flange",
+   "b": "az_motor_screw_3",
+   "in3": 0.0061,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_spring",
+   "b": "az_spring_post",
+   "in3": 0.006,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_jack_bearing_A",
+   "b": "alt_jackshaft_8mm",
+   "in3": 0.0047,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_jack_bearing_B",
+   "b": "alt_jackshaft_8mm",
+   "in3": 0.0047,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_jack_bearing_A",
+   "b": "az_jackshaft_8mm",
+   "in3": 0.0047,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_jack_bearing_B",
+   "b": "az_jackshaft_8mm",
+   "in3": 0.0047,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_finder_cradle",
+   "b": "cage_finder_screws",
+   "in3": 0.0042,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_pivot_bolt",
+   "b": "rocker_wall_drive",
+   "in3": 0.0022,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_2",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_3",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_0",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_arm_plate_B",
+   "b": "az_motor_screw_1",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_0",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_1",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_2",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_arm_plate_B",
+   "b": "alt_motor_screw_3",
+   "in3": 0.0019,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "baffle",
+   "b": "quad_vanes",
+   "in3": 0.0018,
+   "kind": "open",
+   "why": "baffle panel is a placeholder shell: it needs slits where the 45 and 315 deg vanes pass"
+  },
+  {
+   "a": "secondary_balls",
+   "b": "secondary_push_screws",
+   "in3": 0.0015,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  }
+ ],
+ "clashes": [],
+ "open": [
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_standoff_-0.55",
+   "in3": 0.0535,
+   "kind": "open",
+   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
+  },
+  {
+   "a": "cage_board_rails",
+   "b": "feather_touch",
+   "in3": 0.0234,
+   "kind": "open",
+   "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_pulley_32T",
+   "in3": 0.0214,
+   "kind": "open",
+   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
+  },
+  {
+   "a": "baffle",
+   "b": "cage_diagonal_tubes",
+   "in3": -0.021,
+   "kind": "open",
+   "why": "baffle panel is a placeholder shell: check it against the diagonals at 0 deg"
+  },
+  {
+   "a": "baffle",
+   "b": "quad_vanes",
+   "in3": 0.0018,
+   "kind": "open",
+   "why": "baffle panel is a placeholder shell: it needs slits where the 45 and 315 deg vanes pass"
+  }
+ ]
+}

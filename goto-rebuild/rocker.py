@@ -475,6 +475,10 @@ def build(G):
     assert z_plate0 + PLATE_T <= G["floor_z0"] - 0.02, "az encoder plate hits the floor underside"
     # ---- electronics box on the plain wall, front
     S["electronics_box_sitech"] = (box(-(G["wall_out"] + 1.3), 7.0, ft + 3.2, 2.4, 8.0, 5.0), "ELEC")
+    # PLACEHOLDER mount (2026-12-12, attachment audit: the box floated 0.1" off the wall): two 0.1 x 0.75" strips screwed
+    # to the wall, the box screwed to them. The electronics box layout is not designed yet.
+    S["electronics_box_mount"] = (box(-(G["wall_out"] + 0.05), 4.0, ft + 3.2, 0.1, 0.75, 5.0)
+                                  .union(box(-(G["wall_out"] + 0.05), 10.0, ft + 3.2, 0.1, 0.75, 5.0)), "ALU")
 
     # ---- 2D flats for the DXFs (XY plane, inches -> mm, thickness 0.1 to section)
     F = {}

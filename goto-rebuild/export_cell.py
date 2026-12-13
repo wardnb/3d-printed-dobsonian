@@ -18,7 +18,8 @@ rep = cell.report()
 
 # --- fit checks (inside the cell; the ball-in-seat and bolt-in-thread overlaps are by design)
 skip = [{"triangles", "pivots"}, {"frame", "collimation_bolts"}, {"frame", "push_pads"}, {"collimation_bolts", "disc_springs"},
-        {"push_pads", "push_screws"}]
+        {"push_pads", "push_screws"}, {"collimation_bolts", "bushings"}, {"push_screws", "push_inserts"},
+        {"disc_springs", "bushings"}]
 # stiffening bars: every bar must lie on the plate, and every screw inside its bar with >= 0.12" of metal each side
 arms_, braces_ = cell.rib_polys()
 fp = cell.frame_poly()
@@ -78,7 +79,7 @@ if c.get("ribs"):      # plan view of the five bars with their screw holes (dril
 asm = cq.Assembly(name="mirror_cell")
 cols = dict(frame=(0.74, 0.76, 0.79), triangles=(0.6, 0.62, 0.65), pads=(0.95, 0.95, 0.9), pivots=(0.3, 0.3, 0.3),
             edge_posts=(0.74, 0.76, 0.79), guard_posts=(0.6, 0.62, 0.65), collimation_bolts=(0.2, 0.2, 0.2),
-            fan=(0.1, 0.1, 0.1), ribs=(0.85, 0.6, 0.25), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
+            fan=(0.1, 0.1, 0.1), bushings=(0.75, 0.55, 0.3), push_inserts=(0.8, 0.7, 0.3), ribs=(0.85, 0.6, 0.25), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
             push_screws=(0.2, 0.2, 0.2))
 for k, p in P.items():
     asm.add(p, name=k, color=cq.Color(*cols[k]))

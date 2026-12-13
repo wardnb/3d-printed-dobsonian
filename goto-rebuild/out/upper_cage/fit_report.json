@@ -26,10 +26,12 @@
     "diagonal_tubes": 0.56,
     "diagonal_nodes": 0.55,
     "board_rails": 0.55,
+    "board_screws": 0.02,
     "focuser_board": 1.01,
     "spider_blocks": 0.37,
     "finder_cradle": 0.33,
     "finder_adjuster": 0.31,
+    "finder_screws": 0.01,
     "pair_connectors_concept": 0.94
   },
   "diagonal_lengths_in": [
@@ -40,7 +42,7 @@
     9.27,
     9.27
   ],
-  "cage_metal_lb": 9.25,
+  "cage_metal_lb": 9.28,
   "finder_cradle": {
     "finder_axis_r": 13.42,
     "plate_x": [

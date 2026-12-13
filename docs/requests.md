@@ -15,6 +15,12 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
   (no height change; arms/hub now drawn at the real 18 mm), upper thirds re-clocked so their joints are at mid-span.
   FE lean 0.5–0.8′, swing 0.9–1.5′ (was 3.6′ / 6.8′). The segments nest in the spare corners of the bearing 3 and 4
   blanks: no extra birch.
+- DONE 2026-12-12: **attachment audit** (`assembly_audit.py`) and **joint register** (`docs/joints.md`). The audit
+  passes: 286 solids all attached, no unexplained clash. Still open from it (see the register's NOT DESIGNED
+  list): electronics box mount and layout; cam levers, brakes, parking lock; baffle and shroud fixing; focuser
+  base screws and whether the FTF2015 knobs clear the board rails (measure); what the pair-block stud threads
+  into; cables; pivot stud fixing; feet. Not yet scripted: tool reach / assembly order, and motion sweeps with
+  the finder, focuser and cables.
 - **Balance not re-solved for the heavier cell.** `cell.report()` now gives 6.95 lb; `dob_model.py` still solves the
   balance with `cell_lb=4.9`. Left alone: +2 lb at 15.9" below the axis is ~33 in-lb tail-heavy, or the axis moves
   ~0.3" toward the mirror if re-solved, which moves the D-bearing holes on the box. Re-solve once, after the real

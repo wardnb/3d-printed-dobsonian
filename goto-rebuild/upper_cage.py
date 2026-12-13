@@ -328,6 +328,7 @@ def wire_spider(wire_dia=0.025, hub_dia=2.4, hub_wall=0.25, hub_y0=2.66, hub_top
 QUAD_VANE = dict(t=0.020, h=1.5)                     # 0.5 mm stainless, 1.5" tall
 QUAD_HUB_DIA = 2.6                                   # inside the 3.5" secondary's shadow with the offset
 QUAD_HUB_BORE = 1.5                                  # hollow upper part; the centring gauge plug drops into it (was 2.0 until 2026-12-12: the wall now carries the three push screws at r 1.05)
+QUAD_VANE_RELIEF_R = 1.75                            # vane lower corner cut away inside this radius (holder body r 1.5 + 0.25)
 QUAD_VANE_R0 = 1.05                                  # vane inner end (slot 0.25" into the hub wall)
 
 
@@ -368,8 +369,14 @@ def quad_spider(hub_y0=2.66):
         r0, r1 = QUAD_VANE_R0, r_face - 0.05               # slot 0.25" into the hub wall; ends just short of the post face
         L = r1 - r0
         v = (cq.Workplane("XY").box(L * IN, h * IN, t * IN)
-             .translate(((r0 + L / 2) * IN, y_c * IN, 0))
-             .rotate((0, 0, 0), (0, 1, 0), -a))
+             .translate(((r0 + L / 2) * IN, y_c * IN, 0)))
+        # relief at the hub end (2026-12-12, assembly_audit.py): below the hub the 1.5" vane ran through the holder's vee
+        # plate (r 1.38) and body top (r 1.5), which the hub joint put 0.25" under the hub. Cut the lower inner corner
+        # away out to QUAD_VANE_RELIEF_R, up to the hub's underside; the vane is full height from there to the post.
+        v = v.cut(cq.Workplane("XY").box((QUAD_VANE_RELIEF_R - r0 + 0.1) * IN, (hub_y0 - (y_c - h / 2) + 0.1) * IN, 1 * IN)
+                  .translate(((r0 - 0.1 + (QUAD_VANE_RELIEF_R - r0 + 0.1) / 2) * IN,
+                              (y_c - h / 2 - 0.1 + (hub_y0 - (y_c - h / 2) + 0.1) / 2) * IN, 0)))
+        v = v.rotate((0, 0, 0), (0, 1, 0), -a)
         hub = hub.cut(cq.Workplane("XY").box(0.3 * IN, (h + 0.1) * IN, 0.025 * IN)
                       .translate(((hub_r - 0.125) * IN, y_c * IN, 0)).rotate((0, 0, 0), (0, 1, 0), -a))
         vanes = v if vanes is None else vanes.union(v)
@@ -564,8 +571,26 @@ def finder_cradle():
     foot = cq.Workplane("XY").box(c["foot"] * IN, 2.0 * IN, 1.0 * IN).translate(((xs + sh + c["foot"] / 2) * IN, 0, 0))
     finder = scope.union(cam).union(foot)
 
+    # the screws that hold the tilt plate (2026-12-12: without them the plate, shoe and finder floated 0.12" off the bar):
+    # three ball-point #10-32 set screws in the plate standing on the bar, a clamp screw at each end into the bar,
+    # and the two opposed yaw screws through the yoke arms onto the plate's edges
+    def _scr(r, h, p, d):
+        return cq.Workplane("XY").add(cq.Solid.makeCylinder(r * IN, h * IN, cq.Vector(*[q * IN for q in p]), cq.Vector(*d)))
+    xbar = x1 + c["bar_t"]
+    screws = None
+    for y, z in [(c["pivot_y"], c["hinge_z"]), (c["pivot_y"], -c["hinge_z"]), (c["push_y"], 0)]:
+        q = _scr(0.095, xp + c["plate_t"] - xbar, (xbar, y, z), (1, 0, 0))
+        screws = q if screws is None else screws.union(q)
+    for y in (c["pivot_y"], c["pull_y"]):
+        screws = screws.union(_scr(0.095, xp + c["plate_t"] - x1, (x1, y, 0), (1, 0, 0)))
+        screws = screws.union(_scr(0.156, 0.19, (xp + c["plate_t"], y, 0), (1, 0, 0)))             # head
+    for sz in (1, -1):
+        screws = screws.union(_scr(0.095, yw / 2 - c["plate_w"] / 2 + 0.3, (xm, sum(c["yoke_y"]) / 2, sz * (yw / 2 + 0.3)), (0, 0, -sz)))
+    screws = screws.union(_scr(0.095, yb, (xb0, sum(c["yoke_y"]) / 2, 0), (1, 0, 0)))                # yoke to bar
+
     rot = lambda w: w.rotate((0, 0, 0), (0, 1, 0), -FINDER)
-    parts = {k: rot(v) for k, v in dict(blocks=blocks, bar=bar, plate=plate, yoke=yoke, shoe=shoe, finder=finder).items()}
+    parts = {k: rot(v) for k, v in dict(blocks=blocks, bar=bar, plate=plate, yoke=yoke, shoe=shoe, finder=finder,
+                                        screws=screws).items()}
     arm_p = c["push_y"] - c["pivot_y"]
     arm_y = sum(c["yoke_y"]) / 2 - c["pivot_y"]
     info = dict(finder_axis_r=round(xf, 3), plate_x=(round(xp, 3), round(xp + c["plate_t"], 3)),
@@ -604,6 +629,17 @@ def build():
              .translate((rx * IN, 0, z * IN)))
         rails = r if rails is None else rails.union(r)
     parts["board_rails"] = rails
+    # push-pull screws (2026-12-12: not drawn before, so the board, focuser and eyepiece hung in the 0.06" gap): at each of
+    # the three points a 1/4-20 pull screw from the rail's outer face into the board, and a push set screw beside it
+    bs = None
+    for yy, zz in PP:
+        for dy, r_, x_in in ((0.0, 0.125, R_IN), (0.45, 0.095, R_IN + TB)):
+            q = cq.Workplane("XY").add(cq.Solid.makeCylinder(r_ * IN, (-(rx - 0.25) - x_in) * IN,
+                                       cq.Vector((rx - 0.25) * IN, (yy + (dy if yy < 0 else -dy)) * IN, zz * IN), cq.Vector(1, 0, 0)))
+            bs = q if bs is None else bs.union(q)
+        bs = bs.union(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.19 * IN, 0.13 * IN,
+                      cq.Vector((rx - 0.25 - 0.13) * IN, yy * IN, zz * IN), cq.Vector(1, 0, 0))))       # pull-screw head
+    parts["board_screws"] = bs
 
     # focuser board: inner face at R_IN, outer face at R_IN + T
     b = board_plate()
@@ -619,6 +655,7 @@ def build():
     fc = finder_cradle()
     parts["finder_cradle"] = fc["parts"]["blocks"].union(fc["parts"]["bar"])
     parts["finder_adjuster"] = fc["parts"]["plate"].union(fc["parts"]["yoke"]).union(fc["parts"]["shoe"])
+    parts["finder_screws"] = fc["parts"]["screws"]
     parts["waypoint_finder"] = fc["parts"]["finder"]
 
     # pair connectors under the lower ring (concept: needs an angle fixture to drill pole bores)

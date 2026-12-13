@@ -253,7 +253,9 @@ def pair_block(t):
     # stud + knob under the block, two dowels into the ring
     sx, sz = ax + rd[0] * PAIR_STUD_R, az + rd[2] * PAIR_STUD_R
     blk = blk.cut(cyl(0.14, PAIR_H + 1, (sx, Y_RING_LO + 0.5, sz), (0, -1, 0)))
-    knob = cyl(0.125, PAIR_H + 0.9, (sx, Y_RING_LO + 0.3, sz), (0, -1, 0)).union(
+    # stud ends flush with the ring's top face (was 0.05 proud: it ran into the diagonal node block at 270 and the
+    # finder's angle block at 150, found by assembly_audit.py 2026-12-12)
+    knob = cyl(0.125, PAIR_H + 0.85, (sx, Y_RING_LO + 0.25, sz), (0, -1, 0)).union(
         cyl(0.45, 0.5, (sx, Y_RING_LO - PAIR_H - 0.05, sz), (0, -1, 0)))
     p = (ax + rd[0] * PAIR_DOWEL_R, Y_RING_LO - 0.5, az + rd[2] * PAIR_DOWEL_R)
     blk = blk.cut(cyl(0.125, 0.5, p, (0, 1, 0)))

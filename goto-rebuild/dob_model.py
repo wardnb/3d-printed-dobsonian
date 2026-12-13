@@ -44,6 +44,7 @@ P = dict(
     mcage_point_radius=12.125,    # from Nick's wooden_cage.step (tip 12.125" from the ring centre); agrees with 10.25" hole + 1 13/16" to the tip
     mcage_flat_half_width=10.13,  # measured: 21 11/16" across the side strips' outer faces, minus the 18 mm strip
     mcage_ring_id=18.0,           # measured
+    mboard_opening=10.0,          # ASSUMED (about 10" from a photo): the mirror board's central hole
     mcage_top_above_mirror=7.0,   # measured: top ring's top face above the mirror face
     mcage_height=12.8,            # measured: 11 3/8" between the boards + two 18 mm boards
     cell_depth=3.0,               # measured: mirror face down to the bottom of the cell triangle
@@ -274,14 +275,20 @@ import cell as _cell                                     # new 9-point flotation
 _cp, _ = _cell.build()
 for _k, _col in (("frame", ALU), ("triangles", ALU), ("edge_posts", ALU), ("guard_posts", ALU),
                  ("pivots", BLACK), ("pads", cq.Color(0.95, 0.95, 0.9)), ("collimation_bolts", BLACK), ("fan", BLACK),
-                 ("disc_springs", cq.Color(0.8, 0.5, 0.1)), ("push_pads", BLACK), ("push_screws", BLACK), ("ribs", ALU)):
+                 ("disc_springs", cq.Color(0.8, 0.5, 0.1)), ("push_pads", BLACK), ("push_screws", BLACK), ("ribs", ALU),
+                 ("bushings", cq.Color(0.75, 0.55, 0.3)), ("push_inserts", cq.Color(0.8, 0.7, 0.3))):
     tube.add(_cp[_k].translate(v(0, y_mirror, 0)), name="cell_" + _k, color=_col)
 
 # mirror cage as DobStuff built it (measured 2026-10-18): an 18 mm shield-shaped top ring and mirror board,
 # seven 1.25" spacer tubes between them, a narrow 18 mm strip on each side that the bearings bolt to (no
 # side panels, strips flush with the ring flats), and three 45 mm holes at the STEP pilot positions for the strut tubes. For the truss, short stubs
 # of those tubes stay in place and the socket blocks plug into their tops.
-mc = shield_y(y_mcage_bot, P["ply"], P["mcage_ring_id"] / 2)                             # mirror board
+mc = shield_y(y_mcage_bot, P["ply"], P["mboard_opening"] / 2)                            # mirror board (was drawn with the top
+                                                                                         # ring's 18" hole: the cell had nothing to bolt to)
+for _a in _cell.C["tri_angles"]:                                                         # holes for the bolt bushings and push-screw inserts
+    for _r, _d in ((_cell.C["r_bolt"], 0.5), (_cell.C["push_r"], 0.375)):
+        _x, _z = polar(_r, _a)
+        mc = mc.cut(cyl_y(y_mcage_bot - 0.1, P["ply"] + 0.2, _d / 2, _x, _z))
 mc = mc.union(shield_y(y_mcage_top - P["ply"], P["ply"], P["mcage_ring_id"] / 2))         # top ring
 for sx in (-1, 1):                                                                       # bearing side strips
     mc = mc.union(box(sx * (panel_x + P["ply"] / 2), (y_mcage_top + y_mcage_bot) / 2, 0,
@@ -356,7 +363,7 @@ import upper_cage
 cage_parts, _, _ = upper_cage.build()
 cage_colors = dict(ring_lower=ALU, ring_upper=ALU, struts=ALU, board_rails=ALU, focuser_board=ALU,
                    spider_blocks=BLACK, pair_connectors_concept=cq.Color(0.85, 0.55, 0.25),
-                   finder_cradle=ALU, finder_adjuster=ALU, waypoint_finder=cq.Color(0.55, 0.12, 0.12),
+                   finder_cradle=ALU, finder_adjuster=ALU, finder_screws=BLACK, board_screws=BLACK, waypoint_finder=cq.Color(0.55, 0.12, 0.12),
                    diagonal_tubes=cq.Color(0.6, 0.62, 0.65), diagonal_nodes=ALU)
 for k, part in cage_parts.items():
     if k in ("spider_blocks", "pair_connectors_concept"):
@@ -459,14 +466,6 @@ spider_curved.save(os.path.join(out, "spider_curved.glb"))
 spider_quad.save(os.path.join(out, "spider_quad.glb"))
 spider_wire.save(os.path.join(out, "spider_wire.glb"))
 
-full = cq.Assembly(name="dob16")
-full.add(base, name="base")
-tube.add(truss_pairs, name="truss_pairs")
-tube.add(spider_curved, name="spider_curved")
-full.add(tube, name="tube",
-         loc=cq.Location(v(0, 0, z_alt), (1, 0, 0), 45))
-full.save(os.path.join(out, "dob16_alt45.step"))
-
 checks = dict(
     focal_length_in=FL,
     z_alt_axis_in=round(z_alt, 2),
@@ -524,3 +523,13 @@ json.dump(dict(params=P, assumed=ASSUMED, checks=checks, rocker=rocker_json, roc
                           stub_xz={str(a): base_xz(a) for a in P["mcage_tube_angles"]})),
           open(os.path.join(out, "params.json"), "w"), indent=2)
 print(json.dumps(checks, indent=2))
+
+# full-scope STEP of the CHOSEN configuration (four-vane spider, wide-pair truss with its real joints), written last
+# because truss_joints reads params.json. assembly_audit.py tests it for parts that touch nothing.
+import truss_joints as _tj
+full = cq.Assembly(name="dob16")
+full.add(base, name="base")
+tube.add(_tj.build_viewer(), name="truss")
+tube.add(spider_quad, name="spider")
+full.add(tube, name="tube", loc=cq.Location(v(0, 0, z_alt), (1, 0, 0), 45))
+full.save(os.path.join(out, "dob16_alt45.step"))

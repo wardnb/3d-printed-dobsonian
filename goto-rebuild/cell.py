@@ -385,6 +385,24 @@ def build(c=C):
             cyl(x, z, y_knob, c["push_knob_h"], c["push_knob_d"] / 2))
         push = ps if push is None else push.union(ps)
     P["collimation_bolts"], P["disc_springs"], P["push_pads"], P["push_screws"] = bolts, springs, pads_, push
+    # what joins the cell to the mirror board (stays on the board when the cell lifts out): a flanged SAE 841 bronze bushing
+    # per bolt (5/16 bore x 1/2 OD, flange 3/4 x 0.06 under the board) and a flanged brass 1/4-20 insert per push screw
+    # (3/8 OD, flange 0.6 x 0.06 on the board top, i.e. the frame side). Sizes ASSUMED: check the catalogue.
+    bush = ins = None
+    for a in c["tri_angles"]:
+        x, z = pol(c["r_bolt"], a)
+        b = (cq.Workplane("XZ").center(x * IN, z * IN).circle(0.25 * IN).circle(0.158 * IN).extrude(-c["board_t"] * IN)
+             .translate((0, board_bot * IN, 0)))
+        b = b.union(cq.Workplane("XZ").center(x * IN, z * IN).circle(0.375 * IN).circle(0.158 * IN).extrude(-0.06 * IN)
+                    .translate((0, (board_bot - 0.06) * IN, 0)))
+        bush = b if bush is None else bush.union(b)
+        x, z = pol(c["push_r"], a)
+        i_ = (cq.Workplane("XZ").center(x * IN, z * IN).circle(0.1875 * IN).circle(0.126 * IN).extrude(-0.6 * IN)
+              .translate((0, (L["board_top"] - 0.6) * IN, 0)))
+        i_ = i_.union(cq.Workplane("XZ").center(x * IN, z * IN).circle(0.3 * IN).circle(0.126 * IN).extrude(-0.06 * IN)
+                      .translate((0, L["board_top"] * IN, 0)))
+        ins = i_ if ins is None else ins.union(i_)
+    P["bushings"], P["push_inserts"] = bush, ins
     P["fan"] = cq.Workplane("XZ").rect(3.15 * IN, 3.15 * IN).extrude(1.0 * IN).translate((0, (L["frame_bot"]) * IN, 0))
     P["mirror"] = cyl(0, 0, L["back"], c["mirror_thick"], R)
     return P, L
