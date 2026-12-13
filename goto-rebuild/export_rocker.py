@@ -103,7 +103,7 @@ drep["arm_plates_lb_per_axis"] = drive.arm_lb()
 drep["arm_plate_size_in"] = drive._size()
 drep["holes_A"] = [(round(u, 3), round(w, 3), round(d, 3), k) for u, w, d, k in drive.arm_holes("A")]
 drep["holes_B"] = [(round(u, 3), round(w, 3), round(d, 3), k) for u, w, d, k in drive.arm_holes("B")]
-ground = {k: solids[k][0] for k in ("ground_board", "ground_ring", "feet", "az_ptfe", "az_track") if k in solids}
+ground = {k: solids[k][0] for k in ("ground_board", "ground_ring", "ground_ring_lower", "feet", "az_ptfe", "az_track") if k in solids}
 azm = {k: s_ for k, (s_, _) in drive.module(G, "az").items() if "pinion" not in k}
 sweep = []
 for ang in range(0, 360, 20):
@@ -156,8 +156,9 @@ LAYOUT = {
     "bearing 1 (+ ends, hub)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("rocker_end", 29.5, 0.5, 90), ("rocker_end", 34.0, 0.5, 90),
                                         ("ground_hub", 38.5, 0.5, 0)]),
     "bearing 2 (+ box wings)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("box_side_wing", 29.5, 0.5, 0), ("box_side_wing", 35.0, 0.5, 0)]),
-    "bearing 3": (BLANK, [("bearing_layer", 0.5, 0.5, 0)]),
-    "bearing 4": (BLANK, [("bearing_layer", 0.5, 0.5, 0)]),
+    # lower ring layer (2026-12-12): its three segments go in the spare corners of the bearing 3 and 4 blanks
+    "bearing 3 (+ 2 lower ring)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("ground_ring_lower", 23.0, 0.5, 0), ("ground_ring_lower", 28.0, 8.0, 140)]),
+    "bearing 4 (+ 1 lower ring)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("ground_ring_lower", 23.0, 0.5, 0)]),
     "walls (+ arms)": (BLANK, [("rocker_wall_drive", 0.5, 0.5, 0), ("rocker_wall_plain", 0.5 + s_wall, BLANK[1] - 0.5 - G["h_horn"], 180),
                                ("ground_arm", 0.5, 13.9, 0), ("ground_arm", 0.5, 17.9, 0), ("ground_arm", 0.5 + s_wall + Lw + 0.6, 0.5, 90)]),
     "ring thirds": ((32.3, 24.4), [("ground_ring_third", 0.5, 0.5, 0), ("ground_ring_third", 0.5, 6.7, 0), ("ground_ring_third", 0.5, 12.9, 0)]),

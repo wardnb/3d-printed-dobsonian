@@ -83,16 +83,16 @@
   ],
   "checks": {
     "focal_length_in": 62.4,
-    "z_alt_axis_in": 26.73,
+    "z_alt_axis_in": 26.69,
     "lower_tube_swing_radius_in": 22.16,
     "secondary_y_in": 37.44,
     "truss_pole_length_in": 36.69,
     "truss_zigzag_pole_length_in": 37.69,
-    "eyepiece_height_zenith_in": 64.2,
+    "eyepiece_height_zenith_in": 64.1,
     "nested_transport_height_in": 13.5,
     "rocker_wall_height_at_pads_in": 10.54,
     "rocker_wall_height_horns_in": 11.96,
-    "rocker_overall_height_in": 16.03,
+    "rocker_overall_height_in": 15.99,
     "rocker_inside_width_in": 22.64,
     "rocker_box_clearance_in": 0.48,
     "rocker_floor_in": [
@@ -194,10 +194,10 @@
     "wall_out": 12.0285,
     "box_clearance": 0.48049999999999926,
     "inside_w": 22.639,
-    "arm_t": 0.75,
+    "arm_t": 0.709,
     "foot_h": 0.75,
-    "ring_z0": 1.5,
-    "ground_top": 2.209,
+    "ring_z0": 1.459,
+    "ground_top": 2.168,
     "az_pad_t": 0.15,
     "roller_od": 1.375,
     "roller_w": 0.344,
@@ -216,9 +216,9 @@
     "tab_clear": 0.05,
     "az_blk_below_floor": 0.791,
     "az_stack": 1.1535,
-    "floor_z0": 3.3625,
-    "floor_top": 4.0714999999999995,
-    "z_alt": 26.732506294841397,
+    "floor_z0": 3.3215000000000003,
+    "floor_top": 4.0305,
+    "z_alt": 26.691506294841396,
     "h_alt": 22.661006294841396,
     "arc_r": 14.4,
     "lam_t": 0.06,
@@ -259,7 +259,7 @@
     ],
     "pivot_d": 0.375,
     "pinion_pd": 0.5,
-    "cap_z": 12.392506294841397,
+    "cap_z": 12.351506294841396,
     "alt_head_angle": -50,
     "lateral_stop_angle": 37,
     "az_y": 6.0,
@@ -270,28 +270,28 @@
     ],
     "az_ratio": 120.48,
     "alt_ratio": 112.48,
-    "rocker_top": 16.031220807966918,
+    "rocker_top": 15.990220807966919,
     "az_enc_anchor_y": 5.118110236220473,
-    "az_enc_block_top": 3.3907322834645672,
-    "az_enc_floor_pocket": 0.07823228346456741
+    "az_enc_block_top": 3.349732283464567,
+    "az_enc_floor_pocket": 0.07823228346456652
   },
   "rocker_holes": {
     "drive": [
       [
         -0.75,
-        7.571006294841397
+        7.571006294841396
       ],
       [
         -0.75,
-        6.4710062948413976
+        6.471006294841397
       ],
       [
         3.45,
-        7.571006294841397
+        7.571006294841396
       ],
       [
         3.45,
-        6.4710062948413976
+        6.471006294841397
       ],
       [
         2.3186655297302727,
@@ -322,7 +322,7 @@
     ]
   },
   "frame": {
-    "z_alt": 26.732506294841397,
+    "z_alt": 26.691506294841396,
     "y_sec": 37.44,
     "y_mirror": -12.46,
     "y_ring_hi": 41.44,

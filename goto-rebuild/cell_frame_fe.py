@@ -92,22 +92,30 @@ def t_section_equiv(arm_w, t, rib_w, rib_h):
     return (12 * i / arm_w) ** (1 / 3)
 
 
-BRANCH_R = (6.2, R + C["edge_pad_t"])          # branch rib: from the arm at r 6.2 to the load post's inner face
+DRAWN = "drawn"                                   # sentinel: take the bars from cell.C (what cell.py draws)
+PIVOT_R = float(np.hypot(*PIVOTS[0]))
 
 
 def branch_zones(rib_w, rib_h, t):
+    """Strip under each brace (cell.brace_line), given the bending stiffness of the T section."""
     out = []
     for a in C["load_posts"]:
-        arm = min(C["tri_angles"], key=lambda q: abs((q - a + 180) % 360 - 180))
-        ln = LineString([cell.pol(BRANCH_R[0], arm), cell.pol(BRANCH_R[1], a)])
-        out.append((ln.buffer(C["branch_w"] / 2, cap_style=2), t_section_equiv(C["branch_w"], t, rib_w, rib_h)))
+        pa, pb, _ = cell.brace_line(a)
+        out.append((LineString([pa, pb]).buffer(C["branch_w"] / 2, cap_style=2), t_section_equiv(C["branch_w"], t, rib_w, rib_h)))
     return out
 
 
 class Frame:
-    def __init__(self, t=None, rib=None, branch=None, max_area=0.03, poly=None):
+    def __init__(self, t=None, rib=DRAWN, branch=DRAWN, max_area=0.03, poly=None, pivot_hole=True):
         """rib = (rib_w, rib_h, r0, r1): a rib along each of the three arms between radii r0 and r1.
-        branch = (rib_w, rib_h): a rib from each 210/330 arm (at r 6.2) out to the inner face of its load post."""
+        branch = (rib_w, rib_h): a rib from each 210/330 arm (at r 6.2) out to the inner face of its load post.
+        Defaults = the bars drawn in cell.py; pass None for the bare plate. pivot_hole: the 1/4" pivot-screw hole
+        through each arm bar (the bar's width is reduced by the hole over 0.3" of its length)."""
+        if rib == DRAWN:
+            rib = (C["rib_w"], C["rib_h"], *C["rib_r"]) if C.get("ribs") else None
+        if branch == DRAWN:
+            branch = (C["rib_w"], C["rib_h"]) if C.get("ribs") else None
+        self.pivot_hole = pivot_hole
         self.t0 = t or C["frame_t"]
         self.rib = rib
         self.branch = branch
@@ -142,6 +150,9 @@ class Frame:
                 ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
                 u, v = x * ca + z * sa, -x * sa + z * ca
                 t = np.where((u > r0) & (u < r1) & (np.abs(v) < C["arm_w"] / 2), teq, t)
+                if self.pivot_hole:
+                    thole = t_section_equiv(C["arm_w"], self.t0, rw - 0.257, rh)
+                    t = np.where((np.abs(u - PIVOT_R) < 0.15) & (np.abs(v) < C["arm_w"] / 2), thole, t)
         for poly, teq in self.zones:
             inside = shapely.contains_xy(poly, x.ravel(), z.ravel()).reshape(x.shape)
             t = np.where(inside, np.maximum(t, teq), t)
@@ -235,7 +246,8 @@ def frame_lb(fr):
         rw, rh, r0, r1 = fr.rib
         extra = 3 * rw * rh * (r1 - r0) * RHO
     if fr.branch:
-        ln = LineString([cell.pol(BRANCH_R[0], 210), cell.pol(BRANCH_R[1], 225)]).length
+        pa, pb, _ = cell.brace_line(C["load_posts"][0])
+        ln = LineString([pa, pb]).length
         extra += 2 * fr.branch[0] * fr.branch[1] * ln * RHO
     return round(area * fr.t0 * RHO + extra, 2)
 
@@ -248,19 +260,21 @@ def main():
     fine = Frame(max_area=0.01).summary()["focus_mm"]
     b = base.summary()
     out["mesh_check"] = dict(elements=int(base.m.t.shape[1]), focus_mm=b["focus_mm"], focus_mm_fine_mesh=fine)
-    print(f"as drawn, {base.m.t.shape[1]} elements: {b['focus_mm']} mm at focus (fine mesh {fine})")
+    print(f"as drawn (with bars), {base.m.t.shape[1]} elements: {b['focus_mm']} mm at focus (fine mesh {fine})")
     print("  horizon reactions at the push points (lb, 90/210/330):", b["push_reactions_horizon_lb"])
     print("  zenith  reactions:", b["push_reactions_zenith_lb"], " sum", round(sum(b["push_reactions_zenith_lb"]), 1))
     print("  post lean urad:", b["post_lean_urad"], " mirror decentre", b["decentre_mm"], "mm;  zenith sag", b["sag_zenith_mm"], "mm")
+    NO = dict(rib=None, branch=None)
     variants = [
-        ("as drawn 1/2 in", dict()),
-        ("5/8 in plate", dict(t=0.625)),
-        ("3/4 in plate", dict(t=0.75)),
-        ("1 in plate", dict(t=1.0)),
-        ("1/2 in + arm ribs 1/2 x 1/2", dict(rib=(0.5, 0.5, 1.7, 7.9))),
-        ("1/2 in + arm ribs 1/2 x 3/4", dict(rib=(0.5, 0.75, 1.7, 7.9))),
-        ("1/2 in + arm ribs 1/2 x 3/4 + branch ribs", dict(rib=(0.5, 0.75, 1.7, 7.9), branch=(0.5, 0.75))),
-        ("1/2 in + arm ribs 1/2 x 1 + branch ribs", dict(rib=(0.5, 1.0, 1.7, 7.9), branch=(0.5, 1.0))),
+        ("AS DRAWN: 1/2 in + arm bars and braces 1/2 x 3/4", dict()),
+        ("  the same without the pivot-screw holes in the bars", dict(pivot_hole=False)),
+        ("bare 1/2 in plate (before 2026-12-12)", dict(**NO)),
+        ("5/8 in plate, no bars", dict(t=0.625, **NO)),
+        ("3/4 in plate, no bars", dict(t=0.75, **NO)),
+        ("1 in plate, no bars", dict(t=1.0, **NO)),
+        ("1/2 in + arm bars 1/2 x 1/2 only", dict(rib=(0.5, 0.5, 1.7, 7.9), branch=None)),
+        ("1/2 in + arm bars 1/2 x 3/4 only", dict(rib=(0.5, 0.75, 1.7, 7.9), branch=None)),
+        ("1/2 in + arm bars and braces 1/2 x 1", dict(rib=(0.5, 1.0, 1.7, 7.9), branch=(0.5, 1.0))),
     ]
     print(f"\n{'variant':<44}{'frame lb':>9}{'tilt mm':>9}{'decentre':>9}{'TOTAL mm':>9}{'(friction)':>11}{'sag mm':>8}")
     for name, kw in variants:

@@ -11,17 +11,30 @@
   "cg": -0.825
  },
  "weights_lb": {
-  "frame": 3.21,
+  "frame": 3.18,
   "triangles": 0.89,
-  "pivots": 0.1,
+  "pivots": 0.06,
   "edge_posts": 0.96,
   "guard_posts": 0.31,
   "pads": 0.11,
   "collimation_bolts": 0.17,
   "fan": 0.0,
-  "push_pads": 0.06
+  "push_pads": 0.05,
+  "ribs": 0.82
  },
- "cell_lb": 6.21,
+ "stiffening_bars": {
+  "section_in": [
+   0.5,
+   0.75
+  ],
+  "arm_bar_len_in": 6.2,
+  "brace_len_in": [
+   2.67,
+   2.67
+  ],
+  "screws_10_32": 16
+ },
+ "cell_lb": 6.95,
  "pivot_r": 4.143,
  "push_r": 7.7,
  "r_bolt": 6.5,
@@ -75,6 +88,9 @@
  "edge_post_k_lbin": 27922,
  "edge_support_k_lbin": 27922,
  "mirror_shift_horizon_mm": 0.021,
+ "bars_on_plate": true,
+ "bar_screw_edge_min_in": 0.155,
+ "bar_top_to_triangle_in": 1.02,
  "push_knob_to_bolt_head_in": 0.17,
  "clashes_in3": [],
  "box_clashes": [],

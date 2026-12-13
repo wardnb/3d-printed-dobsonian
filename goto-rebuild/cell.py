@@ -31,7 +31,7 @@ angles in the x-z plane from +X toward +Z, as everywhere else (stubs at 90/210/3
 import math
 
 import cadquery as cq
-from shapely.geometry import Polygon, Point, box as sbox
+from shapely.geometry import Polygon, Point, LineString, box as sbox
 from shapely.ops import unary_union
 from shapely import affinity
 
@@ -64,6 +64,12 @@ C = dict(
     pad_d=0.5, pad_h=0.25, pad_shank_d=0.25,        # hardened rest button (Carr Lane type): sizes ASSUMED, check the catalogue
     pad_cbore_d=0.56,
     spring_od=0.709, spring_stack=0.102, spring_washer=0.06,   # 2 x DIN 2093 18 x 8.2 x 0.8 (l0 1.30 mm) on a hardened washer
+    # stiffening bars (2026-12-12, cell_frame_fe.py: the bare 1/2" plate drifts 0.31 mm at focus, with these 0.09):
+    # a 1/2 x 3/4" 6061 bar on edge on TOP of each arm, and a brace from the 210/330 arms to the foot of each load post.
+    # Bonded (epoxy) AND screwed from below with #10-32 FHCS so they cannot slip; the pivot posts stand on the arm bars.
+    ribs=True, rib_w=0.5, rib_h=0.75, rib_r=(1.7, 7.9),
+    brace_r0=6.2, brace_gap=0.08,          # brace: from the arm centreline at r 6.2 to 0.08" short of the post's inner face (the post slides in its slots)
+    rib_screw_r=(2.2, 3.2, 5.3, 7.1), brace_screw_t=(0.42, 0.82),   # screws along each arm bar (+ the pivot screw); along each brace as a fraction of A-B
 )
 
 
@@ -110,6 +116,22 @@ def _poly_to_wp(poly, t):
     return s
 
 
+def ribs_flat(c=C):
+    """The five bars as one flat (sketch XY, height +Z = rib_h) with their screw holes."""
+    arms, braces = rib_polys(c)
+    out = None
+    for p in arms + braces:
+        b = _poly_to_wp(p, c["rib_h"])
+        out = b if out is None else out.union(b)
+    for x, z in rib_screws(c):
+        out = out.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(0.159 / 2 * IN).extrude(0.5 * IN)
+                      .translate((0, 0, (c["rib_h"] - 0.5) * IN)))              # tapped from the frame side (sketch Z = h is the bottom)
+    for tri in pads(c):
+        px, pz = pivot_xy(tri)
+        out = out.cut(cq.Workplane("XY").center(px * IN, pz * IN).circle(0.257 / 2 * IN).extrude(c["rib_h"] * IN))
+    return out
+
+
 def frame_poly(c=C):
     """Y frame: hub around the fan hole, an arm to each collimation bolt (and guard post), and a branch
     from the 210/330 arms out to the load gussets at 225/315."""
@@ -144,12 +166,60 @@ def frame_poly(c=C):
     return poly.difference(Point(0, 0).buffer(c["fan_hole"] / 2, 64))
 
 
+def nearest_arm(a, c=C):
+    return min(c["tri_angles"], key=lambda t: abs((t - a + 180) % 360 - 180))
+
+
+def rib_polys(c=C):
+    """Footprints (x, z) of the stiffening bars on the frame top -> (arm bars [3], braces [2])."""
+    if not c.get("ribs"):
+        return [], []
+    w = c["rib_w"]
+    r0, r1 = c["rib_r"]
+    arms = {a: affinity.rotate(sbox(r0, -w / 2, r1, w / 2), a, origin=(0, 0)) for a in c["tri_angles"]}
+    braces = []
+    for a in c["load_posts"]:
+        (ax, az), (bx, bz), r_end = brace_line(a, c)
+        L = math.hypot(bx - ax, bz - az)
+        ux, uz = (bx - ax) / L, (bz - az) / L
+        b = LineString([(ax, az), (bx + ux, bz + uz)]).buffer(w / 2, cap_style=2)
+        b = b.intersection(affinity.rotate(sbox(0, -20, r_end, 20), a, origin=(0, 0)))     # square to the post face
+        b = b.difference(arms[nearest_arm(a, c)].buffer(0.005))                             # mitred against the arm bar
+        if b.geom_type == "MultiPolygon":
+            b = max(b.geoms, key=lambda g: g.area)
+        braces.append(b)
+    return list(arms.values()), braces
+
+
+def brace_line(a, c=C):
+    """Centreline of the brace to the load post at angle a: A on the arm centreline, B at the post's inner face - gap."""
+    r_end = c["mirror_dia"] / 2 + c["edge_pad_t"] - c["brace_gap"]
+    return pol(c["brace_r0"], nearest_arm(a, c)), pol(r_end, a), r_end
+
+
+def rib_screws(c=C):
+    """(x, z) of the #10-32 screws that hold the bars (the pivot screws are separate)."""
+    if not c.get("ribs"):
+        return []
+    out = [pol(r, a) for a in c["tri_angles"] for r in c["rib_screw_r"]]
+    for a in c["load_posts"]:
+        (ax, az), (bx, bz), _ = brace_line(a, c)
+        out += [(ax + t * (bx - ax), az + t * (bz - az)) for t in c["brace_screw_t"]]
+    return out
+
+
 def frame_holes(c=C):
     """(x, z, dia, note) drilled in the frame."""
     h = []
     for tri in pads(c):
         px, pz = pivot_xy(tri)
-        h.append((px, pz, 0.201, "1/4-20 tap: pivot post"))
+        if c.get("ribs"):
+            h.append((px, pz, 0.257, "1/4 clearance, 82 deg countersink on the UNDERSIDE: 1/4-20 x 1-3/4 FHCS up through the frame "
+                                     "and the arm bar into the pivot post"))
+        else:
+            h.append((px, pz, 0.201, "1/4-20 tap: pivot post"))
+    for x, z in rib_screws(c):
+        h.append((x, z, 0.201, "#10 clearance, 82 deg countersink on the UNDERSIDE: #10-32 x 3/4 FHCS into the bar (bar tapped #10-32, 1/2 deep)"))
     for a in c["tri_angles"]:
         x, z = pol(c["r_bolt"], a)
         h.append((x, z, 0.272, "5/16-24 tap: collimation bolt (steel thread insert in cast plate)"))
@@ -268,10 +338,13 @@ def build(c=C):
             p = cyl(x, z, L["tri_top"], c["pad_t"] + c["cork"], c["pad_dia"] / 2)
             pd = p if pd is None else pd.union(p)
         px, pz = pivot_xy(tri)
-        p = cyl(px, pz, L["frame_top"], L["post_top"] - L["frame_top"], 0.25)
+        foot = L["frame_top"] + (c["rib_h"] if c.get("ribs") else 0)        # the post stands on the arm bar
+        p = cyl(px, pz, foot, L["post_top"] - foot, 0.25)
         p = p.union(cq.Workplane("XY").sphere(c["ball"] / 2 * IN).translate((px * IN, (L["post_top"] + 0.06) * IN, pz * IN)))
         posts = p if posts is None else posts.union(p)
     P["triangles"], P["pads"], P["pivots"] = tris, pd, posts
+    if c.get("ribs"):
+        P["ribs"] = to_tube(ribs_flat(c), L["frame_top"] + c["rib_h"])
     ep = None
     for a in c["load_posts"]:
         g = gusset_solid(c, L, a)
@@ -305,7 +378,7 @@ def build(c=C):
         springs = sp if springs is None else springs.union(sp)
         x, z = pol(c["push_r"], a)
         pd_ = cyl(x, z, L["frame_bot"], c["pad_h"], c["pad_d"] / 2).union(
-            cyl(x, z, L["frame_bot"] + c["pad_h"], c["frame_t"] - c["pad_h"] + 0.1, c["pad_shank_d"] / 2))
+            cyl(x, z, L["frame_bot"] + c["pad_h"], c["frame_t"] - c["pad_h"], c["pad_shank_d"] / 2))   # shank flush with the frame top (an arm bar sits over it)
         pads_ = pd_ if pads_ is None else pads_.union(pd_)
         y_knob = board_bot - 0.15 - c["push_knob_h"]
         ps = cyl(x, z, y_knob, L["frame_bot"] - y_knob, 0.125).union(
@@ -321,6 +394,8 @@ def report(c=C):
     P, L = build(c)
     dens = dict(frame=0.0975, triangles=0.0975, pivots=0.0975, edge_posts=0.0975, guard_posts=0.0975,
                 pads=0.051, collimation_bolts=0.283, fan=0.0, push_pads=0.283)   # push screws and springs stay on the board
+    if "ribs" in P:
+        dens["ribs"] = 0.0975
     wt = {k: round(P[k].val().Volume() / IN ** 3 * d, 2) for k, d in dens.items()}
     R = c["mirror_dia"] / 2
     E = 10e6
@@ -336,7 +411,12 @@ def report(c=C):
         flex += (h_load - v) ** 2 / (E * I) * h_load / n
     k_post = 1 / (flex + 1 / 150000)      # + the bolted root (two 1/4-20 at 1.7", ASSUMED 150,000 lb/in)
     k_lat = 2 * k_post * math.cos(math.radians(45)) ** 2
-    return dict(levels={k: round(v, 3) for k, v in L.items()}, weights_lb=wt, cell_lb=round(sum(wt.values()) + 0.4, 2),
+    arms, braces = rib_polys(c)
+    bars = dict(section_in=(c["rib_w"], c["rib_h"]), arm_bar_len_in=round(c["rib_r"][1] - c["rib_r"][0], 2) if arms else 0,
+                brace_len_in=[round(max(math.hypot(x1 - x0, z1 - z0) for x0, z0 in b.exterior.coords for x1, z1 in b.exterior.coords), 2)
+                              for b in braces],
+                screws_10_32=len(rib_screws(c)))
+    return dict(levels={k: round(v, 3) for k, v in L.items()}, weights_lb=wt, stiffening_bars=bars, cell_lb=round(sum(wt.values()) + 0.4, 2),
                 pivot_r=round(math.hypot(*pivot_xy(pads(c)[0])), 3), push_r=c["push_r"], r_bolt=c["r_bolt"],
                 hub_r=c["hub_r"], arm_w=c["arm_w"], frame_t=c["frame_t"],
                 pads_in=[[(round(x, 3), round(z, 3)) for x, z in t] for t in pads(c)],

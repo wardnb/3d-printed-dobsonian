@@ -7,14 +7,18 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 ## 2026-12-12 — open items
 
-- **Cell frame too soft: decide the fix before cutting it.** `cell_frame_fe.py`: 0.31 mm at focus horizon→zenith as
-  drawn. Options: (a) 1/2 × 3/4" 6061 bars on edge, bonded + screwed, on top of the three arms and from the 210/330
-  arms to the load posts → 0.091 mm, +0.9 lb, keeps the 1/2 × 17 × 18 plate already bought; (b) a 3/4" plate →
-  0.092 mm, +1.6 lb, new plate; (c) 1" plate → 0.040 mm, +3.3 lb. Then draw it in `cell.py` (with (a) the pivot
-  posts get 0.75" shorter and stand on the bars).
-- **Ground ring too soft for GoTo pointing** (`ground_ring_fe.py`): the azimuth axis leans up to 3.6′ and swings 6.8′
-  every 30° as the scope turns. Options: second glued 18 mm layer (0.9′; needs another ring blank), or bond + screw
-  the 1/8" track as a composite (3.4′). Not decided; the birch is not cut.
+- DONE 2026-12-12 (Nick: "Yes"): **cell frame stiffened in `cell.py`** — 1/2 × 3/4" 6061 bars on edge on top of the
+  three arms (r 1.7–7.9) and a mitred brace from each 210/330 arm to the foot of its load post, epoxy + 16 × #10-32
+  FHCS from below; pivot posts 0.90" long, standing on the bars, held by a 1/4-20 FHCS from below. FE 0.094 mm
+  (was 0.31). Stock plate kept. To buy: 36" of 1/2 × 3/4 bar, the screws, epoxy (in the cut plan).
+- DONE 2026-12-12: **ground ring doubled in `rocker.py`** — three segments glued UNDER the ring between the arms
+  (no height change; arms/hub now drawn at the real 18 mm), upper thirds re-clocked so their joints are at mid-span.
+  FE lean 0.5–0.8′, swing 0.9–1.5′ (was 3.6′ / 6.8′). The segments nest in the spare corners of the bearing 3 and 4
+  blanks: no extra birch.
+- **Balance not re-solved for the heavier cell.** `cell.report()` now gives 6.95 lb; `dob_model.py` still solves the
+  balance with `cell_lb=4.9`. Left alone: +2 lb at 15.9" below the axis is ~33 in-lb tail-heavy, or the axis moves
+  ~0.3" toward the mirror if re-solved, which moves the D-bearing holes on the box. Re-solve once, after the real
+  parts are weighed, before drilling the box for the D bearings.
 - Focuser board (`focuser_board_fe.py`): 0.05 mm as drawn, acceptable; 3/8" would give 0.015. No action unless the
   budget gets tight.
 - Audit finished 2026-12-12: cage + truss combined 0.080 mm (`cage_truss_fe.py`), rocker walls fine
@@ -24,8 +28,6 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
   making one D the datum (closer tab gap on one side) when the roller blocks are next touched.
 - Case locating pins: two 5/16" pins are drawn going into the frame's threaded 5/16-24 holes. Make them 1/4" pins
   or give them their own holes.
-- `dob_model.py` still carries `cell_lb=4.9`; `cell.report()` says 6.2. Update once the frame fix is drawn (it
-  moves the balance solve).
 - Carried over from the cloud session's list (2026-11-11), status unknown: the Zoro/McMaster tooling order (Sowa
   101022 × 2, taps, drills, reamers, dowels, cutting fluid); carbon tube OD and the other five tube ends; az
   encoder disc thickness, boss and hub bore.

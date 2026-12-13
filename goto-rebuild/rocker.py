@@ -81,7 +81,8 @@ def derive(P, R, swing, panel_x):
     G["box_clearance"] = G["wall_in"] - G["bearing_x_in"]          # wall inner face to the box strip
     G["inside_w"] = 2 * G["wall_in"]
     # --- heights
-    G["arm_t"] = 0.75                                              # ground board arms + hub (3/4 ply)
+    G["arm_t"] = ply                                               # ground board arms + hub: the same 18 mm birch (was 0.75: the lower
+                                                                   # ring layer between the arms must be flush with them)
     G["foot_h"] = 0.75
     G["ring_z0"] = G["foot_h"] + G["arm_t"]                        # ground ring bottom, 1.5
     G["ground_top"] = G["ring_z0"] + ply                           # ring top (az running surface), 2.21
@@ -366,6 +367,11 @@ def build(G):
     S["ground_board"] = (gb, "BIRCH")
     ring = cyl_z(G["ring_z0"], ply, G["ring_od"] / 2).cut(cyl_z(G["ring_z0"], ply, G["ring_id"] / 2))
     S["ground_ring"] = (ring, "BIRCH")
+    # second ring layer (2026-12-12, ground_ring_fe.py: one 18 mm layer let the az axis lean 3.6'): three segments glued
+    # under the ring BETWEEN the arms, at the arms' level, so nothing gets taller. Their ends butt the arm sides (glued tight:
+    # that is the compression side over a foot); the upper ring's joints moved to mid-span (30/150/270) for the same reason.
+    lower = cyl_z(G["foot_h"], G["arm_t"], G["ring_od"] / 2).cut(cyl_z(G["foot_h"], G["arm_t"], G["ring_id"] / 2)).cut(gb)
+    S["ground_ring_lower"] = (lower, "BIRCH")
     feet = None
     for a in G["ground_angles"]:
         x, y = polar(G["foot_r"], a)
@@ -488,18 +494,29 @@ def build(G):
         arm = arm.cut(cq.Workplane("XY").center(dx * IN, 0).circle(0.1 * IN).extrude(0.1 * IN))
     F["ground_arm"] = dict(solid=arm, stock="18 mm Baltic birch", qty=3, size=(arm_l, 3.5))
     # ring in three 120-degree segments (a 30 x 15 half ring will not share an AltMill blank with anything);
-    # the joints sit on the arms at G["ground_angles"], each end screwed to the arm through two pilot holes
+    # since 2026-12-12 each third is CENTRED on an arm (joints at mid-span, 30/150/270, bridged by the lower layer),
+    # screwed to the arm through four pilot holes at its middle
     ro, ri = G["ring_od"] / 2, G["ring_id"] / 2
     s60, c60 = math.sin(math.radians(60)), math.cos(math.radians(60))
     third = (cq.Workplane("XY").moveTo(-ro * s60 * IN, ro * c60 * IN).threePointArc((0, ro * IN), (ro * s60 * IN, ro * c60 * IN))
              .lineTo(ri * s60 * IN, ri * c60 * IN).threePointArc((0, ri * IN), (-ri * s60 * IN, ri * c60 * IN)).close()
              .extrude(0.1 * IN))
     for sgn in (-1, 1):
-        for r_, da in ((12.3, 4.0), (14.2, 3.5)):          # 2 pilots per end, 0.86-0.99" in from the joint, on the arm
-            a = math.radians(60 - da)
+        for r_, da in ((12.3, 4.0), (14.2, 3.5)):          # pilots 0.86" either side of the arm centreline, on the arm
+            a = math.radians(da)
             third = third.cut(cq.Workplane("XY").center(sgn * r_ * math.sin(a) * IN, r_ * math.cos(a) * IN)
                               .circle(0.07 * IN).extrude(0.1 * IN))
     F["ground_ring_third"] = dict(solid=third, stock="18 mm Baltic birch", qty=3, size=(2 * ro * s60, ro - ri * c60))
+    # lower layer: the same sector with a half arm width (1.75") taken off each end, parallel to the arm's side
+    low = (cq.Workplane("XY").moveTo(-ro * s60 * IN, ro * c60 * IN).threePointArc((0, ro * IN), (ro * s60 * IN, ro * c60 * IN))
+           .lineTo(ri * s60 * IN, ri * c60 * IN).threePointArc((0, ri * IN), (-ri * s60 * IN, ri * c60 * IN)).close()
+           .extrude(0.1 * IN))
+    for sgn in (-1, 1):
+        cutter = (cq.Workplane("XY").box(20 * IN, 3.5 * IN, IN).translate((10 * IN, 0, 0))
+                  .rotate((0, 0, 0), (0, 0, 1), 90 - sgn * 60))
+        low = low.cut(cutter)
+    bb = low.val().BoundingBox()
+    F["ground_ring_lower"] = dict(solid=low, stock="18 mm Baltic birch", qty=3, size=(bb.xlen / IN, bb.ylen / IN))
     bl = bearing_outline(G, 0.1)
     # bring the YZ-built D into the XY plane: (X, Y) = (z, y), straight edge at the top
     bl = bl.rotate((0, 0, 0), (0, 1, 0), 90).translate((0, 0, 0.1 * IN))

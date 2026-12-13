@@ -8,15 +8,207 @@
   "arm_w": 1.5,
   "push_r": 7.7,
   "mirror_lb": 23.0,
-  "cell_lb": 6.21
+  "cell_lb": 6.95
  },
  "cases": [
   {
-   "name": "as drawn 1/2 in",
+   "name": "AS DRAWN: 1/2 in + arm bars and braces 1/2 x 3/4",
+   "frame_lb": 4.15,
+   "bushing": {
+    "focus_mm": 0.0163,
+    "total_mm": 0.0938,
+    "tilt_vec_mm": [
+     -0.013,
+     -0.01
+    ],
+    "decentre_vec_mm": [
+     0.001,
+     -0.083
+    ],
+    "tilt_horizon_urad": [
+     3.99,
+     9.5
+    ],
+    "tilt_zenith_urad": [
+     -4.03,
+     3.03
+    ],
+    "pivot_w_zenith_in": [
+     -0.001307,
+     -0.001312,
+     -0.001341
+    ],
+    "pivot_w_horizon_in": [
+     0.001567,
+     0.001493,
+     0.001522
+    ],
+    "push_reactions_horizon_lb": [
+     -9.36,
+     4.68,
+     4.68
+    ],
+    "push_reactions_zenith_lb": [
+     9.26,
+     10.5,
+     10.48
+    ],
+    "post_lean_urad": [
+     667.6,
+     685.3
+    ],
+    "decentre_mm": 0.0828,
+    "sag_zenith_mm": 0.0335
+   },
+   "friction": {
+    "focus_mm": 0.0128,
+    "total_mm": 0.0831,
+    "tilt_vec_mm": [
+     -0.013,
+     -0.002
+    ],
+    "decentre_vec_mm": [
+     0.001,
+     -0.081
+    ],
+    "tilt_horizon_urad": [
+     3.99,
+     4.01
+    ],
+    "tilt_zenith_urad": [
+     -4.03,
+     3.03
+    ],
+    "pivot_w_zenith_in": [
+     -0.001307,
+     -0.001312,
+     -0.001341
+    ],
+    "pivot_w_horizon_in": [
+     0.001538,
+     0.001499,
+     0.001528
+    ],
+    "push_reactions_horizon_lb": [
+     -7.8,
+     3.9,
+     3.9
+    ],
+    "push_reactions_zenith_lb": [
+     9.26,
+     10.5,
+     10.48
+    ],
+    "post_lean_urad": [
+     651.1,
+     668.1
+    ],
+    "decentre_mm": 0.0807,
+    "sag_zenith_mm": 0.0335
+   }
+  },
+  {
+   "name": "  the same without the pivot-screw holes in the bars",
+   "frame_lb": 4.15,
+   "bushing": {
+    "focus_mm": 0.0163,
+    "total_mm": 0.0938,
+    "tilt_vec_mm": [
+     -0.012,
+     -0.011
+    ],
+    "decentre_vec_mm": [
+     0.001,
+     -0.082
+    ],
+    "tilt_horizon_urad": [
+     3.75,
+     10.0
+    ],
+    "tilt_zenith_urad": [
+     -3.87,
+     3.09
+    ],
+    "pivot_w_zenith_in": [
+     -0.001295,
+     -0.0013,
+     -0.001328
+    ],
+    "pivot_w_horizon_in": [
+     0.001554,
+     0.001479,
+     0.001506
+    ],
+    "push_reactions_horizon_lb": [
+     -9.36,
+     4.68,
+     4.68
+    ],
+    "push_reactions_zenith_lb": [
+     9.26,
+     10.5,
+     10.49
+    ],
+    "post_lean_urad": [
+     663.4,
+     680.5
+    ],
+    "decentre_mm": 0.0823,
+    "sag_zenith_mm": 0.0332
+   },
+   "friction": {
+    "focus_mm": 0.0123,
+    "total_mm": 0.0831,
+    "tilt_vec_mm": [
+     -0.012,
+     -0.002
+    ],
+    "decentre_vec_mm": [
+     0.001,
+     -0.08
+    ],
+    "tilt_horizon_urad": [
+     3.76,
+     4.48
+    ],
+    "tilt_zenith_urad": [
+     -3.87,
+     3.09
+    ],
+    "pivot_w_zenith_in": [
+     -0.001295,
+     -0.0013,
+     -0.001328
+    ],
+    "pivot_w_horizon_in": [
+     0.001526,
+     0.001484,
+     0.001511
+    ],
+    "push_reactions_horizon_lb": [
+     -7.8,
+     3.9,
+     3.9
+    ],
+    "push_reactions_zenith_lb": [
+     9.26,
+     10.5,
+     10.49
+    ],
+    "post_lean_urad": [
+     646.9,
+     663.3
+    ],
+    "decentre_mm": 0.0802,
+    "sag_zenith_mm": 0.0332
+   }
+  },
+  {
+   "name": "bare 1/2 in plate (before 2026-12-12)",
    "frame_lb": 3.28,
    "bushing": {
-    "focus_mm": 0.2877,
-    "total_mm": 0.3052,
+    "focus_mm": 0.2876,
+    "total_mm": 0.3051,
     "tilt_vec_mm": [
      -0.283,
      0.053
@@ -26,17 +218,17 @@
      -0.226
     ],
     "tilt_horizon_urad": [
-     111.23,
-     -44.83
+     111.25,
+     -44.88
     ],
     "tilt_zenith_urad": [
-     -67.2,
-     -11.56
+     -67.1,
+     -11.53
     ],
     "pivot_w_zenith_in": [
-     -0.003003,
-     -0.002691,
-     -0.003173
+     -0.002999,
+     -0.002686,
+     -0.003168
     ],
     "pivot_w_horizon_in": [
      0.003482,
@@ -44,45 +236,45 @@
      0.00416
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     8.83,
-     9.92,
-     9.9
+     8.82,
+     9.9,
+     9.89
     ],
     "post_lean_urad": [
-     1588.4,
-     2104.8
+     1589.9,
+     2106.7
     ],
-    "decentre_mm": 0.2282,
-    "sag_zenith_mm": 0.0751
+    "decentre_mm": 0.2284,
+    "sag_zenith_mm": 0.075
    },
    "friction": {
-    "focus_mm": 0.2892,
-    "total_mm": 0.3007,
+    "focus_mm": 0.2891,
+    "total_mm": 0.3005,
     "tilt_vec_mm": [
-     -0.284,
+     -0.283,
      0.057
     ],
     "decentre_vec_mm": [
      0.031,
-     -0.22
+     -0.221
     ],
     "tilt_horizon_urad": [
-     111.69,
-     -47.48
+     111.72,
+     -47.6
     ],
     "tilt_zenith_urad": [
-     -67.2,
-     -11.56
+     -67.1,
+     -11.53
     ],
     "pivot_w_zenith_in": [
-     -0.003003,
-     -0.002691,
-     -0.003173
+     -0.002999,
+     -0.002686,
+     -0.003168
     ],
     "pivot_w_horizon_in": [
      0.003461,
@@ -90,29 +282,29 @@
      0.004157
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     8.83,
-     9.92,
-     9.9
+     8.82,
+     9.9,
+     9.89
     ],
     "post_lean_urad": [
-     1545.9,
-     2056.4
+     1546.4,
+     2057.1
     ],
     "decentre_mm": 0.2227,
-    "sag_zenith_mm": 0.0751
+    "sag_zenith_mm": 0.075
    }
   },
   {
-   "name": "5/8 in plate",
+   "name": "5/8 in plate, no bars",
    "frame_lb": 4.1,
    "bushing": {
     "focus_mm": 0.1492,
-    "total_mm": 0.1577,
+    "total_mm": 0.1576,
     "tilt_vec_mm": [
      -0.147,
      0.027
@@ -122,17 +314,17 @@
      -0.116
     ],
     "tilt_horizon_urad": [
-     56.95,
-     -22.95
+     56.96,
+     -22.98
     ],
     "tilt_zenith_urad": [
-     -35.62,
-     -5.74
+     -35.57,
+     -5.73
     ],
     "pivot_w_zenith_in": [
-     -0.00157,
-     -0.001407,
-     -0.001663
+     -0.001568,
+     -0.001405,
+     -0.00166
     ],
     "pivot_w_horizon_in": [
      0.001783,
@@ -140,45 +332,45 @@
      0.00213
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     9.05,
-     10.22,
-     10.2
+     9.03,
+     10.21,
+     10.19
     ],
     "post_lean_urad": [
-     813.2,
-     1077.6
+     814.1,
+     1078.6
     ],
-    "decentre_mm": 0.1168,
-    "sag_zenith_mm": 0.0393
+    "decentre_mm": 0.117,
+    "sag_zenith_mm": 0.0392
    },
    "friction": {
     "focus_mm": 0.15,
-    "total_mm": 0.1554,
+    "total_mm": 0.1553,
     "tilt_vec_mm": [
      -0.147,
-     0.029
+     0.03
     ],
     "decentre_vec_mm": [
      0.016,
      -0.113
     ],
     "tilt_horizon_urad": [
-     57.19,
-     -24.31
+     57.2,
+     -24.37
     ],
     "tilt_zenith_urad": [
-     -35.62,
-     -5.74
+     -35.57,
+     -5.73
     ],
     "pivot_w_zenith_in": [
-     -0.00157,
-     -0.001407,
-     -0.001663
+     -0.001568,
+     -0.001405,
+     -0.00166
     ],
     "pivot_w_horizon_in": [
      0.001772,
@@ -186,25 +378,25 @@
      0.002128
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     9.05,
-     10.22,
-     10.2
+     9.03,
+     10.21,
+     10.19
     ],
     "post_lean_urad": [
-     791.5,
-     1052.9
+     791.8,
+     1053.2
     ],
     "decentre_mm": 0.114,
-    "sag_zenith_mm": 0.0393
+    "sag_zenith_mm": 0.0392
    }
   },
   {
-   "name": "3/4 in plate",
+   "name": "3/4 in plate, no bars",
    "frame_lb": 4.92,
    "bushing": {
     "focus_mm": 0.0875,
@@ -219,42 +411,42 @@
     ],
     "tilt_horizon_urad": [
      32.96,
-     -13.28
+     -13.3
     ],
     "tilt_zenith_urad": [
-     -21.32,
-     -3.22
+     -21.29,
+     -3.21
     ],
     "pivot_w_zenith_in": [
-     -0.000928,
-     -0.000831,
-     -0.000984
+     -0.000926,
+     -0.00083,
+     -0.000983
     ],
     "pivot_w_horizon_in": [
      0.001032,
      0.000996,
-     0.001232
+     0.001233
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     9.26,
-     10.52,
-     10.5
+     9.25,
+     10.51,
+     10.49
     ],
     "post_lean_urad": [
-     470.6,
-     623.6
+     471.1,
+     624.2
     ],
-    "decentre_mm": 0.0676,
+    "decentre_mm": 0.0677,
     "sag_zenith_mm": 0.0232
    },
    "friction": {
     "focus_mm": 0.0879,
-    "total_mm": 0.0908,
+    "total_mm": 0.0907,
     "tilt_vec_mm": [
      -0.086,
      0.017
@@ -264,46 +456,46 @@
      -0.065
     ],
     "tilt_horizon_urad": [
-     33.09,
-     -14.07
+     33.1,
+     -14.1
     ],
     "tilt_zenith_urad": [
-     -21.32,
-     -3.22
+     -21.29,
+     -3.21
     ],
     "pivot_w_zenith_in": [
-     -0.000928,
-     -0.000831,
-     -0.000984
+     -0.000926,
+     -0.00083,
+     -0.000983
     ],
     "pivot_w_horizon_in": [
-     0.001026,
+     0.001025,
      0.000994,
      0.001232
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     9.26,
-     10.52,
-     10.5
+     9.25,
+     10.51,
+     10.49
     ],
     "post_lean_urad": [
-     458.1,
-     609.3
+     458.2,
+     609.5
     ],
     "decentre_mm": 0.066,
     "sag_zenith_mm": 0.0232
    }
   },
   {
-   "name": "1 in plate",
+   "name": "1 in plate, no bars",
    "frame_lb": 6.56,
    "bushing": {
-    "focus_mm": 0.0379,
+    "focus_mm": 0.0378,
     "total_mm": 0.0396,
     "tilt_vec_mm": [
      -0.037,
@@ -314,17 +506,17 @@
      -0.028
     ],
     "tilt_horizon_urad": [
-     13.9,
-     -5.6
+     13.91,
+     -5.61
     ],
     "tilt_zenith_urad": [
-     -9.59,
+     -9.58,
      -1.27
     ],
     "pivot_w_zenith_in": [
      -0.000407,
      -0.000365,
-     -0.000434
+     -0.000433
     ],
     "pivot_w_horizon_in": [
      0.000435,
@@ -332,24 +524,24 @@
      0.00052
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     9.7,
-     11.13,
-     11.1
+     9.68,
+     11.12,
+     11.09
     ],
     "post_lean_urad": [
-     198.5,
-     263.1
+     198.7,
+     263.3
     ],
-    "decentre_mm": 0.0285,
+    "decentre_mm": 0.0286,
     "sag_zenith_mm": 0.0102
    },
    "friction": {
-    "focus_mm": 0.0381,
+    "focus_mm": 0.038,
     "total_mm": 0.039,
     "tilt_vec_mm": [
      -0.037,
@@ -361,16 +553,16 @@
     ],
     "tilt_horizon_urad": [
      13.96,
-     -5.93
+     -5.95
     ],
     "tilt_zenith_urad": [
-     -9.59,
+     -9.58,
      -1.27
     ],
     "pivot_w_zenith_in": [
      -0.000407,
      -0.000365,
-     -0.000434
+     -0.000433
     ],
     "pivot_w_horizon_in": [
      0.000433,
@@ -378,17 +570,17 @@
      0.00052
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     9.7,
-     11.13,
-     11.1
+     9.68,
+     11.12,
+     11.09
     ],
     "post_lean_urad": [
-     193.2,
+     193.3,
      257.1
     ],
     "decentre_mm": 0.0278,
@@ -396,393 +588,297 @@
    }
   },
   {
-   "name": "1/2 in + arm ribs 1/2 x 1/2",
+   "name": "1/2 in + arm bars 1/2 x 1/2 only",
    "frame_lb": 3.73,
    "bushing": {
-    "focus_mm": 0.0351,
-    "total_mm": 0.1226,
+    "focus_mm": 0.0369,
+    "total_mm": 0.1235,
     "tilt_vec_mm": [
-     -0.035,
+     -0.037,
      0.004
     ],
     "decentre_vec_mm": [
      0.006,
-     -0.123
+     -0.124
     ],
     "tilt_horizon_urad": [
-     13.17,
-     -0.06
+     13.91,
+     -0.58
     ],
     "tilt_zenith_urad": [
-     -8.81,
-     2.41
+     -9.22,
+     2.21
     ],
     "pivot_w_zenith_in": [
-     -0.001542,
-     -0.001525,
-     -0.001588
+     -0.00156,
+     -0.001541,
+     -0.001607
     ],
     "pivot_w_horizon_in": [
-     0.001849,
-     0.001803,
-     0.001897
+     0.001871,
+     0.001824,
+     0.001924
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     9.11,
-     10.2,
-     10.19
+     9.1,
+     10.18,
+     10.17
     ],
     "post_lean_urad": [
-     954.8,
-     1057.6
+     961.8,
+     1066.6
     ],
-    "decentre_mm": 0.1233,
-    "sag_zenith_mm": 0.0394
+    "decentre_mm": 0.1243,
+    "sag_zenith_mm": 0.0399
    },
    "friction": {
-    "focus_mm": 0.0371,
-    "total_mm": 0.1122,
+    "focus_mm": 0.039,
+    "total_mm": 0.1128,
     "tilt_vec_mm": [
-     -0.035,
-     0.012
+     -0.037,
+     0.013
     ],
     "decentre_vec_mm": [
      0.006,
-     -0.121
+     -0.122
     ],
     "tilt_horizon_urad": [
-     13.26,
-     -5.3
+     13.99,
+     -5.92
     ],
     "tilt_zenith_urad": [
-     -8.81,
-     2.41
+     -9.22,
+     2.21
     ],
     "pivot_w_zenith_in": [
-     -0.001542,
-     -0.001525,
-     -0.001588
+     -0.00156,
+     -0.001541,
+     -0.001607
     ],
     "pivot_w_horizon_in": [
-     0.001822,
-     0.001807,
-     0.001902
+     0.001842,
+     0.001829,
+     0.001929
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     9.11,
-     10.2,
-     10.19
+     9.1,
+     10.18,
+     10.17
     ],
     "post_lean_urad": [
-     934.5,
-     1037.1
+     940.8,
+     1045.4
     ],
-    "decentre_mm": 0.1208,
-    "sag_zenith_mm": 0.0394
+    "decentre_mm": 0.1217,
+    "sag_zenith_mm": 0.0399
    }
   },
   {
-   "name": "1/2 in + arm ribs 1/2 x 3/4",
+   "name": "1/2 in + arm bars 1/2 x 3/4 only",
    "frame_lb": 3.96,
    "bushing": {
-    "focus_mm": 0.017,
-    "total_mm": 0.1136,
+    "focus_mm": 0.0173,
+    "total_mm": 0.1138,
     "tilt_vec_mm": [
      -0.014,
      -0.01
     ],
     "decentre_vec_mm": [
      0.004,
-     -0.103
+     -0.104
     ],
     "tilt_horizon_urad": [
-     4.79,
-     9.25
+     5.06,
+     8.93
     ],
     "tilt_zenith_urad": [
-     -3.85,
-     2.89
+     -4.0,
+     2.82
     ],
     "pivot_w_zenith_in": [
-     -0.001298,
-     -0.001302,
-     -0.001329
+     -0.001308,
+     -0.001311,
+     -0.00134
     ],
     "pivot_w_horizon_in": [
-     0.001556,
-     0.001481,
-     0.001515
+     0.001569,
+     0.001495,
+     0.001532
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     9.3,
-     10.38,
-     10.37
+     9.28,
+     10.36,
+     10.35
     ],
     "post_lean_urad": [
-     810.9,
-     872.5
+     815.7,
+     878.0
     ],
-    "decentre_mm": 0.1031,
-    "sag_zenith_mm": 0.0333
+    "decentre_mm": 0.1037,
+    "sag_zenith_mm": 0.0335
    },
    "friction": {
-    "focus_mm": 0.0138,
+    "focus_mm": 0.0144,
     "total_mm": 0.1031,
     "tilt_vec_mm": [
      -0.014,
-     -0.002
+     -0.001
     ],
     "decentre_vec_mm": [
      0.004,
-     -0.101
+     -0.102
     ],
     "tilt_horizon_urad": [
-     4.8,
-     3.84
+     5.07,
+     3.41
     ],
     "tilt_zenith_urad": [
-     -3.85,
-     2.89
+     -4.0,
+     2.82
     ],
     "pivot_w_zenith_in": [
-     -0.001298,
-     -0.001302,
-     -0.001329
+     -0.001308,
+     -0.001311,
+     -0.00134
     ],
     "pivot_w_horizon_in": [
-     0.001528,
-     0.001487,
-     0.001522
+     0.001541,
+     0.001501,
+     0.001538
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     9.3,
-     10.38,
-     10.37
+     9.28,
+     10.36,
+     10.35
     ],
     "post_lean_urad": [
-     794.9,
-     856.3
+     799.2,
+     861.3
     ],
-    "decentre_mm": 0.1011,
-    "sag_zenith_mm": 0.0333
+    "decentre_mm": 0.1017,
+    "sag_zenith_mm": 0.0335
    }
   },
   {
-   "name": "1/2 in + arm ribs 1/2 x 3/4 + branch ribs",
-   "frame_lb": 4.15,
-   "bushing": {
-    "focus_mm": 0.016,
-    "total_mm": 0.0909,
-    "tilt_vec_mm": [
-     -0.012,
-     -0.011
-    ],
-    "decentre_vec_mm": [
-     0.001,
-     -0.08
-    ],
-    "tilt_horizon_urad": [
-     3.71,
-     9.77
-    ],
-    "tilt_zenith_urad": [
-     -3.88,
-     3.1
-    ],
-    "pivot_w_zenith_in": [
-     -0.001297,
-     -0.001302,
-     -0.00133
-    ],
-    "pivot_w_horizon_in": [
-     0.001554,
-     0.00148,
-     0.001506
-    ],
-    "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
-    ],
-    "push_reactions_zenith_lb": [
-     9.27,
-     10.52,
-     10.51
-    ],
-    "post_lean_urad": [
-     642.6,
-     658.8
-    ],
-    "decentre_mm": 0.0796,
-    "sag_zenith_mm": 0.0333
-   },
-   "friction": {
-    "focus_mm": 0.0122,
-    "total_mm": 0.0804,
-    "tilt_vec_mm": [
-     -0.012,
-     -0.002
-    ],
-    "decentre_vec_mm": [
-     0.001,
-     -0.078
-    ],
-    "tilt_horizon_urad": [
-     3.71,
-     4.39
-    ],
-    "tilt_zenith_urad": [
-     -3.88,
-     3.1
-    ],
-    "pivot_w_zenith_in": [
-     -0.001297,
-     -0.001302,
-     -0.00133
-    ],
-    "pivot_w_horizon_in": [
-     0.001526,
-     0.001485,
-     0.001512
-    ],
-    "push_reactions_horizon_lb": [
-     -7.79,
-     3.9,
-     3.9
-    ],
-    "push_reactions_zenith_lb": [
-     9.27,
-     10.52,
-     10.51
-    ],
-    "post_lean_urad": [
-     626.5,
-     642.1
-    ],
-    "decentre_mm": 0.0776,
-    "sag_zenith_mm": 0.0333
-   }
-  },
-  {
-   "name": "1/2 in + arm ribs 1/2 x 1 + branch ribs",
-   "frame_lb": 4.45,
+   "name": "1/2 in + arm bars and braces 1/2 x 1",
+   "frame_lb": 4.44,
    "bushing": {
     "focus_mm": 0.0184,
-    "total_mm": 0.0852,
+    "total_mm": 0.0884,
     "tilt_vec_mm": [
      -0.006,
-     -0.018
+     -0.017
     ],
     "decentre_vec_mm": [
      0.0,
-     -0.068
+     -0.071
     ],
     "tilt_horizon_urad": [
-     1.39,
-     14.25
+     1.5,
+     14.13
     ],
     "tilt_zenith_urad": [
-     -2.24,
-     3.2
+     -2.29,
+     3.17
     ],
     "pivot_w_zenith_in": [
-     -0.001184,
-     -0.001196,
-     -0.001212
+     -0.00119,
+     -0.001201,
+     -0.001218
     ],
     "pivot_w_horizon_in": [
-     0.001408,
-     0.001314,
-     0.001324
+     0.001416,
+     0.001323,
+     0.001334
     ],
     "push_reactions_horizon_lb": [
-     -9.31,
-     4.65,
-     4.65
+     -9.36,
+     4.68,
+     4.68
     ],
     "push_reactions_zenith_lb": [
-     9.45,
-     10.76,
-     10.74
+     9.43,
+     10.73,
+     10.72
     ],
     "post_lean_urad": [
-     548.6,
-     554.7
+     574.8,
+     582.3
     ],
-    "decentre_mm": 0.0675,
-    "sag_zenith_mm": 0.0304
+    "decentre_mm": 0.0708,
+    "sag_zenith_mm": 0.0306
    },
    "friction": {
-    "focus_mm": 0.0106,
-    "total_mm": 0.0749,
+    "focus_mm": 0.0105,
+    "total_mm": 0.0778,
     "tilt_vec_mm": [
      -0.006,
      -0.009
     ],
     "decentre_vec_mm": [
      0.0,
-     -0.066
+     -0.069
     ],
     "tilt_horizon_urad": [
-     1.37,
-     8.83
+     1.48,
+     8.59
     ],
     "tilt_zenith_urad": [
-     -2.24,
-     3.2
+     -2.29,
+     3.17
     ],
     "pivot_w_zenith_in": [
-     -0.001184,
-     -0.001196,
-     -0.001212
+     -0.00119,
+     -0.001201,
+     -0.001218
     ],
     "pivot_w_horizon_in": [
-     0.001381,
-     0.001321,
-     0.001331
+     0.001388,
+     0.001329,
+     0.00134
     ],
     "push_reactions_horizon_lb": [
-     -7.79,
+     -7.8,
      3.9,
      3.9
     ],
     "push_reactions_zenith_lb": [
-     9.45,
-     10.76,
-     10.74
+     9.43,
+     10.73,
+     10.72
     ],
     "post_lean_urad": [
-     534.8,
-     540.1
+     560.5,
+     567.3
     ],
-    "decentre_mm": 0.0658,
-    "sag_zenith_mm": 0.0304
+    "decentre_mm": 0.069,
+    "sag_zenith_mm": 0.0306
    }
   }
  ],
  "mesh_check": {
   "elements": 9957,
-  "focus_mm": 0.2877,
-  "focus_mm_fine_mesh": 0.2874
+  "focus_mm": 0.0163,
+  "focus_mm_fine_mesh": 0.0165
  }
 }

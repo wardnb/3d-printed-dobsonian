@@ -1,6 +1,7 @@
 """
 Ground ring under the azimuth rollers (2026-12-12 audit): no model covered the rocker/ground board stiffness.
 
+Since 2026-12-12 the ring is two glued 18 mm layers (the second in three segments between the arms): first case below.
 The 18 mm birch ring (ring_od x ring_id) rests on the three arms/feet at 90/210/330 deg; the rocker rides on four
 R10 rollers at r 12.75, 45 deg + k 90 deg, which travel round the ring as the scope turns in azimuth. Between feet
 the ring is a 120 deg curved beam. This script: beam model of the ring (cage_fe.Frame, 2 deg elements, bending +
@@ -45,15 +46,25 @@ def ring_props(t=0.709, layers=1, track=False, width=None):
     return dict(E=E_PLY, G=G_PLY, A=A, Iy=I_b, Iz=I_h, J=J)
 
 
-def flexibility(props, twist_fixed, feet=FEET):
-    """Compliance (in/lb) of the ring at every 2 deg station for a unit downward load on the roller circle."""
+# as drawn since 2026-12-12: two glued layers. The lower layer's segments butt the arm sides 1.75" (6.7-8.8 deg) from each
+# foot; the upper thirds butt each other at mid-span, 60 deg from the feet. Each butt joint is modelled as ONE 2 deg element
+# (0.46") of single-layer section, i.e. the joint carries nothing: pessimistic for a tight glued joint on the compression side.
+JOINTS = ((6, 8), (58, 60))
+
+
+def flexibility(props, twist_fixed, feet=FEET, joints=()):
+    """Compliance (in/lb) of the ring at every 2 deg station for a unit downward load on the roller circle.
+    joints = ((d0, d1), ...): elements whose middle is d0-d1 deg from the nearest foot get one-layer properties."""
     angs = list(range(0, 360, STEP))
     cols = {}
     def build():
         fr = Frame()
         nd = [fr.node(R_C * math.cos(math.radians(a)), R_C * math.sin(math.radians(a)), 0) for a in angs]
+        one = ring_props()
         for i in range(len(nd)):
-            fr.beam(nd[i], nd[(i + 1) % len(nd)], props, ref=np.array([0, 0, 1.0]))
+            d = min(abs((angs[i] + STEP / 2 - f + 180) % 360 - 180) for f in feet)
+            pr = one if any(d0 < d < d1 for d0, d1 in joints) else props
+            fr.beam(nd[i], nd[(i + 1) % len(nd)], pr, ref=np.array([0, 0, 1.0]))
         for a in feet:
             fr.fix(nd[angs.index(a)], (0, 1, 2, 3, 4, 5) if twist_fixed else (0, 1, 2))
         return fr, nd
@@ -74,8 +85,8 @@ def flexibility(props, twist_fixed, feet=FEET):
     return angs, C
 
 
-def sweep(props, twist_fixed, feet=FEET):
-    angs, C = flexibility(props, twist_fixed, feet)
+def sweep(props, twist_fixed, feet=FEET, joints=()):
+    angs, C = flexibility(props, twist_fixed, feet, joints)
     out = []
     for phi in range(0, 120, STEP):
         idx = [angs.index((phi + a) % 360 // STEP * STEP) for a in G["az_roller_angles"]]
@@ -96,16 +107,18 @@ def sweep(props, twist_fixed, feet=FEET):
 
 if __name__ == "__main__":
     res = []
-    cases = [("as drawn: 18 mm ring, 3 feet, twist free at the feet", ring_props(), False, FEET),
-             ("as drawn, twist held by the arms", ring_props(), True, FEET),
-             ("+ track bonded and screwed (composite)", ring_props(track=True), True, FEET),
-             ("two layers (36 mm), glued", ring_props(layers=2), True, FEET),
-             ("three layers (54 mm), glued", ring_props(layers=3), True, FEET),
-             ("18 mm ring on a full 18 mm disc under it (= 36 mm, full width ~ 2x)", ring_props(layers=2, width=7.0), True, FEET)]
+    cases = [("AS DRAWN: two glued layers, butt joints carrying nothing", ring_props(layers=2), True, FEET, JOINTS),
+             ("  the same, joints perfect (continuous 36 mm)", ring_props(layers=2), True, FEET, ()),
+             ("  the same, twist free at the feet", ring_props(layers=2), False, FEET, JOINTS),
+             ("one 18 mm layer (before 2026-12-12), twist free at the feet", ring_props(), False, FEET, ()),
+             ("one layer, twist held by the arms", ring_props(), True, FEET, ()),
+             ("one layer + track bonded and screwed (composite)", ring_props(track=True), True, FEET, ()),
+             ("three layers (54 mm), glued", ring_props(layers=3), True, FEET, ()),
+             ("18 mm ring on a full 18 mm disc under it (= 36 mm, full width ~ 2x)", ring_props(layers=2, width=7.0), True, FEET, ())]
     print(f"rocker + tube on the rollers: {W:.0f} lb ({ROCKER_LB:.0f} lb rocker ASSUMED)\n")
     print(f"{'case':<68}{'lean max':>9}{'swing':>8}{'sag in':>16}{'roller lb':>14}")
-    for name, pr, tw, feet in cases:
-        r = sweep(pr, tw, feet)
+    for name, pr, tw, feet, jn in cases:
+        r = sweep(pr, tw, feet, jn)
         r["name"] = name
         res.append(r)
         print(f"{name:<68}{r['lean_max_arcmin']:>8}'{r['lean_swing_arcmin']:>7}'{r['sag_min_in']:>8}-{r['sag_max_in']:<7}{r['roller_load_min_lb']:>6}-{r['roller_load_max_lb']}")

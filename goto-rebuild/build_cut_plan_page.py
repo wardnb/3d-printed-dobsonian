@@ -32,7 +32,9 @@ BARS = [
     # 3/4" square costs less than a 48" one). 6061-T6 throughout.
     dict(id="sq34", stock="6061 square bar 3/4\" × 3/4\"", order="48\"", cuts="4 × 7.50\" + 3 × 4.15\"", parts="Upper cage posts; cell guard posts milled down to 1/2\" square"),
     dict(id="fl34x114", stock="6061 flat bar 3/4\" × 1 1/4\"", order="36\"", cuts="3 × 1.20\" + 6 × 0.60\" + 2 × 7.50\" + 6\"", parts="Diagonal node (3) and clevis (6) blocks; focuser rails ripped to 1/2\" × 3/4\" (the 6\" once meant for wedge washers is spare)"),
-    dict(id="rd12", stock="6061 round bar 1/2\"", order="12\"", cuts="3 × 1.65\"", parts="Cell pivot posts"),
+    dict(id="rd12", stock="6061 round bar 1/2\"", order="12\"", cuts="3 × 0.90\"", parts="Cell pivot posts (0.90\" since 2026-12-12: they stand on the arm bars; tap 1/4-20 in the bottom)"),
+    # cell stiffening bars (2026-12-12, cell_frame_fe.py): not yet ordered
+    dict(id="fl12x34", stock="6061 flat bar 1/2\" × 3/4\"", order="36\"", cuts="3 × 6.20\" + 2 × 2.75\" (mitre to fit)", parts="Cell frame stiffening bars, on edge on top of the 1/2\" frame: one per arm, two braces to the load posts; epoxy + #10-32 FHCS from below"),
     dict(id="tube58", stock="6061-T6 drawn round tube 5/8\" OD × 0.058\" wall", order="72\"", cuts="6 × 9.27\"", parts="Upper cage diagonals (OnlineMetals has 0.058\"; Midwest only 0.065\")"),
     dict(id="rd3", stock="6061 round bar 3\"", order="6\"", cuts="1 × 5\"", parts="Secondary holder body (45° face milled)"),
     dict(id="sq214", stock="6061 square bar 2 1/4\" × 2 1/4\"", order="12\"", cuts="3 × 3.70\"", parts="Truss socket blocks (faced to 3.6 × 2.0 × 2.1)"),
@@ -94,6 +96,7 @@ BUY = [
         B("ds18", "Disc spring DIN 2093 18 × 8.2 × 0.8 (l0 1.30 mm) + hardened 5/16 washers", 10, "Two in series under each bolt head (6 + spares); dimensions from memory: check the sheet before ordering (cell_joint_study.py)", "now", "McMaster / Century Spring"),
         B("bush516", "Flanged SAE 841 bronze bushing, 5/16\" ID", 3, "In the mirror board around the collimation bolts", "measure", "McMaster"),
         B("ins516", "5/16-24 steel thread insert", 3, "In the cell frame if it is cast plate", "now", ""),
+        B("ribscr", "#10-32 × 3/4\" FHCS (16) + 1/4-20 × 1-3/4\" FHCS (3) + structural epoxy (3M DP420 / JB Weld)", 1, "Cell stiffening bars: bonded AND screwed from below (countersunk flush in the frame underside); the 1/4-20s go up through frame and bar into the pivot posts", "now", "McMaster"),
         B("push14", "1/4-20 ball-point (ball-tipped) screws ~1-3/4\" + 1.5\" knobs + flanged brass 1/4-20 inserts for wood", 3, "The collimation adjusters: carry the weight, always loaded one way. Insert flange on the FRAME side of the board (up to 200 lb push). Damping grease (Nyogel 767A)", "now", "McMaster / E-Z LOK"),
         B("restbtn", "Hardened rest button, 1/2\" head × 1/4\" high, 1/4\" press shank (Carr Lane type)", 3, "Let flush into the frame underside at r 7.7\" under each push screw; sizes ASSUMED, check the catalogue and set cell.C pad_*", "now", "Carr Lane / McMaster"),
         B("fan80", "80 mm 12 V fan + finger guard", 1, "Under the hub, #6 screws", "measure", ""),
@@ -114,7 +117,7 @@ BUY = [
         B("bolt14", "1/4-20 bolts + threaded inserts for ply", 12, "D bearing to box side (6 per side)", "now", ""),
         B("confirmat", "Confirmat screws + step drill", 1, "Box back wings through both boards (8)", "now", ""),
         B("feet", "Levelling feet", 3, "Ground board feet at r 14\"", "now", ""),
-        B("glue", "Wood glue (Titebond III)", 1, "Laminating the D layers (no laminate: the rollers run on aluminium tracks)", "now", ""),
+        B("glue", "Wood glue (Titebond III)", 1, "Laminating the D layers and the ground ring's second layer (three segments under the ring between the arms; glue the butt ends to the arm sides tight) (no laminate: the rollers run on aluminium tracks)", "now", ""),
     ]),
     dict(group="Drives (two identical modules)", items=[
         B("belt9", "GT2 9 mm open belt, 5 m", 1, "Glued teeth-out on the alt rim (~23\") and around the 30\" ground ring (~95\")", "now", ""),

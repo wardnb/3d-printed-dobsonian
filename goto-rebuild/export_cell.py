@@ -19,6 +19,17 @@ rep = cell.report()
 # --- fit checks (inside the cell; the ball-in-seat and bolt-in-thread overlaps are by design)
 skip = [{"triangles", "pivots"}, {"frame", "collimation_bolts"}, {"frame", "push_pads"}, {"collimation_bolts", "disc_springs"},
         {"push_pads", "push_screws"}]
+# stiffening bars: every bar must lie on the plate, and every screw inside its bar with >= 0.12" of metal each side
+arms_, braces_ = cell.rib_polys()
+fp = cell.frame_poly()
+rep["bars_on_plate"] = all(fp.buffer(0.005).contains(b) for b in arms_ + braces_)
+from shapely.geometry import Point as _Pt
+from shapely.ops import unary_union as _uu
+bars_u = _uu(arms_ + braces_) if arms_ else None
+rep["bar_screw_edge_min_in"] = round(min(bars_u.exterior.distance(_Pt(x, z)) if bars_u.geom_type == "Polygon" else
+                                         min(g.exterior.distance(_Pt(x, z)) for g in bars_u.geoms if g.contains(_Pt(x, z)))
+                                         for x, z in cell.rib_screws()) - 0.095, 3) if arms_ else None
+rep["bar_top_to_triangle_in"] = round(L["tri_bot"] - (L["frame_top"] + c["rib_h"]), 3) if arms_ else None
 # knob vs bolt head: a socket must reach the bolt head past the push-screw knob
 rep["push_knob_to_bolt_head_in"] = round(c["push_r"] - c["push_knob_d"] / 2 - (c["r_bolt"] + 0.28), 3)
 rep["clashes_in3"] = [(a, b, round(pa.intersect(pb).val().Volume() / IN ** 3, 4))
@@ -62,10 +73,12 @@ secs = dict(
     triangle=dxf(cell.tri_flat(cell.pads()[0]), c["tri_t"], "cell_triangle_x3_quarter-inch-6061"),
     gusset=dxf(cell.gusset_flat(), c["gusset_t"], "cell_edge_gusset_x2_half-inch-6061"),
 )
+if c.get("ribs"):      # plan view of the five bars with their screw holes (drilling template; the bars are sawn from 1/2 x 3/4 bar)
+    secs["ribs"] = dxf(cell.ribs_flat(), c["rib_h"] * 1.7, "cell_stiffening_bars_plan_half-by-three-quarter-6061")
 asm = cq.Assembly(name="mirror_cell")
 cols = dict(frame=(0.74, 0.76, 0.79), triangles=(0.6, 0.62, 0.65), pads=(0.95, 0.95, 0.9), pivots=(0.3, 0.3, 0.3),
             edge_posts=(0.74, 0.76, 0.79), guard_posts=(0.6, 0.62, 0.65), collimation_bolts=(0.2, 0.2, 0.2),
-            fan=(0.1, 0.1, 0.1), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
+            fan=(0.1, 0.1, 0.1), ribs=(0.85, 0.6, 0.25), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
             push_screws=(0.2, 0.2, 0.2))
 for k, p in P.items():
     asm.add(p, name=k, color=cq.Color(*cols[k]))
@@ -94,8 +107,10 @@ draw(axs[0], secs["frame"], "Cell frame (1 off)",
      "1/2\" 6061, or MIC-6 cast plate (stays flat after pocketing)\n"
      f"3× 5/16-24 (steel insert) at r {c['r_bolt']}\" (90/210/330°, next to the truss stubs): collimation bolts\n"
      f"3× Ø{c['pad_shank_d']} ream at r {c['push_r']}\" + Ø{c['pad_cbore_d']} × {c['pad_h']} c'bore from the UNDERSIDE: hardened rest buttons, flush\n"
-     f"3× 1/4-20 tap at r {rep['pivot_r']}\": pivot posts · 4× #6 for the 80 mm fan\n"
-     "radial slots: 2 per load gusset (225/315°), 1 per guard post (90/210/330°)")
+     f"3× 1/4 clearance, csk underside, at r {rep['pivot_r']}\": pivot-post screws · 4× #6 for the 80 mm fan\n"
+     "radial slots: 2 per load gusset (225/315°), 1 per guard post (90/210/330°)\n"
+     f"stiffening bars on TOP (orange in the STEP): 3 × 1/2 × 3/4 × {rep['stiffening_bars']['arm_bar_len_in']}\" on the arms, 2 braces ~{rep['stiffening_bars']['brace_len_in'][0]}\" to the load posts;\n"
+     f"epoxy + {rep['stiffening_bars']['screws_10_32']} × #10-32 FHCS from below; pivot posts stand on the arm bars (1/4-20 FHCS from below)" if c.get("ribs") else "")
 draw(axs[1], secs["triangle"], "Flotation triangle (3 off)",
      "1/4\" 6061 · 3× #10-32 tap: pad screws from below\n"
      "centre: 1/4\" hole, 90° countersink on the underside\nfor the 3/8\" steel ball (pivot)\n"

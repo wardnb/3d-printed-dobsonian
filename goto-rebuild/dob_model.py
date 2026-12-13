@@ -274,7 +274,7 @@ import cell as _cell                                     # new 9-point flotation
 _cp, _ = _cell.build()
 for _k, _col in (("frame", ALU), ("triangles", ALU), ("edge_posts", ALU), ("guard_posts", ALU),
                  ("pivots", BLACK), ("pads", cq.Color(0.95, 0.95, 0.9)), ("collimation_bolts", BLACK), ("fan", BLACK),
-                 ("disc_springs", cq.Color(0.8, 0.5, 0.1)), ("push_pads", BLACK), ("push_screws", BLACK)):
+                 ("disc_springs", cq.Color(0.8, 0.5, 0.1)), ("push_pads", BLACK), ("push_screws", BLACK), ("ribs", ALU)):
     tube.add(_cp[_k].translate(v(0, y_mirror, 0)), name="cell_" + _k, color=_col)
 
 # mirror cage as DobStuff built it (measured 2026-10-18): an 18 mm shield-shaped top ring and mirror board,
