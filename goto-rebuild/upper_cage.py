@@ -22,8 +22,8 @@ INPUTS = dict(
     ring_od=20.5,
     ring_gap=7.5,           # clear space between ring inner faces
     pole_od=1.0,            # INPUT: truss pole OD (reuse DobStuff pipes?)
-    ft_clear_dia=2.5,       # INPUT: board hole for the Feather Touch drawtube
-    ft_bolt_circle=3.0,     # INPUT: Feather Touch base bolt circle
+    ft_clear_dia=2.75,      # Starlight BA20FL flat base (Nick's, 2026-12-13; Starlight's page): draw tube opening 2.75"
+    ft_bolt_circle=2.75 * 2 ** 0.5,   # four holes on a 2.75" SQUARE, centre to centre (Starlight's page) = 3.889" bolt circle; was 3.0 ASSUMED
     ft_bolt_n=4,            # INPUT
     ft_bolt_tap="#8-32",    # INPUT
     vane_tip_hole=0.257,    # INPUT: Destiny vane-tip bolt (1/4" clearance assumed)
@@ -66,6 +66,15 @@ FC = dict(ring_screw_r=(9.15, 9.85),  # #10 FHCS through each ring into its angl
           shoe=(2.2, 1.25, 0.55),     # ASSUMED bought metal Synta-style finder shoe (long, wide, tall)
           shoe_holes=(-0.55, 0.55),   # ASSUMED #8-32 hole spacing along the axis: drill to the shoe you buy
           finder_len=10.43, finder_dia=2.4, cam_len=1.6, cam_dia=1.6, foot=0.25)
+# 2026-12-13 (Nick: cut the top-end weight): the Waypoint is a plate-solving camera, so it does not need to be near the eye.
+# The same cradle now spans the mirror box's two boards on the BELLY side (255 deg, under the tube, between the 240 and 270 deg spacer tubes): 1.8 lb leaves the cage,
+# the altitude axis moves ~0.9 in toward the mirror, and its weight under the tube gives the nose-down bias at the zenith
+# that balance_study.py found missing. "cage" restores the old position (ring holes, parts and all).
+FINDER_ON = "box"
+FCB = dict(FC, angle=255, yh=5.691, T=0.709,          # half the gap between the boards, board thickness (dob_model.py overwrites both)
+           ring_screw_r=(9.5, 10.2), blk_x0=9.1, blk_x1=11.4, blk_leg_x0=10.95,   # boards are r 9.0-10.86 at 255 deg; spacer tubes at 240 and 270 (+/-10 deg, from a photo: ASSUMED)
+           bar_screw_y=(4.6, 5.9),
+           finder_y=2.0)                              # finder slid 2 in toward the sky in its shoe: camera end clear of the rocker
 FOCUSER = 180
 RAIL_Z = 2.6                         # focuser board rails at z = +/-2.6
 PP_GAP = 0.06                        # nominal push-pull gap between board and rails
@@ -123,7 +132,7 @@ def ring_holes(kind):
             for d in (-0.3, 0.3):
                 x, z = pol(SPIDER_SEAT_R, a + math.degrees(d / SPIDER_SEAT_R))
                 h.append((x, z, CLR_14, "spider block 1/4-20"))
-    for r in FC["ring_screw_r"]:             # finder cradle angle block: 2x #10-32 FHCS, countersunk on the outer face
+    for r in (FC["ring_screw_r"] if FINDER_ON == "cage" else ()):   # finder cradle angle block: 2x #10-32 FHCS, countersunk on the outer face
         x, z = pol(r, FINDER)
         h.append((x, z, CLR_10, "finder cradle #10 FHCS, csk outer face"))
     rail_x = RAIL_X                          # rail centre (rails are 0.5" deep in x)
@@ -545,12 +554,17 @@ def _local(flat, origin, xdir, normal):
     return cq.Workplane("XY").add(flat.val().moved(cq.Location(pl)))
 
 
-def finder_cradle():
-    """Adjustable Waypoint cradle between the rings at FINDER. Returns dict(parts, flats, info);
+def finder_cradle(where=None):
+    """Adjustable Waypoint cradle: between the cage rings at FINDER (where="cage") or between the mirror box's boards
+    (where="box", y = 0 at the box's mid-height). Returns dict(parts, flats, info);
     parts are in the tube frame, flats are XY sketches for the DXFs (thickness along Z).
     Local frame: x radial (out), y tube axis (+ sky), z tangential."""
-    c = FC
-    yh = y_hi_in
+    where = where or FINDER_ON
+    c = FCB if where == "box" else FC
+    yh = c.get("yh", y_hi_in)
+    T = c.get("T", I["plate"])
+    FINDER = c.get("angle", globals()["FINDER"])
+    fy = c.get("finder_y", 0.0)
     x0, x1, lx0, bt, drop, bw = c["blk_x0"], c["blk_x1"], c["blk_leg_x0"], c["blk_t"], c["blk_leg_drop"], c["blk_w"]
     # angle block profile (upper one, in local x-y; the lower one is its mirror image in y)
     prof = [(x0, yh - bt), (lx0, yh - bt), (lx0, yh - drop), (x1, yh - drop), (x1, yh + T), (lx0, yh + T),
@@ -620,9 +634,9 @@ def finder_cradle():
     xf = xs + sh + c["foot"] + c["finder_dia"] / 2
     fl = c["finder_len"]
     scope = cq.Workplane("XY").add(cq.Solid.makeCylinder(c["finder_dia"] / 2 * IN, fl * IN,
-                                   cq.Vector(xf * IN, -fl / 2 * IN, 0), cq.Vector(0, 1, 0)))
+                                   cq.Vector(xf * IN, (fy - fl / 2) * IN, 0), cq.Vector(0, 1, 0)))
     cam = cq.Workplane("XY").add(cq.Solid.makeCylinder(c["cam_dia"] / 2 * IN, c["cam_len"] * IN,
-                                 cq.Vector(xf * IN, (-fl / 2 - c["cam_len"]) * IN, 0), cq.Vector(0, 1, 0)))
+                                 cq.Vector(xf * IN, (fy - fl / 2 - c["cam_len"]) * IN, 0), cq.Vector(0, 1, 0)))
     foot = cq.Workplane("XY").box(c["foot"] * IN, 2.0 * IN, 1.0 * IN).translate(((xs + sh + c["foot"] / 2) * IN, 0, 0))
     finder = scope.union(cam).union(foot)
 
@@ -648,13 +662,19 @@ def finder_cradle():
                                         screws=screws).items()}
     arm_p = c["push_y"] - c["pivot_y"]
     arm_y = sum(c["yoke_y"]) / 2 - c["pivot_y"]
-    info = dict(finder_axis_r=round(xf, 3), plate_x=(round(xp, 3), round(xp + c["plate_t"], 3)),
+    info = dict(where=where, angle=FINDER, half_gap=yh, board_t=T, finder_y=fy, finder_axis_r=round(xf, 3), bar_len=round(L, 3), plate_x=(round(xp, 3), round(xp + c["plate_t"], 3)),
                 pitch_arcmin_per_turn=round(math.degrees(0.03125 / arm_p) * 60, 1),
                 yaw_arcmin_per_turn=round(math.degrees(0.03125 / arm_y) * 60, 1),
                 pitch_range_deg=round(math.degrees(c["gap"] * 0.5 / arm_p), 2),
                 yaw_range_deg=round(math.degrees((hw - c["plate_w"] / 2) / arm_y), 2),
                 bar_holes=holes, plate_holes=phole)
     return dict(parts=parts, flats=dict(block=blk_flat, bar=bar_flat, plate=pl_flat, yoke=yk_profile), info=info)
+
+
+def finder_parts(fc):
+    p = fc["parts"]
+    return dict(finder_cradle=p["blocks"].union(p["bar"]), finder_adjuster=p["plate"].union(p["yoke"]).union(p["shoe"]),
+                finder_screws=p["screws"], waypoint_finder=p["finder"])
 
 
 def build():
@@ -708,10 +728,8 @@ def build():
     parts["spider_blocks"] = spider_blocks(TOPS)
 
     fc = finder_cradle()
-    parts["finder_cradle"] = fc["parts"]["blocks"].union(fc["parts"]["bar"])
-    parts["finder_adjuster"] = fc["parts"]["plate"].union(fc["parts"]["yoke"]).union(fc["parts"]["shoe"])
-    parts["finder_screws"] = fc["parts"]["screws"]
-    parts["waypoint_finder"] = fc["parts"]["finder"]
+    if FINDER_ON == "cage":
+        parts.update(finder_parts(fc))
     parts.update(baffle())
 
     # pair connectors under the lower ring (concept: needs an angle fixture to drill pole bores)

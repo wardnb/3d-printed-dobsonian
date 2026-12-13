@@ -77,6 +77,8 @@ EXPECTED = {
     ("alt_bearing", "alt_jack_bearing"): "jackshaft bearing flange beside the D",
     ("trunk_post_axis", "cable_"): "the rocker lead ends in the connectors at the tip of the post on the altitude axis",
     ("cable_trunk", "cable_rocker_lead"): "trunk plugs into the rocker lead at the tip of the axis post",
+    ("cable_finder", "cable_rocker_lead"): "finder cable plugs in beside the trunk at the tip of the axis post",
+    ("cable_finder", "cable_free_span_envelope"): "finder cable plugs in beside the trunk at the tip of the axis post",
     ("cable_trunk", "cable_free_span_envelope"): "trunk plugs into the rocker lead at the tip of the axis post",
 }
 # Known and NOT solved: listed on every run until the design changes. (moving, fixed, sweep) -> what is wrong
@@ -226,7 +228,7 @@ def setup_moves(tube, base, ground, rocker, z_alt):
     is_cage = re.compile(r"cage_|quad_|secondary_|feather_touch|eyepiece")
     cage = [(n, s) for n, s in tz if is_cage.match(n)]
     under = [(n, s) for n, s in tz if (is_truss.match(n) and n != "pair_knobs") or is_box.match(n) or n == "cable_trunk"]
-    out += slide(cage, under, Z, far, SETUP_NAMES[3], allow=[("cage_usb_hub", "cable_trunk"), ("cage_ring_lower", "cable_trunk")])
+    out += slide(cage, under, Z, far, SETUP_NAMES[3], allow=[("cage_ring_lower", "cable_trunk")])
     # e. cell with the mirror straight up through the box's top ring, truss off; bolts out, push screws stay in the board
     stay = re.compile(r"cell_(collimation_bolts|disc_springs|push_screws|bushings|push_inserts)")
     cell = [(n, s) for n, s in tz if (n.startswith("cell_") and not stay.match(n)) or n == "primary_mirror"]

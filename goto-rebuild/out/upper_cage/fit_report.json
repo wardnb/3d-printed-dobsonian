@@ -21,17 +21,14 @@
   ],
   "weights_lb": {
     "ring_lower": 1.63,
-    "ring_upper": 1.69,
+    "ring_upper": 1.66,
     "struts": 1.65,
     "diagonal_tubes": 0.56,
     "diagonal_nodes": 0.55,
     "board_rails": 0.55,
     "board_screws": 0.02,
-    "focuser_board": 1.01,
+    "focuser_board": 0.99,
     "spider_blocks": 0.37,
-    "finder_cradle": 0.33,
-    "finder_adjuster": 0.31,
-    "finder_screws": 0.01,
     "baffle": 0.55,
     "baffle_clips": 0.12,
     "baffle_screws": 0.01,
@@ -45,12 +42,18 @@
     9.27,
     9.27
   ],
-  "cage_metal_lb": 9.93,
+  "cage_metal_lb": 9.23,
   "finder_cradle": {
-    "finder_axis_r": 13.42,
+    "where": "box",
+    "angle": 255,
+    "half_gap": 5.691,
+    "board_t": 0.709,
+    "finder_y": 2.0,
+    "finder_axis_r": 14.02,
+    "bar_len": 12.8,
     "plate_x": [
-      11.17,
-      11.42
+      11.77,
+      12.02
     ],
     "pitch_arcmin_per_turn": 23.1,
     "yaw_arcmin_per_turn": 29.0,
@@ -58,25 +61,25 @@
     "yaw_range_deg": 1.16,
     "bar_holes": [
       [
-        2.85,
+        4.6,
         0,
         0.201,
         "#10 FHCS to angle block, csk outer face"
       ],
       [
-        -2.85,
+        -4.6,
         0,
         0.201,
         "#10 FHCS to angle block, csk outer face"
       ],
       [
-        3.65,
+        5.9,
         0,
         0.201,
         "#10 FHCS to angle block, csk outer face"
       ],
       [
-        -3.65,
+        -5.9,
         0,
         0.201,
         "#10 FHCS to angle block, csk outer face"

@@ -38,9 +38,9 @@ def main():
              route="behind the panel - up the plain wall - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
              length_in=L["cable_rocker_lead"], free_span_in=span["span_in"], twist_deg=90 - G["alt_min"],
              note=f"cut the free span {span['slack_in']} in over ({int(cables.SLACK * 100)} %): it twists, it does not stretch. Stays on the rocker"),
-        dict(name="Tube trunk: USB3 + 12 V pair, altitude axis to the cage hub", part="cable_trunk",
+        dict(name="Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage", part="cable_trunk",
              route="axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps "
-                   "each night) - cage lower ring - powered hub on the ring under the focuser",
+                   "each night) - cage lower ring, ends under the focuser (the hub is on the mirror box now)",
              length_in=L["cable_trunk"], note="travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"),
         dict(name="Secondary heater + NTC lead", part=None, route="from the cage hub along the lower ring, up a post, down the 135 deg vane's trailing edge to the hub bore",
              length_in=round((10.0 + 8.0 + vane + 4.0) * ALLOW), note="flat ribbon or 28 AWG pair taped to the vane edge-on; NOT drawn"),
@@ -51,6 +51,10 @@ def main():
              length_in=L["cable_az_motor"], note="free loop from the wall to the motor"),
         dict(name="Az scope encoder reader", part="cable_az_encoder", route="reader under the floor - along the floor's underside to the plain-side edge - up to the panel",
              length_in=L["cable_az_encoder"], note="the reader turns with the rocker: no slack loop needed; tie mounts under the floor"),
+        dict(name="Finder cable: USB3 + 12 V pair, altitude axis to the hub on the finder cradle", part="cable_finder",
+             route="axis post - down the outer face of the D's web - through the lightening window below the back wing - under the box's top ring - down the cradle bar",
+             length_in=L["cable_finder"], note="stays on the mirror box; unplug at the axis post"),
+        dict(name="Finder camera lead (USB3, hub to the G3M662C)", part="cable_finder_camera", route="hub - out past the bar - to the camera", length_in=L["cable_finder_camera"], note="short patch lead"),
         dict(name="Home switch", part="cable_home_switch", route="with the motor cables - up the drive wall beside the lock block", length_in=L["cable_home_switch"], note=""),
         dict(name="Battery lead (fused at the battery)", part="cable_battery", route="battery - along the plain wall - behind the panel", length_in=L["cable_battery"], note="14 AWG, 15 A fuse"),
     ]
@@ -76,7 +80,7 @@ def main():
     shroud = dict(top_circumference_in=round(top_c, 1), bottom_perimeter_in=round(bot.length, 1), length_in=round(length, 1),
                   cut_top_in=round(top_c * 0.9, 1), cut_bottom_in=round(bot.length * 0.9, 1), cut_length_in=round(length + 3.0, 1),
                   note="four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and "
-                       "inside the D bearings; slit and Velcro at the finder cradle's lower block (150 deg) if it rides up; the hull between the "
+                       "inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the "
                        "two hems stays outside the poles and the 8 in beam",
                   bottom_outline_extent_in=[round(v, 1) for v in bot.bounds])
     out = dict(cables=cables, shroud=shroud, allowance=ALLOW,

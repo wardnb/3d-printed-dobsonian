@@ -87,12 +87,13 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Board rails to rings | 1/4-20 into the rail ends, 4 screws | Holes only |
 | Focuser board to rails | Three push-pull pairs (1/4-20 pull + set-screw push) | Drawn since 2026-12-12 |
 | Focuser to board | Base screws | NOT DESIGNED (bolt circle unmeasured) |
-| Finder cradle blocks to rings | #10 FHCS through each ring, two per block, countersunk flush (the 150° pair block seats over the lower pair). Cradle at 153° since 2026-12-13: at 150° its lower-ring holes (r 9.15, 9.85) fell on the pair block's Helicoil (r 9.15) and dowel (r 9.95) holes | Holes only |
+| Finder cradle blocks to the mirror box (2026-12-13; was the cage rings at 153°) | Angle block on the inner face of each board at 255°, two #10-32 FHCS through the 18 mm board into the block (holes at r 9.5 / 10.2), countersunk flush with a finish washer; bar to blocks 4 × #10 FHCS | Holes drawn, screws not; spacer-tube angles ASSUMED |
 | Cradle bar to blocks | #10 FHCS, two per end | Holes only |
 | Tilt plate on the bar | Three ball-point set screws, two clamp screws, two yaw screws in the yoke | Drawn since 2026-12-12 |
 | Baffle to rings | 0.04" Kydex sheet on eight clips (four per ring), one #6-32 per clip tapped into the ring; sheet riveted or taped to the clips | Drawn; rivets not |
 | Finder in the shoe | Bought Synta-style shoe, #8-32 to the plate, reached down the shoe's channel with the finder out | Shoe drawn as a solid block; hole spacing ASSUMED |
-| USB hub on the cage | Powered 4-port hub (3.5 × 1.2 × 0.8" ASSUMED) on the lower ring's sky face under the focuser, hook-and-loop | Drawn as a box |
+| USB hub on the finder cradle bar | Powered 4-port hub (3.5 × 1.2 × 0.8" ASSUMED) on the bar's inner face between the boards, hook-and-loop | Drawn as a box |
+| Finder cable | From the axis post down the outer face of the plain D's web (two adhesive clips), through the lightening window below the back wing, under the box's top ring (three clips), down the cradle bar to the hub; 40" | Drawn; clips not |
 | Vanes to posts | #10-32 stud through each post, nut outside | Drawn |
 | Vanes to hub | Saw slot in the hub wall + two #4-40 pins each | Slot drawn, pins not |
 | Secondary holder to hub | 1/4-20 centre bolt on three disc springs; three push screws with balls in vees | Drawn |

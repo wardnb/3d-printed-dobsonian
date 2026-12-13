@@ -4,16 +4,16 @@
    "name": "Rocker lead: USB3 + 12 V pair, panel to the connectors on the altitude axis",
    "part": "cable_rocker_lead",
    "route": "behind the panel - up the plain wall - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
-   "length_in": 25,
+   "length_in": 24,
    "free_span_in": 15.5,
    "twist_deg": 75,
    "note": "cut the free span 0.31 in over (2 %): it twists, it does not stretch. Stays on the rocker"
   },
   {
-   "name": "Tube trunk: USB3 + 12 V pair, altitude axis to the cage hub",
+   "name": "Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage",
    "part": "cable_trunk",
-   "route": "axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps each night) - cage lower ring - powered hub on the ring under the focuser",
-   "length_in": 67,
+   "route": "axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps each night) - cage lower ring, ends under the focuser (the hub is on the mirror box now)",
+   "length_in": 65,
    "note": "travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"
   },
   {
@@ -45,10 +45,24 @@
    "note": "the reader turns with the rocker: no slack loop needed; tie mounts under the floor"
   },
   {
+   "name": "Finder cable: USB3 + 12 V pair, altitude axis to the hub on the finder cradle",
+   "part": "cable_finder",
+   "route": "axis post - down the outer face of the D's web - through the lightening window below the back wing - under the box's top ring - down the cradle bar",
+   "length_in": 39,
+   "note": "stays on the mirror box; unplug at the axis post"
+  },
+  {
+   "name": "Finder camera lead (USB3, hub to the G3M662C)",
+   "part": "cable_finder_camera",
+   "route": "hub - out past the bar - to the camera",
+   "length_in": 6,
+   "note": "short patch lead"
+  },
+  {
    "name": "Home switch",
    "part": "cable_home_switch",
    "route": "with the motor cables - up the drive wall beside the lock block",
-   "length_in": 53,
+   "length_in": 52,
    "note": ""
   },
   {
@@ -66,7 +80,7 @@
   "cut_top_in": 58.0,
   "cut_bottom_in": 64.3,
   "cut_length_in": 41.9,
-  "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and inside the D bearings; slit and Velcro at the finder cradle's lower block (150 deg) if it rides up; the hull between the two hems stays outside the poles and the 8 in beam",
+  "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the two hems stays outside the poles and the 8 in beam",
   "bottom_outline_extent_in": [
    -10.9,
    -10.7,

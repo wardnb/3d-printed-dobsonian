@@ -94,16 +94,16 @@
  },
  "brake": {
   "alt": {
-   "shoe_normal_lb": 14.3,
-   "foot_lb": 25.0,
+   "shoe_normal_lb": 20.0,
+   "foot_lb": 35.0,
    "ratio_shoe_per_foot": 0.57,
    "self_energising_pct": 13,
    "spring_compression_in": 0.101,
-   "spring_rate_lb_in": 248,
+   "spring_rate_lb_in": 348,
    "hold_change_per_0p01in_pct": 10,
-   "cam_force_lb": 47.0,
-   "handle_lb": 3.5,
-   "hold_inlb": 100.0,
+   "cam_force_lb": 57.0,
+   "handle_lb": 4.2,
+   "hold_inlb": 140.0,
    "mu_assumed": 0.5
   },
   "az": {

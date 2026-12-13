@@ -288,12 +288,12 @@
 "cage_focuser_board"
 ],
 [
-"cage_finder_adjuster",
-"cage_finder_screws"
+"boxfinder_adjuster",
+"boxfinder_screws"
 ],
 [
-"cage_finder_cradle",
-"cage_finder_screws"
+"boxfinder_cradle",
+"boxfinder_screws"
 ],
 [
 "cage_struts",

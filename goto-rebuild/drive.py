@@ -72,7 +72,8 @@ BRAKE_SHOE_DEG = (13.0, 18.5)                   # shoe span along the rim
 BRAKE_GAP = 0.06
 BRAKE_FOOT_W = -1.15                            # rocker foot centre, under the tail lobe
 BRAKE_MU = 0.5                                  # cork or rubber on varnished birch -- ASSUMED
-BRAKE_HOLD_INLB = dict(alt=100.0, az=120.0)     # hold torque wanted with the pinion out (Drives decision)
+BRAKE_HOLD_INLB = dict(alt=140.0, az=120.0)     # alt raised from 100 on 2026-12-13 (Nick: "do both"): the heaviest eyepiece peaks at ~97 in-lb
+_BRAKE_HOLD_WAS = dict(alt=100.0, az=120.0)     # hold torque wanted with the pinion out (Drives decision)
 # Parking lock: hand-retractable 3/8-16 spring plunger (1/4" nose, lock-out type) in a block on the wall face, entering a
 # drill bushing in the D's outer face at the zenith; a lever microswitch on the same block drops into a dimple = HOME.
 PARK_U, PARK_W = 5.575, 2.1

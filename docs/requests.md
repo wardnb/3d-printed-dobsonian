@@ -260,3 +260,5 @@ the preload window by turns and the push-path stiffness.
   model later, but it would be good to agree before the first one is used.
 
 - **[done 2026-12-13]** Balance study (`balance_study.py`) and D top holes moved to follow the box (bushing was breaking out of the side panel after the axis move). Open for Nick: weigh box + mirror, eyepiece loads, a birch strip, a carbon tube, a strut tube, focuser; decide on a ballast adapter and trim-plate place; Ds and rocker walls wait for the tube weighing.
+
+- **[done 2026-12-13]** Finder + USB hub moved from the cage to the belly side of the mirror box (255°); balance re-solved; focuser base pattern set to the real 2.75" square. Open for Nick: confirm the box's spacer-tube angles near 240/270°; ballast adapter / stronger brake (heaviest eyepiece peaks at 97 in-lb); bolt the focuser board solid and use the base's levelling screws?; antique look (viewer mock-up offered).

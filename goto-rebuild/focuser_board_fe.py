@@ -26,7 +26,7 @@ from cell_frame_fe import mesh
 
 E, NU, IN = 10e6, 0.33, 25.4
 FOCUSER_LB, ARM, FP_OUT = 6.0, 3.5, 2.65          # as cage_fe.py
-BOLT_SQ = 3.0                                     # focuser base screw square, in  ASSUMED
+BOLT_SQ = uc.I["ft_bolt_circle"] / 2 ** 0.5          # focuser base screw square: 2.75 in, Starlight BA20FL (2026-12-13; was 3.0 ASSUMED)
 PP = [(y, z) for y, z in uc.PP]
 
 

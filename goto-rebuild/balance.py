@@ -30,10 +30,10 @@ RULES = [
     (r"mirror_cage", PLY, None, "birch box, not weighed"),
     (r"alt_bearing", PLY, None, ""),
     (r"alt_belt", 0.045, None, ""),
-    (r"cage_waypoint_finder", None, 1.14, "515 g measured"),
+    (r"(cage_waypoint_finder|boxfinder_waypoint)", None, 1.14, "515 g measured"),
     (r"cage_baffle$", 0.049, None, "Kydex"),
-    (r"cage_usb_hub", None, 0.30, "ASSUMED"),
-    (r"cage_.*screws|quad_studs|quad_vanes|secondary_(vee_plate|balls|push_screws|plate_screws|centre_bolt|bolt_stack)|head_screws_and_board_pins|pair_dowels", STEEL, None, ""),
+    (r"(cage|box)_usb_hub", None, 0.30, "ASSUMED"),
+    (r"cage_.*screws|boxfinder_screws|quad_studs|quad_vanes|secondary_(vee_plate|balls|push_screws|plate_screws|centre_bolt|bolt_stack)|head_screws_and_board_pins|pair_dowels", STEEL, None, ""),
     (r"feather_touch", None, 3.0, "FTF2015BCR"),
     (r"eyepiece", None, PP["eyepiece_lb"], "eyepiece + ES coma corrector (P['eyepiece_lb'])"),
     (r"secondary_mirror", GLASS, None, ""),
@@ -76,7 +76,7 @@ def main():
     groups = collections.OrderedDict()
     for r in rows:
         g = ("mirror" if r["part"] == "primary_mirror" else "cell" if r["part"].startswith("cell_") else
-             "box" if r["part"].startswith("mirror_cage") else "bearings + track" if re.match(r"alt_|track_", r["part"]) else
+             "box" if r["part"].startswith("mirror_cage") else "finder + hub on the box" if re.match(r"boxfinder|box_usb", r["part"]) else "bearings + track" if re.match(r"alt_|track_", r["part"]) else
              "sockets, clamps, collars" if re.match(r"socket|gib|stub|head_screws", r["part"]) else
              "poles, plugs, pair blocks, shroud, cable" if re.match(r"truss|pole|pair|shroud|cable|trunk", r["part"]) else
              "focuser + eyepiece + corrector" if re.match(r"feather|eyepiece", r["part"]) else "cage, spider, secondary, finder, hub")

@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 364,
+ "solids": 365,
  "tol_in": 0.02,
- "distance_checks": 1272,
- "seconds": 297,
- "connected_to_ground": 364,
+ "distance_checks": 1289,
+ "seconds": 300,
+ "connected_to_ground": 365,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -190,6 +190,12 @@
   },
   {
    "a": "alt_bearing_plain",
+   "b": "cable_finder",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
    "b": "cable_trunk",
    "gap_in": 0.01,
    "shared_in3": 0
@@ -333,6 +339,12 @@
    "shared_in3": 0
   },
   {
+   "a": "alt_home_switch",
+   "b": "cable_home_switch",
+   "gap_in": 0.013,
+   "shared_in3": 0
+  },
+  {
    "a": "alt_jack_bearing_A",
    "b": "alt_jackshaft_8mm",
    "gap_in": 0.0,
@@ -372,12 +384,6 @@
    "a": "alt_motor_GM9000",
    "b": "alt_motor_flange",
    "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "alt_motor_GM9000",
-   "b": "cable_alt_motor",
-   "gap_in": 0.013,
    "shared_in3": 0
   },
   {
@@ -1005,6 +1011,72 @@
    "shared_in3": 0
   },
   {
+   "a": "box_usb_hub",
+   "b": "boxfinder_cradle",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "box_usb_hub",
+   "b": "cable_finder",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "box_usb_hub",
+   "b": "cable_finder_camera",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "boxfinder_adjuster",
+   "b": "boxfinder_cradle",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "boxfinder_adjuster",
+   "b": "boxfinder_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0143
+  },
+  {
+   "a": "boxfinder_adjuster",
+   "b": "boxfinder_waypoint",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "boxfinder_adjuster",
+   "b": "cable_finder",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "boxfinder_cradle",
+   "b": "boxfinder_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0042
+  },
+  {
+   "a": "boxfinder_cradle",
+   "b": "cable_finder",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "boxfinder_cradle",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "boxfinder_waypoint",
+   "b": "cable_finder_camera",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
    "a": "cable_alt_motor",
    "b": "cable_az_motor",
    "gap_in": 0.01,
@@ -1071,6 +1143,12 @@
    "shared_in3": 0
   },
   {
+   "a": "cable_finder",
+   "b": "mirror_cage",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
    "a": "cable_home_switch",
    "b": "rocker_ends",
    "gap_in": 0.01,
@@ -1109,7 +1187,7 @@
   {
    "a": "cable_trunk",
    "b": "cage_ring_lower",
-   "gap_in": 0.0036,
+   "gap_in": 0.0063,
    "shared_in3": 0
   },
   {
@@ -1185,22 +1263,10 @@
    "shared_in3": 0
   },
   {
-   "a": "cage_board_rails",
-   "b": "feather_touch",
-   "gap_in": 0.0,
-   "shared_in3": 0.0234
-  },
-  {
    "a": "cage_board_screws",
    "b": "cage_focuser_board",
    "gap_in": 0.0,
    "shared_in3": 0.0369
-  },
-  {
-   "a": "cage_board_screws",
-   "b": "feather_touch",
-   "gap_in": 0.0,
-   "shared_in3": 0
   },
   {
    "a": "cage_diagonal_nodes",
@@ -1239,48 +1305,6 @@
    "shared_in3": 0
   },
   {
-   "a": "cage_finder_adjuster",
-   "b": "cage_finder_cradle",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_finder_adjuster",
-   "b": "cage_finder_screws",
-   "gap_in": 0.0,
-   "shared_in3": 0.0143
-  },
-  {
-   "a": "cage_finder_adjuster",
-   "b": "cage_waypoint_finder",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_finder_cradle",
-   "b": "cage_finder_screws",
-   "gap_in": 0.0,
-   "shared_in3": 0.0042
-  },
-  {
-   "a": "cage_finder_cradle",
-   "b": "cage_ring_lower",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_finder_cradle",
-   "b": "cage_ring_upper",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_finder_cradle",
-   "b": "pair_blocks",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
    "a": "cage_focuser_board",
    "b": "feather_touch",
    "gap_in": 0.0,
@@ -1289,12 +1313,6 @@
   {
    "a": "cage_ring_lower",
    "b": "cage_struts",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_ring_lower",
-   "b": "cage_usb_hub",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1542,7 +1560,7 @@
    "a": "eyepiece",
    "b": "feather_touch",
    "gap_in": 0.0,
-   "shared_in3": 0.9313
+   "shared_in3": 0
   },
   {
    "a": "feet",
@@ -1737,6 +1755,12 @@
    "shared_in3": 0
   },
   {
+   "a": "quad_vanes",
+   "b": "secondary_push_screws",
+   "gap_in": 0.02,
+   "shared_in3": 0
+  },
+  {
    "a": "rocker_ends",
    "b": "rocker_floor",
    "gap_in": 0.0,
@@ -1854,13 +1878,6 @@
    "in3": 2.7708,
    "kind": "by_design",
    "why": "spigot passes the top ring, which is drawn without its 45 mm holes"
-  },
-  {
-   "a": "eyepiece",
-   "b": "feather_touch",
-   "in3": 0.9313,
-   "kind": "by_design",
-   "why": "eyepiece barrel in the drawtube"
   },
   {
    "a": "cage_diagonal_nodes",
@@ -2122,13 +2139,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_board_rails",
-   "b": "feather_touch",
-   "in3": 0.0234,
-   "kind": "open",
-   "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
-  },
-  {
    "a": "alt_jackshaft_8mm",
    "b": "alt_pinion_hub",
    "in3": 0.0218,
@@ -2192,8 +2202,8 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_finder_adjuster",
-   "b": "cage_finder_screws",
+   "a": "boxfinder_adjuster",
+   "b": "boxfinder_screws",
    "in3": 0.0143,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
@@ -2444,8 +2454,8 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_finder_cradle",
-   "b": "cage_finder_screws",
+   "a": "boxfinder_cradle",
+   "b": "boxfinder_screws",
    "in3": 0.0042,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
@@ -2536,13 +2546,5 @@
   }
  ],
  "clashes": [],
- "open": [
-  {
-   "a": "cage_board_rails",
-   "b": "feather_touch",
-   "in3": 0.0234,
-   "kind": "open",
-   "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
-  }
- ]
+ "open": []
 }

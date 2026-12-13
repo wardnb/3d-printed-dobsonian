@@ -3,7 +3,7 @@
   "focuser_lb": 6.0,
   "arm_in": 3.5,
   "focal_plane_out_in": 2.65,
-  "bolt_sq_in": 3.0,
+  "bolt_sq_in": 2.75,
   "board": [
    7.3,
    6.4
@@ -27,79 +27,79 @@
   {
    "t_in": 0.25,
    "slope_zenith_urad": [
-    257,
-    -225
+    288,
+    -233
    ],
    "slope_horizon_urad": [
-    -225,
-    338
+    -233,
+    373
    ],
-   "focal_plane_mm": 0.0499,
+   "focal_plane_mm": 0.0538,
    "name": "as drawn: 1/4 in, 3 points"
   },
   {
    "t_in": 0.375,
    "slope_zenith_urad": [
-    76,
-    -67
+    85,
+    -69
    ],
    "slope_horizon_urad": [
-    -67,
-    100
+    -69,
+    111
    ],
-   "focal_plane_mm": 0.0148,
+   "focal_plane_mm": 0.016,
    "name": "3/8 in, 3 points"
   },
   {
    "t_in": 0.5,
    "slope_zenith_urad": [
-    32,
-    -28
+    36,
+    -29
    ],
    "slope_horizon_urad": [
-    -28,
-    42
+    -29,
+    47
    ],
-   "focal_plane_mm": 0.0062,
+   "focal_plane_mm": 0.0067,
    "name": "1/2 in, 3 points"
   },
   {
    "t_in": 0.25,
    "slope_zenith_urad": [
-    234,
-    -225
+    244,
+    -233
    ],
    "slope_horizon_urad": [
-    -225,
-    312
+    -233,
+    324
    ],
-   "focal_plane_mm": 0.0476,
+   "focal_plane_mm": 0.0494,
    "name": "1/4 in, base screws on a 3.5 in square"
   },
   {
    "t_in": 0.25,
    "slope_zenith_urad": [
-    62,
+    86,
     0
    ],
    "slope_horizon_urad": [
     0,
-    79
+    104
    ],
-   "focal_plane_mm": 0.0067,
+   "focal_plane_mm": 0.0091,
    "name": "1/4 in, a 4th point at the empty corner"
   },
   {
    "t_in": 0.375,
    "slope_zenith_urad": [
-    18,
+    26,
     0
    ],
    "slope_horizon_urad": [
     0,
-    23
+    31
    ],
-   "focal_plane_mm": 0.002,
+   "focal_plane_mm": 0.0027,
    "name": "3/8 in, 4 points"
   }
  ]

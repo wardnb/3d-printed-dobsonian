@@ -1,6 +1,6 @@
 {
  "inputs": {
-  "W_lb": 122.8,
+  "W_lb": 122.9,
   "rocker_lb": 30.0,
   "E_ply": 1300000.0,
   "G_ply": 110000.0,
@@ -39,37 +39,37 @@
    "name": "  the same, twist free at the feet"
   },
   {
-   "lean_max_arcmin": 4.46,
+   "lean_max_arcmin": 4.47,
    "lean_swing_arcmin": 8.65,
    "sag_min_in": 0.0188,
-   "sag_max_in": 0.0189,
+   "sag_max_in": 0.019,
    "roller_load_min_lb": 30.6,
-   "roller_load_max_lb": 30.8,
+   "roller_load_max_lb": 30.9,
    "name": "one 18 mm layer (before 2026-12-12), twist free at the feet"
   },
   {
-   "lean_max_arcmin": 4.21,
+   "lean_max_arcmin": 4.22,
    "lean_swing_arcmin": 7.97,
    "sag_min_in": 0.0139,
    "sag_max_in": 0.0143,
-   "roller_load_min_lb": 27.2,
+   "roller_load_min_lb": 27.3,
    "roller_load_max_lb": 34.2,
    "name": "one layer, twist held by the arms"
   },
   {
-   "lean_max_arcmin": 2.08,
+   "lean_max_arcmin": 2.09,
    "lean_swing_arcmin": 3.96,
    "sag_min_in": 0.007,
    "sag_max_in": 0.0072,
    "roller_load_min_lb": 27.2,
-   "roller_load_max_lb": 34.2,
+   "roller_load_max_lb": 34.3,
    "name": "one layer + track bonded and screwed (composite)"
   },
   {
    "lean_max_arcmin": 0.16,
    "lean_swing_arcmin": 0.3,
    "sag_min_in": 0.0005,
-   "sag_max_in": 0.0005,
+   "sag_max_in": 0.0006,
    "roller_load_min_lb": 27.2,
    "roller_load_max_lb": 34.2,
    "name": "three layers (54 mm), glued"
@@ -79,7 +79,7 @@
    "lean_swing_arcmin": 0.5,
    "sag_min_in": 0.0009,
    "sag_max_in": 0.0009,
-   "roller_load_min_lb": 27.2,
+   "roller_load_min_lb": 27.3,
    "roller_load_max_lb": 34.2,
    "name": "18 mm ring on a full 18 mm disc under it (= 36 mm, full width ~ 2x)"
   }

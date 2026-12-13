@@ -3,51 +3,51 @@
   "rows": [
    {
     "alt": 15,
-    "grav_pinion_as": 127.29838170578476,
-    "grav_encoder_as": 36.80514181616044,
-    "drive_pinion_as_per_inlb": 0.2455477020653401,
-    "drive_encoder_as_per_inlb": 0.09053161155717834,
-    "fastener_max_lb": 168.9342277016656
+    "grav_pinion_as": 131.74424032427925,
+    "grav_encoder_as": 36.370641767566454,
+    "drive_pinion_as_per_inlb": 0.249794761207514,
+    "drive_encoder_as_per_inlb": 0.09020484585349575,
+    "fastener_max_lb": 167.12407281486568
    },
    {
     "alt": 30,
-    "grav_pinion_as": 88.55048881697748,
-    "grav_encoder_as": 23.44196398771595,
-    "drive_pinion_as_per_inlb": 0.15203135533155757,
-    "drive_encoder_as_per_inlb": 0.05620869348554028,
-    "fastener_max_lb": 160.21667883128353
+    "grav_pinion_as": 90.9770052313634,
+    "grav_encoder_as": 22.48879458421425,
+    "drive_pinion_as_per_inlb": 0.15361504759058214,
+    "drive_encoder_as_per_inlb": 0.0557025669435624,
+    "fastener_max_lb": 158.51994905785352
    },
    {
     "alt": 45,
-    "grav_pinion_as": 53.17599572031578,
-    "grav_encoder_as": 16.89974713186763,
-    "drive_pinion_as_per_inlb": 0.09188061507960986,
-    "drive_encoder_as_per_inlb": 0.043095694624611415,
-    "fastener_max_lb": 137.39244661138494
+    "grav_pinion_as": 54.02596556765502,
+    "grav_encoder_as": 16.040702876689075,
+    "drive_pinion_as_per_inlb": 0.09226106434150784,
+    "drive_encoder_as_per_inlb": 0.04290189629055421,
+    "fastener_max_lb": 135.99057110325685
    },
    {
     "alt": 60,
-    "grav_pinion_as": 27.438245778959136,
-    "grav_encoder_as": 15.46414900694589,
-    "drive_pinion_as_per_inlb": 0.05618665910213698,
-    "drive_encoder_as_per_inlb": 0.04040801252703822,
-    "fastener_max_lb": 103.731462126722
+    "grav_pinion_as": 27.404016051157445,
+    "grav_encoder_as": 15.048205561871702,
+    "drive_pinion_as_per_inlb": 0.05631250843061667,
+    "drive_encoder_as_per_inlb": 0.0404673427857186,
+    "fastener_max_lb": 102.73179146567873
    },
    {
     "alt": 75,
-    "grav_pinion_as": 10.63599031107779,
-    "grav_encoder_as": 9.847970712834035,
-    "drive_pinion_as_per_inlb": 0.03882498924908922,
-    "drive_encoder_as_per_inlb": 0.04088461681662349,
-    "fastener_max_lb": 64.5543156757104
+    "grav_pinion_as": 10.402061266712405,
+    "grav_encoder_as": 9.849703209841758,
+    "drive_pinion_as_per_inlb": 0.03908432640504788,
+    "drive_encoder_as_per_inlb": 0.040870377183950174,
+    "fastener_max_lb": 64.00519299022979
    },
    {
     "alt": 90,
-    "grav_pinion_as": -0.03896726165928131,
-    "grav_encoder_as": -9.065738543072424,
-    "drive_pinion_as_per_inlb": 0.03378700836187902,
-    "drive_encoder_as_per_inlb": 0.04553323081660874,
-    "fastener_max_lb": 21.777284246462468
+    "grav_pinion_as": -0.018480757009671347,
+    "grav_encoder_as": -9.067930994785673,
+    "drive_pinion_as_per_inlb": 0.034162327154124796,
+    "drive_encoder_as_per_inlb": 0.04517186743945294,
+    "fastener_max_lb": 21.694884431060082
    }
   ],
   "shock_3g_fastener_lb": [
@@ -55,25 +55,25 @@
     "dowel",
     -8.4,
     0.0,
-    134.64474264134842
+    137.36255187958537
    ],
    [
     "dowel",
     -13.2,
     0.0,
-    94.23762229022697
+    95.53902986427228
    ],
    [
     "bolt",
     -10.8,
     0.9,
-    467.82310084064994
+    464.114439452172
    ],
    [
     "bolt",
     -10.8,
     -0.9,
-    506.8026831049921
+    501.3722184445967
    ]
   ]
  },
@@ -81,51 +81,51 @@
   "rows": [
    {
     "alt": 15,
-    "grav_pinion_as": 267.5905094119981,
-    "grav_encoder_as": 85.81664794154547,
-    "drive_pinion_as_per_inlb": 0.4922939869610403,
-    "drive_encoder_as_per_inlb": 0.185043426278767,
-    "fastener_max_lb": 121.33240887584525
+    "grav_pinion_as": 267.6404192834221,
+    "grav_encoder_as": 82.75090829796387,
+    "drive_pinion_as_per_inlb": 0.48544483139129746,
+    "drive_encoder_as_per_inlb": 0.1784821814724177,
+    "fastener_max_lb": 121.464348331636
    },
    {
     "alt": 30,
-    "grav_pinion_as": 187.96061514462366,
-    "grav_encoder_as": 57.80631337358744,
-    "drive_pinion_as_per_inlb": 0.3014466708038614,
-    "drive_encoder_as_per_inlb": 0.11515666141809724,
-    "fastener_max_lb": 111.17138929763144
+    "grav_pinion_as": 186.91972039227073,
+    "grav_encoder_as": 54.64536522555637,
+    "drive_pinion_as_per_inlb": 0.2952465979159369,
+    "drive_encoder_as_per_inlb": 0.1099950919073321,
+    "fastener_max_lb": 111.28934277940496
    },
    {
     "alt": 45,
-    "grav_pinion_as": 114.0287895353389,
-    "grav_encoder_as": 42.6030345171688,
-    "drive_pinion_as_per_inlb": 0.17754542501643356,
-    "drive_encoder_as_per_inlb": 0.08573959568394925,
-    "fastener_max_lb": 91.73626937004587
+    "grav_pinion_as": 112.46193198291344,
+    "grav_encoder_as": 39.96716549618203,
+    "drive_pinion_as_per_inlb": 0.17256214366633862,
+    "drive_encoder_as_per_inlb": 0.08179032321051208,
+    "fastener_max_lb": 91.82448212033937
    },
    {
     "alt": 60,
-    "grav_pinion_as": 58.79690116908012,
-    "grav_encoder_as": 35.41193927766622,
-    "drive_pinion_as_per_inlb": 0.10512431308039598,
-    "drive_encoder_as_per_inlb": 0.0774047068987297,
-    "fastener_max_lb": 66.8118362216126
+    "grav_pinion_as": 57.29828418925216,
+    "grav_encoder_as": 33.65889120897669,
+    "drive_pinion_as_per_inlb": 0.10148960327988052,
+    "drive_encoder_as_per_inlb": 0.07410146091180729,
+    "fastener_max_lb": 66.8556032032279
    },
    {
     "alt": 75,
-    "grav_pinion_as": 23.00218816377906,
-    "grav_encoder_as": 21.218442316509638,
-    "drive_pinion_as_per_inlb": 0.07012732041010329,
-    "drive_encoder_as_per_inlb": 0.0788242312794571,
-    "fastener_max_lb": 40.199434285033306
+    "grav_pinion_as": 22.085368548294397,
+    "grav_encoder_as": 20.40205654103904,
+    "drive_pinion_as_per_inlb": 0.06752833349051306,
+    "drive_encoder_as_per_inlb": 0.07540589315164273,
+    "fastener_max_lb": 40.17112381835649
    },
    {
     "alt": 90,
-    "grav_pinion_as": 0.05325476012443741,
-    "grav_encoder_as": -15.134264289057642,
-    "drive_pinion_as_per_inlb": 0.060559861937770534,
-    "drive_encoder_as_per_inlb": 0.09216476679827137,
-    "fastener_max_lb": 23.570588715129517
+    "grav_pinion_as": 0.029604256523170037,
+    "grav_encoder_as": -15.258702762393053,
+    "drive_pinion_as_per_inlb": 0.058357936255563694,
+    "drive_encoder_as_per_inlb": 0.0879145631633737,
+    "fastener_max_lb": 23.446873028884095
    }
   ],
   "shock_3g_fastener_lb": [
@@ -133,13 +133,13 @@
     "dowel",
     -8.4,
     0.0,
-    363.99722662753385
+    364.3930449949087
    ],
    [
     "dowel",
     -13.2,
     0.0,
-    229.70712896524853
+    229.94926108329076
    ]
   ]
  },
@@ -147,51 +147,51 @@
   "rows": [
    {
     "alt": 15,
-    "grav_pinion_as": 32.62224011176005,
-    "grav_encoder_as": 4.376801094943928,
-    "drive_pinion_as_per_inlb": 0.05995068429469202,
-    "drive_encoder_as_per_inlb": 0.013118559141682631,
-    "fastener_max_lb": 62.92139952172589
+    "grav_pinion_as": 30.815099448379005,
+    "grav_encoder_as": 3.9676987954603393,
+    "drive_pinion_as_per_inlb": 0.057932518363160185,
+    "drive_encoder_as_per_inlb": 0.012633623243865855,
+    "fastener_max_lb": 59.88819848059639
    },
    {
     "alt": 30,
-    "grav_pinion_as": 19.137181156889294,
-    "grav_encoder_as": 1.0151150032194622,
-    "drive_pinion_as_per_inlb": 0.03505734332582474,
-    "drive_encoder_as_per_inlb": 0.00616734311890688,
-    "fastener_max_lb": 51.00023051550073
+    "grav_pinion_as": 18.15440678067852,
+    "grav_encoder_as": 0.7307657637403845,
+    "drive_pinion_as_per_inlb": 0.03411650000396918,
+    "drive_encoder_as_per_inlb": 0.0058743913134288814,
+    "fastener_max_lb": 48.509526377471815
    },
    {
     "alt": 45,
-    "grav_pinion_as": 10.722921601522218,
-    "grav_encoder_as": 0.7874245862386487,
-    "drive_pinion_as_per_inlb": 0.021013702895182545,
-    "drive_encoder_as_per_inlb": 0.005744663908677034,
-    "fastener_max_lb": 38.60539650123768
+    "grav_pinion_as": 10.255039246303003,
+    "grav_encoder_as": 0.5533274725567028,
+    "drive_pinion_as_per_inlb": 0.02061391610992068,
+    "drive_encoder_as_per_inlb": 0.0054943004216679615,
+    "fastener_max_lb": 36.65591036681163
    },
    {
     "alt": 60,
-    "grav_pinion_as": 5.09069284518963,
-    "grav_encoder_as": 1.3766671109796682,
-    "drive_pinion_as_per_inlb": 0.01116481178097902,
-    "drive_encoder_as_per_inlb": 0.005871550129476559,
-    "fastener_max_lb": 27.25681811692475
+    "grav_pinion_as": 4.89386643431731,
+    "grav_encoder_as": 1.1779884888513223,
+    "drive_pinion_as_per_inlb": 0.011010034019315185,
+    "drive_encoder_as_per_inlb": 0.005626879936243877,
+    "fastener_max_lb": 25.911042059463913
    },
    {
     "alt": 75,
-    "grav_pinion_as": 0.3486661052948859,
-    "grav_encoder_as": -1.8111202895629663,
-    "drive_pinion_as_per_inlb": 0.0075170253584950445,
-    "drive_encoder_as_per_inlb": 0.0064352410519263915,
-    "fastener_max_lb": 17.19921692742686
+    "grav_pinion_as": 0.33209371741228044,
+    "grav_encoder_as": -1.8804092259494574,
+    "drive_pinion_as_per_inlb": 0.00741399298516617,
+    "drive_encoder_as_per_inlb": 0.006127556592661048,
+    "fastener_max_lb": 17.11584016529483
    },
    {
     "alt": 90,
-    "grav_pinion_as": -1.4277181921856852,
-    "grav_encoder_as": -11.669353994226398,
-    "drive_pinion_as_per_inlb": 0.0083996644705696,
-    "drive_encoder_as_per_inlb": 0.00878775981756912,
-    "fastener_max_lb": 18.78996478604278
+    "grav_pinion_as": -1.3076673638356737,
+    "grav_encoder_as": -11.49420123098726,
+    "drive_pinion_as_per_inlb": 0.008209922070103707,
+    "drive_encoder_as_per_inlb": 0.008281727714652772,
+    "fastener_max_lb": 18.884287201040255
    }
   ],
   "shock_3g_fastener_lb": [
@@ -199,49 +199,49 @@
     "dowel",
     -11.399,
     -5.6,
-    46.80231608288497
+    45.836040608390775
    ],
    [
     "dowel",
-    -7.579,
+    -7.0,
     0.9,
-    28.938222567528463
+    28.539158951498724
    ],
    [
     "bolt",
-    -7.779,
+    -7.2,
     -0.9,
-    188.76419856517703
+    179.6645954417896
    ],
    [
     "bolt",
     -10.0,
     0.9,
-    124.11864188945789
+    105.30986807264868
    ],
    [
     "bolt",
     -10.0,
     -0.9,
-    14.419662522015836
+    9.358045323843355
    ],
    [
     "bolt",
     -12.6,
     -1.0,
-    12.336712017828363
+    13.89749470320334
    ],
    [
     "bolt",
     -13.2,
     0.9,
-    78.03202674502955
+    72.16490063737125
    ],
    [
     "bolt",
     -12.118,
     -3.8,
-    79.1744131293289
+    75.77694927387867
    ]
   ]
  },
@@ -249,51 +249,51 @@
   "rows": [
    {
     "alt": 15,
-    "grav_pinion_as": 72.51798628158986,
-    "grav_encoder_as": 18.374047255096947,
-    "drive_pinion_as_per_inlb": 0.13968270812871858,
-    "drive_encoder_as_per_inlb": 0.05554023895375961,
-    "fastener_max_lb": 62.02625815696059
+    "grav_pinion_as": 66.09122831550816,
+    "grav_encoder_as": 16.66062468268306,
+    "drive_pinion_as_per_inlb": 0.13279445133450202,
+    "drive_encoder_as_per_inlb": 0.054582434555341564,
+    "fastener_max_lb": 59.40955274576948
    },
    {
     "alt": 30,
-    "grav_pinion_as": 44.77312125873763,
-    "grav_encoder_as": 12.578980963866552,
-    "drive_pinion_as_per_inlb": 0.0890517897147208,
-    "drive_encoder_as_per_inlb": 0.04350708664004136,
-    "fastener_max_lb": 49.33981019125709
+    "grav_pinion_as": 40.94270347876914,
+    "grav_encoder_as": 11.15999473826148,
+    "drive_pinion_as_per_inlb": 0.08617972387533379,
+    "drive_encoder_as_per_inlb": 0.043410595716260734,
+    "fastener_max_lb": 47.08303414472624
    },
    {
     "alt": 45,
-    "grav_pinion_as": 25.69050726057447,
-    "grav_encoder_as": 9.126933330219439,
-    "drive_pinion_as_per_inlb": 0.05965713811683913,
-    "drive_encoder_as_per_inlb": 0.03999807477565494,
-    "fastener_max_lb": 43.05976057694686
+    "grav_pinion_as": 23.63519256625247,
+    "grav_encoder_as": 7.74879771381871,
+    "drive_pinion_as_per_inlb": 0.05902713717530339,
+    "drive_encoder_as_per_inlb": 0.04034918066609837,
+    "fastener_max_lb": 40.58181690055683
    },
    {
     "alt": 60,
-    "grav_pinion_as": 10.94110599748562,
-    "grav_encoder_as": 4.371210560385844,
-    "drive_pinion_as_per_inlb": 0.04217211882715368,
-    "drive_encoder_as_per_inlb": 0.04051383091226578,
-    "fastener_max_lb": 34.7754200362695
+    "grav_pinion_as": 10.013312108705412,
+    "grav_encoder_as": 3.1192238053864356,
+    "drive_pinion_as_per_inlb": 0.042724155412784265,
+    "drive_encoder_as_per_inlb": 0.04117576458844239,
+    "fastener_max_lb": 33.402578319291045
    },
    {
     "alt": 75,
-    "grav_pinion_as": -0.001103990672033401,
-    "grav_encoder_as": -8.34420648776046,
-    "drive_pinion_as_per_inlb": 0.0390537141463093,
-    "drive_encoder_as_per_inlb": 0.047012743102724235,
-    "fastener_max_lb": 25.593409503641073
+    "grav_pinion_as": -0.3664261544835264,
+    "grav_encoder_as": -9.077520235752859,
+    "drive_pinion_as_per_inlb": 0.04010028789126302,
+    "drive_encoder_as_per_inlb": 0.047718143088998695,
+    "fastener_max_lb": 25.51064199295688
    },
    {
     "alt": 90,
-    "grav_pinion_as": -8.736950306419097,
-    "grav_encoder_as": -32.958742089462696,
-    "drive_pinion_as_per_inlb": 0.04375258354106873,
-    "drive_encoder_as_per_inlb": 0.06153763848117731,
-    "fastener_max_lb": 35.93312492837561
+    "grav_pinion_as": -8.704801855920621,
+    "grav_encoder_as": -32.54623873529041,
+    "drive_pinion_as_per_inlb": 0.04494411366903401,
+    "drive_encoder_as_per_inlb": 0.06181439208463866,
+    "fastener_max_lb": 35.172013467501024
    }
   ],
   "shock_3g_fastener_lb": [
@@ -301,13 +301,13 @@
     "dowel",
     -11.399,
     -5.6,
-    150.38620307460087
+    138.26177082439366
    ],
    [
     "dowel",
-    -7.579,
+    -7.0,
     0.9,
-    186.07877447088143
+    178.22865823730822
    ]
   ]
  }

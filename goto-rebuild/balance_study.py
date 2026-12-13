@@ -31,8 +31,8 @@ R_RIM = P["rocker"]["r_track"]
 ALTS = [15, 30, 45, 60, 75, 90]
 
 # Loads at the focuser, lb, corrector (1.0 lb) included. ALL ASSUMED until weighed.
-LOADS = [("1.25in eyepiece, plain adapter", EP_LIGHT),
-         ("1.25in eyepiece, 1 lb ballast adapter", EP_LIGHT + 1.0),
+LOADS = [("1.25in eyepiece WITHOUT its ballast", EP_LIGHT - 1.0),
+         ("1.25in eyepiece + 1 lb ballast", EP_LIGHT),
          ("2in E-Lux class", 2.0),
          ("camera: ASI533 + OAG", 2.4),
          ("heaviest 2in (Panorama 28)", EP_HEAVY),
@@ -83,12 +83,12 @@ def main():
                          brake_holds=holds, brake_margin=round((HOLD + FRICTION) / max(ms), 2),
                          push_down_lb=round(down, 1), push_up_lb=round(up, 1)))
         print(f"   {name:40s}" + "".join(f"{m:7.0f}" for m in ms) + f"   {down:4.1f} / {up:4.1f}"
-              + ("" if loaded else "   train NOT loaded near the zenith") + ("" if holds else "   BRAKE SLIPS"))
+              + ("" if loaded else "   moment below roller friction at some altitude: train not held one way") + ("" if holds else "   BRAKE SLIPS"))
     out["loads"] = rows
-    span = (LOADS[-2][1] - LOADS[0][1]) * ARM_EP
+    span = (LOADS[-2][1] - LOADS[1][1]) * ARM_EP
     window = HOLD + FRICTION - FRICTION
     out["eyepiece_span_in_lb"] = round(span, 1)
-    print(f"   eyepiece range {LOADS[0][1]}-{LOADS[-2][1]} lb = {span:.0f} in-lb of swing; window between friction and brake = {window:.0f} in-lb"
+    print(f"   eyepiece range {LOADS[1][1]}-{LOADS[-2][1]} lb = {span:.0f} in-lb of swing; window between friction and brake = {window:.0f} in-lb"
           f" -> the axis has to be right within +/-{(window - span) / 2:.0f} in-lb = +/-{(window - span) / 2 / W:.2f} in for no trim at all")
 
     print("\n2. What the model cannot know before weighing (bounds ASSUMED)")

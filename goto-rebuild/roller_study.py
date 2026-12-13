@@ -107,7 +107,8 @@ rows["preload"] = dict(alt_friction_in_lb=round(t_alt, 1), imbalance_in_lb=IMBAL
                        note="balance with the lightest eyepiece and let every heavier one add nose-heavy bias; "
                             "with ~10 in-lb of friction the drive torque never reverses, so no backlash crossing at transit")
 # ---- brake for hand pushing: restore a Dob-like feel when the pinion is lifted
-for ax, r_, want in (("alt", R, 100.0), ("az", R_AZ, 120.0)):
+import drive as _drive
+for ax, r_, want in (("alt", R, _drive.BRAKE_HOLD_INLB["alt"]), ("az", R_AZ, _drive.BRAKE_HOLD_INLB["az"])):
     f_t = want / r_
     rows.setdefault("brake", {})[ax] = dict(hold_in_lb=want, tangential_lb=round(f_t, 1),
                                            shoe_normal_lb=round(f_t / MU_BRAKE, 1),

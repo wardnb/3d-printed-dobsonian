@@ -124,7 +124,7 @@ SENSES = dict(same={a: (+1, -1) for a in uc.STRUTS},
 def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
           focuser_lb=6.0, focuser_arm=3.5, E_ring=E_AL, G_ring=G_AL, rigid_wires=False,
           y_anchor=(6.025, 0.9), rims=(3.11, 5.75), senses="paired", cross=True, offset=50,
-          stud_tang=0.15, v1_layout=False, sec_cg=0.9, diagonals="vinv0", spider="quad", finder="cradle"):
+          stud_tang=0.15, v1_layout=False, sec_cg=0.9, diagonals="vinv0", spider="quad", finder=None):
     """y_anchor = (high anchor y, low anchor y) on the posts (above the upper ring = on a
     post extension block); rims = (hub low rim y, hub high rim y); cross: high anchor ->
     low rim and low anchor -> high rim; senses: which side of the hub each post's wires
@@ -368,6 +368,10 @@ def finder_mount(fr, rings, post_nodes, masses, how="ring"):
     def rect(b, h):
         A, Ib, Ih, J = rect_props(b, h)
         return dict(E=E_AL, G=G_AL, A=A, Iy=Ib, Iz=Ih, J=J)
+    if how is None:                                          # 2026-12-13: follow the drawn position (upper_cage.FINDER_ON)
+        how = "cradle" if uc.FINDER_ON == "cage" else "none"
+    if how == "none":                                        # finder on the mirror box: nothing on the cage (finder_box_fe.py)
+        return None
     a = uc.FINDER
     ur = lambda r, y, ang=a: fr.node(*_xz(r, ang, y))
     if how == "rigid":

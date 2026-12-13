@@ -1,0 +1,31 @@
+{
+ "where": "box",
+ "angle": 255,
+ "bars": {
+  "0.25": {
+   "tilt_horizontal_arcmin": 0.18,
+   "tilt_zenith_arcmin": 0.24,
+   "swing_15_90_arcmin": 0.35
+  },
+  "0.375": {
+   "tilt_horizontal_arcmin": 0.05,
+   "tilt_zenith_arcmin": 0.07,
+   "swing_15_90_arcmin": 0.1
+  },
+  "0.5": {
+   "tilt_horizontal_arcmin": 0.02,
+   "tilt_zenith_arcmin": 0.03,
+   "swing_15_90_arcmin": 0.04
+  }
+ },
+ "drawn_swing_arcmin": 0.35,
+ "sight": {
+  "finder_axis_r_in": 14.02,
+  "objective_y_in": -4.46,
+  "cone_len_in": 48.0,
+  "hits": {},
+  "shroud_margin_in": 1.48,
+  "cone_touches_finder_front": true
+ },
+ "ok": true
+}

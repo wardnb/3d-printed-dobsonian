@@ -203,3 +203,14 @@ model frame: bearings on 0/180°, point hole at 90°.
 | OD, each tube | | calipers at both ends and the middle, two orientations | OPEN: sets the pair-block bore (`joint_machining.BORE_D` = OD + 0.004, 1.244 assumed); re-run `joint_machining.py` after |
 | Length, each tube | | tape | OPEN: confirms two 35.9" poles per tube |
 | Wall | | from OD − ID | derived |
+
+
+## Focuser base (2026-12-13)
+
+Feather Touch FTF2015BCR on a Starlight BA20FL flat base with levelling screws (Nick's photos + Starlight's product page): four #8-32 UNC mounting holes on a 2.75" square centre to centre, draw tube opening 2.75", base 2 oz per the page. The focuser body is held in the base by brass thumbscrews. Not yet measured: knob diameters and position, base outside size and thickness, focuser weight. The old cage is torn down (2026-12-13); the red printed adapter plate and printed secondary holder are retired.
+
+Knobs (Nick, 2026-12-13): coarse 1.75" dia, fine 1.25" dia.
+Coarse knob 0.75" above the base (Nick, 2026-12-13; base top face to the nearest edge of the knob, CONFIRMED).
+Base plate 3/16" thick (Nick, 2026-12-13).
+Width across both knobs, tip to tip: about 6-1/8" (Nick, 2026-12-13, by eye). In the model.
+Drawtube top above the TOP of the base plate: 2.75" racked in, 4.75" racked out, so 2.0" of travel (Nick, 2026-12-13). The model has 1.405" above the BOARD and 1.5" travel ("spec", evidently the low-profile figure): real racked-in height above the board is 2.94". NOT yet in the model: it breaks the L = 12.5" focal-plane decision (ES corrector cannot reach focus). Options put to Nick 2026-12-13.

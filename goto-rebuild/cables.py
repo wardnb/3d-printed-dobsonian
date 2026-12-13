@@ -33,17 +33,19 @@ def _v(p):
 
 
 def tube_run(pts, r):
-    """Round cable through the points: cylinders with a ball at every point."""
-    out = None
+    """Round cable through the points: cylinders with a ball at every point, fused in ONE boolean (2026-12-13: fusing them
+    one at a time silently dropped whole segments for some coordinates). Raises if the run is not one solid."""
+    parts = []
     for a, b in zip(pts[:-1], pts[1:]):
         d = _v(b) - _v(a)
-        if d.Length < 1e-6:
-            continue
-        s = cq.Solid.makeCylinder(r * IN, d.Length, _v(a), d.normalized())
-        out = s if out is None else out.fuse(s)
-    for p in pts:
-        out = out.fuse(cq.Solid.makeSphere(r * IN).moved(cq.Location(_v(p))))
-    return cq.Workplane("XY").add(out.clean())
+        if d.Length > 1e-6:
+            parts.append(cq.Solid.makeCylinder(r * IN, d.Length, _v(a), d.normalized()))
+    parts += [cq.Solid.makeSphere(r * IN).moved(cq.Location(_v(p))) for p in pts]
+    for tol in (None, 1e-4, 1e-3):
+        out = parts[0].fuse(*parts[1:]) if tol is None else parts[0].fuse(*parts[1:], tol=tol)
+        if len(out.Solids()) == 1:
+            return cq.Workplane("XY").add(out.clean())
+    raise RuntimeError(f"cable run came out in {len(out.Solids())} pieces: {pts}")
 
 
 def length(pts):
@@ -67,18 +69,19 @@ def routes(D, tj=None):
     base = {}
     # every cable starts in the 1/2 in gap behind the panel (through a grommet in the panel) and runs on the wall face
     base["cable_rocker_lead"] = ([(xw - r, y_tie, 9.4), (xw - r, y_tie, z_post), horn_tie, axis_end], r)
+    dz = za - 26.6915                                             # the alt drive hangs from the wall top: its points were set at z_alt 26.69
     r = R_MOTOR
     zc, xdv, yf = 7.0, xo + GAP + r, G["floor_l"] / 2 + GAP + r   # height of the run round the front end board; drive wall face; front face
     zc2 = zc + 2 * r + GAP
     base["cable_az_motor"] = ([(xw - r, 6.0, zc), (xw - r, yf, zc), (xdv, yf, zc), (xdv, 4.12, zc), (xdv, 4.12, 9.45), (14.92, 4.12, 9.75),
                                (14.92, 4.12, 9.26 + r + GAP)], r)
-    base["cable_alt_motor"] = ([(xw - r, 6.0, zc2), (xw - r, yf, zc2), (xdv, yf, zc2), (xdv, 5.0, zc2), (xdv, 5.0, 9.9), (xdv, 2.05, 9.9),
-                                (18.6, 2.05, 10.6), (18.6, 2.05, 12.35), (18.32 + r + GAP, 2.05, 12.35)], r)
+    base["cable_alt_motor"] = ([(xw - r, 6.0, zc2), (xw - r, yf, zc2), (xdv, yf, zc2), (xdv, 5.0, zc2), (xdv, 5.0, 9.9 + dz), (xdv, 2.05, 9.9 + dz),
+                                (18.6, 2.05, 10.6 + dz), (18.6, 2.05, 12.35 + dz), (18.32 + r + GAP, 2.05, 12.35 + dz)], r)
     r = R_LEAD
     zc3, xl = zc2 + R_MOTOR + r + GAP, xo + GAP + r
     xb, ys = 12.75, 5.2 - r - GAP                                 # on the parking-lock block's side face, below the switch
-    base["cable_home_switch"] = ([(xw - r, 6.0, zc3), (xw - r, yf - R_MOTOR + r, zc3), (xl, yf - R_MOTOR + r, zc3), (xl, 5.35, zc3), (xl, 5.35, 10.4),
-                                  (xb, ys, 12.3), (xb, ys, 14.45), (12.54 + r + GAP, 5.0, 14.45)], r)
+    base["cable_home_switch"] = ([(xw - r, 6.0, zc3), (xw - r, yf - R_MOTOR + r, zc3), (xl, yf - R_MOTOR + r, zc3), (xl, 5.35, zc3), (xl, 5.35, 10.4 + dz),
+                                  (xb, ys, 12.3 + dz), (xb, ys, 14.45 + dz), (12.54 + r + GAP, 5.0, 14.45 + dz)], r)
     zu = G["floor_z0"] - r - GAP
     base["cable_az_encoder"] = ([(-0.45 - r - GAP, 1.4, 3.1), (-0.45 - r - GAP, 3.0, zu), (xw - r, 3.0, zu), (xw - r, 3.0, 4.7)], r)
     r = R_BATT
@@ -91,7 +94,16 @@ def routes(D, tj=None):
     xc = xi + r + GAP                                             # in the corner between the D's inner face and the box's top ring
     pts = [(x_tip, off, 0.0), (xd - r - GAP, off, 0.0), (xd - r - GAP, e - 0.3, 0.0), (xd - r - GAP, e + r + GAP, 0.0), (xc, e + r + GAP, 0.0),
            (xc, ytop + r + GAP, 0.0), (xc, ytop + r + GAP, -2.9), (xc, -2.1, -2.9)]
-    hub = dict(x=(-10.25, -9.05), y=(F["y_ring_lo"] + 0.25, F["y_ring_lo"] + 0.25 + 0.8), z=(-1.75, 1.75))
+    # 2026-12-13: the finder and the USB hub moved to the mirror box (upper_cage.FINDER_ON = "box"). The hub sits on the
+    # inner face of the cradle bar, under the tube; the trunk to the cage only carries the secondary heater and a camera lead.
+    import upper_cage as uc
+    c = uc.FCB
+    ply = D["params"]["ply"]
+    ymid, yu = (F["y_mcage_top"] + F["y_mcage_bot"]) / 2, F["y_mcage_top"] - ply     # box mid-height, top ring's underside
+    rb = c["blk_x1"]                                               # cradle bar's inner face (radius, at the cradle's angle)
+    ca, sa = math.cos(math.radians(c["angle"])), math.sin(math.radians(c["angle"]))
+    loc = lambda rho, y, tz: (rho * ca - tz * sa, y, rho * sa + tz * ca)     # cradle frame (radial, y, tangential) -> tube frame
+    hub = dict(rho=(rb - GAP - 0.8, rb - GAP), y=(ymid - 3.9, ymid - 2.7), t=(-1.75, 1.75), angle=c["angle"])
     if tj is not None:
         A, B = tj.node_points(150, 1)                              # apex end, base end of the pole from the 210 stub to the 150 block
         d = [a - b for a, b in zip(A, B)]
@@ -109,9 +121,24 @@ def routes(D, tj=None):
         ro = 10.25 + r + GAP                                       # outside the cage lower ring's edge
         a1, a2 = math.radians(164), math.radians(168)
         s1 = (29.0 - B[1]) / d[1]
-        pts += [on(s0), on(s1), (ro * math.cos(a1), F["y_ring_lo"] - 0.6, ro * math.sin(a1)), (ro * math.cos(a2), hub["y"][0] + 0.4, ro * math.sin(a2)),
-                (-9.65, hub["y"][0] + 0.4, hub["z"][1] + r + GAP)]
+        pts += [on(s0), on(s1), (ro * math.cos(a1), F["y_ring_lo"] - 0.6, ro * math.sin(a1)), (ro * math.cos(a2), F["y_ring_lo"] + 0.125, ro * math.sin(a2))]
     tube["cable_trunk"] = (pts, r)
+    # finder cable (USB + 12 V): from the axis post down the outer face of the D's web, through the lightening window below
+    # the back wing, along the underside of the box's top ring to the cradle, down the bar to the hub
+    r = R_MOTOR
+    xf_ = xd - r - GAP
+    yr = yu - r - GAP
+    ring = [(9.16 * math.cos(math.radians(a)), yr, 9.16 * math.sin(math.radians(a))) for a in (232, 240, 248)]   # inside the 240 deg spacer tube
+    rc = rb - c["yoke_base"] - r - GAP                             # down the bar, inboard of the yaw yoke's base
+    tz = -(c["blk_w"] / 2 + r + GAP)
+    tube["cable_finder"] = ([(x_tip, -off, 0.0), (xf_, -off, 0.0), (xf_, -5.5, -1.0), (xf_, -8.0, -7.2), (-8.9, -8.0, -7.2), (-8.9, yr, -7.6)] + ring
+                            + [loc(9.3, yr, tz), loc(rc, yr, tz), loc(rc, hub["y"][1] + r + GAP, tz)], r)
+    r = R_LEAD                                                     # hub -> camera on the back of the Waypoint
+    tl = hub["t"][1] + r + GAP
+    rf = uc.finder_cradle("box")["info"]["finder_axis_r"]
+    ycam = ymid + c["finder_y"] - c["finder_len"] / 2 - c["cam_len"]
+    rh = sum(hub["rho"]) / 2
+    tube["cable_finder_camera"] = ([loc(rh, sum(hub["y"]) / 2, tl), loc(rh, ycam - 0.5, tl), loc(rf, ycam - r - GAP, 0.0)], r)
     posts = dict(horn=((-(xo), y_post, z_post), (x_tip, y_post, z_post)), axis=((xd, 0.0, 0.0), (x_tip, 0.0, 0.0)))
     return dict(base=base, tube=tube, posts=posts, hub=hub, free_span=(horn_tie, axis_end))
 
@@ -126,8 +153,8 @@ def build(D, tj=None):
         d = _v(b) - _v(a)
         where["trunk_post_" + key] = cq.Workplane("XY").add(cq.Solid.makeCylinder(POST_R * IN, d.Length, _v(a), d.normalized()))
     h = R["hub"]
-    tube["cage_usb_hub"] = (cq.Workplane("XY").box((h["x"][1] - h["x"][0]) * IN, (h["y"][1] - h["y"][0]) * IN, (h["z"][1] - h["z"][0]) * IN)
-                            .translate(_v((sum(h["x"]) / 2, sum(h["y"]) / 2, sum(h["z"]) / 2))))
+    tube["box_usb_hub"] = (cq.Workplane("XY").box((h["rho"][1] - h["rho"][0]) * IN, (h["y"][1] - h["y"][0]) * IN, (h["t"][1] - h["t"][0]) * IN)
+                           .translate(_v((sum(h["rho"]) / 2, sum(h["y"]) / 2, sum(h["t"]) / 2))).rotate((0, 0, 0), (0, 1, 0), -h["angle"]))
     return base, tube
 
 

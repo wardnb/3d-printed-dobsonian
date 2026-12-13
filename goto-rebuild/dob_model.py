@@ -90,10 +90,11 @@ P = dict(
     bearings_lb=13.5, bearings_cg=-4.9,              # two Ds + track strips, CG from the axis (they move with the axis)
     sockets_lb=7.6, sockets_above_top=1.26,          # socket blocks + spigots + gib clamps + collars + board pins
     poles_lb=7.5, poles_cg_frac=0.577,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage
-    upper_cage_lb=12.9, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, finder cradle + Waypoint, baffle, hub
+    upper_cage_lb=10.8, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, baffle (finder and hub moved to the box 2026-12-13)
+    finder_box_lb=2.2, finder_box_above_mid=0.9,     # Waypoint + cradle + USB hub on the belly side of the mirror box (upper_cage.FINDER_ON = "box")
     focuser_lb=3.0,                                  # FTF2015BCR
     eyepiece_lb=3.3,                                 # HEAVIEST eyepiece + ES corrector (1.0)
-    eyepiece_light_lb=1.5,                           # LIGHTEST eyepiece + corrector, ASSUMED: the balance is solved with this one...
+    eyepiece_light_lb=2.5,                           # 1.5 lb (lightest 1.25 in eyepiece + corrector, ASSUMED) + a 1 lb BALLAST on the 2 in-1.25 in adapter (Nick 2026-12-13); the balance is solved with this one...
     balance_bias_in_lb=15.0,                         # ...to this much top-heavy, so every eyepiece keeps the alt train loaded one way (Backlash decision)
 )
 
@@ -124,6 +125,7 @@ def net_moment(s_, eyepiece=None):
         (P["sockets_lb"], top + P["sockets_above_top"]),
         (P["poles_lb"], top + P["poles_cg_frac"] * (ring_lo - top)),
         (P["upper_cage_lb"], y_sec_rel - s_ + P["upper_cage_cg"]),
+        (P["finder_box_lb"], (top + bot) / 2 + P["finder_box_above_mid"]),
         (P["focuser_lb"] + ep, y_sec_rel - s_),
     ]
     return sum(a * b for a, b in m), sum(a for a, _ in m)
@@ -304,6 +306,12 @@ for _a in _cell.C["tri_angles"]:                                                
         _x, _z = polar(_r, _a)
         mc = mc.cut(cyl_y(y_mcage_bot - 0.1, P["ply"] + 0.2, _d / 2, _x, _z))
 mc = mc.union(shield_y(y_mcage_top - P["ply"], P["ply"], P["mcage_ring_id"] / 2))         # top ring
+import upper_cage
+upper_cage.FCB.update(yh=(P["mcage_height"] - 2 * P["ply"]) / 2, T=P["ply"])
+if upper_cage.FINDER_ON == "box":                                                        # finder cradle blocks: 2 x #10 FHCS through each board
+    for _r in upper_cage.FCB["ring_screw_r"]:
+        _x, _z = polar(_r, upper_cage.FCB["angle"])
+        mc = mc.cut(cyl_y(y_mcage_bot - 0.1, P["mcage_height"] + 0.2, 0.201 / 2, _x, _z))
 for sx in (-1, 1):                                                                       # bearing side strips
     mc = mc.union(box(sx * (panel_x + P["ply"] / 2), (y_mcage_top + y_mcage_bot) / 2, 0,
                       P["ply"], y_mcage_top - y_mcage_bot, 3.0))
@@ -384,16 +392,24 @@ for k, part in cage_parts.items():
         continue                                   # spider towers live in the spider assemblies; pair blocks in the truss (truss_joints.py)
     tube.add(part.translate(v(0, y_sec, 0)), name="cage_" + k, color=cage_colors[k])
 
+if upper_cage.FINDER_ON == "box":                  # Waypoint cradle between the box's boards, under the tube (2026-12-13)
+    _fc = upper_cage.finder_parts(upper_cage.finder_cradle("box"))
+    for k, col in (("finder_cradle", ALU), ("finder_adjuster", ALU), ("finder_screws", BLACK), ("waypoint_finder", cq.Color(0.55, 0.12, 0.12))):
+        tube.add(_fc[k].translate(v(0, (y_mcage_top + y_mcage_bot) / 2, 0)), name="box" + k.replace("waypoint_finder", "finder_waypoint"), color=col)
+
 # (light baffle: upper_cage.baffle() since 2026-12-12, with its clips and vane slots)
 
 # Feather Touch on the board (board inner face at x = -8.75)
 bx = -(P["board_inner_from_axis"] + 0.125)
-foc = cyl_x(bx - 0.125 - 0.45, 0.45, 1.85, y=y_sec)                 # base
-foc = foc.union(box(bx - 0.125 - 0.45 - 0.75, y_sec, 0, 1.5, 3.3, 3.3))  # body
+foc = cyl_x(bx - 0.125 - 0.1875, 0.1875, 1.85, y=y_sec)             # base: 3/16 in thick MEASURED 2026-12-13 (BA20FL; drawn round, really a 2.75 in-pattern square)
+foc = foc.union(box(bx - 0.125 - 0.1875 - 0.75, y_sec, 0, 1.5, 3.3, 3.3))  # body
 foc = foc.union(cyl_x(bx - 0.125 - P["focuser_racked_in"] - 0.3, 0.6, 1.2, y=y_sec))  # drawtube
-foc = foc.union(cyl_y(y_sec - 2.6, 5.2, 0.25, x=bx - 0.125 - 1.0, z=-1.9))  # knob shaft
-for yk in (y_sec - 2.6, y_sec + 2.3):
-    foc = foc.union(cyl_y(yk, 0.3, 0.75, x=bx - 0.125 - 1.0, z=-1.9))
+KNOB_X = 0.1875 + 0.75 + 0.875   # knob shaft above the board: base (3/16 MEASURED) + 0.75 from the base to the coarse knob's lower edge (Nick 2026-12-13, confirmed) + knob radius
+# knob shaft through the pinion housing on the body's side; 6-1/8 in tip to tip (Nick, by eye): coarse knob each end, fine knob outside one
+foc = foc.union(cyl_y(y_sec - 2.8125, 5.625, 0.25, x=bx - 0.125 - KNOB_X, z=-1.45))
+for yk in (y_sec - 2.8125, y_sec + 2.5125):                              # coarse knobs: 1.75 in dia MEASURED 2026-12-13 (were r 0.75 ASSUMED)
+    foc = foc.union(cyl_y(yk, 0.3, 0.875, x=bx - 0.125 - KNOB_X, z=-1.45))
+foc = foc.union(cyl_y(y_sec + 2.8125, 0.5, 0.625, x=bx - 0.125 - KNOB_X, z=-1.45))   # fine knob: 1.25 in dia MEASURED; knob lengths and sideways offset still ASSUMED
 tube.add(foc, name="feather_touch", color=BLACK)
 tube.add(cyl_x(bx - 0.125 - P["focuser_racked_in"] - 2.6, 2.3, 1.1, y=y_sec),
          name="eyepiece", color=MOTOR)

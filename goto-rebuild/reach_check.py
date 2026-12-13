@@ -61,7 +61,7 @@ ACCEPT = [
          why="270 deg diagonal node block: two 1/4-20 FLAT HEADS countersunk flush in the ring's underside, because the 270 deg pair block seats over them"),
     dict(part="cage_finder_cradle", result="head fouls", blockers=["pair_blocks"],
          why="cradle block screws are #10 FLAT HEADS countersunk flush in the rings' outer faces; under the lower ring the 150 deg pair block seats over them"),
-    dict(part="cage_finder_adjuster", dia=0.136, result="BLOCKED",
+    dict(part="boxfinder_adjuster", dia=0.136, result="BLOCKED",
          why="the bought finder shoe is drawn as a solid block fused to the tilt plate: its two #8-32 are reached down the open dovetail channel "
              "with the finder slid out (shoe size and hole spacing ASSUMED)"),
 ]

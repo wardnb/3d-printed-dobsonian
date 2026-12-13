@@ -7,10 +7,10 @@
  ],
  "alt_step_deg": 3,
  "az_step_deg": 5,
- "tube_solids": 191,
+ "tube_solids": 192,
  "base_solids": 173,
- "seconds": 442,
- "undrawn_heads": 142,
+ "seconds": 433,
+ "undrawn_heads": 144,
  "heads_older_than_step": false,
  "cable_free_span": {
   "span_in": 15.5,
@@ -116,19 +116,6 @@
     90
    ],
    "why": "home switch roller rides the D's outer face",
-   "kind": "expected"
-  },
-  {
-   "moving": "alt_bearing_drive",
-   "fixed": "alt_pinion_hub",
-   "min_gap_in": 0.1,
-   "at": 54,
-   "sweep": "altitude",
-   "from_to": [
-    36,
-    54
-   ],
-   "why": "pinion and hub under the rim",
    "kind": "expected"
   },
   {
@@ -457,6 +444,32 @@
    "kind": "expected"
   },
   {
+   "moving": "cable_finder",
+   "fixed": "cable_rocker_lead",
+   "min_gap_in": 0.028,
+   "at": 90,
+   "sweep": "altitude",
+   "from_to": [
+    66,
+    90
+   ],
+   "why": "finder cable plugs in beside the trunk at the tip of the axis post",
+   "kind": "expected"
+  },
+  {
+   "moving": "cable_finder",
+   "fixed": "cable_free_span_envelope",
+   "min_gap_in": 0.0,
+   "at": 87,
+   "sweep": "altitude, undrawn heads and cable slack",
+   "from_to": [
+    57,
+    90
+   ],
+   "why": "finder cable plugs in beside the trunk at the tip of the axis post",
+   "kind": "expected"
+  },
+  {
    "moving": "cable_trunk",
    "fixed": "cable_rocker_lead",
    "min_gap_in": 0.032,
@@ -472,7 +485,7 @@
   {
    "moving": "cable_trunk",
    "fixed": "cable_free_span_envelope",
-   "min_gap_in": 0.016,
+   "min_gap_in": 0.015,
    "at": 15,
    "sweep": "altitude, undrawn heads and cable slack",
    "from_to": [
@@ -525,7 +538,7 @@
    "moving": "track_drive",
    "fixed": "alt_pinion_hub",
    "min_gap_in": 0.037,
-   "at": 36,
+   "at": 33,
    "sweep": "altitude",
    "from_to": [
     15,
