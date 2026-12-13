@@ -154,6 +154,8 @@ swing = math.hypot(-y_mcage_bot, max(P["mcage_point_radius"], mcage_corner_r))
 panel_x = P["mcage_flat_half_width"]              # side strip inner face, on the ring's flat
 import rocker
 G = rocker.derive(P, R, swing, panel_x)           # rocker, ground board and bearing numbers (rocker.py)
+G["bearing_holes"] = rocker.bearing_holes(y_mcage_top - P["ply"])   # top holes follow the box side panel, not the axis
+G["bearing_hole_span_in"] = round(max(h[0] for h in G["bearing_holes"]) - min(h[0] for h in G["bearing_holes"]), 2)
 ground_top, rocker_floor_top, z_alt = G["ground_top"], G["floor_top"], G["z_alt"]
 bearing_x = G["bearing_x"]                        # bearing mid-plane (two 18 mm layers on the strip's outer face)
 

@@ -65,6 +65,13 @@ for alt in (G["alt_min"], 45, 90):
                 clash[f"alt{alt}_{side}_{k}"] = round(vol, 3)
 report["bearing_clashes_in3"] = clash
 
+# ---- D-to-box holes land in the side panel (top ring's underside .. mirror board's top), bushing/insert clear of its edges
+_pt, _pb = F["y_mcage_top"] - D["params"]["ply"], F["y_mcage_bot"] + D["params"]["ply"]
+_holes = G.get("bearing_holes", rocker.BEARING_HOLES)
+_edge = {f"{k}_y{y:.2f}_z{z:.1f}": round(min(_pt - y, y - _pb) - (0.25 if k == "dowel" else 0.19), 2) for y, z, d, k in _holes}
+report["bearing_hole_edge_in"] = _edge                      # wood left between the 1/2 in bushing / 3/8 in insert and the panel edge
+report["bearing_holes_in_panel_ok"] = min(_edge.values()) >= 0.45
+
 # ---- pads sit under the Ebony band, pinion inside the belt band, head over the tape
 xi = F["bearing_x_in"]
 eb, belt, tape = G["run_band"], G["bands"]["belt"], G["bands"]["tape"]

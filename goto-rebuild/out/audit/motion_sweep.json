@@ -9,7 +9,7 @@
  "az_step_deg": 5,
  "tube_solids": 191,
  "base_solids": 173,
- "seconds": 665,
+ "seconds": 442,
  "undrawn_heads": 142,
  "heads_older_than_step": false,
  "cable_free_span": {

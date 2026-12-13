@@ -574,7 +574,7 @@ def park_numbers(G):
         return (Fr["O"][2] + w - G["z_alt"], -u)
     b = d_frame(PARK_U, PARK_W)
     h = d_frame(PARK_U - 0.575, PARK_W)
-    near = min((math.hypot(b[0] - y, b[1] - z) - d / 2 - 0.25, k) for y, z, d, k in rocker.BEARING_HOLES)
+    near = min((math.hypot(b[0] - y, b[1] - z) - d / 2 - 0.25, k) for y, z, d, k in G.get("bearing_holes", rocker.BEARING_HOLES))
     return dict(bushing_yz_in=[round(b[0], 3), round(b[1], 3)], radius_from_axis_in=round(math.hypot(*b), 2),
                 home_dimple_yz_in=[round(h[0], 3), round(h[1], 3)],
                 wall_to_nearest_D_hole_in=round(near[0], 2), nearest_is=near[1], ok=near[0] > 0.25,

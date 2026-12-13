@@ -1,0 +1,159 @@
+{
+ "tube_lb": 92.9,
+ "A_heavy": 84.5,
+ "B_across": 10.0,
+ "friction_in_lb": 11.7,
+ "brake_hold_in_lb": 100.0,
+ "loads": [
+  {
+   "load": "1.25in eyepiece, plain adapter",
+   "lb": 1.5,
+   "moment": [
+    20.3,
+    20.8,
+    20.0,
+    17.8,
+    14.4,
+    10.0
+   ],
+   "train_loaded_everywhere": false,
+   "brake_holds": true,
+   "brake_margin": 5.36,
+   "push_down_lb": 2.5,
+   "push_up_lb": 3.6
+  },
+  {
+   "load": "1.25in eyepiece, 1 lb ballast adapter",
+   "lb": 2.5,
+   "moment": [
+    55.8,
+    52.7,
+    46.0,
+    36.2,
+    23.9,
+    10.0
+   ],
+   "train_loaded_everywhere": false,
+   "brake_holds": true,
+   "brake_margin": 2.0,
+   "push_down_lb": 1.5,
+   "push_up_lb": 4.6
+  },
+  {
+   "load": "2in E-Lux class",
+   "lb": 2.0,
+   "moment": [
+    38.0,
+    36.8,
+    33.0,
+    27.0,
+    19.2,
+    10.0
+   ],
+   "train_loaded_everywhere": false,
+   "brake_holds": true,
+   "brake_margin": 2.94,
+   "push_down_lb": 2.0,
+   "push_up_lb": 4.1
+  },
+  {
+   "load": "camera: ASI533 + OAG",
+   "lb": 2.4,
+   "moment": [
+    52.2,
+    49.5,
+    43.4,
+    34.4,
+    23.0,
+    10.0
+   ],
+   "train_loaded_everywhere": false,
+   "brake_holds": true,
+   "brake_margin": 2.14,
+   "push_down_lb": 1.6,
+   "push_up_lb": 4.5
+  },
+  {
+   "load": "heaviest 2in (Panorama 28)",
+   "lb": 3.3,
+   "moment": [
+    84.2,
+    78.2,
+    66.8,
+    50.9,
+    31.5,
+    10.0
+   ],
+   "train_loaded_everywhere": false,
+   "brake_holds": true,
+   "brake_margin": 1.33,
+   "push_down_lb": 0.7,
+   "push_up_lb": 5.3
+  },
+  {
+   "load": "heaviest 2in + 2x extender",
+   "lb": 4.2,
+   "moment": [
+    116.2,
+    106.8,
+    90.2,
+    67.5,
+    40.1,
+    10.0
+   ],
+   "train_loaded_everywhere": false,
+   "brake_holds": false,
+   "brake_margin": 0.96,
+   "push_down_lb": -0.1,
+   "push_up_lb": 6.2
+  }
+ ],
+ "eyepiece_span_in_lb": 66.2,
+ "model_uncertainty": {
+  "rss_in_lb": 54,
+  "worst_in_lb": 128,
+  "rss_axis_in": 0.58,
+  "worst_axis_in": 1.38
+ },
+ "two_scale": {
+  "span_in": 51.0,
+  "hang_lb": 32.8,
+  "sigma_cg_in": 0.13,
+  "sigma_in_lb": 12
+ },
+ "trim_to_provide_in_lb": 24,
+ "trim": [
+  {
+   "place": "under the mirror board, on the tube axis",
+   "in_lb_per_lb": -19.5,
+   "zenith_in_lb_per_lb": 0.0,
+   "lb_for_trim": 1.2,
+   "note": "bolt-on plates on the cell-bolt circle side of the board"
+  },
+  {
+   "place": "mirror box, low on the belly side",
+   "in_lb_per_lb": -17.0,
+   "zenith_in_lb_per_lb": 10.0,
+   "lb_for_trim": 1.4,
+   "note": "also adds zenith bias"
+  },
+  {
+   "place": "cage lower ring",
+   "in_lb_per_lb": 32.9,
+   "zenith_in_lb_per_lb": 0.0,
+   "lb_for_trim": 0.7,
+   "note": "costs truss/cage drift: avoid"
+  },
+  {
+   "place": "sliding on a truss pole (2 lb, 30 in of travel)",
+   "range_in_lb": 60,
+   "note": "full eyepiece range, bends the pole"
+  }
+ ],
+ "side": {
+  "rim_force_lb": 6.8,
+  "ratchet_margin": 1.39,
+  "backdrive_at_motor_oz_in": 0.61,
+  "motor_friction_oz_in_assumed": 0.6
+ }
+}

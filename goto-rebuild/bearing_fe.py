@@ -327,6 +327,8 @@ def _B(y, z):
 WING_FASTENERS = [_D(onrim(-5.6), -5.6), _D(-7.0, 0.9),
                   _B(-7.2, -0.9), _B(-10.0, 0.9), _B(-10.0, -0.9), _B(-12.6, -1.0), _B(-13.2, 0.9),
                   _B(onrim(-3.8), -3.8)]
+if P.get("rocker", {}).get("bearing_holes"):       # the drawn pattern (rocker.bearing_holes: top holes follow the box)
+    WING_FASTENERS = [(_D if k == "dowel" else _B)(y, z) for y, z, _d, k in P["rocker"]["bearing_holes"]]
 
 
 def main():

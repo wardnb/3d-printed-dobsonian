@@ -168,9 +168,20 @@ def _rim_y(z, r=12.7):
     return -math.sqrt(r * r - z * z)
 
 
-BEARING_HOLES = [(_rim_y(-5.6), -5.6, 0.375, "dowel"), (-7.0, 0.9, 0.375, "dowel"),
-                 (-7.2, -0.9, 0.26, "bolt"), (-10.0, 0.9, 0.26, "bolt"), (-10.0, -0.9, 0.26, "bolt"),
-                 (-12.6, -1.0, 0.26, "bolt"), (-13.2, 0.9, 0.26, "bolt"), (_rim_y(-3.8), -3.8, 0.26, "bolt")]
+PANEL_EDGE = 0.75           # top holes at least this far below the side panel's top edge (the top ring's underside)
+
+
+def bearing_holes(y_panel_top=None):
+    """D-to-box holes in the tube frame. The top dowel and top bolt FOLLOW THE BOX (2026-12-13): the axis moved 0.66 in
+    toward the sky in the balance re-solve and the fixed y = -7.0 dowel's bushing broke out of the panel's top edge.
+    The real axis position comes from weighing the tube, so anything placed from the axis must be checked against the box."""
+    top = -7.0 if y_panel_top is None else min(-7.0, y_panel_top - PANEL_EDGE)
+    return [(_rim_y(-5.6), -5.6, 0.375, "dowel"), (top, 0.9, 0.375, "dowel"),
+            (top - 0.2, -0.9, 0.26, "bolt"), (-10.0, 0.9, 0.26, "bolt"), (-10.0, -0.9, 0.26, "bolt"),
+            (-12.6, -1.0, 0.26, "bolt"), (-13.2, 0.9, 0.26, "bolt"), (_rim_y(-3.8), -3.8, 0.26, "bolt")]
+
+
+BEARING_HOLES = bearing_holes()
 
 
 D_CBORE = (0.625, 0.30)     # counterbore for the six D-to-box bolt heads, in the D's OUTER face (2026-12-13): the lateral tabs, the
@@ -192,7 +203,7 @@ def bearing_outline(G, thick=None, outer=0):
                                           sz * (r_in + G["web_w"] / 2) / 2 * IN)
                 .rect((r_in + e - G["bar_w"]) * IN, (r_in - G["web_w"] / 2) * IN).extrude(t * IN))
         solid = solid.cut(win.intersect(clip))
-    for y, z, d, _k in BEARING_HOLES:
+    for y, z, d, _k in G.get("bearing_holes", BEARING_HOLES):
         solid = solid.cut(cq.Workplane("YZ").center(y * IN, z * IN).circle(d / 2 * IN).extrude(t * IN))
         if outer and _k == "bolt":                                 # outer = +1: the +x face is outboard (drive side); -1: the x = 0 face
             cb = cq.Workplane("YZ").center(y * IN, z * IN).circle(D_CBORE[0] / 2 * IN).extrude(D_CBORE[1] * IN)
