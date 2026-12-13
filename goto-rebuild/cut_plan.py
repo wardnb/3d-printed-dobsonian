@@ -61,6 +61,7 @@ PARTS = [
     ("Cell edge gusset", "out/cell/cell_edge_gusset_x2_half-inch-6061.dxf", 0.5, 2, "", False),
     ("Finder angle block", "out/upper_cage/finder_cradle_angle-block_x2_half-inch-6061.dxf", 0.5, 2, "", False),
     ("Finder yaw yoke", "out/upper_cage/finder_yaw_yoke_half-inch-6061.dxf", 0.5, 1, "", False),
+    ("Gib retainer spacer", "out/joint_machining/gib_retainer_spacer_x6_half-inch-6061.dxf", 0.5, 6, "between socket block face and steel retainer plate; the gib backs out into it", False),
     ("Gluing jig base", "out/secondary_holder/jig_base_half-inch.dxf", 0.5, 1, "jig: any material", True),
 ]
 

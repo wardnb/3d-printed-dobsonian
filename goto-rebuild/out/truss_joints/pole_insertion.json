@@ -1,0 +1,55 @@
+{
+ "apex_relief_top_in": 1.12,
+ "pairs": [
+  {
+   "pair": 30,
+   "off_axis_deg": 12.13,
+   "bites": {},
+   "min_clear_in": {
+    "screw at 330": 0.031,
+    "screw at 90": 0.031
+   },
+   "gib_tip_needed_in": {
+    "330": 0.725,
+    "90": 0.725
+   },
+   "gib_tip_released_in": 0.68,
+   "ok": true
+  },
+  {
+   "pair": 150,
+   "off_axis_deg": 12.13,
+   "bites": {},
+   "min_clear_in": {
+    "screw at 90": 0.031,
+    "screw at 210": 0.031
+   },
+   "gib_tip_needed_in": {
+    "90": 0.725,
+    "210": 0.725
+   },
+   "gib_tip_released_in": 0.68,
+   "ok": true
+  },
+  {
+   "pair": 270,
+   "off_axis_deg": 12.37,
+   "bites": {},
+   "min_clear_in": {
+    "screw at 210": 0.03,
+    "screw at 330": 0.03
+   },
+   "gib_tip_needed_in": {
+    "210": 0.725,
+    "330": 0.725
+   },
+   "gib_tip_released_in": 0.68,
+   "ok": true
+  }
+ ],
+ "cone_seat_kept_fraction": 0.789,
+ "cone_seat_widest_gap_deg": 151.5,
+ "gib_travel_in": 0.47,
+ "gib_travel_needed_in": 0.425,
+ "ok": true
+}

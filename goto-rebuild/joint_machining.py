@@ -58,7 +58,9 @@ def features():
             A, B = T.node_points(t, side)
             a = to_block(b, unit(np.subtract(A, B)))                       # out of the cup = toward the apex
             p = to_block(b, np.subtract(B, (bx, T.Y_STUB_TOP, bz)))       # cup apex, datum = stub top centre
+            _m, _w, _th = T.pair_drift(t, side)
             out.append(dict(part=name, base=b, side=side, kind="cup", axis=a, point=p,
+                            drift=to_block(b, _w.toTuple()), drift_deg=_th,
                             label=f"{name}_{'L' if side < 0 else 'R'}"))
     for t in T.TOPS:
         ax, az = T.polar(T.R_TOP, t)
@@ -284,6 +286,25 @@ def gcode_cup(f, g):
     L += helix_ring(cx, cy, T.APEX_HOLE_D / 2 - 0.125 - 0.10, za + 0.62, za - 0.50, 0.02, 15)
     L += helix_ring(cx, cy, T.APEX_HOLE_D / 2 - 0.125, za + 0.62, za - 0.50, 0.03, 15)
     L.append(f"G1 X{cx:.4f} Y{cy:.4f} F20")
+    # leaning relief hole (2026-12-13): same Ø0.70, centre moving along the pair's insertion drift by tan(12.1-12.4 deg)
+    # per inch of height, from APEX_RELIEF_TOP above the apex down to the washer's seated underside. Lets the screw and
+    # washer under the plug nose come in along the pair's bisector (truss_joints.apex_relief, pole_insertion.py).
+    t_, u_, r_ = f["drift"]
+    wm = g["st"]["M"] @ np.array([t_, r_, u_])
+    assert abs(wm[2]) < 1e-6, "drift is not square to the cup axis"
+    k = math.tan(math.radians(f["drift_deg"]))
+    s_hi, s_lo, rr, pts, step = T.APEX_RELIEF_TOP, T.S_WASHER_BOT, T.APEX_HOLE_D / 2 - 0.125, 48, 0.02
+    n = math.ceil((s_hi - s_lo) / step) * pts
+    L += [f"G0 Z{sz:.3f}", "( leaning relief hole, same tool )"]
+    for i in range(n + pts + 1):
+        s_ = max(s_hi - (s_hi - s_lo) * i / n, s_lo)
+        c = (s_ - s_lo) * k
+        a = 2 * math.pi * i / pts
+        x, y = cx + wm[0] * c + rr * math.cos(a), cy + wm[1] * c + rr * math.sin(a)
+        if i == 0:
+            L += [f"G0 X{x:.4f} Y{y:.4f}", f"G1 Z{za + s_:.4f} F8"]
+        L.append(f"G1 X{x:.4f} Y{y:.4f} Z{za + s_:.4f} F15")
+    L.append(f"G1 X{cx:.4f} Y{cy:.4f} F20")
     L += g_footer(sz)
     return L
 
@@ -373,6 +394,17 @@ def plate_dxf():
     cq.exporters.export(w.section(0.05 * IN), os.path.join(OUT, "gib_retainer_plate_x6_eighth-inch-steel.dxf"))
 
 
+def spacer_dxf():
+    """Retainer spacer (x6, 2026-12-13): 1/2 x 1.6 x 1.3 6061 between the block face and the steel plate, Ø0.64 hole on the
+    gib axis (the gib backs out into it when released) and the same two 0.17 holes; #8-32 x 1 screws go through plate and
+    spacer into the block."""
+    w = cq.Workplane("XY").rect(T.PLATE_W * IN, T.PLATE_H * IN).extrude(0.1 * IN)
+    w = w.translate((0, T.PLATE_DY * IN, 0)).cut(cq.Workplane("XY").circle((T.GIB_D / 2 + 0.008) * IN).extrude(0.1 * IN))
+    for dt in (-T.RET_DT, T.RET_DT):
+        w = w.cut(cq.Workplane("XY").center(dt * IN, T.RET_DY * IN).circle(0.085 * IN).extrude(0.1 * IN))
+    cq.exporters.export(w.section(0.05 * IN), os.path.join(OUT, "gib_retainer_spacer_x6_half-inch-6061.dxf"))
+
+
 def socket_spigot_dxf():
     """Underside of the socket block: Ø0.504 x 0.12 register + 1/4-20 tap drill on the centreline."""
     T_, R_, H_ = SOCK_STOCK
@@ -431,6 +463,7 @@ def main():
     rep["socket_op2_gib_holes_t_u_dia_depth"] = socket_gib_dxf()
     rep["socket_op2_gcode_lines"] = gcode_gib_bores()
     plate_dxf()
+    spacer_dxf()
     socket_spigot_dxf()
     pair_holes = {t: [(round(x, 3), round(y, 3), d) for x, y, d in pair_top_dxf(t, feats)] for t in T.TOPS}
     rep["pair_top_face_holes_t_r_dia"] = pair_holes
@@ -439,11 +472,11 @@ def main():
         "socket block (x3: 1 point, 2 back), stock 2-1/4 square bar cut 3.70 (faced to 3.6 t x 2.0 r x 2.1 u)": [
             "Op1 vise: square the stock to 3.60 x 2.00 x 2.10",
             "Op2 vise, outside (radial) face up: two Ø0.625 gib bores 1.25 deep at t -/+0.8, u 1.00 (helical, 1/4 flat LOC >= 1.3) + four #8-32 tap drills at +/-0.58, 0.56 above the bore axes (socket_op2 DXF / .nc); tap #8-32 by hand",
-            "Op3/Op4 printed fixture, station L then R: 60 deg cup + Ø0.70 apex hole (.nc files, touch-plate zero on the post corner)",
+            "Op3/Op4 printed fixture, station L then R: 60 deg cup + Ø0.70 apex hole + the leaning relief hole beside it (same tool, in the .nc; touch-plate zero on the post corner)",
             "Op5 vise, underside up: Ø0.504 register 0.12 deep + #7 (0.201) drill 0.70 deep on the centre, tap 1/4-20 0.60 deep (socket_op5 DXF)",
             "Spigot (x3, milled upright in the vise from 1-3/4 square cut 2.40, 0.75 grip): Ø1.569 x 1.50 (fit to the measured stub bore, 0.003 radial bond gap), Ø0.50 x 0.11 pilot on top, 0.266 through hole, Ø0.39 x 0.26 counterbore in the bottom (socket_spigot STEP)",
             "Assemble: bond the spigot's top face and pilot to the block (structural epoxy) and pull up with a 1/4-20 x 1-3/4 SHCS + Loctite from below; then bond the spigot into the stub as before",
-            "Gib clamp x2 per block: 5/8 drill-rod gib 1.20 long, 0.34 slot 0.6 deep from the tip, underside milled to an 8 deg wedge (0.40 thick at the tip rising to the contact), 0.26 hole + 1/16 roll pin at the rear for the captive stud tip; 1/8 steel retainer plate with a 1/4-20 PEM nut (gib_retainer_plate DXF) on two #8-32; 1/4-20 x 1-3/4 stud knob Ø1.25 with a 0.09 groove near the tip",
+            "Gib clamp x2 per block: 5/8 drill-rod gib 1.15 long (flush with the block face when tight), 0.34 slot 0.6 deep from the tip, underside milled to an 8 deg wedge (0.40 thick at the tip rising to the contact), 0.26 hole + 1/16 roll pin at the rear for the captive stud tip; 1/2 6061 spacer with a 0.64 hole (gib_retainer_spacer DXF: the gib backs 0.47 out into it, 9.5 turns) under the 1/8 steel retainer plate with a 1/4-20 PEM nut (gib_retainer_plate DXF), both on two #8-32 x 1; 1/4-20 x 1-3/4 stud knob Ø1.25 with a 0.09 groove near the tip",
             "Plug nose: tap 1/4-20 x 0.55 deep on the axis (on the Vortex or a drill press in a V-block); 1/4-20 x 1 SHCS head-down with a 1/4 spherical washer set on the head"],
         "pair block (x3: 30, 150 mirror, 270), stock 1-3/4 square bar cut 3.70 (faced to 3.6 t x 1.6 r x 1.6 u)": [
             "Op1 vise, top (ring) face up: 0.281 stud hole through at r -0.45, 1 x 1/4 dowel hole reamed 0.50 deep at r +0.35 (1/4 x 3/4 dowel; stud + dowel locate it, rotation slop ±0.6° moves a node 0.008 in), 2 x 1/4 bond vents down to the bore floors (pair_<t> DXF)",

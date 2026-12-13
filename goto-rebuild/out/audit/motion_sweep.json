@@ -9,7 +9,7 @@
  "az_step_deg": 5,
  "tube_solids": 191,
  "base_solids": 173,
- "seconds": 437,
+ "seconds": 445,
  "undrawn_heads": 142,
  "heads_older_than_step": false,
  "cable_free_span": {
@@ -25,50 +25,7 @@
   "setup: rocker onto the pivot post"
  ],
  "findings": [],
- "open": [
-  {
-   "moving": "head_screws_and_board_pins",
-   "fixed": "socket_blocks",
-   "min_gap_in": 0.0,
-   "at": 0.2,
-   "from_to": [
-    0.2,
-    1.0
-   ],
-   "sweep": "setup: pole pair into its cups",
-   "why": "a pole pair is rigid, so it can only go into its two cups along the pair's bisector, 14.4 deg off each cup's axis. The 1/4-20 screw and 0.625 washer hanging from each plug nose then drift 0.26 in sideways per inch of travel inside a 0.70 hole (0.04 in of clearance): they hit the hole wall from 0.2 in of travel on. As drawn the pair goes in only by springing each pole about 0.2 in (30 lb/in, ~6 lb). Options in docs/joints.md",
-   "kind": "open",
-   "detail": "new contact"
-  },
-  {
-   "moving": "head_screws_and_board_pins",
-   "fixed": "socket_blocks",
-   "min_gap_in": 0.0,
-   "at": 0.2,
-   "from_to": [
-    0.2,
-    1.0
-   ],
-   "sweep": "setup: pole pair into its cups",
-   "why": "a pole pair is rigid, so it can only go into its two cups along the pair's bisector, 14.4 deg off each cup's axis. The 1/4-20 screw and 0.625 washer hanging from each plug nose then drift 0.26 in sideways per inch of travel inside a 0.70 hole (0.04 in of clearance): they hit the hole wall from 0.2 in of travel on. As drawn the pair goes in only by springing each pole about 0.2 in (30 lb/in, ~6 lb). Options in docs/joints.md",
-   "kind": "open",
-   "detail": "new contact"
-  },
-  {
-   "moving": "head_screws_and_board_pins",
-   "fixed": "socket_blocks",
-   "min_gap_in": 0.0,
-   "at": 0.2,
-   "from_to": [
-    0.2,
-    1.0
-   ],
-   "sweep": "setup: pole pair into its cups",
-   "why": "a pole pair is rigid, so it can only go into its two cups along the pair's bisector, 14.4 deg off each cup's axis. The 1/4-20 screw and 0.625 washer hanging from each plug nose then drift 0.26 in sideways per inch of travel inside a 0.70 hole (0.04 in of clearance): they hit the hole wall from 0.2 in of travel on. As drawn the pair goes in only by springing each pole about 0.2 in (30 lb/in, ~6 lb). Options in docs/joints.md",
-   "kind": "open",
-   "detail": "new contact"
-  }
- ],
+ "open": [],
  "expected": [
   {
    "moving": "alt_bearing_drive",

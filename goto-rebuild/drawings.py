@@ -214,7 +214,7 @@ def sheet_socket(pdf):
     dim(ax, (-Rr / 2, 0), (Rr / 2, 0), -0.25, f"{Rr:.2f}")
     dim(ax, (Rr / 2, 0), (Rr / 2, 1.0), 0.25, "1.000 apex", vertical=True)
     dim(ax, (Rr / 2, 1.0), (Rr / 2 - T.GIB_BORE_DEPTH, 1.0), 0.55, f"{T.GIB_BORE_DEPTH:.2f} bore depth")
-    leader(ax, (Rr / 2 + 0.3, 1.0), (2.0, 2.3), f"1/4-20 × 1-3/4 stud knob Ø{T.KNOB_D} through the\n1/8 steel plate (PEM nut); tip captive in the gib")
+    leader(ax, (Rr / 2 + 0.3, 1.0), (2.0, 2.3), f"1/4-20 × 1-3/4 stud knob Ø{T.KNOB_D} through the\n1/8 steel plate (PEM nut) on a 1/2 spacer; tip captive in the gib")
     leader(ax, (0.0, 0.7), (-1.5, 2.3), "1/4-20 × 1 SHCS head-down in the plug nose\n+ 1/4 spherical washer set; gib wedges under it")
     notes(fig, [
         "Datum: stub top centre (block underside centre). t = tangential, r = radial (+ = outside face), u = up.",

@@ -19,9 +19,9 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
   lateral tabs (counterbored); alt lever grip 0.8" from the D's web at the zenith (grip bar outboard); az handle
   along the wall (re-clocked 26° out). Flush flat heads are now REQUIRED at the arm-plate standoffs, the 270° node
   block and the cradle's ring screws; roller-block cross bolts are tapped into the inboard cheek.
-  **NEW OPEN FAULT from the setup-move check: a pole pair cannot slide into its two cups as drawn** (nose screws
-  and washers hit the apex-hole walls after 0.2" of travel; see the top of `docs/joints.md`). Decide before the
-  socket blocks are cut.
+  The setup-move check also found that **a pole pair could not slide into its two cups**; fixed the same day
+  (Nick: "Yes"): leaning relief hole beside each apex hole, gib travel 0.47", retainer plate on a 1/2" spacer
+  (the gib had nowhere to back out to). `pole_insertion.py` is the check; detail at the top of `docs/joints.md`.
   Still open: FTF2015 measurements; electronics sizes; six small-part drawings; balance re-solve; countersink notes
   on the DXFs; the primary's push knobs sit 0.1" from the bolt spring stacks (two-finger grip only: look at it on
   the bench); what `docs/joints.md` lists under "Not checked by anything".

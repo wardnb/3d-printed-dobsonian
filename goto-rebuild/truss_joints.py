@@ -55,11 +55,24 @@ HEAD_D, HEAD_H, HEAD_SHANK = 0.375, 0.25, 0.50      # 1/4-20 x 1 SHCS (0.5 in th
 WASHER_D, WASHER_T = 0.625, 0.19                    # 1/4" SPHERICAL washer set on the head (the screw leans 13 deg, the gib is horizontal:
                                                     # a flat washer would load one tine only); the gib's tines bear on its flat seat, 0.14 each side
 APEX_HOLE_D = 0.70                                  # through the cup apex; head + washer pass down it (cone contact then r 0.35-0.62)
-GIB_D, GIB_L, GIB_SLOT, GIB_ANGLE_DEG = 0.625, 1.20, 0.34, 8.0   # slot clears the 0.25 shank leaning 13 deg; tines 0.14 thick
+# APEX RELIEF (2026-12-13): a pole pair is rigid (both poles bonded in the pair block), so it enters its two cups along
+# the pair's bisector, 12.1-12.4 deg off each cup's axis. The cones allow that; the screw and washer hanging from the
+# nose drift sideways tan(12.3 deg) = 0.22 per inch of travel, and the washer is not clear of the cone until its underside
+# is ~1.0 above the apex. So beside the straight apex hole there is a second hole of the same diameter LEANING along the
+# insertion direction: its axis crosses the cup's axis at the washer's seated underside and it runs up to
+# APEX_RELIEF_TOP above the apex (pair_drift(): the lean is 0.86 toward the outside face, 0.47 toward the block's
+# centre). A plain slot was tried first and is not enough (the washer catches the cone above the hole).
+# pole_insertion.py checks the move, the gib travel and the cone seat left.
+APEX_RELIEF_TOP = 1.12
+GIB_D, GIB_L, GIB_SLOT, GIB_ANGLE_DEG = 0.625, 1.15, 0.34, 8.0   # slot clears the 0.25 shank leaning 13 deg; tines 0.14 thick
 GIB_Z = 0.0                                         # gib bore axis at the apex level (bore spans +/-0.3125; washer top at -0.094)
 GIB_TIP_ENGAGED = 1.15                              # tip depth from the outside face when tight (shank at BLOCK_R/2 = 1.0)
 GIB_BORE_DEPTH = 1.25                               # from the outside face; 0.75 wall left to the inside face
-GIB_TRAVEL = 0.35                                   # released tip at 0.80 (0.2 behind the head) -> ~7 turns of 1/4-20
+GIB_TRAVEL = 0.47                                   # released tip at 0.68 -> ~9.5 turns of 1/4-20. Was 0.35 (tip 0.80): that cleared the
+                                                    # head but not the 0.625 washer, which needs the tip at <= 0.725 (pole_insertion.py)
+RET_SPACER_T = 0.50                                 # 6061 spacer block between the face and the retainer plate, 0.64 hole: the gib
+                                                    # (1.15 long, flush with the face when tight) backs out into it. As first drawn the
+                                                    # plate sat ON the face and the gib had nowhere to go (found 2026-12-13)
 PLATE_T, PLATE_W, PLATE_H = 0.125, 1.6, 1.3         # steel retainer plate on the outside face, 1/4-20 PEM nut, 2 x #8-32
 # Retainer screws (2026-12-13): they were at +/-0.55 on the bore's centreline, under the rim of the 1.25 in knob, which is
 # captive on the plate (reach_check.py: no driver could get onto them). Now 0.56 ABOVE the bore axis at +/-0.58: 0.81 from
@@ -193,6 +206,56 @@ def pole_parts(A, B, full_pole=True):
     return plug, tube, d_up
 
 
+def pair_drift(t, side):
+    """Insertion direction of pair t (bisector of its two pole axes, pointing up), the sideways drift direction w of the
+    pole on `side` relative to its own cup axis while the pair is lifted out (unit, perpendicular to the axis), and the
+    angle between the two in degrees."""
+    A, B = node_points(t, side)
+    A2, B2 = node_points(t, -side)
+    d = cq.Vector(*[a - c for a, c in zip(A, B)]).normalized()
+    d2 = cq.Vector(*[a - c for a, c in zip(A2, B2)]).normalized()
+    m = (d + d2).normalized()
+    w = m - d * m.dot(d)
+    return m, w.normalized(), math.degrees(math.atan2(w.Length, m.dot(d)))
+
+
+S_WASHER_BOT = S_NOSE - HEAD_SHANK                  # washer underside (= head top) along the cup axis, seated; negative = below the apex
+
+
+def apex_relief(B, d_up, w, theta_deg):
+    """The straight apex hole (nose level down to apex - 0.50) plus the leaning relief hole: circles of the hole's
+    diameter square to the CUP axis (so it is cut in the cup fixture), centre moving along w by tan(theta) per inch of
+    height from the washer's seated underside up to APEX_RELIEF_TOP."""
+    s_top = APEX_HOLE_D / 2 / math.tan(HALF) + 0.02          # where the cone is as wide as the hole (apex + 0.62), as the G-code cuts
+    hole = cyl(APEX_HOLE_D / 2, s_top + 0.50, along(B, d_up, s_top), d_up * -1)   # (was drawn from the nose level only: 0.25 short)
+    k = math.tan(math.radians(theta_deg))
+    p0 = cq.Vector(*along(B, d_up, S_WASHER_BOT)) * IN
+    p1 = cq.Vector(*along(B, d_up, APEX_RELIEF_TOP)) * IN + w * ((APEX_RELIEF_TOP - S_WASHER_BOT) * k * IN)
+    w0 = cq.Wire.makeCircle(APEX_HOLE_D / 2 * IN, p0, d_up)
+    return hole.union(cq.Workplane("XY").add(cq.Solid.extrudeLinear(w0, [], p1 - p0)))      # prism along the lean
+
+
+def nose_screw(B, d_up):
+    d_dn = d_up * -1
+    screw = cyl(0.125, HEAD_SHANK, along(B, d_up, S_NOSE), d_dn)
+    screw = screw.union(cyl(HEAD_D / 2, HEAD_H, along(B, d_dn, HEAD_SHANK - S_NOSE), d_dn))
+    return screw.union(cyl(WASHER_D / 2, WASHER_T, along(B, d_dn, HEAD_SHANK - S_NOSE - WASHER_T), d_dn))
+
+
+def gib_solid(b, B, d_up, tip=None):
+    """The gib pin of the cup at B on socket b with its tip `tip` inches in from the outside face (default: engaged)."""
+    rd, td = rad_tan(b)
+    tip = GIB_TIP_ENGAGED if tip is None else tip
+    rin = (-rd[0], 0, -rd[2])
+    p_face = (B[0] + rd[0] * BLOCK_R / 2, B[1] + GIB_Z, B[2] + rd[2] * BLOCK_R / 2)
+    p_tip = along(p_face, rin, tip)
+    gib = cyl(GIB_D / 2, GIB_L, along(p_tip, rd, GIB_L), rin)
+    slot = block((p_tip[0] + rd[0] * 0.3, p_tip[1], p_tip[2] + rd[2] * 0.3), b, GIB_SLOT, GIB_D + 0.1, 0.6, fillet=0)
+    gib = gib.cut(slot)
+    y_head_top = B[1] - (HEAD_SHANK - WASHER_T - S_NOSE) * abs(d_up.y)    # washer top
+    return gib.cut(cq.Workplane("XY").box(6 * IN, 2 * IN, 6 * IN).translate(v(B[0], y_head_top - 1.0, B[2])))
+
+
 def socket_block(b):
     """Block bonded into the stub at base angle b with two cups. Returns dict of solids."""
     bx, bz = base_xz(b)
@@ -216,7 +279,8 @@ def socket_block(b):
         cup = cone(0.02, 3.0 * math.tan(HALF), 3.0 - 0.02 / math.tan(HALF), along(B, d_up, 0.02 / math.tan(HALF)), d_up)
         blk = blk.cut(cup)
         # apex hole for the head screw: from the plug's nose level down past the head
-        blk = blk.cut(cyl(APEX_HOLE_D / 2, S_NOSE + 0.02 + 0.50, along(B, d_up, S_NOSE + 0.02), d_dn))   # to apex - 0.50, as the G-code cuts
+        _m, _w, _th = pair_drift(t, side)
+        blk = blk.cut(apex_relief(B, d_up, _w, _th))                                    # to apex - 0.50, as the G-code cuts
         # gib bore: horizontal, radial, in from the outside face, axis GIB_Z above the apex, under this cup
         p_ax = (B[0], B[1] + GIB_Z, B[2])
         # B sits on the stub's radial line +/- NODE_OFF tangentially, so the face point is B moved out radially
@@ -226,21 +290,21 @@ def socket_block(b):
             q = (p_face[0] + td[0] * dt, p_face[1] + RET_DY, p_face[2] + td[2] * dt)
             blk = blk.cut(cyl(0.068, 0.40, along(q, rd, 0.01), (-rd[0], 0, -rd[2])))
         # solids: gib (engaged), retainer plate, knob + stud, head screw on the plug
-        gib = cyl(GIB_D / 2, GIB_TIP_ENGAGED, p_face, (-rd[0], 0, -rd[2]))
-        tip = along(p_face, (-rd[0], 0, -rd[2]), GIB_TIP_ENGAGED)
-        slot = block((tip[0] + rd[0] * 0.3, tip[1], tip[2] + rd[2] * 0.3), b, GIB_SLOT, GIB_D + 0.1, 0.6, fillet=0)
-        gib = gib.cut(slot)
-        # wedge underside: drawn flat at the head-top level (the real face rises 8 deg toward the tip)
-        y_head_top = B[1] - (HEAD_SHANK - WASHER_T - S_NOSE) * abs(d_dn.y)    # washer top
-        gib = gib.cut(cq.Workplane("XY").box(6 * IN, 2 * IN, 6 * IN).translate(v(B[0], y_head_top - 1.0, B[2])))
-        plate = block((p_face[0] + rd[0] * PLATE_T / 2, p_face[1] + PLATE_DY, p_face[2] + rd[2] * PLATE_T / 2), b, PLATE_W, PLATE_H, PLATE_T, fillet=0)
-        knob = cyl(KNOB_D / 2, KNOB_T, along(p_face, rd, PLATE_T + 0.05), rd)
-        stud = cyl(0.125, PLATE_T + 0.05 + KNOB_T + 0.3, along(p_face, (-rd[0], 0, -rd[2]), 0.3), rd)
+        gib = gib_solid(b, B, d_up)
+        po = along(p_face, rd, RET_SPACER_T)                                   # outer face of the spacer = plate seat
+        spacer = block((p_face[0] + rd[0] * RET_SPACER_T / 2, p_face[1] + PLATE_DY, p_face[2] + rd[2] * RET_SPACER_T / 2), b, PLATE_W, PLATE_H, RET_SPACER_T, fillet=0)
+        spacer = spacer.cut(cyl(GIB_D / 2 + 0.008, RET_SPACER_T + 0.2, along(p_face, rd, -0.1), rd))
+        plate = block((po[0] + rd[0] * PLATE_T / 2, po[1] + PLATE_DY, po[2] + rd[2] * PLATE_T / 2), b, PLATE_W, PLATE_H, PLATE_T, fillet=0)
+        for dt in (-RET_DT, RET_DT):                   # #8 clearance through spacer and plate (screws are #8-32 x 1, holes only)
+            q = (p_face[0] + td[0] * dt, p_face[1] + RET_DY, p_face[2] + td[2] * dt)
+            hole8 = cyl(0.085, RET_SPACER_T + PLATE_T + 0.2, along(q, rd, -0.1), rd)
+            spacer, plate = spacer.cut(hole8), plate.cut(hole8)
+        knob = cyl(KNOB_D / 2, KNOB_T, along(po, rd, PLATE_T + 0.05), rd)
+        stud = cyl(0.125, 0.3 + RET_SPACER_T + PLATE_T + 0.05 + KNOB_T, along(p_face, (-rd[0], 0, -rd[2]), 0.3), rd)
+        plate = plate.union(spacer)
         hw = gib.union(plate).union(knob).union(stud)
         knobs = hw if knobs is None else knobs.union(hw)
-        screw = cyl(0.125, HEAD_SHANK, along(B, d_up, S_NOSE), d_dn)
-        screw = screw.union(cyl(HEAD_D / 2, HEAD_H, along(B, d_dn, HEAD_SHANK - S_NOSE), d_dn))
-        screw = screw.union(cyl(WASHER_D / 2, WASHER_T, along(B, d_dn, HEAD_SHANK - S_NOSE - WASHER_T), d_dn))
+        screw = nose_screw(B, d_up)
         screws = screw if screws is None else screws.union(screw)
     return dict(block=blk, knobs=knobs, pads=screws, spigot=spigot, spigot_bolt=sbolt)
 

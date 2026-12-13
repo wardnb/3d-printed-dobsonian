@@ -81,11 +81,6 @@ EXPECTED = {
 }
 # Known and NOT solved: listed on every run until the design changes. (moving, fixed, sweep) -> what is wrong
 OPEN = {
-    ("head_screws_and_board_pins", "socket_blocks", "setup: pole pair"):
-        "a pole pair is rigid, so it can only go into its two cups along the pair's bisector, 14.4 deg off each cup's axis. The 1/4-20 screw "
-        "and 0.625 washer hanging from each plug nose then drift 0.26 in sideways per inch of travel inside a 0.70 hole (0.04 in of clearance): "
-        "they hit the hole wall from 0.2 in of travel on. As drawn the pair goes in only by springing each pole about 0.2 in (30 lb/in, ~6 lb). "
-        "Options in docs/joints.md",
 }
 SETUP_STEPS = [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 
@@ -220,9 +215,11 @@ def setup_moves(tube, base, ground, rocker, z_alt):
         c = blk.Center()
         grp = _pair_group(blk, poles, plugs, pairb, nose)
         mine = [s for n, s in grp if n == "truss_poles"]
-        lows = [min(s.Vertices(), key=lambda v: v.Z) for s in mine]
-        base_mid = sum((cq.Vector(*v.toTuple()) for v in lows), cq.Vector(0, 0, 0)) * (1.0 / len(lows))
-        d = (c - base_mid).normalized()
+        d = cq.Vector(0, 0, 0)                                    # bisector of the two pole AXES (12.1-12.4 deg off each;
+        for s in mine:                                            # block centre minus the pole feet, used first, is 2 deg out)
+            ends = sorted([f for f in s.Faces() if f.geomType() == "PLANE"], key=lambda f: f.Center().z)
+            d = d + (ends[-1].Center() - ends[0].Center()).normalized()
+        d = d.normalized()
         rest = [(n, s) for n, s in poles + plugs + pairb + nose if all(s is not g for _, g in grp)]
         out += slide(grp, seat + rest, d, SETUP_STEPS, SETUP_NAMES[2])
     # d. cage with spider, secondary, focuser, finder, baffle and hub down onto the three pair blocks (knob studs backed off: left out)

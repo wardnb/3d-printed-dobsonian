@@ -21,22 +21,20 @@ How to use it:
 | Sizes of bought parts drawn as boxes | Servo II, boost converter, Pocket Powerbox, USB-C PD adapter, battery, microswitch, spring plunger: ASSUMED until in hand |
 | Small parts with no drawing yet | Brake shoe block, az striker, az cam bracket, parking-lock block, electronics cover, battery shelf: they are solids in the STEP but have no DXF or dimensioned sheet |
 
-**OPEN, found 2026-12-13 by `motion_sweep.py` (setup move "pole pair into its cups"): a pole pair does not slide
-into its two cups as drawn.** The pair is rigid (both poles bonded in the pair block), so it can only travel along
-the pair's bisector, 14.4° off each cup's axis. The cones allow that (30° half angle). The 1/4-20 screw and 0.625"
-spherical washer hanging from each plug nose do not: they sit in a 0.70" hole with 0.04" of clearance and drift
-0.26" sideways per inch of travel, so they meet the hole wall after 0.2" and have about 1" to go. As drawn the pair
-goes in only by springing the two poles about 0.25" each at the tips (a pole is ~29 lb/in as a cantilever, so
-6–8 lb per pole, by hand, with the screw heads scraping the bore). Not acceptable as a nightly routine. Options,
-none drawn yet:
-1. Slot each apex hole along the drift direction (0.70 × ~1.05", toward the other cup of the pair). Costs cone
-   contact on that side below r ~0.6 and needs the gib bore checked against the slot. Cheapest; the socket blocks
-   are not cut yet.
-2. Fit the nose screw and washer AFTER the pair is seated. Not possible as drawn: the hole's lower end opens inside
-   the block above the stub.
-3. Shrink what hangs: a 1/4-20 shoulder stud with a 0.44" ball end in place of head + washer, gib tines bearing on
-   the ball. Drift allowance 0.13" before contact: still not enough alone, but halves the slot in option 1.
-The gib pins are also left out of this move (they are drawn engaged); released they sit 0.2" behind the head.
+**Pole pair into its cups (found OPEN and fixed 2026-12-13; `pole_insertion.py`).** A pair is rigid, so it enters its
+two cups along the bisector of its pole axes, 12.1–12.4° off each cup's axis. The cones allow that; the screw and
+washer under each plug nose did not. Three changes to the socket block and clamp:
+1. Beside the Ø0.70 apex hole there is a second Ø0.70 hole LEANING along the insertion direction, from the washer's
+   seated level up to 1.12" above the apex (`truss_joints.apex_relief`; cut in the same cup fixture by the same
+   1/4" tool, it is in the cup G-code). A plain slot was tried first and is not enough: the washer catches the cone
+   above the hole. Cone seat left: 79 % of the band, contact round at least 208° at every radius.
+2. Gib travel 0.35 → 0.47" (9.5 turns, was 7): at 0.35 the released gib cleared the screw head but still lay over the
+   washer's rim.
+3. The retainer plate now sits on a 1/2" 6061 spacer (1.6 × 1.3", Ø0.64 hole) and the gib is 1.15" long, flush with
+   the face when tight. As first drawn the plate was ON the face behind a 1.20" gib, which could not back out at all.
+Clearance of the washer to the hole walls on the way in is 0.030–0.037" all round, the same as the straight hole
+had: both feet of a pair have to be guided into their holes within that before the cones take over. If that proves
+fiddly, a 1/2" OD spherical washer set gives 0.09". Not modelled: pole bending, the washer rocking on its seat.
 
 Everything else that was on this list is designed and drawn (2026-12-12/13). The cables are solids since 2026-12-13
 (`cables.py`; lengths in `out/audit/soft_parts.json`). The shroud is not a solid: its pattern is in the same file.
@@ -74,7 +72,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Socket block to stub | Bears on the stub end; turned spigot bonded into the stub bore | Drawn |
 | Spigot to socket block | Bonded in a register + 1/4-20 × 1-3/4 SHCS from below | Drawn |
 | Pole plug in socket cup | 60° cone, pulled down by the gib clamp (gib pin, knob, retainer plate) | Drawn |
-| Gib retainer plate to socket block | Two #8-32 × 1/2, 0.56" above the gib bore's axis at ±0.58" (`truss_joints.RET_DT/RET_DY`). Until 2026-12-13 they were on the axis at ±0.55", under the rim of the 1.25" knob, which is captive on the plate: no driver could reach them. Plate now 1.6 × 1.3", stud hole 0.18" below its centre | Holes drawn |
+| Gib retainer plate and spacer to socket block | Two #8-32 × 1 through the 1/8" steel plate and the 1/2" spacer, 0.56" above the gib bore's axis at ±0.58" (`truss_joints.RET_DT/RET_DY`). Until 2026-12-13 they were on the axis at ±0.55", under the rim of the 1.25" knob, which is captive on the plate: no driver could reach them. Plate now 1.6 × 1.3", stud hole 0.18" below its centre | Holes drawn |
 | Plug to pole | Bonded into the bore | Drawn |
 | Pole to pair block | Bonded 1.08" deep | Drawn |
 | Pair block to cage lower ring | One knob, hung 2-3/4" under the block on a 1/2" extension (straight under the block it was pinched between the poles), on a 1/4-20 stud captive in the block + one 1/4" dowel; the stud screws up into a 1/4-20 Helicoil (1 D) in the ring and ends flush with its top | Drawn; Helicoil hole (17/64) in the ring DXF |
@@ -170,8 +168,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
   box. A move fails on any contact that does not exist when seated.
 - **Not checked by anything:** rows marked Not drawn (glued wood joints, pulley set screws, tie mounts, the heater
   lead); nuts on the far end of an empty through hole; the order of work inside one build stage; a cable anywhere
-  but where it is drawn, tied down; the gib pins during pole insertion (they are drawn engaged and left out of that
-  move); setup moves that are not straight slides.
+  but where it is drawn, tied down; setup moves that are not straight slides. (The gib pins are left out of the
+  sweep's pole-pair move; `pole_insertion.py` checks that move with the gibs released.)
 
 ## Field setup order (what is undone and done up each night)
 
