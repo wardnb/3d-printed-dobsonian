@@ -22,6 +22,8 @@ for (a, pa), (b, pb) in itertools.combinations(parts.items(), 2):
         continue        # tube ends seat into their node and clevis blocks by design
     if "finder_screws" in (a, b) and {a, b} & {"finder_cradle", "finder_adjuster"}:
         continue        # screws in their threads
+    if "baffle_screws" in (a, b) and {a, b} & {"baffle_clips", "ring_lower", "ring_upper"}:
+        continue        # clip screws in their threads
     if "board_screws" in (a, b) and {a, b} & {"board_rails", "focuser_board"}:
         continue        # push-pull screws in their threads
     vol = pa.intersect(pb).val().Volume() if pa.val().BoundingBox().xmax else 0
@@ -73,7 +75,7 @@ asm = cq.Assembly(name="upper_cage")
 colors = dict(ring_lower=(0.74, 0.76, 0.79), ring_upper=(0.74, 0.76, 0.79), struts=(0.6, 0.62, 0.65),
               board_rails=(0.6, 0.62, 0.65), focuser_board=(0.74, 0.76, 0.79),
               spider_blocks=(0.12, 0.12, 0.13), pair_connectors_concept=(0.85, 0.55, 0.25),
-              finder_cradle=(0.74, 0.76, 0.79), finder_adjuster=(0.6, 0.62, 0.65), finder_screws=(0.15, 0.15, 0.15), board_screws=(0.15, 0.15, 0.15), waypoint_finder=(0.55, 0.12, 0.12),
+              finder_cradle=(0.74, 0.76, 0.79), finder_adjuster=(0.6, 0.62, 0.65), finder_screws=(0.15, 0.15, 0.15), board_screws=(0.15, 0.15, 0.15), baffle=(0.08, 0.08, 0.08), baffle_clips=(0.15, 0.15, 0.15), baffle_screws=(0.15, 0.15, 0.15), waypoint_finder=(0.55, 0.12, 0.12),
               diagonal_tubes=(0.6, 0.62, 0.65), diagonal_nodes=(0.74, 0.76, 0.79))
 for k, p in parts.items():
     asm.add(p, name=k, color=cq.Color(*colors[k]))

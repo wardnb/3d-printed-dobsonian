@@ -2,7 +2,7 @@
 
 The mirror + cell comes out of the box as one unit (cell.py, C["lift_out"]) and lives in this case between sessions.
 The frame, not the mirror, takes the weight: three blocks under the 90/210/330 arms at the collimation-bolt radius,
-two of them with a 5/16 pin that drops into the bolt's tapped hole so the unit cannot slide. The fan hangs below the
+two of them with a 1/4" pin that drops into the bolt's tapped hole (5/16-24 minor dia 0.272: a 5/16 pin would not enter) so the unit cannot slide. The fan hangs below the
 frame between the blocks. Lid with a foam ring that bears only on the frame's lugs/arms outside the mirror (never on
 the glass), weatherstrip seal, two side handles.
 
@@ -31,7 +31,7 @@ K = dict(
     clear=0.25,                     # radial clearance around the unit's r 8.75
     block=(2.0, 1.6, 1.6),          # support blocks (tangential x radial x tall): clear the 1.0" fan + 0.6
     block_r=None,                   # at the collimation-bolt radius (set from cell.C)
-    pin_d=0.30, pin_h=0.4,          # 5/16 dowel into two of the bolt holes (the third block is plain)
+    pin_d=0.25, pin_h=0.4,          # 1/4" dowel into two of the 5/16-24 bolt holes (minor dia 0.272; was drawn 5/16, which does not fit a tapped hole)
     lid_gap=1.0,                    # foam-compressed gap over the mirror face
     foam_t=0.85,                    # closed-cell foam ring under the lid: rests on the guard-post tabs (top at +0.165), 0.25 off the glass
     seal=0.25,                      # weatherstrip on the top edge

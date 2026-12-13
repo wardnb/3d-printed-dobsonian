@@ -21,6 +21,7 @@ Design doc: [`../docs/design.md`](../docs/design.md) (exported) · living doc: h
     python focuser_board_fe.py     # plate FE of the focuser board -> out/upper_cage/focuser_board_fe.json
     python ground_ring_fe.py       # ground ring under the az rollers: axis lean vs azimuth -> out/rocker/ground_ring_fe.json (~35 s)
     python assembly_audit.py       # after dob_model.py: every solid must be attached, through touching parts, to the feet -> out/audit/attachment.json (~2 min; --pairs lists touching pairs)
+    python motion_sweep.py         # after dob_model.py: tube through 15-90 deg and rocker through 360 deg against everything fixed -> out/audit/motion_sweep.json (~2 min)
     python cell_frame_fe.py        # plate FE of the cell frame: tilt + decentre horizon->zenith, rib/thickness variants -> out/cell/frame_fe.json
     python export_rocker.py    # rocker, ground board, bearing layers: fit checks + DXFs + cut layout on 24.4 x 48 AltMill blanks -> out/rocker/
     python cage_fe.py quad     # cage + spider collimation-drift FE

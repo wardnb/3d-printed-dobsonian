@@ -17,14 +17,15 @@ How to use it:
 
 | Item | What is missing |
 | --- | --- |
-| Electronics box on the rocker | Mount is two placeholder strips; box size, position, cable exits and the 12→24 V boost are not laid out |
-| Alt and az cam levers, brake shoes, zenith parking lock, home switch | The alt lever is a placeholder block that overlaps the 32T pulley and a standoff in the model |
-| Light baffle and shroud | The baffle is a shell with no fixing; it needs slits for the 45° and 315° vanes; the shroud is not modelled at all |
-| Focuser to board | FTF2015 base bolt circle not measured. The placeholder focuser's knobs run into a board rail: measure knob position and diameter |
-| Pair-block knob thread | The 1/4-20 stud passes through the 1/4" lower ring; what it threads into (clinch nut, insert, or the block above at 150° and 270°) is not decided |
-| Cables | USB3 + 12 V trunk, dew heater lead through the spider, motor and encoder cables: none are modelled, so no sweep can check them |
-| Pivot stud in the ground hub | How the 3/8" bolt is fixed in the hub (nut and washer under it, in the 0.75" under the board) is not drawn |
-| Feet | Three Ø2" feet under the arms: type and fixing not chosen |
+| Focuser to board | FTF2015 base bolt circle not measured. The placeholder focuser's knobs run into a board rail (the one overlap `assembly_audit.py` still lists): measure the knob shaft's height above the base, its offset from the drawtube axis, the knob diameters and the tip-to-tip length |
+| Cables | USB3 + 12 V trunk across the altitude axis, dew heater lead through the spider, motor and encoder leads along the walls: none are modelled, so no sweep can check them |
+| Shroud | Not modelled (the cage baffle is, since 2026-12-12) |
+| Electronics cover and wiring | The panel and the four boxes on it are drawn; the cover, the cable exits, fuses and the 12 V USB-C PD adapter are not. Servo II, boost converter and Pocket Powerbox sizes are ASSUMED |
+| Brake and clutch details | Drawn as plates, blocks and cylinders with the forces worked out (`drive.brake_numbers()`); not detailed: the foot's adjusting screw, the rocker's return spring (it relies on the shoe end being heavier), the lever's stop, DXFs for the rocker, shoe, lever and bracket plates |
+| Parking bushing in the D | Position is known (13.45" from the altitude axis, 24.6° forward of the bottom at the zenith) but the hole is not in `rocker.BEARING_HOLES`; check it against the rim dowel and bolt before drilling |
+
+Designed and drawn on 2026-12-12 (were on this list): pair-block stud thread, pivot post fixing, feet, baffle, clutch
+levers, brakes, parking lock and home switch, electronics panel, battery.
 
 ## Tube: mirror end
 
@@ -56,7 +57,7 @@ How to use it:
 | Pole plug in socket cup | 60° cone, pulled down by the gib clamp (gib pin, knob, retainer plate) | Drawn |
 | Plug to pole | Bonded into the bore | Drawn |
 | Pole to pair block | Bonded 1.08" deep | Drawn |
-| Pair block to cage lower ring | One knob on a 1/4-20 stud + one 1/4" dowel | Drawn; thread above the ring NOT DESIGNED |
+| Pair block to cage lower ring | One knob on a 1/4-20 stud captive in the block + one 1/4" dowel; the stud screws up into a 1/4-20 Helicoil (1 D) in the ring and ends flush with its top | Drawn; Helicoil hole (17/64) in the ring DXF |
 
 ## Tube: upper cage
 
@@ -71,6 +72,7 @@ How to use it:
 | Finder cradle blocks to rings | #10 FHCS through each ring, two per block | Holes only |
 | Cradle bar to blocks | #10 FHCS, two per end | Holes only |
 | Tilt plate on the bar | Three ball-point set screws, two clamp screws, two yaw screws in the yoke | Drawn since 2026-12-12 |
+| Baffle to rings | 0.04" Kydex sheet on eight clips (four per ring), one #6-32 per clip tapped into the ring; sheet riveted or taped to the clips | Drawn; rivets not |
 | Finder in the shoe | Bought Synta-style shoe, #8-32 to the plate | Shoe drawn; hole spacing ASSUMED |
 | Vanes to posts | #10-32 stud through each post, nut outside | Drawn |
 | Vanes to hub | Saw slot in the hub wall + two #4-40 pins each | Slot drawn, pins not |
@@ -100,14 +102,27 @@ How to use it:
 | Motor on plate B | Four #6-32 through the flange | Drawn |
 | Pulleys and pinion | Set screws on the shafts | Not drawn |
 | Az bracket to the wall | Angle + screws | Not drawn |
-| Electronics box | Placeholder strips | NOT DESIGNED |
+| Pivot post in the ground hub | 3/8" precision shaft in a reamed 3" × 1/2" 6061 plate under the hub: retaining compound + cross set screw; plate held by four #10 × 1" up into the ply. Nothing on top: the rocker lifts off | Drawn |
+| Feet | Three levelling feet, 3/8-16 stud into a threaded insert in the arm, jam nut | Drawn |
+| Alt clutch lever | Forked cam on a 1/4" cross pin through the guide rod, which is fixed in the spring block | Drawn |
+| Az clutch | Eccentric disc on a vertical 3/8" shaft in a bracket whose foot is bolted through the wall (two 1/4-20); it pushes a block screwed on plate B's tail | Drawn; block screws not |
+| Brake rockers | 1/4" shoulder screw: alt into an ear of the base plate, az into a 3/16" strip screwed up into the floor (two #10) | Drawn |
+| Brake shoe and pad | Shoe block screwed to the rocker; pad bonded | Drawn as touching parts |
+| Parking lock block | Two 1/4-20 through the drive wall | Holes in the wall DXF; plunger drawn retracted |
+| Home switch | Screwed to the lock block | Drawn as a box |
+| Electronics panel | Four 1/2" standoffs + 1/4-20 bolts at the plain wall's four holes | Drawn |
+| Servo II, boost, mini PC, Powerbox on the panel | Screws or straps to the panel | Drawn as boxes touching the panel |
+| Battery | Stands on a 1/2" shelf on two cleats on the plain wall's outer face; strap | Shelf drawn; strap and shelf screws not |
 
-## Not yet checked by any script
+## Checked by a script, and not
 
-- **Reach and assembly order.** Can each screw be reached with a tool, and can each part go on in sequence? The
-  gib-knob problem found on 2026-11-08 was this kind of fault. Nothing tests it.
-- **Motion with everything installed.** Bearings against the rocker are swept at 15/45/90°, and the az drive
-  through 360°. The audit itself runs at one pose (altitude 45°). The finder, focuser, cables and brake are not
-  swept.
-- **Fastener overlap rule.** The audit accepts any shared volume where one of the two parts is a fastener or
-  shaft, because most holes are not drawn. A screw running into the wrong part would pass.
+- **Attachment and clashes at one pose:** `assembly_audit.py` (altitude 45°).
+- **Motion:** `motion_sweep.py` turns the whole tube from 15° to 90° every 3° against everything on the base, and
+  everything on the rocker through 360° every 5° against the ground board. It reports any pair closer than 0.10"
+  that is not on its list of pairs meant to run close (rollers on tracks, pinions in belts, brake pads 0.06" off).
+  First run found the battery, then drawn on the floor, inside the mirror box's sweep. Limits: levers and brakes are
+  swept in the drive position only; cables are not modelled; bolt heads that are not drawn cannot collide.
+- **Reach and assembly order: nothing tests it.** Can each screw be reached with a tool, and can each part go on in
+  sequence? The gib-knob problem found on 2026-11-08 was this kind of fault.
+- **Fastener overlap rule.** The audit accepts any shared volume where one of the two parts is a fastener or shaft,
+  because most holes are not drawn. A screw running into the wrong part would pass.

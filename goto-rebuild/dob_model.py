@@ -363,23 +363,14 @@ import upper_cage
 cage_parts, _, _ = upper_cage.build()
 cage_colors = dict(ring_lower=ALU, ring_upper=ALU, struts=ALU, board_rails=ALU, focuser_board=ALU,
                    spider_blocks=BLACK, pair_connectors_concept=cq.Color(0.85, 0.55, 0.25),
-                   finder_cradle=ALU, finder_adjuster=ALU, finder_screws=BLACK, board_screws=BLACK, waypoint_finder=cq.Color(0.55, 0.12, 0.12),
+                   finder_cradle=ALU, finder_adjuster=ALU, finder_screws=BLACK, board_screws=BLACK, baffle=BLACK, baffle_clips=BLACK, baffle_screws=BLACK, waypoint_finder=cq.Color(0.55, 0.12, 0.12),
                    diagonal_tubes=cq.Color(0.6, 0.62, 0.65), diagonal_nodes=ALU)
 for k, part in cage_parts.items():
     if k in ("spider_blocks", "pair_connectors_concept"):
         continue                                   # spider towers live in the spider assemblies; pair blocks in the truss (truss_joints.py)
     tube.add(part.translate(v(0, y_sec, 0)), name="cage_" + k, color=cage_colors[k])
 
-# light baffle opposite the focuser (+X side): a thin curved panel on the ring ID spanning
-# +/-60 deg, full height between the rings. The drawtube sees the far wall over ~+/-30 deg from
-# its axis, which is +/-65 deg of the cage wall; the shroud closes what the panel does not.
-_r_b = P["ring_id"] / 2 - 0.05
-_baf = (cq.Workplane("XZ").circle(_r_b * IN).circle((_r_b - 0.03) * IN).extrude(-7.4 * IN)
-        .translate((0, (y_sec - 3.7) * IN, 0)))
-_wedge = (cq.Workplane("XZ").moveTo(0, 0).lineTo(12 * IN * math.cos(math.radians(60)), 12 * IN * math.sin(math.radians(60)))
-          .lineTo(12 * IN, 0).lineTo(12 * IN * math.cos(math.radians(-60)), 12 * IN * math.sin(math.radians(-60))).close()
-          .extrude(-8 * IN).translate((0, (y_sec - 4) * IN, 0)))
-tube.add(_baf.intersect(_wedge), name="baffle", color=BLACK)
+# (light baffle: upper_cage.baffle() since 2026-12-12, with its clips and vane slots)
 
 # Feather Touch on the board (board inner face at x = -8.75)
 bx = -(P["board_inner_from_axis"] + 0.125)

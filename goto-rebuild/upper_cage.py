@@ -106,7 +106,10 @@ def ring_holes(kind):
                 h.append((x, z, CLR_14, "diagonal node 1/4-20"))
         for a in APEX:                       # truss pair block (truss_joints.pair_block): centre stud + two reamed dowels
             x, z = pol(R_PAIR - 0.45, a)
-            h.append((x, z, CLR_14, "pair block 1/4-20 stud (knob underneath), 0.45 inboard"))
+            # 2026-12-12: the stud is captive in the pair block (knob underneath) and screws UP into the ring. The ring is
+            # 1/4" cast plate, so the thread is a stainless 1/4-20 Helicoil, 1 D long (STI tap, 17/64 drill): a setup
+            # thread used every night must not be cut straight into ATP-5. The stud ends flush with the ring top.
+            h.append((x, z, 0.266, "pair block stud: 1/4-20 Helicoil 1D (17/64 drill, STI tap), 0.45 inboard"))
             x, z = pol(R_PAIR + PAIR_DOWEL_R, a)
             h.append((x, z, 0.250, "pair block 1/4 dowel, ream"))
             if a in DIAG_LO:                 # 270: the diagonal node block sits on top here, own bolts at +/-0.5
@@ -165,12 +168,56 @@ def slot_wire(a0, a1, rc, w):
     return wp
 
 
+# Light baffle (2026-12-12; it was a shell in dob_model.py with no fixing, cutting through two vanes and two diagonals):
+# a 0.04" black Kydex/ABS sheet opposite the focuser, bent to r 8.38 (0.38 outside the 8.0" beam, 0.09 inside the
+# 0-deg diagonals, which chord in to r 8.47), +/-65 deg, on four clips per ring. Each clip is a 0.5 x 0.4" block (printed
+# ASA or 6061) on the ring's inner face, one #6-32 into the ring; the sheet is riveted or taped to the clip's end.
+# Two slots from the sky edge let the sheet slide down over the 45 and 315 deg vanes.
+BAFFLE = dict(r=8.38, t=0.04, half=65.0, end_gap=0.05, clip_deg=(-60, -18, 18, 60), clip_w=0.5, clip_h=0.4,
+              clip_r1=9.15, screw_r=8.95, slot_w=0.12, slot_below_vane=0.1)
+
+
+def baffle_holes():
+    return [(*pol(BAFFLE["screw_r"], a), 0.107, "baffle clip #6-32 tap") for a in BAFFLE["clip_deg"]]
+
+
+def baffle():
+    """Baffle sheet, clips and clip screws in the cage frame."""
+    b = BAFFLE
+    h = I["ring_gap"] - 2 * b["end_gap"]
+    sheet = (cq.Workplane("XZ").circle(b["r"] * IN).circle((b["r"] - b["t"]) * IN).extrude(-h * IN)
+             .translate((0, (y_lo_in + b["end_gap"]) * IN, 0)))
+    a = math.radians(b["half"])
+    wedge = (cq.Workplane("XZ").moveTo(0, 0).lineTo(12 * IN * math.cos(a), 12 * IN * math.sin(a)).lineTo(12 * IN, 0)
+             .lineTo(12 * IN * math.cos(a), -12 * IN * math.sin(a)).close().extrude(-(h + 1) * IN)
+             .translate((0, (y_lo_in - 0.5) * IN, 0)))
+    sheet = sheet.intersect(wedge)
+    y_vane_bot = y_hi_in - 0.05 - QUAD_VANE["h"]
+    for ang in (45, 315):                                   # vane slots, open at the sky edge
+        d = y_hi_in - (y_vane_bot - b["slot_below_vane"])
+        cut = (cq.Workplane("XY").box(1.0 * IN, d * IN, b["slot_w"] * IN).translate((b["r"] * IN, (y_hi_in - d / 2) * IN, 0))
+               .rotate((0, 0, 0), (0, 1, 0), -ang))
+        sheet = sheet.cut(cut)
+    clips = screws = None
+    L = b["clip_r1"] - b["r"]
+    for y0, ys in ((y_lo_in, y_lo_in - T), (y_hi_in - b["clip_h"], y_hi_in - b["clip_h"])):
+        for ang in b["clip_deg"]:
+            c = (cq.Workplane("XY").box(L * IN, b["clip_h"] * IN, b["clip_w"] * IN)
+                 .translate(((b["r"] + L / 2) * IN, (y0 + b["clip_h"] / 2) * IN, 0)).rotate((0, 0, 0), (0, 1, 0), -ang))
+            q = (cq.Workplane("XY").add(cq.Solid.makeCylinder(0.069 * IN, (b["clip_h"] + T) * IN,
+                 cq.Vector(b["screw_r"] * IN, ys * IN, 0), cq.Vector(0, 1, 0))).rotate((0, 0, 0), (0, 1, 0), -ang))
+            clips = c if clips is None else clips.union(c)
+            screws = q if screws is None else screws.union(q)
+    return dict(baffle=sheet, baffle_clips=clips, baffle_screws=screws)
+
+
 def ring_plate(kind):
     holes = ring_holes(kind)
     plate = (cq.Workplane("XY").circle(R_OUT * IN).circle(R_IN * IN).extrude(T * IN))
-    for x, z, d, _ in holes:
+    for x, z, d, _ in holes + baffle_holes():
         plate = plate.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(d / 2 * IN).extrude(T * IN))
-    slots, rc, w = lightening_slots(holes) if I["lighten"] else ([], 0, 0)
+    slots, rc, w = lightening_slots(holes) if I["lighten"] else ([], 0, 0)      # (clip holes sit inboard of the slots)
+    holes = holes + baffle_holes()
     for a0, a1 in slots:
         plate = plate.cut(slot_wire(a0, a1, rc, w).extrude(T * IN))
     return plate, holes, slots
@@ -657,6 +704,7 @@ def build():
     parts["finder_adjuster"] = fc["parts"]["plate"].union(fc["parts"]["yoke"]).union(fc["parts"]["shoe"])
     parts["finder_screws"] = fc["parts"]["screws"]
     parts["waypoint_finder"] = fc["parts"]["finder"]
+    parts.update(baffle())
 
     # pair connectors under the lower ring (concept: needs an angle fixture to drill pole bores)
     conns = None

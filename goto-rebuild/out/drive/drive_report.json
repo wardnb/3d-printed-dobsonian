@@ -13,6 +13,11 @@
  },
  "spring_force_lb": 18.9,
  "tail_stroke_in": 0.159,
+ "cam": {
+  "stroke_in": 0.195,
+  "needed_in": 0.189,
+  "ok": true
+ },
  "arm_plates_lb_per_axis": 0.52,
  "arm_plate_size_in": [
   6.22,

@@ -1,0 +1,407 @@
+{
+ "step": "dob16_alt45.step",
+ "near_in": 0.1,
+ "alt_range_deg": [
+  15,
+  90
+ ],
+ "alt_step_deg": 3,
+ "az_step_deg": 5,
+ "tube_solids": 188,
+ "base_solids": 158,
+ "seconds": 100,
+ "findings": [],
+ "expected": [
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_rollers",
+   "min_gap_in": 0.062,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "alt rollers under the D rims",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_lateral_tabs",
+   "min_gap_in": 0.05,
+   "at": 90,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "PTFE-faced tabs 0.05 in off the D's outer faces: the tube's sideways location",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_pinion_20T",
+   "min_gap_in": 0.099,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "pinion and hub under the rim",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_brake_pad",
+   "min_gap_in": 0.06,
+   "at": 90,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "brake pad hangs 0.06 in off the rim in drive",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_park_block",
+   "min_gap_in": 0.06,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "parking-lock block stands 0.06 in off the D's outer face",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_park_pin",
+   "min_gap_in": 0.03,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "parking plunger, retracted 0.03 in off the D's outer face",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_home_switch",
+   "min_gap_in": 0.03,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "home switch roller rides the D's outer face",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_drive",
+   "fixed": "alt_pinion_hub",
+   "min_gap_in": 0.1,
+   "at": 66,
+   "sweep": "altitude",
+   "from_to": [
+    24,
+    66
+   ],
+   "why": "pinion and hub under the rim",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_plain",
+   "fixed": "alt_rollers",
+   "min_gap_in": 0.062,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "alt rollers under the D rims",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_bearing_plain",
+   "fixed": "alt_lateral_tabs",
+   "min_gap_in": 0.05,
+   "at": 90,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "PTFE-faced tabs 0.05 in off the D's outer faces: the tube's sideways location",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_belt_on_rim",
+   "fixed": "alt_pinion_20T",
+   "min_gap_in": 0.009,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "pinion in the rim belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_belt_on_rim",
+   "fixed": "alt_pinion_hub",
+   "min_gap_in": 0.022,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "pinion hub beside the belt band",
+   "kind": "expected"
+  },
+  {
+   "moving": "alt_belt_on_rim",
+   "fixed": "alt_jackshaft_8mm",
+   "min_gap_in": 0.093,
+   "at": 90,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "jackshaft through the pinion, beside the belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_brake_pad",
+   "fixed": "ground_ring",
+   "min_gap_in": 0.06,
+   "at": 355,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "brake pad hangs 0.06 in off the ring rim in drive",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_brake_pad",
+   "fixed": "az_belt_on_rim",
+   "min_gap_in": 0.03,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "brake pad just under the belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_brake_shoe",
+   "fixed": "az_belt_on_rim",
+   "min_gap_in": 0.095,
+   "at": 355,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "brake shoe body passes outside the belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_enc_plate",
+   "fixed": "pivot_stud",
+   "min_gap_in": 0.062,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "az encoder on the pivot post",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_enc_plate",
+   "fixed": "az_enc_disc",
+   "min_gap_in": 0.02,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "az encoder plate on its disc boss; reader over the ring",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_enc_plate",
+   "fixed": "az_enc_ring",
+   "min_gap_in": 0.07,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "az encoder plate on its disc boss; reader over the ring",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_jackshaft_8mm",
+   "fixed": "az_belt_on_rim",
+   "min_gap_in": 0.093,
+   "at": 355,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "jackshaft through the pinion, beside the belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_pinion_20T",
+   "fixed": "ground_ring",
+   "min_gap_in": 0.099,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "pinion beside the ring rim",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_pinion_20T",
+   "fixed": "az_belt_on_rim",
+   "min_gap_in": 0.009,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "pinion in the ring belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_pinion_hub",
+   "fixed": "az_belt_on_rim",
+   "min_gap_in": 0.022,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "pinion in the ring belt",
+   "kind": "expected"
+  },
+  {
+   "moving": "az_rollers",
+   "fixed": "az_track",
+   "min_gap_in": 0.0,
+   "at": 0,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "az rollers run on the track ring",
+   "kind": "expected"
+  },
+  {
+   "moving": "rocker_floor",
+   "fixed": "pivot_stud",
+   "min_gap_in": 0.02,
+   "at": 350,
+   "sweep": "azimuth",
+   "from_to": [
+    0,
+    355
+   ],
+   "why": "pivot post through the floor",
+   "kind": "expected"
+  },
+  {
+   "moving": "track_drive",
+   "fixed": "alt_rollers",
+   "min_gap_in": 0.0,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "alt rollers run on the track strips",
+   "kind": "expected"
+  },
+  {
+   "moving": "track_drive",
+   "fixed": "alt_pinion_20T",
+   "min_gap_in": 0.037,
+   "at": 90,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "pinion hub 0.04 in under the track strip (hub turned to <= 12.5 mm)",
+   "kind": "expected"
+  },
+  {
+   "moving": "track_drive",
+   "fixed": "alt_pinion_hub",
+   "min_gap_in": 0.037,
+   "at": 24,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "pinion hub 0.04 in under the track strip (hub turned to <= 12.5 mm)",
+   "kind": "expected"
+  },
+  {
+   "moving": "track_drive",
+   "fixed": "alt_brake_pad",
+   "min_gap_in": 0.072,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "brake pad runs beside the track strip, on the rim's bare outer band",
+   "kind": "expected"
+  },
+  {
+   "moving": "track_plain",
+   "fixed": "alt_rollers",
+   "min_gap_in": 0.0,
+   "at": 15,
+   "sweep": "altitude",
+   "from_to": [
+    15,
+    90
+   ],
+   "why": "alt rollers run on the track strips",
+   "kind": "expected"
+  }
+ ],
+ "ok": true
+}

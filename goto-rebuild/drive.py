@@ -56,6 +56,28 @@ PRELOAD_LB = 25.0                               # at the pinion (rim force ~12 l
 LIFT = 0.12                                     # pinion lift when the cam is thrown (3 mm)
 
 
+# ---- clutch lever, brake and parking lock (2026-12-12; were a placeholder block that ran through the 32T pulley)
+# Clutch: the guide rod is fixed in the spring block and passes up through the tail block; a forked cam lever (two 1/8"
+# cheeks, one each side of the rod, on a 1/4" cross pin) bears on the tail block's top. Drive: handle up, cam clear of the
+# block. Hand: handle thrown 128 deg to horizontal, the cam pushes the tail down CAM_STROKE and sits 8 deg over centre.
+CAM_RC, CAM_E, CAM_THROW_DEG, CAM_OVER_DEG = 0.42, 0.13, 120.0, 8.0
+CAM_CLEAR = 0.03                                # cam to tail block with the pinion in mesh
+CAM_HANDLE = 2.6
+# Brake: a 1/4" rocker beside the D (in plate A's plane) on a 1/4" shoulder screw in an ear of the base plate. The arm's
+# tail, going down, pushes the rocker's foot through a short stiff spring; the other end lifts a cork/rubber shoe onto
+# the bare outer band of the rim (the old tape band, 0.23" wide, outboard of the wall). In drive the foot is free and
+# the shoe hangs BRAKE_GAP off the rim.
+BRAKE_PIVOT_DEG, BRAKE_PIVOT_DR = 9.0, 0.55      # rocker pivot: angle from the pinion along the rim, radial distance outside it
+BRAKE_SHOE_DEG = (13.0, 18.5)                   # shoe span along the rim
+BRAKE_GAP = 0.06
+BRAKE_FOOT_W = -1.15                            # rocker foot centre, under the tail lobe
+BRAKE_MU = 0.5                                  # cork or rubber on varnished birch -- ASSUMED
+BRAKE_HOLD_INLB = dict(alt=100.0, az=120.0)     # hold torque wanted with the pinion out (Drives decision)
+# Parking lock: hand-retractable 3/8-16 spring plunger (1/4" nose, lock-out type) in a block on the wall face, entering a
+# drill bushing in the D's outer face at the zenith; a lever microswitch on the same block drops into a dimple = HOME.
+PARK_U, PARK_W = 5.575, 2.1
+
+
 def belt_c(n1, n2, loop_mm):
     """Centre distance (mm) for a closed GT2 loop."""
     p1, p2 = n1 * PITCH / math.pi, n2 * PITCH / math.pi
@@ -73,7 +95,56 @@ def numbers():
     lever = (U_PIVOT - U_TAIL) / U_PIVOT
     out["spring_force_lb"] = round(PRELOAD_LB / lever, 1)
     out["tail_stroke_in"] = round(LIFT * lever, 3)
+    out["cam"] = cam_numbers()
     return out
+
+
+def cam_numbers():
+    """Clutch cam: stroke, hand force (no brake term; brake_numbers adds it)."""
+    th = math.radians(CAM_THROW_DEG)
+    stroke = CAM_E * (1 - math.cos(th))                       # reach change between the two lever positions
+    lever = (U_PIVOT - U_TAIL) / U_PIVOT
+    return dict(stroke_in=round(stroke, 3), needed_in=round(LIFT * lever + CAM_CLEAR, 3),
+                ok=stroke >= LIFT * lever + CAM_CLEAR - 1e-9)
+
+
+def brake_numbers(Rr, w0, axis="alt", spring_tail_lb=22.0):
+    """Statics of the brake rocker for a rim of radius Rr whose surface is w0 above the pinion centre.
+    spring_tail_lb = the main spring's force at the tail with the cam thrown (19 lb + its rate x stroke, ASSUMED)."""
+    pv, sh, n, t = _brake_geo(Rr, w0)
+    arm_foot = abs(U_TAIL - pv[0])                            # the tail pushes straight along w
+    r = (sh[0] - pv[0], sh[1] - pv[1])
+    arm_n = abs(r[0] * n[1] - r[1] * n[0])
+    arm_t = abs(r[0] * t[1] - r[1] * t[0])
+    N = BRAKE_HOLD_INLB[axis] / (BRAKE_MU * Rr)
+    foot = N * arm_n / arm_foot
+    lever = (U_PIVOT - U_TAIL) / U_PIVOT
+    stroke = cam_numbers()["stroke_in"]
+    travel_free = BRAKE_GAP * arm_foot / arm_n                # foot travel before the shoe touches
+    comp = stroke - CAM_CLEAR - 0.03 - travel_free            # 0.03 = foot spring cap to the tail lobe in drive
+    cam_lb = spring_tail_lb + foot
+    torque = cam_lb * (CAM_E + 0.15 * CAM_RC)
+    return dict(shoe_normal_lb=round(N, 1), foot_lb=round(foot, 1), ratio_shoe_per_foot=round(arm_foot / arm_n, 2),
+                self_energising_pct=round(100 * BRAKE_MU * arm_t / arm_n), spring_compression_in=round(comp, 3),
+                spring_rate_lb_in=round(foot / comp), hold_change_per_0p01in_pct=round(100 * 0.01 / comp),
+                cam_force_lb=round(cam_lb, 1), handle_lb=round(torque / CAM_HANDLE, 1),
+                hold_inlb=BRAKE_HOLD_INLB[axis], mu_assumed=BRAKE_MU)
+
+
+def _rim(Rr, w0, r, deg):
+    """Point at radius r from the rim's centre, deg along the rim from the pinion toward the tail (-u)."""
+    a = math.radians(deg)
+    return (-r * math.sin(a), w0 + Rr - r * math.cos(a))
+
+
+def _brake_geo(Rr, w0):
+    pv = _rim(Rr, w0, Rr + BRAKE_PIVOT_DR, BRAKE_PIVOT_DEG)
+    mid = sum(BRAKE_SHOE_DEG) / 2
+    sh = _rim(Rr, w0, Rr, mid)
+    a = math.radians(mid)
+    n = (math.sin(a), math.cos(a))                           # toward the rim's centre
+    t = (math.cos(a), -math.sin(a))
+    return pv, sh, n, t
 
 
 # hardware drawn so that every part touches what it mounts to (2026-11-08; all ASSUMED until the parts are in hand)
@@ -164,6 +235,45 @@ def _strip(pl, sgn, p0, p1, width, s0, ds):
             .translate(pl.zDir.multiply(s0 * IN)))
 
 
+def _poly(pl, sgn, pts, s0, ds):
+    return (cq.Workplane(pl).polyline([(u * IN, sgn * w * IN) for u, w in pts]).close().extrude(ds * IN)
+            .translate(pl.zDir.multiply(s0 * IN)))
+
+
+def _arc(Rr, w0, r0, r1, d0, d1, n=12):
+    """Ring-segment outline: radii r0..r1 about the rim centre, d0..d1 deg along the rim."""
+    a = [d0 + (d1 - d0) * i / n for i in range(n + 1)]
+    return [_rim(Rr, w0, r0, x) for x in a] + [_rim(Rr, w0, r1, x) for x in reversed(a)]
+
+
+def cam_points(engaged, handle_offset_deg):
+    """Cam pin P, cam centre C and handle end H in (u, w). The cam centre goes from 150 deg (drive) to 278 deg (hand:
+    straight at the tail block, 8 deg over centre); the handle is fixed to the cam at handle_offset_deg from pin->centre."""
+    P = (U_TAIL, 0.3 + CAM_CLEAR + CAM_RC - CAM_E * math.cos(math.radians(CAM_THROW_DEG)))     # tail block face is at w 0.3 in mesh
+    c_deg = 270.0 + CAM_OVER_DEG - (CAM_THROW_DEG + CAM_OVER_DEG if engaged else 0.0)
+    h_deg = c_deg + handle_offset_deg
+    C = (P[0] + CAM_E * math.cos(math.radians(c_deg)), P[1] + CAM_E * math.sin(math.radians(c_deg)))
+    H = (C[0] + CAM_HANDLE * math.cos(math.radians(h_deg)), C[1] + CAM_HANDLE * math.sin(math.radians(h_deg)))
+    return P, C, H
+
+
+def brake(F, pl, sgn, axis, Rr, w0, s_rock, s_rim, tw):
+    """Brake rocker (1/4" plate at s_rock), shoe, pad and foot spring. s_rim = (s0, s1) of the rim band the pad runs on."""
+    S = {}
+    pv, sh, n, t = _brake_geo(Rr, w0)
+    d0, d1 = BRAKE_SHOE_DEG
+    band = _poly(pl, sgn, _arc(Rr, w0, Rr + 0.2, Rr + 0.85, BRAKE_PIVOT_DEG - 2.0, d1), s_rock, PLATE_T)
+    K = (pv[0] + 0.15, BRAKE_FOOT_W)
+    A = (U_TAIL + 0.25, BRAKE_FOOT_W)
+    rock = band.union(_strip(pl, sgn, pv, K, 0.45, s_rock, PLATE_T)).union(_strip(pl, sgn, (K[0] - 0.22, K[1]), A, 0.4, s_rock, PLATE_T))
+    S[f"{axis}_brake_rocker"] = (rock, "ALU")
+    lo, hi = min(s_rim), max(s_rim)
+    S[f"{axis}_brake_shoe"] = (_poly(pl, sgn, _arc(Rr, w0, Rr + BRAKE_GAP + 0.125, Rr + 0.5, d0, d1), lo, s_rock - lo), "ALU")
+    S[f"{axis}_brake_pad"] = (_poly(pl, sgn, _arc(Rr, w0, Rr + BRAKE_GAP, Rr + BRAKE_GAP + 0.125, d0, d1), lo, hi - lo), "BLACK")
+    S[f"{axis}_brake_spring"] = (_cyl_w(F, U_TAIL, BRAKE_FOOT_W + 0.2, -R_LOBE["tail"] - 0.06 + tw, s_rock + PLATE_T / 2, 0.15), "BLACK")
+    return S, pv
+
+
 def _wpt(F, u, w, s):
     """Local (u, w, s) -> world cq.Vector in mm."""
     O, eu, ew, es = F["O"], F["e_u"], F["e_w"], F["e_s"]
@@ -236,7 +346,12 @@ def module(G, axis, ratio="2:1", engaged=True):
         # base plate on the wall's outer face (s between the wall and plate A): it carries the pivot (u 4.0, w 0, where
         # the wall top is 0.5 above it) and a spring block under the tail; its top edge stays 0.14 under the jackshaft
         s_wall = G["wall_out"] - F["O"][0]
-        outline = [(-1.1, -2.2), (4.8, -2.2), (4.8, 0.45), (3.0, 0.45), (3.0, -0.3), (-1.1, -0.3)]
+        Rr, w0 = G["R"], G["z_alt"] - G["R"] - F["O"][2]
+        pv = _brake_geo(Rr, w0)[0]
+        # ear top: 0.2 under the rim at its corner nearest the pinion, where the rim is lowest (it lies under the D's overhang)
+        ear = w0 + Rr - math.sqrt(Rr ** 2 - (pv[0] + 0.5) ** 2) - 0.20
+        outline = [(pv[0] - 0.5, -2.2), (4.8, -2.2), (4.8, 0.45), (3.0, 0.45), (3.0, -0.3), (pv[0] + 0.5, -0.3),
+                   (pv[0] + 0.5, ear), (pv[0] - 0.5, ear)]
         base = (cq.Workplane(pl).polyline([(u * IN, sgn * w * IN) for u, w in outline]).close().extrude(PLATE_T * IN)
                 .translate(pl.zDir.multiply(s_wall * IN)))
         try:
@@ -254,8 +369,32 @@ def module(G, axis, ratio="2:1", engaged=True):
         sm = (sA + sB + PLATE_T) / 2
         S["alt_spring"] = (_cyl_w(F, U_TAIL, -1.6, -0.3 + tw, sm, SPRING_R)
                            .cut(_cyl_w(F, U_TAIL, -1.65, -0.25 + tw, sm, SPRING_R - SPRING_WIRE)), "BLACK")
-        S["alt_guide_rod"] = (_cyl_w(F, U_TAIL, -2.1, 1.05 + tw, sm, ROD_R), "ALU")
-        S["alt_cam_lever"] = (_box(pl, sgn, U_TAIL + 0.6, 0.5 + tw, sm - 0.25, 1.8, 0.4, 0.5), "BLACK")
+        b = G["bands"]["tape"]
+        s_rim = (G["bearing_x_in"] + b[0] + 0.07 - F["O"][0], G["bearing_x_in"] + b[1] - 0.01 - F["O"][0])   # clear of the wall face
+        bk, pv = brake(F, pl, sgn, "alt", Rr, w0, sA, s_rim, tw)
+        S.update(bk)
+        # forked cam lever on the rod's cross pin: two 1/8" cheeks either side of the rod, handle up at 60 deg in drive,
+        # thrown to horizontal (toward the mirror end) for hand pushing
+        Pc, Cc, Hc = cam_points(engaged, -90.0)
+        lev = None
+        for s0 in (sm - 0.25, sm + 0.125):
+            q = _cyl(pl, sgn, Cc[0], Cc[1], s0, 0.125, CAM_RC).union(_strip(pl, sgn, Cc, Hc, 0.4, s0, 0.125))
+            lev = q if lev is None else lev.union(q)
+        S["alt_cam_lever"] = (lev.union(_cyl(pl, sgn, Hc[0], Hc[1], sm - 0.25, 0.5, 0.25)), "BLACK")   # grip joins the cheeks
+        S["alt_cam_pin"] = (_cyl(pl, sgn, Pc[0], Pc[1], sm - 0.3, 0.6, 0.125), "ALU")
+        pin_w = Pc[1]
+        S["alt_guide_rod"] = (_cyl_w(F, U_TAIL, -2.1, pin_w + 0.2, sm, ROD_R), "ALU")
+        S["alt_brake_pivot_screw"] = (_cyl(pl, sgn, pv[0], pv[1], s_wall, sA + PLATE_T + 0.15 - s_wall, 0.125)
+                                      .union(_cyl(pl, sgn, pv[0], pv[1], sA + PLATE_T, 0.15, 0.2)), "BLACK")
+        S["alt_brake_pivot_spacer"] = (_cyl(pl, sgn, pv[0], pv[1], s_wall + PLATE_T, sA - s_wall - PLATE_T, 0.25), "ALU")
+        # parking lock + home switch: an L block on the wall face past the arm pivot, standing up beside the D's outer face
+        sD = G["bearing_x_out"] - F["O"][0]
+        blk = (_box(pl, sgn, PARK_U, 0.6, s_wall, 0.75, 0.8, 0.9)
+               .union(_box(pl, sgn, PARK_U, PARK_W - 0.35, sD + 0.06, 0.75, 1.5, s_wall + 0.9 - sD - 0.06)))
+        S["alt_park_block"] = (blk, "ALU")
+        S["alt_park_pin"] = (_cyl(pl, sgn, PARK_U, PARK_W, sD + 0.03, s_wall + 0.9 + 0.7 - sD - 0.03, 0.1875), "BLACK")   # drawn retracted
+        S["alt_park_knob"] = (_cyl(pl, sgn, PARK_U, PARK_W, s_wall + 1.6, 0.4, 0.3), "BLACK")
+        S["alt_home_switch"] = (_box(pl, sgn, PARK_U - 0.375 - 0.2, PARK_W, sD + 0.03, 0.4, 0.8, 0.25), "MOTOR")
     else:
         # bracket: a 1/4" strip from the pivot (above plate B) back to an angle on the drive wall's outer face;
         # an extension spring from a post on the wall pulls the tail toward the ring (+w); the cam pushes it out
@@ -279,7 +418,43 @@ def module(G, axis, ratio="2:1", engaged=True):
         sm = sA + PLATE_T + PLATE_GAP / 2
         S["az_spring_post"] = (_box(pl, sgn, U_TAIL, twl - 0.1, sm - 0.5, 0.6, 0.5, 1.0), "ALU")   # 0.15 into the wall face: screwed to it
         S["az_spring"] = (_strip(pl, sgn, (U_TAIL, R_LOBE["tail"] + 0.05 + tw), (U_TAIL, twl - 0.3), 0.35, sm - 0.17, 0.34), "BLACK")
-        S["az_cam_lever"] = (_box(pl, sgn, U_TAIL + 0.55, (R_LOBE["tail"] + twl) / 2, sB + PLATE_T, 0.3, 0.6, 0.35), "BLACK")
+        # clutch (2026-12-12): the tail is only 1.45" from the wall, so a lever on a rod has nowhere to swing. Instead a
+        # vertical 3/8" shaft in a bracket on the wall carries an eccentric disc above plate B that pushes a block on the
+        # tail outward; the handle on top of the shaft lies along the wall in drive and swings 128 deg outward for hand.
+        sT = sB + PLATE_T
+        sy = -1.0 if eu[1] > 0 else 1.0                                          # the wall runs along world y: lay the handle along it
+        wall_deg = math.degrees(math.atan2(sy * ew[1], sy * eu[1])) % 360       # (the arm's tangent is ~23 deg off the wall)
+        Pc, Cc, Hc = cam_points(engaged, wall_deg - (270.0 - CAM_THROW_DEG))
+        S["az_tail_block"] = (_box(pl, sgn, U_TAIL, tw, sT, 0.6, 0.6, 0.35), "ALU")
+        S["az_cam"] = (_cyl(pl, sgn, Cc[0], Cc[1], sT + 0.03, 0.3, CAM_RC), "BLACK")
+        foot = cq.Workplane("XY").box(0.6 * IN, 1.1 * IN, 0.75 * IN).translate(cq.Vector(
+            (G["wall_out"] + 0.3) * IN, (Oy + U_TAIL * eu[1] + twl * ew[1]) * IN, (F["O"][2] + sT + 0.40 + 0.375) * IN))
+        S["az_cam_bracket"] = (_box(pl, sgn, U_TAIL, (0.35 + twl - 0.25) / 2, sT + 0.40, 0.9, twl - 0.25 - 0.35, 0.75)
+                               .union(foot), "ALU")                             # foot flat on the wall face, two 1/4-20 through the wall
+        S["az_cam_shaft"] = (_cyl(pl, sgn, Pc[0], Pc[1], sT + 0.03, 0.40 + 0.75 + 0.27, 0.1875), "ALU")
+        S["az_cam_lever"] = (_strip(pl, sgn, Pc, (Pc[0] + (Hc[0] - Cc[0]), Pc[1] + (Hc[1] - Cc[1])), 0.5, sT + 1.17, 0.25)
+                             .union(_cyl(pl, sgn, Pc[0], Pc[1], sT + 1.17, 0.25, 0.3)), "BLACK")
+        # brake: the same rocker as on alt, in a plane just under the floor, on a 3/16" strip screwed up into the floor;
+        # the shoe hangs down to the bare rim of the UPPER ring layer under the belt (the arm ends stand 0.1" proud of
+        # the lower layer, so the pad must stay above them)
+        Rr = G["ring_od"] / 2
+        w0 = math.hypot(*G["az_pinion_xy"]) - Rr
+        s_fl = G["floor_z0"] - F["O"][2]
+        s_rock = s_fl - 0.19 - 0.02 - PLATE_T
+        s_rim = (G["ring_z0"] + 0.13 - F["O"][2], G["ground_top"] - 0.36 - 0.03 - F["O"][2])
+        bk, pv = brake(F, pl, sgn, "az", Rr, w0, s_rock, s_rim, tw)
+        S.update(bk)
+        S["az_brake_striker"] = (_box(pl, sgn, U_TAIL, -R_LOBE["tail"] + 0.15, s_rock, 0.4, 0.3, sA - s_rock), "ALU")   # under plate A's tail
+        dxl = (-eu[0], -ew[0])                                                   # world -x (in under the floor) in (u, w)
+        S["az_brake_bracket"] = (_strip(pl, sgn, (pv[0] - 0.35 * dxl[0], pv[1] - 0.35 * dxl[1]),
+                                        (pv[0] + 2.3 * dxl[0], pv[1] + 2.3 * dxl[1]), 0.9, s_fl - 0.19, 0.19), "ALU")
+        S["az_brake_pivot_screw"] = (_cyl(pl, sgn, pv[0], pv[1], s_rock - 0.15, s_fl - s_rock + 0.15, 0.125)
+                                     .union(_cyl(pl, sgn, pv[0], pv[1], s_rock - 0.15, 0.15, 0.2)), "BLACK")
+        bs = None
+        for k_ in (1.5, 2.0):
+            q = _cyl(pl, sgn, pv[0] + k_ * dxl[0], pv[1] + k_ * dxl[1], s_fl - 0.19, 0.19 + 0.5, 0.095)
+            bs = q if bs is None else bs.union(q)
+        S["az_brake_bracket_screws"] = (bs, "BLACK")
     return S
 
 
@@ -288,11 +463,17 @@ def wall_holes(G):
     F = frames(G)
     cz = F["alt"]["O"][2]
     hol = [(u, cz + w) for u in (-0.75, 3.45) for w in (-0.75, -1.85)]          # alt base plate
+    hol += [(PARK_U, cz + 0.42), (PARK_U, cz + 0.82)]                            # parking-lock block
     az = F["az"]
     sB = az["sA"] + PLATE_T + PLATE_GAP
     zb = az["O"][2] + sB + PLATE_T + 0.35
     py = az["O"][1] + U_PIVOT * az["e_u"][1]
     hol += [(py, zb + 0.55), (py, zb + 1.3)]                                     # az bracket leg (rises from the strip)
+    ty = az["O"][1] + U_TAIL * az["e_u"][1]
+    twl_ = ((G["wall_out"] - az["O"][0]) * az["e_w"][0] + (ty - az["O"][1]) * az["e_w"][1])
+    cy = ty + twl_ * az["e_w"][1]
+    zc = az["O"][2] + sB + PLATE_T + 0.40 + 0.375
+    hol += [(cy - 0.3, zc), (cy + 0.3, zc)]                                      # az cam bracket foot
     return hol
 
 

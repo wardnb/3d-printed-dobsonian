@@ -7,6 +7,15 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 ## 2026-12-12 — open items
 
+- DONE 2026-12-12 (Nick: "Let's tackle these open items"), all in the model, audit and sweep passing:
+  **pair-block stud** screws into a 1/4-20 Helicoil in the ring; **pivot post** = 3/8" precision shaft in a plate under
+  the hub; **levelling feet** on 3/8-16 studs; **case pins** 1/4"; **baffle** moved to `upper_cage.baffle()` at r 8.38
+  on eight clips with vane slots; **clutch levers, brakes, parking lock, home switch** drawn on both axes (`drive.py`,
+  numbers in predictions R11/R11a); **electronics panel** on the plain wall; **battery** on a shelf on the plain wall
+  (it does not fit on the floor); **`motion_sweep.py`** (altitude 15–90°, azimuth 360°).
+- Still open after that: FTF2015 knob and base measurements; cables; shroud; electronics cover and wiring; brake and
+  clutch detail parts and their DXFs; the parking bushing hole in the D; tool reach / assembly order (no script);
+  the audit's fastener rule. The baffle adds ~0.3 lb at the top end: include it when the balance is re-solved.
 - DONE 2026-12-12 (Nick: "Yes"): **cell frame stiffened in `cell.py`** — 1/2 × 3/4" 6061 bars on edge on top of the
   three arms (r 1.7–7.9) and a mitred brace from each 210/330 arm to the foot of its load post, epoxy + 16 × #10-32
   FHCS from below; pivot posts 0.90" long, standing on the bars, held by a 1/4-20 FHCS from below. FE 0.094 mm
@@ -32,8 +41,6 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
   on an assumed stiffness (bench test). Rule added to CLAUDE.md: no part is cut without a model behind its stiffness.
 - Tube sideways location: only the roller-block tabs (0.05" gaps), so up to ~25′ of yaw play between tabs. Consider
   making one D the datum (closer tab gap on one side) when the roller blocks are next touched.
-- Case locating pins: two 5/16" pins are drawn going into the frame's threaded 5/16-24 holes. Make them 1/4" pins
-  or give them their own holes.
 - Carried over from the cloud session's list (2026-11-11), status unknown: the Zoro/McMaster tooling order (Sowa
   101022 × 2, taps, drills, reamers, dowels, cutting fluid); carbon tube OD and the other five tube ends; az
   encoder disc thickness, boss and hub bore.

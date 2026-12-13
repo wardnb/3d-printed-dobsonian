@@ -14,7 +14,7 @@ module bolted to it later. This file is the plan and the numbers; `drive.py` is 
 | Az gearmotor (GM9213) | Rocker floor edge, on the az arm | Pinion on the ground ring's rim belt; the ring is fixed, the motor goes round with the rocker |
 | Mini PC (SiTechExe, ASCOM, plate solving) + USB hub | Rocker, same wall | USB to the SiTech, Waypoint camera, focuser if motorised |
 | Pegasus Pocket Powerbox | Rocker | 12 V distribution + two dew outputs; it cuts out above ~14–14.5 V so it must see a 12 V bus, never 24 V |
-| Battery | Rocker floor, front (under the box's swing, nothing to balance) | 12.8 V LiFePO4 20–30 Ah |
+| Battery | Shelf on the plain wall's outer face, rear half (changed 2026-12-12: `motion_sweep.py` shows the mirror box sweeps to 1.5" above the floor at the centre and 3" at ±9", so a 20 Ah battery does not fit on the floor) | 12.8 V LiFePO4 20–30 Ah |
 | 12 → 24 V boost, ≥ 6 A | Next to the SiTech | Motors are 24 V; the SiTech takes 11.5–28 V (Servo I spec, see §5). One battery, one boost for the SiTech alone |
 | What crosses the altitude axis | Secondary heater, Waypoint USB + 12 V, cage dew strap | The USB3 + 12 V trunk at the D's straight edge (Wiring row in CLAUDE.md). The drives add nothing to it |
 

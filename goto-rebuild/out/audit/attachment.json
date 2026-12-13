@@ -1,13 +1,19 @@
 {
  "step": "dob16_alt45.step",
- "solids": 286,
+ "solids": 346,
  "tol_in": 0.02,
- "distance_checks": 1019,
- "seconds": 229,
- "connected_to_ground": 286,
+ "distance_checks": 1151,
+ "seconds": 248,
+ "connected_to_ground": 346,
  "floating": [],
  "ok": true,
  "touching_pairs": [
+  {
+   "a": "alt_arm_plate_A",
+   "b": "alt_brake_spring",
+   "gap_in": 0.002,
+   "shared_in3": 0
+  },
   {
    "a": "alt_arm_plate_A",
    "b": "alt_jack_bearing_A",
@@ -130,6 +136,18 @@
   },
   {
    "a": "alt_base_plate",
+   "b": "alt_brake_pivot_screw",
+   "gap_in": 0.0,
+   "shared_in3": 0.0123
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "alt_brake_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_base_plate",
    "b": "alt_pivot_bolt",
    "gap_in": 0.0,
    "shared_in3": 0.0276
@@ -195,28 +213,64 @@
    "shared_in3": 0
   },
   {
+   "a": "alt_brake_pad",
+   "b": "alt_brake_shoe",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_brake_pivot_screw",
+   "b": "alt_brake_pivot_spacer",
+   "gap_in": 0.0,
+   "shared_in3": 0.0068
+  },
+  {
+   "a": "alt_brake_pivot_screw",
+   "b": "alt_brake_rocker",
+   "gap_in": 0.0,
+   "shared_in3": 0.0123
+  },
+  {
+   "a": "alt_brake_pivot_screw",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_brake_pivot_spacer",
+   "b": "alt_brake_rocker",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_brake_rocker",
+   "b": "alt_brake_shoe",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_brake_rocker",
+   "b": "alt_brake_spring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_cam_lever",
+   "b": "alt_cam_pin",
+   "gap_in": 0.0,
+   "shared_in3": 0.0123
+  },
+  {
    "a": "alt_cam_lever",
    "b": "alt_guide_rod",
    "gap_in": 0.0,
-   "shared_in3": 0.0196
-  },
-  {
-   "a": "alt_cam_lever",
-   "b": "alt_pulley_32T",
-   "gap_in": 0.0,
-   "shared_in3": 0.0214
-  },
-  {
-   "a": "alt_cam_lever",
-   "b": "alt_standoff_-0.55",
-   "gap_in": 0.0,
-   "shared_in3": 0.0535
-  },
-  {
-   "a": "alt_cam_lever",
-   "b": "alt_tail_block",
-   "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "alt_cam_pin",
+   "b": "alt_guide_rod",
+   "gap_in": 0.0,
+   "shared_in3": 0.0104
   },
   {
    "a": "alt_guide_rod",
@@ -229,6 +283,12 @@
    "b": "alt_tail_block",
    "gap_in": 0.0,
    "shared_in3": 0.0295
+  },
+  {
+   "a": "alt_home_switch",
+   "b": "alt_park_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
   },
   {
    "a": "alt_jack_bearing_A",
@@ -309,6 +369,24 @@
    "shared_in3": 0.0179
   },
   {
+   "a": "alt_park_block",
+   "b": "alt_park_pin",
+   "gap_in": 0.0,
+   "shared_in3": 0.0675
+  },
+  {
+   "a": "alt_park_block",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_park_knob",
+   "b": "alt_park_pin",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
    "a": "alt_pinion_20T",
    "b": "alt_pinion_hub",
    "gap_in": 0.0,
@@ -376,6 +454,12 @@
   },
   {
    "a": "az_arm_plate_A",
+   "b": "az_brake_striker",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_arm_plate_A",
    "b": "az_jack_bearing_A",
    "gap_in": 0.0031,
    "shared_in3": 0
@@ -402,12 +486,6 @@
    "a": "az_arm_plate_A",
    "b": "az_standoff_-0.55",
    "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "az_arm_plate_B",
-   "b": "az_cam_lever",
-   "gap_in": 0.0099,
    "shared_in3": 0
   },
   {
@@ -471,6 +549,12 @@
    "shared_in3": 0
   },
   {
+   "a": "az_arm_plate_B",
+   "b": "az_tail_block",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
    "a": "az_axles",
    "b": "az_roller_blocks",
    "gap_in": 0.0,
@@ -529,6 +613,84 @@
    "b": "rocker_wall_drive",
    "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "az_brake_bracket",
+   "b": "az_brake_bracket_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0108
+  },
+  {
+   "a": "az_brake_bracket",
+   "b": "az_brake_pivot_screw",
+   "gap_in": 0.0,
+   "shared_in3": 0.0093
+  },
+  {
+   "a": "az_brake_bracket",
+   "b": "az_brake_rocker",
+   "gap_in": 0.02,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_brake_bracket",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_brake_bracket_screws",
+   "b": "rocker_floor",
+   "gap_in": 0.0,
+   "shared_in3": 0.0284
+  },
+  {
+   "a": "az_brake_pad",
+   "b": "az_brake_shoe",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_brake_pivot_screw",
+   "b": "az_brake_rocker",
+   "gap_in": 0.0,
+   "shared_in3": 0.0123
+  },
+  {
+   "a": "az_brake_rocker",
+   "b": "az_brake_shoe",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_brake_rocker",
+   "b": "az_brake_spring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_cam",
+   "b": "az_cam_shaft",
+   "gap_in": 0.0,
+   "shared_in3": 0.0331
+  },
+  {
+   "a": "az_cam_bracket",
+   "b": "az_cam_shaft",
+   "gap_in": 0.0,
+   "shared_in3": 0.0828
+  },
+  {
+   "a": "az_cam_bracket",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_cam_lever",
+   "b": "az_cam_shaft",
+   "gap_in": 0.0,
+   "shared_in3": 0.0276
   },
   {
    "a": "az_enc_anchor",
@@ -735,16 +897,58 @@
    "shared_in3": 0
   },
   {
-   "a": "baffle",
-   "b": "cage_diagonal_tubes",
+   "a": "battery",
+   "b": "battery_shelf",
    "gap_in": 0.0,
-   "shared_in3": -0.021
+   "shared_in3": 0
   },
   {
-   "a": "baffle",
-   "b": "quad_vanes",
+   "a": "battery_shelf",
+   "b": "rocker_floor",
    "gap_in": 0.0,
-   "shared_in3": 0.0018
+   "shared_in3": 0
+  },
+  {
+   "a": "battery_shelf",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_baffle",
+   "b": "cage_baffle_clips",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_baffle_clips",
+   "b": "cage_baffle_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.048
+  },
+  {
+   "a": "cage_baffle_clips",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_baffle_clips",
+   "b": "cage_ring_upper",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_baffle_screws",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0,
+   "shared_in3": 0.006
+  },
+  {
+   "a": "cage_baffle_screws",
+   "b": "cage_ring_upper",
+   "gap_in": 0.0,
+   "shared_in3": 0.006
   },
   {
    "a": "cage_board_rails",
@@ -899,7 +1103,7 @@
   {
    "a": "cage_ring_lower",
    "b": "pair_knobs",
-   "gap_in": 0.0035,
+   "gap_in": 0.008,
    "shared_in3": 0
   },
   {
@@ -1035,13 +1239,79 @@
    "shared_in3": 0
   },
   {
-   "a": "electronics_box_mount",
-   "b": "electronics_box_sitech",
+   "a": "elec_boost",
+   "b": "electronics_bolts",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "electronics_box_mount",
+   "a": "elec_boost",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "elec_minipc",
+   "b": "electronics_bolts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "elec_minipc",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "elec_powerbox",
+   "b": "electronics_bolts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "elec_powerbox",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "elec_sitech",
+   "b": "electronics_bolts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "elec_sitech",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "electronics_bolts",
+   "b": "electronics_panel",
+   "gap_in": 0.0,
+   "shared_in3": 0.0492
+  },
+  {
+   "a": "electronics_bolts",
+   "b": "electronics_standoffs",
+   "gap_in": 0.0,
+   "shared_in3": 0.098
+  },
+  {
+   "a": "electronics_bolts",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.005,
+   "shared_in3": 0
+  },
+  {
+   "a": "electronics_panel",
+   "b": "electronics_standoffs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "electronics_standoffs",
    "b": "rocker_wall_plain",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -1054,9 +1324,15 @@
   },
   {
    "a": "feet",
+   "b": "foot_studs",
+   "gap_in": 0.0,
+   "shared_in3": 0.0828
+  },
+  {
+   "a": "foot_studs",
    "b": "ground_board",
    "gap_in": 0.0,
-   "shared_in3": 0
+   "shared_in3": 0.1821
   },
   {
    "a": "gib_clamps",
@@ -1081,6 +1357,18 @@
    "b": "ground_ring_lower",
    "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "ground_board",
+   "b": "pivot_plate",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "ground_board",
+   "b": "pivot_plate_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0568
   },
   {
    "a": "ground_board",
@@ -1171,6 +1459,18 @@
    "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "pivot_plate",
+   "b": "pivot_plate_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0568
+  },
+  {
+   "a": "pivot_plate",
+   "b": "pivot_stud",
+   "gap_in": 0.0,
+   "shared_in3": 0.0552
   },
   {
    "a": "pivot_stud",
@@ -1383,9 +1683,23 @@
    "why": "magnetic ring on its disc"
   },
   {
+   "a": "foot_studs",
+   "b": "ground_board",
+   "in3": 0.1821,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
    "a": "cage_board_rails",
    "b": "cage_board_screws",
    "in3": 0.1161,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "electronics_bolts",
+   "b": "electronics_standoffs",
+   "in3": 0.098,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
@@ -1411,6 +1725,27 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
+   "a": "az_cam_bracket",
+   "b": "az_cam_shaft",
+   "in3": 0.0828,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "feet",
+   "b": "foot_studs",
+   "in3": 0.0828,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_park_block",
+   "b": "alt_park_pin",
+   "in3": 0.0675,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
    "a": "az_axles",
    "b": "rocker_floor",
    "in3": 0.0668,
@@ -1418,11 +1753,39 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
-   "a": "alt_cam_lever",
-   "b": "alt_standoff_-0.55",
-   "in3": 0.0535,
-   "kind": "open",
-   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
+   "a": "pivot_plate",
+   "b": "pivot_plate_screws",
+   "in3": 0.0568,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "ground_board",
+   "b": "pivot_plate_screws",
+   "in3": 0.0568,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "pivot_plate",
+   "b": "pivot_stud",
+   "in3": 0.0552,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "electronics_bolts",
+   "b": "electronics_panel",
+   "in3": 0.0492,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_baffle_clips",
+   "b": "cage_baffle_screws",
+   "in3": 0.048,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
    "a": "az_enc_disc",
@@ -1460,6 +1823,13 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
+   "a": "az_cam",
+   "b": "az_cam_shaft",
+   "in3": 0.0331,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
    "a": "az_pivot_bolt",
    "b": "az_pivot_head",
    "in3": 0.0331,
@@ -1484,6 +1854,20 @@
    "a": "alt_guide_rod",
    "b": "alt_tail_block",
    "in3": 0.0295,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_brake_bracket_screws",
+   "b": "rocker_floor",
+   "in3": 0.0284,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_cam_lever",
+   "b": "az_cam_shaft",
+   "in3": 0.0276,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
@@ -1544,20 +1928,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
-   "a": "alt_cam_lever",
-   "b": "alt_pulley_32T",
-   "in3": 0.0214,
-   "kind": "open",
-   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
-  },
-  {
-   "a": "baffle",
-   "b": "cage_diagonal_tubes",
-   "in3": -0.021,
-   "kind": "open",
-   "why": "baffle panel is a placeholder shell: check it against the diagonals at 0 deg"
-  },
-  {
    "a": "az_enc_reader",
    "b": "rocker_floor",
    "in3": 0.0203,
@@ -1568,13 +1938,6 @@
    "a": "quad_hub",
    "b": "secondary_push_screws",
    "in3": 0.0201,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole"
-  },
-  {
-   "a": "alt_cam_lever",
-   "b": "alt_guide_rod",
-   "in3": 0.0196,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
@@ -1621,6 +1984,48 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
+   "a": "alt_cam_lever",
+   "b": "alt_cam_pin",
+   "in3": 0.0123,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_brake_pivot_screw",
+   "b": "alt_brake_rocker",
+   "in3": 0.0123,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_brake_pivot_screw",
+   "b": "az_brake_rocker",
+   "in3": 0.0123,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_base_plate",
+   "b": "alt_brake_pivot_screw",
+   "in3": 0.0123,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "az_brake_bracket",
+   "b": "az_brake_bracket_screws",
+   "in3": 0.0108,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "alt_cam_pin",
+   "b": "alt_guide_rod",
+   "in3": 0.0104,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
    "a": "az_enc_boss",
    "b": "pivot_stud",
    "in3": 0.0104,
@@ -1642,11 +2047,25 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
+   "a": "az_brake_bracket",
+   "b": "az_brake_pivot_screw",
+   "in3": 0.0093,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
    "a": "cell_pivots",
    "b": "cell_triangles",
    "in3": 0.0069,
    "kind": "by_design",
    "why": "pivot ball in its conical seat"
+  },
+  {
+   "a": "alt_brake_pivot_screw",
+   "b": "alt_brake_pivot_spacer",
+   "in3": 0.0068,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
    "a": "cell_bushings",
@@ -1714,6 +2133,20 @@
   {
    "a": "az_spring",
    "b": "az_spring_post",
+   "in3": 0.006,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_baffle_screws",
+   "b": "cage_ring_lower",
+   "in3": 0.006,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole"
+  },
+  {
+   "a": "cage_baffle_screws",
+   "b": "cage_ring_upper",
    "in3": 0.006,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole"
@@ -1817,13 +2250,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole"
   },
   {
-   "a": "baffle",
-   "b": "quad_vanes",
-   "in3": 0.0018,
-   "kind": "open",
-   "why": "baffle panel is a placeholder shell: it needs slits where the 45 and 315 deg vanes pass"
-  },
-  {
    "a": "secondary_balls",
    "b": "secondary_push_screws",
    "in3": 0.0015,
@@ -1834,39 +2260,11 @@
  "clashes": [],
  "open": [
   {
-   "a": "alt_cam_lever",
-   "b": "alt_standoff_-0.55",
-   "in3": 0.0535,
-   "kind": "open",
-   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
-  },
-  {
    "a": "cage_board_rails",
    "b": "feather_touch",
    "in3": 0.0234,
    "kind": "open",
    "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
-  },
-  {
-   "a": "alt_cam_lever",
-   "b": "alt_pulley_32T",
-   "in3": 0.0214,
-   "kind": "open",
-   "why": "placeholder cam lever: the lever, brake and parking lock are not designed"
-  },
-  {
-   "a": "baffle",
-   "b": "cage_diagonal_tubes",
-   "in3": -0.021,
-   "kind": "open",
-   "why": "baffle panel is a placeholder shell: check it against the diagonals at 0 deg"
-  },
-  {
-   "a": "baffle",
-   "b": "quad_vanes",
-   "in3": 0.0018,
-   "kind": "open",
-   "why": "baffle panel is a placeholder shell: it needs slits where the 45 and 315 deg vanes pass"
   }
  ]
 }

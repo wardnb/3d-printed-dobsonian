@@ -21,7 +21,7 @@
   ],
   "weights_lb": {
     "ring_lower": 1.63,
-    "ring_upper": 1.72,
+    "ring_upper": 1.71,
     "struts": 1.65,
     "diagonal_tubes": 0.56,
     "diagonal_nodes": 0.55,
@@ -32,6 +32,9 @@
     "finder_cradle": 0.33,
     "finder_adjuster": 0.31,
     "finder_screws": 0.01,
+    "baffle": 0.55,
+    "baffle_clips": 0.12,
+    "baffle_screws": 0.01,
     "pair_connectors_concept": 0.94
   },
   "diagonal_lengths_in": [
@@ -42,7 +45,7 @@
     9.27,
     9.27
   ],
-  "cage_metal_lb": 9.28,
+  "cage_metal_lb": 9.95,
   "finder_cradle": {
     "finder_axis_r": 13.42,
     "plate_x": [
@@ -214,7 +217,9 @@
   "extension_tip_deflection_in": 0.000274,
   "extension_root_moment_inlb": 142.5,
   "post_deflection_in": 0.00222,
-  "alignment_bar_clashes": [],
+  "alignment_bar_clashes": [
+    "baffle"
+  ],
   "alignment_bar_len_in": 14.31,
   "gauge_clashes": [],
   "wire_spider_weights_lb": {

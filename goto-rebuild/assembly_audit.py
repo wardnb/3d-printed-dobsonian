@@ -55,10 +55,6 @@ BY_DESIGN = {
 OPEN = {
     ("cage_board_rails", "feather_touch"): "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob "
                                            "position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0",
-    ("alt_cam_lever", "alt_pulley_32T"): "placeholder cam lever: the lever, brake and parking lock are not designed",
-    ("alt_cam_lever", "alt_standoff_-0.55"): "placeholder cam lever: the lever, brake and parking lock are not designed",
-    ("baffle", "quad_vanes"): "baffle panel is a placeholder shell: it needs slits where the 45 and 315 deg vanes pass",
-    ("baffle", "cage_diagonal_tubes"): "baffle panel is a placeholder shell: check it against the diagonals at 0 deg",
 }
 
 

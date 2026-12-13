@@ -375,9 +375,17 @@ def build(G):
     feet = None
     for a in G["ground_angles"]:
         x, y = polar(G["foot_r"], a)
-        f = cyl_z(0, G["foot_h"], 1.0, x, y)
+        f = cyl_z(0, G["foot_h"] - 0.2, 1.0, x, y)
         feet = f if feet is None else feet.union(f)
     S["feet"] = (feet, "BLACK")
+    # feet (2026-12-12): three levelling feet, a 2" hard pad on a 3/8-16 stud into a threaded insert in the arm, locked by
+    # a jam nut under the arm. Hard pads on purpose: rubber would add a soft spring under a GoTo base.
+    fs = None
+    for a in G["ground_angles"]:
+        x, y = polar(G["foot_r"], a)
+        q = cyl_z(0.3, 1.0, 0.1875, x, y).union(cyl_z(G["foot_h"] - 0.2, 0.2, 0.33, x, y))
+        fs = q if fs is None else fs.union(q)
+    S["foot_studs"] = (fs, "BLACK")
     rollers = G["kind"] == "rollers"
     if rollers:
         # az track: 1/8 6061 ring (four 90 deg segments, joints at 45+k90 off the birch ring's joints) on the ground ring
@@ -393,7 +401,19 @@ def build(G):
             pads = p if pads is None else pads.union(p)
         S["az_ptfe"] = (pads, "PTFE")
         S["pivot_disc"] = (cyl_z(G["ground_top"], G["az_pad_t"], 1.5).cut(cyl_z(0, 3, G["pivot_d"] / 2)), "ALU")
-    S["pivot_stud"] = (cyl_z(G["foot_h"], ft - G["foot_h"] + 0.35, G["pivot_d"] / 2), "ALU")   # fixed in the hub; low nut: the box passes 0.5 over the floor
+    # pivot post (2026-12-12, how it is fixed): a 3/8" hardened precision shaft, 4-1/8" long, in a reamed hole in a
+    # 3" x 1/2" 6061 plate screwed under the hub (four #10 x 1" into the ply), held by retaining compound and a #10-32
+    # cross set screw on a flat. No head or nut on top: the box passes 0.2" over the bearing housing, so the rocker is
+    # held down by gravity alone and lifts straight off (the az encoder plate comes off its disc boss with it).
+    z_pp = G["foot_h"] - 0.5
+    S["pivot_plate"] = (cyl_z(z_pp, 0.5, 1.5), "ALU")
+    pps = None
+    for a in (45, 135, 225, 315):
+        x, y = polar(1.1, a)
+        q = cyl_z(z_pp, 1.0, 0.095, x, y)
+        pps = q if pps is None else pps.union(q)
+    S["pivot_plate_screws"] = (pps, "BLACK")
+    S["pivot_stud"] = (cyl_z(z_pp, ft - z_pp + 0.35, G["pivot_d"] / 2), "ALU")
     # belt (upper 0.36 of the ring rim, teeth out) on the ground ring; no az tape since 2026-11-08 (shaft encoder at the pivot)
     S["az_belt_on_rim"] = (cyl_z(G["ground_top"] - 0.36, 0.36, G["ring_od"] / 2 + 0.09)
                            .cut(cyl_z(G["ground_top"] - 0.4, 0.5, G["ring_od"] / 2)), "BLACK")
@@ -474,11 +494,37 @@ def build(G):
     assert G["az_enc_floor_pocket"] <= ply - 0.3, "az encoder block would break through the floor"
     assert z_plate0 + PLATE_T <= G["floor_z0"] - 0.02, "az encoder plate hits the floor underside"
     # ---- electronics box on the plain wall, front
-    S["electronics_box_sitech"] = (box(-(G["wall_out"] + 1.3), 7.0, ft + 3.2, 2.4, 8.0, 5.0), "ELEC")
-    # PLACEHOLDER mount (2026-12-12, attachment audit: the box floated 0.1" off the wall): two 0.1 x 0.75" strips screwed
-    # to the wall, the box screwed to them. The electronics box layout is not designed yet.
-    S["electronics_box_mount"] = (box(-(G["wall_out"] + 0.05), 4.0, ft + 3.2, 0.1, 0.75, 5.0)
-                                  .union(box(-(G["wall_out"] + 0.05), 10.0, ft + 3.2, 0.1, 0.75, 5.0)), "ALU")
+    # Electronics panel (2026-12-12; was one placeholder box on two strips). A 1/4" birch or 1/8" aluminium panel
+    # 10.5 x 7.2" stands 1/2" off the plain wall's outer face on four standoffs at the wall's existing 1/4" holes
+    # (y 4.5 / 9.5, 1.5 / 4.5 above the floor top); everything is screwed to its outer face; a cover goes over it (not
+    # drawn). Sizes: mini PC 131 x 81 x 18.3 mm from the listing; Servo II, boost converter and Pocket Powerbox ASSUMED
+    # until measured. Nothing here crosses an axis: motor and encoder leads run along the walls to the two drives.
+    xw = -G["wall_out"]
+    def _el(yc, zc, sy, sz, dx):                    # a component on the panel's outer face
+        return box(xw - 0.75 - dx / 2, yc, ft + zc, dx, sy, sz)
+    S["electronics_panel"] = (box(xw - 0.5 - 0.125, 7.0, ft + 3.9, 0.25, 10.5, 7.2), "BIRCH")
+    so = bo = None
+    for yb in (4.5, 9.5):
+        for hz in (1.5, 4.5):
+            q = cq.Workplane("YZ").center(yb * IN, (ft + hz) * IN).circle(0.25 * IN).extrude(-0.5 * IN).translate(v(xw, 0, 0))
+            r_ = cq.Workplane("YZ").center(yb * IN, (ft + hz) * IN).circle(0.125 * IN).extrude(-1.25 * IN).translate(v(xw + 0.5, 0, 0))
+            so = q if so is None else so.union(q)
+            bo = r_ if bo is None else bo.union(r_)
+    S["electronics_standoffs"] = (so, "ALU")
+    S["electronics_bolts"] = (bo, "BLACK")
+    S["elec_minipc"] = (_el(4.9, 2.2, 5.16, 3.19, 0.72), "ELEC")
+    S["elec_powerbox"] = (_el(9.9, 2.2, 3.9, 2.6, 1.0), "ELEC")            # Pegasus Pocket Powerbox  ASSUMED size
+    S["elec_sitech"] = (_el(4.9, 5.55, 5.0, 2.6, 1.25), "ELEC")            # Servo II                  ASSUMED size
+    S["elec_boost"] = (_el(9.9, 5.55, 2.9, 2.9, 1.3), "ELEC")              # 12 -> 24 V boost, >= 6 A  ASSUMED size
+    # battery: 12.8 V 20 Ah LiFePO4 (181 x 77 x 170 mm ASSUMED, ~5.5 lb). NOT on the floor: motion_sweep.py found the
+    # mirror box sweeps down to 1.5" above the floor at the centre and 3.0" at y = +/-9, so only a strip 3.8" long by the
+    # end boards is 3" high (the bring-up plan said "floor, front"). It stands on a 1/2" shelf on the plain wall's outer
+    # face, rear half (the panel is on the front half), on two cleats, held by a strap (not drawn).
+    bx_ = xw - 0.05 - 3.03 / 2
+    S["battery"] = (box(bx_, -7.0, ft + 0.5 + 6.7 / 2, 3.03, 7.13, 6.7), "ELEC")
+    S["battery_shelf"] = (box(xw - 1.75, -7.0, ft + 0.25, 3.5, 7.6, 0.5)
+                          .union(box(xw - 1.5, -7.0 - 3.3, ft - 0.75, 3.0, 0.5, 1.5))
+                          .union(box(xw - 1.5, -7.0 + 3.3, ft - 0.75, 3.0, 0.5, 1.5)), "BIRCH")
 
     # ---- 2D flats for the DXFs (XY plane, inches -> mm, thickness 0.1 to section)
     F = {}
