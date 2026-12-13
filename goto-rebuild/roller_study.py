@@ -40,7 +40,8 @@ PLY_DEPTH = 25.0                                          # mm of ply under the 
 SEAL_DRAG = 10.0                                          # N mm per bearing, ASSUMED (2RS); ZZ ~2
 MU_TAB = 0.10                                             # PTFE lateral tab on the D's face
 MU_BRAKE = 0.5                                            # rubber/cork shoe on the aluminium track, ASSUMED
-IMBALANCE = 25.0                                          # in-lb (Decisions: Drives)
+IMBALANCE = float(P["checks"].get("net_moment_lb_in", 25.0))       # in-lb with the HEAVIEST eyepiece (dob_model balance, 2026-12-13; was a flat 25)
+IMBALANCE_LIGHT = float(P["checks"].get("net_moment_light_eyepiece_lb_in", IMBALANCE))   # with the lightest: must stay above the friction
 GEARBOX_OZIN = 45.0
 
 
@@ -100,7 +101,8 @@ rows["drive"] = dict(alt=dict(zip(("gearbox_oz_in", "margin"), margin(t_alt + IM
                      az_old=dict(zip(("gearbox_oz_in", "margin"), margin(t_az_old, G["az_ratio"]))))
 # ---- backlash: the train stays preloaded while |imbalance| > friction
 rows["preload"] = dict(alt_friction_in_lb=round(t_alt, 1), imbalance_in_lb=IMBALANCE,
-                       train_preloaded=t_alt < IMBALANCE,
+                       imbalance_light_eyepiece_in_lb=IMBALANCE_LIGHT, brake_holds_heaviest=None,
+                       train_preloaded=t_alt < IMBALANCE_LIGHT,
                        bias_recommended_in_lb=(20, 30),
                        note="balance with the lightest eyepiece and let every heavier one add nose-heavy bias; "
                             "with ~10 in-lb of friction the drive torque never reverses, so no backlash crossing at transit")
@@ -116,6 +118,8 @@ rows["runout"] = dict(radial_runout_in=0.010, tube_tilt_arcsec=round(0.010 / (2 
 # ---- bearing_fe check: pad load width 0.8 -> 0.15 (2026-11-07 run, wing clamped)
 rows["bearing_fe_point_loads"] = dict(grav_pinion_15deg_as=(24.56, 24.80), fastener_3g_max_lb=(145, 148),
                                       note="D rim/joint windup unchanged with point loads: the joint, not the rim, sets it")
+rows["preload"]["brake_holds_heaviest"] = bool(rows["brake"]["alt"]["hold_in_lb"] + t_alt > IMBALANCE)
+rows["preload"]["brake_margin_heaviest"] = round((rows["brake"]["alt"]["hold_in_lb"] + t_alt) / IMBALANCE, 2)
 rows["assumed"] = dict(seal_drag_N_mm=SEAL_DRAG, rocker_weight_lb=W_ROCKER, mu_tab=MU_TAB, mu_brake=MU_BRAKE,
                        e_ply_inplane_MPa=E_PLY_INPLANE, gearbox_oz_in=GEARBOX_OZIN, imbalance_in_lb=IMBALANCE)
 rows["parts"] = dict(roller=ROLLER, track_alt=TRACK_ALT, track_az=TRACK_AZ, qty_rollers=8,

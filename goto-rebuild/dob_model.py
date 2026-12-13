@@ -82,9 +82,19 @@ P = dict(
     stub_proud=1.0,               # stub tubes stand this far above the top ring; sockets plug into them
     socket_node_above_stub=1.0,   # cone apex (truss node) above the stub top: room for the drawbolt thumbwheel pocket (2026-10-31)
     # Masses for balance (ASSUMED)
-    cell_lb=4.9, cell_cg_below_face=3.46, mcage_lb_per_in=1.1,   # new 6061 9-point flotation cell (cell.py, 2026-10-30)
-    bearings_lb=13.1, poles_lb=3.6,   # bearings: rocker.bearing_area_in2 x 1.418 x 0.0243 lb/in3   # six 1.25" x 0.062" carbon poles, ~38.5" at 0.48 lb + plugs
-    upper_cage_lb=12.2, eyepiece_lb=3.3,   # cage metal 9.26 (fit_report: incl. finder cradle + shoe 0.64, pair blocks 0.94) + quad spider 0.6 + holder ~1.0 + Waypoint 1.35 (cage hub not yet included); eyepiece + coma corrector
+# BALANCE INPUTS, re-set 2026-12-13 from the solids (balance.py weighs every tube solid; run it after this script and
+    # keep these lumps in step with its groups). The old list left out the focuser (3 lb), socket blocks, gib clamps,
+    # collars, baffle, hub, cable and shroud and had the cell at 4.9 lb: the tube is ~93 lb, not 74, and was 137 in-lb top heavy.
+    cell_lb=7.3, cell_cg_below_face=3.64,            # frame + bars + triangles + posts + hardware + fan
+    mcage_lb_per_in=1.14, mcage_cg_below_mid=1.24,   # box 14.6 lb, NOT WEIGHED; the mirror board is heavier than the top ring
+    bearings_lb=13.5, bearings_cg=-4.9,              # two Ds + track strips, CG from the axis (they move with the axis)
+    sockets_lb=7.6, sockets_above_top=1.26,          # socket blocks + spigots + gib clamps + collars + board pins
+    poles_lb=7.5, poles_cg_frac=0.577,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage
+    upper_cage_lb=12.9, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, finder cradle + Waypoint, baffle, hub
+    focuser_lb=3.0,                                  # FTF2015BCR
+    eyepiece_lb=3.3,                                 # HEAVIEST eyepiece + ES corrector (1.0)
+    eyepiece_light_lb=1.5,                           # LIGHTEST eyepiece + corrector, ASSUMED: the balance is solved with this one...
+    balance_bias_in_lb=15.0,                         # ...to this much top-heavy, so every eyepiece keeps the alt train loaded one way (Backlash decision)
 )
 
 ASSUMED = [k for k in P if k in (
@@ -99,20 +109,22 @@ R = P["alt_bearing_radius"]
 y_sec_rel = FL - P["L_secondary_to_focus"]          # secondary above mirror face
 
 
-def net_moment(s_):
-    """lb-in about the altitude axis for mirror face s_ below it (+ = top heavy)."""
+def net_moment(s_, eyepiece=None):
+    """lb-in about the altitude axis for mirror face s_ below it (+ = top heavy), with the heaviest eyepiece unless given."""
     top = -s_ + P["mcage_top_above_mirror"]
     bot = top - P["mcage_height"]
     mc_len = top - bot
     ring_lo = y_sec_rel - s_ - 4.5
+    ep = P["eyepiece_lb"] if eyepiece is None else eyepiece
     m = [
         (P["mirror_lb"], -s_ - P["mirror_thick"] / 2),
         (P["cell_lb"], -s_ - P["cell_cg_below_face"]),
-        (P["mcage_lb_per_in"] * mc_len, (top + bot) / 2),
-        (P["bearings_lb"], -4 * R / (3 * math.pi)),
-        (P["poles_lb"], (top + ring_lo) / 2),
-        (P["upper_cage_lb"], y_sec_rel - s_),
-        (P["eyepiece_lb"], y_sec_rel - s_),
+        (P["mcage_lb_per_in"] * mc_len, (top + bot) / 2 - P["mcage_cg_below_mid"]),
+        (P["bearings_lb"], P["bearings_cg"]),
+        (P["sockets_lb"], top + P["sockets_above_top"]),
+        (P["poles_lb"], top + P["poles_cg_frac"] * (ring_lo - top)),
+        (P["upper_cage_lb"], y_sec_rel - s_ + P["upper_cage_cg"]),
+        (P["focuser_lb"] + ep, y_sec_rel - s_),
     ]
     return sum(a * b for a, b in m), sum(a for a, _ in m)
 
@@ -123,7 +135,7 @@ if P["mirror_face_below_axis"] is None:
     lo, hi = 4.0, 30.0
     for _ in range(60):
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if net_moment(mid)[0] > 0 else (lo, mid)
+        lo, hi = (mid, hi) if net_moment(mid, P["eyepiece_light_lb"])[0] > P["balance_bias_in_lb"] else (lo, mid)
     s = round(lo, 2)
 else:
     s = P["mirror_face_below_axis"]
@@ -480,6 +492,7 @@ checks = dict(
     mirror_face_below_axis_in=s,
     tube_weight_lb=round(tube_lb, 1),
     net_moment_lb_in=round(net, 0),
+    net_moment_light_eyepiece_lb_in=round(net_moment(s, P["eyepiece_light_lb"])[0], 0),
     dobstuff_layout_counterweight_lb=round(cw_dobstuff, 1),
     counterweight_lb_at_mirror_end=round(counterweight, 1),
     counterweight_arm_in=round(cw_arm, 1),

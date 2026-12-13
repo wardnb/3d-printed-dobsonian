@@ -7,6 +7,12 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 ## 2026-12-12 — open items
 
+- DONE 2026-12-13 (Nick: "Ok do it"): **balance re-solved from the solids** (`balance.py`). The lumped list in
+  `dob_model.py` was 18.6 lb short (focuser, socket blocks, gib clamps, collars, baffle, hub, cable, shroud, heavier
+  cell): tube 92.9 lb, was 137 in-lb top-heavy. Axis moved 0.66" toward the sky (mirror face 13.12" below it),
+  solved for +15 in-lb with the lightest eyepiece. Everything downstream re-run: rocker 16.5" tall, alt gearbox
+  margin 3.4× with the heaviest eyepiece, brake margin 1.4×, D joint 3 g bolt load 187 lb, audits and sweeps OK.
+  **Before drilling the box: weigh the box with mirror, one D, and the eyepiece loads, then re-run.**
 - DONE 2026-12-13 (Nick: "Let's address this", the four things no check covered): **(1) fasteners that are only
   holes:** `reach_check.py` now finds every fastener-size hole from the solids, tests a driver on each empty one and
   stands a head on it for the sweep; **(2) cables** are solids (`cables.py`) with a designed altitude crossing (two

@@ -9,7 +9,7 @@
  "az_step_deg": 5,
  "tube_solids": 191,
  "base_solids": 173,
- "seconds": 445,
+ "seconds": 665,
  "undrawn_heads": 142,
  "heads_older_than_step": false,
  "cable_free_span": {
@@ -122,11 +122,11 @@
    "moving": "alt_bearing_drive",
    "fixed": "alt_pinion_hub",
    "min_gap_in": 0.1,
-   "at": 66,
+   "at": 54,
    "sweep": "altitude",
    "from_to": [
-    24,
-    66
+    36,
+    54
    ],
    "why": "pinion and hub under the rim",
    "kind": "expected"
@@ -472,7 +472,7 @@
   {
    "moving": "cable_trunk",
    "fixed": "cable_free_span_envelope",
-   "min_gap_in": 0.015,
+   "min_gap_in": 0.016,
    "at": 15,
    "sweep": "altitude, undrawn heads and cable slack",
    "from_to": [
@@ -525,7 +525,7 @@
    "moving": "track_drive",
    "fixed": "alt_pinion_hub",
    "min_gap_in": 0.037,
-   "at": 24,
+   "at": 36,
    "sweep": "altitude",
    "from_to": [
     15,

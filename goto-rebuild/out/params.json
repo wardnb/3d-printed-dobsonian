@@ -66,13 +66,22 @@
     ],
     "stub_proud": 1.0,
     "socket_node_above_stub": 1.0,
-    "cell_lb": 4.9,
-    "cell_cg_below_face": 3.46,
-    "mcage_lb_per_in": 1.1,
-    "bearings_lb": 13.1,
-    "poles_lb": 3.6,
-    "upper_cage_lb": 12.2,
-    "eyepiece_lb": 3.3
+    "cell_lb": 7.3,
+    "cell_cg_below_face": 3.64,
+    "mcage_lb_per_in": 1.14,
+    "mcage_cg_below_mid": 1.24,
+    "bearings_lb": 13.5,
+    "bearings_cg": -4.9,
+    "sockets_lb": 7.6,
+    "sockets_above_top": 1.26,
+    "poles_lb": 7.5,
+    "poles_cg_frac": 0.577,
+    "upper_cage_lb": 12.9,
+    "upper_cage_cg": 0.26,
+    "focuser_lb": 3.0,
+    "eyepiece_lb": 3.3,
+    "eyepiece_light_lb": 1.5,
+    "balance_bias_in_lb": 15.0
   },
   "assumed": [
     "mirror_dia",
@@ -84,16 +93,16 @@
   ],
   "checks": {
     "focal_length_in": 62.4,
-    "z_alt_axis_in": 26.69,
-    "lower_tube_swing_radius_in": 22.16,
-    "secondary_y_in": 37.44,
+    "z_alt_axis_in": 27.24,
+    "lower_tube_swing_radius_in": 22.71,
+    "secondary_y_in": 36.78,
     "truss_pole_length_in": 36.69,
     "truss_zigzag_pole_length_in": 37.69,
-    "eyepiece_height_zenith_in": 64.1,
+    "eyepiece_height_zenith_in": 64.0,
     "nested_transport_height_in": 13.5,
-    "rocker_wall_height_at_pads_in": 10.54,
-    "rocker_wall_height_horns_in": 11.96,
-    "rocker_overall_height_in": 15.99,
+    "rocker_wall_height_at_pads_in": 11.08,
+    "rocker_wall_height_horns_in": 12.51,
+    "rocker_overall_height_in": 16.54,
     "rocker_inside_width_in": 22.64,
     "rocker_box_clearance_in": 0.48,
     "rocker_floor_in": [
@@ -102,18 +111,19 @@
     ],
     "rocker_end_height_in": [
       4.0,
-      4.41
+      4.29
     ],
     "bearing_chord_offset_in": 3.62,
-    "bearing_above_box_top_ring_in": 9.08,
+    "bearing_above_box_top_ring_in": 9.74,
     "bearing_lb_each": 6.55,
     "min_altitude_deg": 15,
-    "mirror_face_below_axis_in": 12.46,
-    "tube_weight_lb": 74.3,
-    "net_moment_lb_in": 0.0,
-    "dobstuff_layout_counterweight_lb": 23.7,
-    "counterweight_lb_at_mirror_end": 0.0,
-    "counterweight_arm_in": 17.8,
+    "mirror_face_below_axis_in": 13.12,
+    "tube_weight_lb": 92.8,
+    "net_moment_lb_in": 81.0,
+    "net_moment_light_eyepiece_lb_in": 15.0,
+    "dobstuff_layout_counterweight_lb": 42.4,
+    "counterweight_lb_at_mirror_end": 4.4,
+    "counterweight_arm_in": 18.4,
     "alt_external_ratio": 112.0,
     "az_external_ratio": 120.0,
     "coma_corrector_fit": {
@@ -145,7 +155,7 @@
   "rocker": {
     "ply": 0.709,
     "R": 14.0,
-    "swing": 22.161006294841396,
+    "swing": 22.70790611218921,
     "bearing_t": 1.418,
     "bearing_x_in": 10.839,
     "bearing_x_out": 12.257,
@@ -227,8 +237,8 @@
     "az_stack": 1.1535,
     "floor_z0": 3.3215000000000003,
     "floor_top": 4.0305,
-    "z_alt": 26.691506294841396,
-    "h_alt": 22.661006294841396,
+    "z_alt": 27.23840611218921,
+    "h_alt": 23.20790611218921,
     "arc_r": 14.4,
     "lam_t": 0.06,
     "pad_seat_r": 14.25,
@@ -243,12 +253,12 @@
     "depth": 26.0,
     "L": 27.418,
     "end_h": 4.0,
-    "h_pad": 10.536650641859254,
-    "h_dip": 8.261006294841396,
-    "h_horn": 11.959720807966919,
+    "h_pad": 11.083550459207068,
+    "h_dip": 8.80790611218921,
+    "h_horn": 12.506620625314733,
     "y_horn": 9.63548073156756,
     "y_pad": 6.999999999999999,
-    "end_h_max": 4.413577509636537,
+    "end_h_max": 4.28939381931253,
     "floor_w": 24.057,
     "floor_l": 27.418,
     "ring_od": 30.0,
@@ -268,7 +278,7 @@
     ],
     "pivot_d": 0.375,
     "pinion_pd": 0.5,
-    "cap_z": 12.351506294841396,
+    "cap_z": 12.89840611218921,
     "alt_head_angle": -50,
     "lateral_stop_angle": 37,
     "az_y": 6.0,
@@ -279,7 +289,7 @@
     ],
     "az_ratio": 120.48,
     "alt_ratio": 112.48,
-    "rocker_top": 15.990220807966919,
+    "rocker_top": 16.537120625314735,
     "az_enc_anchor_y": 5.118110236220473,
     "az_enc_block_top": 3.349732283464567,
     "az_enc_floor_pocket": 0.07823228346456652
@@ -288,27 +298,27 @@
     "drive": [
       [
         -0.75,
-        7.571006294841396
+        8.11790611218921
       ],
       [
         -0.75,
-        6.471006294841397
+        7.017906112189211
       ],
       [
         3.45,
-        7.571006294841396
+        8.11790611218921
       ],
       [
         3.45,
-        6.471006294841397
+        7.017906112189211
       ],
       [
         5.575,
-        8.741006294841396
+        9.28790611218921
       ],
       [
         5.575,
-        9.141006294841397
+        9.68790611218921
       ],
       [
         2.3186655297302727,
@@ -347,13 +357,13 @@
     ]
   },
   "frame": {
-    "z_alt": 26.691506294841396,
-    "y_sec": 37.44,
-    "y_mirror": -12.46,
-    "y_ring_hi": 41.44,
-    "y_ring_lo": 33.44,
-    "y_mcage_top": -5.460000000000001,
-    "y_mcage_bot": -18.26,
+    "z_alt": 27.23840611218921,
+    "y_sec": 36.78,
+    "y_mirror": -13.12,
+    "y_ring_hi": 40.78,
+    "y_ring_lo": 32.78,
+    "y_mcage_top": -6.119999999999999,
+    "y_mcage_bot": -18.92,
     "focuser_x": -11.405,
     "bearing_x": 11.548,
     "R": 14.0,

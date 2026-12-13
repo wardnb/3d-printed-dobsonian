@@ -2,8 +2,8 @@
  "step": "dob16_alt45.step",
  "solids": 364,
  "tol_in": 0.02,
- "distance_checks": 1284,
- "seconds": 301,
+ "distance_checks": 1272,
+ "seconds": 452,
  "connected_to_ground": 364,
  "floating": [],
  "ok": true,
@@ -330,12 +330,6 @@
    "a": "alt_home_switch",
    "b": "alt_park_block",
    "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "alt_home_switch",
-   "b": "cable_home_switch",
-   "gap_in": 0.013,
    "shared_in3": 0
   },
   {
@@ -1740,12 +1734,6 @@
    "a": "quad_studs",
    "b": "quad_vanes",
    "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "quad_vanes",
-   "b": "secondary_push_screws",
-   "gap_in": 0.02,
    "shared_in3": 0
   },
   {

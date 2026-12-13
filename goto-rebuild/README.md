@@ -21,6 +21,7 @@ Design doc: [`../docs/design.md`](../docs/design.md) (exported) · living doc: h
     python focuser_board_fe.py     # plate FE of the focuser board -> out/upper_cage/focuser_board_fe.json
     python ground_ring_fe.py       # ground ring under the az rollers: axis lean vs azimuth -> out/rocker/ground_ring_fe.json (~35 s)
     python assembly_audit.py       # after dob_model.py: every solid must be attached, through touching parts, to the feet -> out/audit/attachment.json (~2 min; --pairs lists touching pairs)
+    python balance.py              # after dob_model.py: weighs every tube solid, moment about the altitude axis, axis shift still needed -> out/audit/balance.json
     python pole_insertion.py       # can each rigid pole pair enter its two cups; gib travel; cone seat left -> out/truss_joints/pole_insertion.json
     python reach_check.py          # after dob_model.py: driver on every drawn screw and every empty fastener hole at its build stage (build_order.py), finger room at 15-90 deg -> out/audit/reach.json (~5 min)
     python motion_sweep.py         # after reach_check.py: tube 15-90 deg, rocker 360 deg, cables, undrawn heads, five setup moves -> out/audit/motion_sweep.json (~8 min)
