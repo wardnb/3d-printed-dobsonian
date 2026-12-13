@@ -38,6 +38,7 @@
     "board_inner_from_axis": 8.75,
     "focuser_racked_in": 2.9375,
     "focuser_travel": 2.0,
+    "focuser_drawtube_len": 3.5,
     "truss_pole_od": 1.24,
     "truss_pole_id": 1.117,
     "plug_shank_d": 1.1,
@@ -134,19 +135,19 @@
         "spare_in_travel_mm": 10.1,
         "spare_out_travel_mm": 40.7,
         "nose_into_beam_in": 0.0,
-        "drawtube_into_beam_in": 0.15
+        "drawtube_into_beam_in": 0.0
       },
       "es_H67": {
         "spare_in_travel_mm": 0.1,
         "spare_out_travel_mm": 50.7,
         "nose_into_beam_in": 0.0,
-        "drawtube_into_beam_in": 0.55
+        "drawtube_into_beam_in": 0.0
       },
       "es_H76": {
         "spare_in_travel_mm": -8.9,
         "spare_out_travel_mm": 59.7,
         "nose_into_beam_in": 0.0,
-        "drawtube_into_beam_in": 0.9
+        "drawtube_into_beam_in": 0.0
       },
       "paracorr": {
         "spare_out_travel_mm": 37.7,

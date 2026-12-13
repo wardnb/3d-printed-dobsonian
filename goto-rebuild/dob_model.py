@@ -69,6 +69,7 @@ P = dict(
     board_inner_from_axis=8.75,
     focuser_racked_in=2.9375,     # drawtube top above the BOARD, racked in: 3/16 base + 2.75 MEASURED 2026-12-13 (was 1.405 "spec")
     focuser_travel=2.0,           # MEASURED 2026-12-13 (2.75 -> 4.75 above the base); was 1.5
+    focuser_drawtube_len=3.5,     # MEASURED 2026-12-13 by eye ("looks like 3.5"): its end is 3/4 in below the TOP of the base racked in (2.75 + 0.75), i.e. 0.56 below the board's outer face; was 4.49 from a spec guess
     # Truss (design)
     truss_pole_od=1.24,           # ORDERED 2026-11-03: Rock West 45562, 1.125 ID x 1.24 OD x 72", UD (was 1.25 x 0.062 nominal)
     truss_pole_id=1.117,          # MEASURED 2026-11-09 (tube 1: 1.10-1.12 around the bore, mostly 1.115-1.119; spec 1.125). Re-measure all 6 ends ≥ 1" deep
@@ -524,7 +525,7 @@ checks = dict(
 _L = P["L_secondary_to_focus"]
 _rack_in = P["board_inner_from_axis"] + 0.25 + P["focuser_racked_in"]      # drawtube top, racked in
 _rack_out = _rack_in + P["focuser_travel"]
-_dt_len = P["focuser_racked_in"] + 1.55                                      # drawtube length: 1.55 in below the mounting face racked in is a SPEC figure, NOT measured
+_dt_len = P["focuser_drawtube_len"]                                          # MEASURED 2026-12-13 (was racked_in + 1.55, a spec figure)
 _beam_r = P["mirror_dia"] / 2
 _cc = {}
 for _H in (57, 67, 76):          # ES HR: focal plane height above the barrel shoulder, mm (not published; bracketed)

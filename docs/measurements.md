@@ -215,3 +215,5 @@ Base plate 3/16" thick (Nick, 2026-12-13).
 Width across both knobs, tip to tip: about 6-1/8" (Nick, 2026-12-13, by eye). In the model.
 Drawtube top above the TOP of the base plate: 2.75" racked in, 4.75" racked out, so 2.0" of travel (Nick, 2026-12-13). The model has 1.405" above the BOARD and 1.5" travel ("spec", evidently the low-profile figure): real racked-in height above the board is 2.94". NOT yet in the model: it breaks the L = 12.5" focal-plane decision (ES corrector cannot reach focus). Options put to Nick 2026-12-13.
 Focuser with its BA20FL base and screws, without the red printed plate: 974 g = 2.15 lb (Nick, 2026-12-13, confirmed; model assumed 3.0 lb). To apply: P["focuser_lb"] in dob_model.py and the feather_touch rule in balance.py.
+
+- 2026-12-13 Feather Touch drawtube: about 3.5" long ("looks like"), end 3/4" inside the base plate racked in. Read as 3/4" below the base's TOP face (2.75 above + 0.75 below = 3.5). If it was from the underside the tube is 3.69" and sits 0.19" lower; either way it is outside the beam.
