@@ -49,7 +49,9 @@ STRUTS = [45, 135, 225, 315]         # 3/4" square posts between the rings; also
 CLOCK_DEG = 4                        # secondary clocking range (+/- deg): wire-spider hub's pull-screw slots (the quad hub clocks at the holder's vee plate)
 STRUT_SQ = 0.75
 QUAD = [0, 90, 180, 270]             # straight 4-vane spider blocks (0 deg shared with the curved set)
-FINDER = 150                         # Waypoint finder (UniGuide 50) cradle, spanning both rings
+FINDER = 153                         # Waypoint finder (UniGuide 50) cradle, spanning both rings. Was 150 until 2026-12-13: on the lower
+#                                      ring its two #10 holes (r 9.15, 9.85) then fell ON the 150 deg pair block's Helicoil (r 9.15) and
+#                                      dowel (r 9.95) holes (found by reach_check.py's hole audit). 3 deg = 0.48 in of ring between them.
 # Finder cradle (v3.2, lightened): a 1/4" x 1.0" 6061 bar outside the rings at FINDER, on a 1/2" angle block
 # at each ring; a 1/4" tilt plate on the bar carries the finder shoe. The plate stands on three ball-point
 # set screws: two side by side at the mirror end (the pitch hinge, so the plate cannot roll) and one at the

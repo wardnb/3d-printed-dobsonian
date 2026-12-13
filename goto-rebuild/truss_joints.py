@@ -60,7 +60,11 @@ GIB_Z = 0.0                                         # gib bore axis at the apex 
 GIB_TIP_ENGAGED = 1.15                              # tip depth from the outside face when tight (shank at BLOCK_R/2 = 1.0)
 GIB_BORE_DEPTH = 1.25                               # from the outside face; 0.75 wall left to the inside face
 GIB_TRAVEL = 0.35                                   # released tip at 0.80 (0.2 behind the head) -> ~7 turns of 1/4-20
-PLATE_T, PLATE_W, PLATE_H = 0.125, 1.6, 1.2         # steel retainer plate on the outside face, 1/4-20 PEM nut, 2 x #8-32 at +/-0.55
+PLATE_T, PLATE_W, PLATE_H = 0.125, 1.6, 1.3         # steel retainer plate on the outside face, 1/4-20 PEM nut, 2 x #8-32
+# Retainer screws (2026-12-13): they were at +/-0.55 on the bore's centreline, under the rim of the 1.25 in knob, which is
+# captive on the plate (reach_check.py: no driver could get onto them). Now 0.56 ABOVE the bore axis at +/-0.58: 0.81 from
+# the knob axis, so a straight key passes the knob. The plate is shifted up PLATE_DY to keep 0.27 of edge round them.
+RET_DT, RET_DY, PLATE_DY = 0.58, 0.56, 0.18
 KNOB_D, KNOB_T = 1.25, 0.45
 # Spigot = a separate turned 6061 part (2026-10-31: integral it made the socket stock 3.6" tall, too tall for the AltMill's
 # Z on the wedge fixtures). Short Ø0.50 x 0.11 pilot into a matching register in the block's underside, bonded, and a
@@ -218,8 +222,8 @@ def socket_block(b):
         # B sits on the stub's radial line +/- NODE_OFF tangentially, so the face point is B moved out radially
         p_face = (B[0] + rd[0] * BLOCK_R / 2, p_ax[1], B[2] + rd[2] * BLOCK_R / 2)
         blk = blk.cut(cyl(GIB_D / 2, GIB_BORE_DEPTH + 0.2, along(p_face, rd, 0.2), (-rd[0], 0, -rd[2])))
-        for dt in (-0.55, 0.55):                       # #8-32 tap drill for the retainer plate
-            q = (p_face[0] + td[0] * dt, p_face[1], p_face[2] + td[2] * dt)
+        for dt in (-RET_DT, RET_DT):                   # #8-32 tap drill for the retainer plate
+            q = (p_face[0] + td[0] * dt, p_face[1] + RET_DY, p_face[2] + td[2] * dt)
             blk = blk.cut(cyl(0.068, 0.40, along(q, rd, 0.01), (-rd[0], 0, -rd[2])))
         # solids: gib (engaged), retainer plate, knob + stud, head screw on the plug
         gib = cyl(GIB_D / 2, GIB_TIP_ENGAGED, p_face, (-rd[0], 0, -rd[2]))
@@ -229,7 +233,7 @@ def socket_block(b):
         # wedge underside: drawn flat at the head-top level (the real face rises 8 deg toward the tip)
         y_head_top = B[1] - (HEAD_SHANK - WASHER_T - S_NOSE) * abs(d_dn.y)    # washer top
         gib = gib.cut(cq.Workplane("XY").box(6 * IN, 2 * IN, 6 * IN).translate(v(B[0], y_head_top - 1.0, B[2])))
-        plate = block((p_face[0] + rd[0] * PLATE_T / 2, p_face[1], p_face[2] + rd[2] * PLATE_T / 2), b, PLATE_W, PLATE_H, PLATE_T, fillet=0)
+        plate = block((p_face[0] + rd[0] * PLATE_T / 2, p_face[1] + PLATE_DY, p_face[2] + rd[2] * PLATE_T / 2), b, PLATE_W, PLATE_H, PLATE_T, fillet=0)
         knob = cyl(KNOB_D / 2, KNOB_T, along(p_face, rd, PLATE_T + 0.05), rd)
         stud = cyl(0.125, PLATE_T + 0.05 + KNOB_T + 0.3, along(p_face, (-rd[0], 0, -rd[2]), 0.3), rd)
         hw = gib.union(plate).union(knob).union(stud)

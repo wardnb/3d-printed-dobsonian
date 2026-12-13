@@ -540,14 +540,14 @@
    1.25
   ],
   [
-   -1.35,
-   1.0,
+   -1.38,
+   1.56,
    0.136,
    0.4
   ],
   [
-   -0.25,
-   1.0,
+   -0.22000000000000008,
+   1.56,
    0.136,
    0.4
   ],
@@ -558,14 +558,14 @@
    1.25
   ],
   [
-   0.25,
-   1.0,
+   0.22000000000000008,
+   1.56,
    0.136,
    0.4
   ],
   [
-   1.35,
-   1.0,
+   1.38,
+   1.56,
    0.136,
    0.4
   ]
@@ -643,7 +643,7 @@
  "ops": {
   "socket block (x3: 1 point, 2 back), stock 2-1/4 square bar cut 3.70 (faced to 3.6 t x 2.0 r x 2.1 u)": [
    "Op1 vise: square the stock to 3.60 x 2.00 x 2.10",
-   "Op2 vise, outside (radial) face up: two \u00d80.625 gib bores 1.25 deep at t -/+0.8, u 1.00 (helical, 1/4 flat LOC >= 1.3) + four #8-32 tap drills at +/-0.55 (socket_op2 DXF / .nc); tap #8-32 by hand",
+   "Op2 vise, outside (radial) face up: two \u00d80.625 gib bores 1.25 deep at t -/+0.8, u 1.00 (helical, 1/4 flat LOC >= 1.3) + four #8-32 tap drills at +/-0.58, 0.56 above the bore axes (socket_op2 DXF / .nc); tap #8-32 by hand",
    "Op3/Op4 printed fixture, station L then R: 60 deg cup + \u00d80.70 apex hole (.nc files, touch-plate zero on the post corner)",
    "Op5 vise, underside up: \u00d80.504 register 0.12 deep + #7 (0.201) drill 0.70 deep on the centre, tap 1/4-20 0.60 deep (socket_op5 DXF)",
    "Spigot (x3, milled upright in the vise from 1-3/4 square cut 2.40, 0.75 grip): \u00d81.569 x 1.50 (fit to the measured stub bore, 0.003 radial bond gap), \u00d80.50 x 0.11 pilot on top, 0.266 through hole, \u00d80.39 x 0.26 counterbore in the bottom (socket_spigot STEP)",

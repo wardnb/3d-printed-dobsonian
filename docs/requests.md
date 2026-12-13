@@ -7,6 +7,24 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 ## 2026-12-12 — open items
 
+- DONE 2026-12-13 (Nick: "Let's address this", the four things no check covered): **(1) fasteners that are only
+  holes:** `reach_check.py` now finds every fastener-size hole from the solids, tests a driver on each empty one and
+  stands a head on it for the sweep; **(2) cables** are solids (`cables.py`) with a designed altitude crossing (two
+  2" posts, free span on the axis) and are swept, slack included; **(3) order:** `build_order.py` stages, reach is
+  tested at the stage a fastener goes in, and `motion_sweep.py` slides the five setup moves; **(4) every altitude:**
+  knobs and levers are checked at 15–90°. Faults these found, all fixed in the model: gib retainer screws under their
+  captive knob (moved 0.56" up; socket Op2 G-code, plate DXF and drawing sheet regenerated); finder cradle's
+  lower-ring holes on the pair block's stud and dowel holes (cradle to 153°); az brake pad caught the belt when the
+  rocker was lifted off (pad band above the belt now, az drive 0.2" lower); D-to-box bolt heads proud beside the
+  lateral tabs (counterbored); alt lever grip 0.8" from the D's web at the zenith (grip bar outboard); az handle
+  along the wall (re-clocked 26° out). Flush flat heads are now REQUIRED at the arm-plate standoffs, the 270° node
+  block and the cradle's ring screws; roller-block cross bolts are tapped into the inboard cheek.
+  **NEW OPEN FAULT from the setup-move check: a pole pair cannot slide into its two cups as drawn** (nose screws
+  and washers hit the apex-hole walls after 0.2" of travel; see the top of `docs/joints.md`). Decide before the
+  socket blocks are cut.
+  Still open: FTF2015 measurements; electronics sizes; six small-part drawings; balance re-solve; countersink notes
+  on the DXFs; the primary's push knobs sit 0.1" from the bolt spring stacks (two-finger grip only: look at it on
+  the bench); what `docs/joints.md` lists under "Not checked by anything".
 - DONE 2026-12-13 (Nick: "let's knock out the rest of this"): brake and clutch **detail plates as DXFs**
   (`out/drive/`: rockers, alt base plate, cam cheeks, az cam disc and handle; in the cut plan, they fit the bought
   discs); brake adjustment moved to slots under the shoe, return spring added; **parking bushing position** checked

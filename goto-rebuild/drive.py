@@ -78,6 +78,12 @@ BRAKE_HOLD_INLB = dict(alt=100.0, az=120.0)     # hold torque wanted with the pi
 PARK_U, PARK_W = 5.575, 2.1
 
 
+# The az handle is clamped on its shaft so that it stands the same angle off the wall in both positions (2026-12-13: it
+# lay ALONG the wall in drive, 0.45" off it, with no room for fingers behind it). 128 deg of throw -> 26 deg either side.
+ALT_GRIP_OUT = 1.3
+AZ_HANDLE_OUT_DEG = (180.0 - (CAM_THROW_DEG + CAM_OVER_DEG)) / 2
+
+
 def belt_c(n1, n2, loop_mm):
     """Centre distance (mm) for a closed GT2 loop."""
     p1, p2 = n1 * PITCH / math.pi, n2 * PITCH / math.pi
@@ -203,7 +209,8 @@ def frames(G):
     r = math.hypot(px, py)
     ew = (-px / r, -py / r, 0.0)
     eu = (py / r, -px / r, 0.0)                  # tangent, away from the drive wall
-    az = dict(O=(px, py, G["ground_top"] - 0.18), e_u=eu, e_w=ew, e_s=(0, 0, 1), sA=(G["floor_z0"] + 0.04) - (G["ground_top"] - 0.18))
+    zb = sum(G["az_belt_z"]) / 2                 # belt centre on the ring rim (the belt is the LOWER band since 2026-12-13)
+    az = dict(O=(px, py, zb), e_u=eu, e_w=ew, e_s=(0, 0, 1), sA=(G["floor_z0"] + 0.04) - zb)
     return dict(alt=alt, az=az)
 
 
@@ -390,7 +397,9 @@ def module(G, axis, ratio="2:1", engaged=True):
         for s0 in (sm - 0.25, sm + 0.125):
             q = _cyl(pl, sgn, Cc[0], Cc[1], s0, 0.125, CAM_RC).union(_strip(pl, sgn, Cc, Hc, 0.4, s0, 0.125))
             lev = q if lev is None else lev.union(q)
-        S["alt_cam_lever"] = (lev.union(_cyl(pl, sgn, Hc[0], Hc[1], sm - 0.25, 0.5, 0.25)), "BLACK")   # grip joins the cheeks
+        # grip: a 1/2" bar through both cheeks, standing ALT_GRIP_OUT outboard of them (2026-12-13: as a 1/2" spacer between
+        # the cheeks it sat 0.8" from the D's web at the zenith, with no room for fingers behind it)
+        S["alt_cam_lever"] = (lev.union(_cyl(pl, sgn, Hc[0], Hc[1], sm - 0.25, 0.5 + ALT_GRIP_OUT, 0.25)), "BLACK")
         S["alt_cam_pin"] = (_cyl(pl, sgn, Pc[0], Pc[1], sm - 0.3, 0.6, 0.125), "ALU")
         pin_w = Pc[1]
         S["alt_guide_rod"] = (_cyl_w(F, U_TAIL, -2.1, pin_w + 0.2, sm, ROD_R), "ALU")
@@ -434,7 +443,7 @@ def module(G, axis, ratio="2:1", engaged=True):
         sT = sB + PLATE_T
         sy = -1.0 if eu[1] > 0 else 1.0                                          # the wall runs along world y: lay the handle along it
         wall_deg = math.degrees(math.atan2(sy * ew[1], sy * eu[1])) % 360       # (the arm's tangent is ~23 deg off the wall)
-        Pc, Cc, Hc = cam_points(engaged, wall_deg - (270.0 - CAM_THROW_DEG))
+        Pc, Cc, Hc = cam_points(engaged, wall_deg + AZ_HANDLE_OUT_DEG - (270.0 - CAM_THROW_DEG))
         S["az_tail_block"] = (_box(pl, sgn, U_TAIL, tw, sT, 0.6, 0.6, 0.35), "ALU")
         S["az_cam"] = (_cyl(pl, sgn, Cc[0], Cc[1], sT + 0.03, PLATE_T, CAM_RC), "BLACK")
         foot = cq.Workplane("XY").box(0.6 * IN, 1.1 * IN, 0.75 * IN).translate(cq.Vector(
@@ -445,13 +454,13 @@ def module(G, axis, ratio="2:1", engaged=True):
         S["az_cam_lever"] = (_strip(pl, sgn, Pc, (Pc[0] + (Hc[0] - Cc[0]), Pc[1] + (Hc[1] - Cc[1])), 0.5, sT + 1.17, 0.25)
                              .union(_cyl(pl, sgn, Pc[0], Pc[1], sT + 1.17, 0.25, 0.3)), "BLACK")
         # brake: the same rocker as on alt, in a plane just under the floor, on a 3/16" strip screwed up into the floor;
-        # the shoe hangs down to the bare rim of the UPPER ring layer under the belt (the arm ends stand 0.1" proud of
-        # the lower layer, so the pad must stay above them)
+        # the shoe hangs down to the bare top band of the upper ring layer's rim, ABOVE the belt, so the rocker can be
+        # lifted straight off its pivot post without the pad catching the belt
         Rr = G["ring_od"] / 2
         w0 = math.hypot(*G["az_pinion_xy"]) - Rr
         s_fl = G["floor_z0"] - F["O"][2]
         s_rock = s_fl - 0.19 - 0.02 - PLATE_T
-        s_rim = (G["ring_z0"] + 0.13 - F["O"][2], G["ground_top"] - 0.36 - 0.03 - F["O"][2])
+        s_rim = (G["az_pad_z"][0] - F["O"][2], G["az_pad_z"][1] - F["O"][2])
         bk, pv = brake(F, pl, sgn, "az", Rr, w0, s_rock, s_rim, tw, s_rock - 0.08)
         S.update(bk)
         S["az_brake_striker"] = (_box(pl, sgn, U_TAIL, -R_LOBE["tail"] + 0.15, s_rock, 0.4, 0.3, sA - s_rock), "ALU")   # under plate A's tail

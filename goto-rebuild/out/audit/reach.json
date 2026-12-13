@@ -1,139 +1,2809 @@
 {
  "step": "dob16_alt45.step",
- "pose": "altitude 45 deg",
- "checked": 55,
- "skipped": "not hand-tool fasteners or fitted once on the bench before the neighbours exist: pivot post (pressed), collimation bolts and push screws (their knobs are checked), socket spigot bolts and motor screws (sub-assemblies), dowels and pressed pins, the retracted parking plunger, feet and under-floor screws (rocker upside down on the bench)",
- "accepted": {
-  "az_cam_lever": "lies 0.45 in off the wall in drive: hooked outward with a finger (the way it moves), pushed back with the palm"
- },
+ "altitudes_deg": [
+  15,
+  30,
+  45,
+  60,
+  75,
+  90
+ ],
+ "drawn_screws": 58,
+ "hole_lines": 220,
+ "lines_with_a_drawn_part": 58,
+ "empty_lines": 162,
+ "controls": 15,
+ "unstaged_parts": [],
+ "skipped": "pressed or hand-fitted, no driver: pivot post, dowels and pins, the parking plunger, foot studs (turned by the foot); collimation bolts are snugged once by their heads under the mirror board with the box on its side",
+ "accepted": [
+  {
+   "part": "arm_plate",
+   "dia": 0.201,
+   "result": "head fouls",
+   "blockers": [
+    "alt_base_plate",
+    "alt_motor_flange",
+    "az_motor_flange",
+    "alt_arm_plate_A",
+    "az_arm_plate_A",
+    "alt_arm_plate_B",
+    "az_arm_plate_B"
+   ],
+   "why": "standoff screws are #10-32 FLAT HEADS countersunk flush in both plates' outer faces: plate A runs 0.1 in off the base plate and the motor flange lies over the +3.10 standoff on plate B. They go in before the motor and before the arm is hung on its pivot"
+  },
+  {
+   "part": "cage_ring_lower",
+   "dia": 0.257,
+   "result": "head fouls",
+   "blockers": [
+    "pair_blocks"
+   ],
+   "why": "270 deg diagonal node block: two 1/4-20 FLAT HEADS countersunk flush in the ring's underside, because the 270 deg pair block seats over them"
+  },
+  {
+   "part": "cage_finder_cradle",
+   "result": "head fouls",
+   "blockers": [
+    "pair_blocks"
+   ],
+   "why": "cradle block screws are #10 FLAT HEADS countersunk flush in the rings' outer faces; under the lower ring the 150 deg pair block seats over them"
+  },
+  {
+   "part": "cage_finder_adjuster",
+   "dia": 0.136,
+   "result": "BLOCKED",
+   "why": "the bought finder shoe is drawn as a solid block fused to the tilt plate: its two #8-32 are reached down the open dovetail channel with the finder slid out (shoe size and hole spacing ASSUMED)"
+  }
+ ],
  "summary": [
   {
+   "kind": "drawn screw",
    "part": "alt_brake_pivot_screw",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "alt_brake_shoe_screw_0",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "alt_brake_shoe_screw_1",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
-   "part": "alt_cam_lever",
-   "result": "hand",
+   "kind": "drawn screw",
+   "part": "alt_motor_screw_0",
+   "dia_in": "",
+   "result": "driver",
    "count": 1
   },
   {
-   "part": "alt_park_knob",
-   "result": "hand",
+   "kind": "drawn screw",
+   "part": "alt_motor_screw_1",
+   "dia_in": "",
+   "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
+   "part": "alt_motor_screw_2",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
+   "part": "alt_motor_screw_3",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
    "part": "alt_pivot_bolt",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
+   "part": "az_brake_bracket_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 2
+  },
+  {
+   "kind": "drawn screw",
    "part": "az_brake_pivot_screw",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "az_brake_shoe_screw_0",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "az_brake_shoe_screw_1",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
-   "part": "az_cam_lever",
-   "result": "tight",
-   "count": 1
-  },
-  {
+   "kind": "drawn screw",
    "part": "az_enc_anchor",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
+   "part": "az_motor_screw_0",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
+   "part": "az_motor_screw_1",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
+   "part": "az_motor_screw_2",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
+   "part": "az_motor_screw_3",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
    "part": "az_pivot_bolt",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "cage_baffle_screws",
-   "result": "driver",
-   "count": 7
-  },
-  {
-   "part": "cage_baffle_screws",
-   "result": "short key",
-   "count": 1
-  },
-  {
-   "part": "cage_board_screws",
-   "result": "driver",
-   "count": 6
-  },
-  {
-   "part": "cage_finder_screws",
+   "dia_in": "",
    "result": "driver",
    "count": 8
   },
   {
-   "part": "cell_push_screws",
+   "kind": "drawn screw",
+   "part": "cage_board_screws",
+   "dia_in": "",
    "result": "driver",
-   "count": 1
+   "count": 6
   },
   {
-   "part": "cell_push_screws",
-   "result": "short key",
-   "count": 2
+   "kind": "drawn screw",
+   "part": "cage_finder_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 8
   },
   {
-   "part": "gib_clamps",
-   "result": "hand",
-   "count": 3
-  },
-  {
-   "part": "pair_knobs",
-   "result": "hand",
-   "count": 3
-  },
-  {
-   "part": "quad_studs",
+   "kind": "drawn screw",
+   "part": "electronics_bolts",
+   "dia_in": "",
    "result": "driver",
    "count": 4
   },
   {
+   "kind": "drawn screw",
+   "part": "pivot_plate_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "drawn screw",
+   "part": "quad_studs",
+   "dia_in": "",
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "drawn screw",
    "part": "secondary_bolt_stack",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "secondary_centre_bolt",
+   "dia_in": "",
    "result": "driver",
    "count": 1
   },
   {
+   "kind": "drawn screw",
    "part": "secondary_plate_screws",
+   "dia_in": "",
    "result": "driver",
    "count": 3
   },
   {
-   "part": "secondary_push_screws",
+   "kind": "hole",
+   "part": "alt_arm_plate_A + alt_arm_plate_B",
+   "dia_in": 0.201,
+   "result": "head fouls",
+   "count": 1
+  },
+  {
+   "kind": "hole",
+   "part": "alt_bearing_drive",
+   "dia_in": 0.26,
+   "result": "driver",
+   "count": 6
+  },
+  {
+   "kind": "hole",
+   "part": "alt_bearing_drive",
+   "dia_in": 0.375,
+   "result": "not a fastener",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "alt_bearing_plain",
+   "dia_in": 0.26,
+   "result": "driver",
+   "count": 6
+  },
+  {
+   "kind": "hole",
+   "part": "alt_bearing_plain",
+   "dia_in": 0.375,
+   "result": "not a fastener",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "alt_roller_blocks + rocker_wall_drive",
+   "dia_in": 0.26,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "alt_roller_blocks + rocker_wall_plain",
+   "dia_in": 0.26,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "az_arm_plate_A + az_arm_plate_B",
+   "dia_in": 0.201,
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "hole",
+   "part": "az_arm_plate_A + az_arm_plate_B",
+   "dia_in": 0.281,
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "hole",
+   "part": "az_roller_blocks",
+   "dia_in": 0.16,
+   "result": "driver",
+   "count": 16
+  },
+  {
+   "kind": "hole",
+   "part": "cage_finder_adjuster",
+   "dia_in": 0.136,
+   "result": "BLOCKED",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "cage_finder_cradle",
+   "dia_in": 0.159,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "cage_finder_cradle + cage_ring_lower",
+   "dia_in": 0.159,
+   "result": "head fouls",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "cage_finder_cradle + cage_ring_upper",
+   "dia_in": 0.159,
+   "result": "driver",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "cage_focuser_board",
+   "dia_in": 0.136,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "cage_focuser_board",
+   "dia_in": 0.159,
    "result": "driver",
    "count": 3
+  },
+  {
+   "kind": "hole",
+   "part": "cage_ring_lower",
+   "dia_in": 0.257,
+   "result": "driver",
+   "count": 10
+  },
+  {
+   "kind": "hole",
+   "part": "cage_ring_lower",
+   "dia_in": 0.257,
+   "result": "head fouls",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "cage_ring_upper",
+   "dia_in": 0.257,
+   "result": "driver",
+   "count": 18
+  },
+  {
+   "kind": "hole",
+   "part": "cell_frame",
+   "dia_in": 0.144,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "cell_frame",
+   "dia_in": 0.312,
+   "result": "driver",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "cell_frame + cell_ribs",
+   "dia_in": 0.159,
+   "result": "driver",
+   "count": 16
+  },
+  {
+   "kind": "hole",
+   "part": "cell_frame + cell_ribs",
+   "dia_in": 0.257,
+   "result": "driver",
+   "count": 3
+  },
+  {
+   "kind": "hole",
+   "part": "cell_triangles",
+   "dia_in": 0.159,
+   "result": "driver",
+   "count": 9
+  },
+  {
+   "kind": "hole",
+   "part": "pair_blocks",
+   "dia_in": 0.25,
+   "result": "not a fastener",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "rocker_wall_drive",
+   "dia_in": 0.26,
+   "result": "driver",
+   "count": 10
+  },
+  {
+   "kind": "hole",
+   "part": "secondary_carrier",
+   "dia_in": 0.127,
+   "result": "not a fastener",
+   "count": 1
+  },
+  {
+   "kind": "hole",
+   "part": "secondary_carrier",
+   "dia_in": 0.177,
+   "result": "not a fastener",
+   "count": 3
+  },
+  {
+   "kind": "hole",
+   "part": "socket_blocks",
+   "dia_in": 0.136,
+   "result": "driver",
+   "count": 12
+  },
+  {
+   "kind": "knob",
+   "part": "alt_park_knob",
+   "dia_in": "",
+   "result": "hand",
+   "count": 1
+  },
+  {
+   "kind": "knob",
+   "part": "cell_push_screws",
+   "dia_in": "",
+   "result": "two-finger grip",
+   "count": 3
+  },
+  {
+   "kind": "knob",
+   "part": "gib_clamps",
+   "dia_in": "",
+   "result": "hand",
+   "count": 3
+  },
+  {
+   "kind": "knob",
+   "part": "pair_knobs",
+   "dia_in": "",
+   "result": "hand",
+   "count": 3
+  },
+  {
+   "kind": "knob",
+   "part": "secondary_push_screws",
+   "dia_in": "",
+   "result": "hand",
+   "count": 3
+  },
+  {
+   "kind": "lever",
+   "part": "alt_cam_lever",
+   "dia_in": "",
+   "result": "hand",
+   "count": 1
+  },
+  {
+   "kind": "lever",
+   "part": "az_cam_lever",
+   "dia_in": "",
+   "result": "hand",
+   "count": 1
+  },
+  {
+   "kind": "slot",
+   "part": "cell_frame",
+   "dia_in": 0.205,
+   "result": "driver",
+   "count": 3
+  },
+  {
+   "kind": "slot",
+   "part": "cell_frame",
+   "dia_in": 0.27,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "slot",
+   "part": "secondary_carrier",
+   "dia_in": 0.127,
+   "result": "not a fastener",
+   "count": 1
+  }
+ ],
+ "not_reachable_on_finished_scope": [
+  {
+   "part": "az_brake_bracket_screws",
+   "remove_first": [
+    "ground_ring",
+    "ground_ring_lower",
+    "rocker_wall_drive"
+   ]
   }
  ],
  "findings": [],
- "seconds": 81,
+ "heads": [
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    287.5153,
+    58.894104455149,
+    141.2621
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    313.14390000000003,
+    58.89410445514899,
+    160.3121
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    287.5153,
+    160.71431481539,
+    138.0871
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    339.81390000000005,
+    175.95431481539,
+    138.0871
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    287.5153,
+    -19.05,
+    266.73825988897
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    314.29959999999994,
+    -193.8117728463,
+    311.79242221413
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    314.29959999999994,
+    -220.2082271536,
+    327.03242221413
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    287.5153,
+    -19.05,
+    294.67825988897
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    313.14390000000003,
+    87.63,
+    266.73825988897
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    287.5153,
+    87.63,
+    294.67825988897
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    314.29959999999994,
+    193.81177284632,
+    311.79242221413
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    329.6539,
+    141.605,
+    324.39625988897
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:rocker_wall_drive",
+   "tube": false,
+   "at": [
+    329.6539,
+    141.605,
+    334.55625988897
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    314.29959999999994,
+    220.20822715367,
+    327.03242221413
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    -314.29960000000005,
+    -193.8117728463,
+    311.79242221413
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    -314.29960000000005,
+    -220.2082271536,
+    327.03242221413
+   ],
+   "dir": [
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    -278.73960000000005,
+    193.81177284632,
+    311.79242221413
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_roller_blocks",
+   "tube": false,
+   "at": [
+    -278.73960000000005,
+    220.20822715367,
+    327.03242221413
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    209.95838811059,
+    231.51100280116,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    226.48205937336,
+    248.03467406393,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    231.51100280116,
+    209.95838811059,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    248.03467406393,
+    226.48205937336,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -231.5110028011,
+    209.95838811059,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -248.0346740639,
+    226.48205937336,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -209.9583881105,
+    231.51100280116,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -226.4820593733,
+    248.03467406393,
+    109.99470000000001
+   ],
+   "dir": [
+    -8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -209.9583881105,
+    -231.5110028011,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -226.4820593733,
+    -248.0346740639,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -231.5110028011,
+    -209.9583881105,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    -248.0346740639,
+    -226.4820593733,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    -8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    231.51100280116,
+    -209.9583881105,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    248.03467406393,
+    -226.4820593733,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    209.95838811059,
+    -231.5110028011,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_roller_blocks",
+   "tube": false,
+   "at": [
+    226.48205937336,
+    -248.0346740639,
+    109.99470000000001
+   ],
+   "dir": [
+    8.659560562355e-17,
+    8.659560562355e-17,
+    1.0
+   ],
+   "r": 3.2512000000000003,
+   "h": 4.064
+  },
+  {
+   "name": "head:az_arm_plate_A",
+   "tube": false,
+   "at": [
+    378.87361011616,
+    75.462266024448,
+    85.3821
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 4.084320000000001,
+   "h": 5.1054
+  },
+  {
+   "name": "head:az_arm_plate_A",
+   "tube": false,
+   "at": [
+    345.67985517721,
+    182.78941605207,
+    128.56210000000002
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "r": 5.70992,
+   "h": 7.1374
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    143.03240571599,
+    -210.4933828313591,
+    279.8656853954725
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    139.78814955598,
+    -229.09094765110686,
+    298.46325021522017
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    156.17902131848,
+    -240.53616020283727,
+    309.9084627669507
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    116.58433985746,
+    -256.7006212207618,
+    326.0729237848752
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    91.128953184184,
+    -267.092739313229,
+    336.4650418773424
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    70.390544819599,
+    -275.559159075007,
+    344.9314616391204
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    48.393499563474,
+    -284.53941519607616,
+    353.91171776018956
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    35.7505,
+    -270.0363015605495,
+    357.36911636680117
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 2.9260800000000002,
+   "h": 3.6576
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -105.41,
+    -166.21536564799672,
+    253.54818045424838
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 6.3500000000000005,
+   "h": 7.9375
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -143.0324057159,
+    -210.4933828313591,
+    279.8656853954725
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -139.7881495559,
+    -229.09094765110686,
+    298.46325021522017
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -156.1790213184,
+    -240.53616020283727,
+    309.9084627669507
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -91.12895318418,
+    -267.092739313229,
+    336.4650418773424
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -70.39054481959,
+    -275.559159075007,
+    344.9314616391204
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -35.7505,
+    -270.0363015605495,
+    357.36911636680117
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 2.9260800000000002,
+   "h": 3.6576
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -48.39349956347,
+    -284.53941519607616,
+    353.91171776018956
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -116.5843398574,
+    -256.7006212207618,
+    326.0729237848752
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    35.7505,
+    -320.5951435221688,
+    407.9279583284205
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 2.9260800000000002,
+   "h": 3.6576
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    3.421663156818e-15,
+    -343.80910559513256,
+    413.18140815924596
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    4.976964591735e-15,
+    -361.76961783727086,
+    431.14192040138425
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    9.307470402659e-15,
+    -378.70245736083393,
+    448.0747599249474
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    105.41,
+    -424.41607943474276,
+    511.74889424099445
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 6.3500000000000005,
+   "h": 7.9375
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    8.243097605061e-15,
+    -399.48669354576134,
+    468.8589961098748
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    1.104264018791e-14,
+    -431.8156155816103,
+    501.18791814572376
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -35.7505,
+    -320.5951435221688,
+    407.9279583284205
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 2.9260800000000002,
+   "h": 3.6576
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    140.54100829472998,
+    -189.67847866246237,
+    259.0507812265758
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.4864,
+   "h": 6.858
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    162.09362298528998,
+    -204.91847866248645,
+    274.29078122659985
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.4864,
+   "h": 6.858
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    181.915564268145,
+    -230.02926054118635,
+    299.4015631052998
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 4.1656,
+   "h": 5.207
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -140.54100829465,
+    -189.67847866246237,
+    259.0507812265758
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.4864,
+   "h": 6.858
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -162.09362298525002,
+    -204.91847866248645,
+    274.29078122659985
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.4864,
+   "h": 6.858
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    -181.9155642681,
+    -230.02926054118635,
+    299.4015631052998
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 4.1656,
+   "h": 5.207
+  },
+  {
+   "name": "head:cell_frame",
+   "tube": true,
+   "at": [
+    1.2862342866765e-14,
+    -452.8294149049121,
+    522.2017174690255
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 4.1656,
+   "h": 5.207
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    5.362679347594e-15,
+    -325.4534620836672,
+    476.36649022708855
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    74.348505380348,
+    -344.1714108149398,
+    495.0844389583612
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    -74.34850538034,
+    -344.1714108149398,
+    495.0844389583612
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    -61.59627106454,
+    -177.67374307163578,
+    328.58677121505707
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    -75.84581204311,
+    -232.56169276732786,
+    383.4747209107492
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    -135.9447764448,
+    -268.7316937317961,
+    419.6447218752175
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    61.596271064543,
+    -177.67374307163578,
+    328.58677121505707
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    135.94477644489,
+    -268.7316937317961,
+    419.6447218752175
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cell_triangles",
+   "tube": true,
+   "at": [
+    75.845812043118,
+    -232.56169276732786,
+    383.4747209107492
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:alt_bearing_drive",
+   "tube": true,
+   "at": [
+    303.7078,
+    -195.76958343930755,
+    514.5235984855115
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_drive",
+   "tube": true,
+   "at": [
+    303.7078,
+    -253.24322261415014,
+    457.0499593106688
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_drive",
+   "tube": true,
+   "at": [
+    303.7078,
+    -113.15122712547134,
+    532.4841107276497
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_drive",
+   "tube": true,
+   "at": [
+    303.7078,
+    -163.4406614034586,
+    482.19467644966244
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_drive",
+   "tube": true,
+   "at": [
+    303.7078,
+    -208.34194200880438,
+    433.70129339588897
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_drive",
+   "tube": true,
+   "at": [
+    303.7078,
+    -149.3985614002761,
+    392.06580544844275
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_plain",
+   "tube": true,
+   "at": [
+    -256.2606,
+    -195.76958343930755,
+    514.5235984855115
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_plain",
+   "tube": true,
+   "at": [
+    -256.2606,
+    -253.24322261415014,
+    457.0499593106688
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_plain",
+   "tube": true,
+   "at": [
+    -256.2606,
+    -113.15122712547134,
+    532.4841107276497
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_plain",
+   "tube": true,
+   "at": [
+    -256.2606,
+    -163.4406614034586,
+    482.19467644966244
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_plain",
+   "tube": true,
+   "at": [
+    -256.2606,
+    -208.34194200880438,
+    433.70129339588897
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:alt_bearing_plain",
+   "tube": true,
+   "at": [
+    -256.2606,
+    -149.3985614002761,
+    392.06580544844275
+   ],
+   "dir": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "r": 5.283200000000001,
+   "h": 6.604
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    -170.6248663003,
+    721.2495293770952,
+    1157.9137892660847
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    -236.474,
+    647.2968612066646,
+    1231.8664574365152
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    170.62486630031,
+    721.2495293770952,
+    1157.9137892660847
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    241.1362553648,
+    606.8842866771762,
+    1272.279031966004
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    -236.474,
+    553.9021975475455,
+    1325.2611210956347
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    -170.6248663003,
+    479.94952937710775,
+    1399.2137892660721
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    -8.887989009984,
+    430.0904480187239,
+    1449.0728706244563
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    241.1362553648,
+    594.3147720770338,
+    1284.848546566146
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    8.887989009984,
+    430.0904480187239,
+    1449.0728706244563
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_lower",
+   "tube": true,
+   "at": [
+    170.62486630031,
+    479.94952937710775,
+    1399.2137892660721
+   ],
+   "dir": [
+    -0.0,
+    -0.7071067811865477,
+    -0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -122.4228003388,
+    883.4459580330278,
+    1283.085556484365
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -170.6248663003,
+    864.9336273142017,
+    1301.5978872031912
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -109.2269506693,
+    888.8331411017687,
+    1277.6983734156242
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -7.618627358854,
+    908.084737112285,
+    1258.446777405108
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -236.474,
+    790.9809591437711,
+    1375.5505553736218
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -231.6497510082,
+    749.6708103829905,
+    1416.8607041344026
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    7.618627358854,
+    908.084737112285,
+    1258.446777405108
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    170.62486630031,
+    864.9336273142017,
+    1301.5978872031912
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    231.64975100821,
+    749.6708103829905,
+    1416.8607041344026
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -231.6497510082,
+    738.8964442454325,
+    1427.6350702719606
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -236.474,
+    697.5862954846518,
+    1468.945219032741
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_finder_cradle",
+   "tube": true,
+   "at": [
+    -222.9209222866,
+    663.9676933196083,
+    1502.5638211977846
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_finder_cradle",
+   "tube": true,
+   "at": [
+    -207.0788262866,
+    669.6754246694796,
+    1496.8560898479132
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -170.6248663003,
+    623.6336273142142,
+    1542.8978872031787
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -122.4228003388,
+    605.121296595381,
+    1561.410217922012
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -109.2269506693,
+    599.7341135266048,
+    1566.797400990788
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    -7.618627358854,
+    580.4825175161309,
+    1586.048997001262
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    231.64975100821,
+    738.8964442454325,
+    1427.6350702719606
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    7.618627358854,
+    580.4825175161309,
+    1586.048997001262
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_ring_upper",
+   "tube": true,
+   "at": [
+    170.62486630031,
+    623.6336273142142,
+    1542.8978872031787
+   ],
+   "dir": [
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
+   ],
+   "r": 5.22224,
+   "h": 6.5278
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    566.4745561170422,
+    1337.8334796651316
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    634.3415783456567,
+    1350.4058382346261
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    674.2376295698721,
+    1445.5965531179613
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    672.4415783456533,
+    1388.5058382346228
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    672.4415783456511,
+    1312.3058382346317
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    659.8692197761615,
+    1244.438816006012
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_focuser_board",
+   "tube": true,
+   "at": [
+    -222.25,
+    710.5415783456477,
+    1350.4058382346284
+   ],
+   "dir": [
+    1.0,
+    -7.850462293417768e-17,
+    -7.85046229341777e-17
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:cage_finder_cradle",
+   "tube": true,
+   "at": [
+    -234.2367051438285,
+    639.2361532769573,
+    1485.9861830835175
+   ],
+   "dir": [
+    0.8910065241881087,
+    0.32101976096046275,
+    -0.32101976096046275
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_finder_cradle",
+   "tube": true,
+   "at": [
+    -250.07880114389513,
+    516.7850923531805,
+    1374.950584859496
+   ],
+   "dir": [
+    -0.8910065241881087,
+    -0.32101976096046275,
+    0.32101976096046275
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_finder_cradle",
+   "tube": true,
+   "at": [
+    -234.2367051438285,
+    536.861233496769,
+    1383.611263303329
+   ],
+   "dir": [
+    0.8910065241881087,
+    0.32101976096046275,
+    -0.32101976096046275
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_finder_cradle",
+   "tube": true,
+   "at": [
+    -250.07880114389513,
+    647.8968317207903,
+    1506.062324227106
+   ],
+   "dir": [
+    -0.8910065241881087,
+    -0.32101976096046275,
+    0.32101976096046275
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    241.48920789086117,
+    75.12190893935839,
+    498.67137994520937
+   ],
+   "dir": [
+    0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    256.22120789086125,
+    57.07896749402083,
+    516.714321390547
+   ],
+   "dir": [
+    0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    261.80920789086116,
+    50.23509315268101,
+    523.5581957318868
+   ],
+   "dir": [
+    0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    276.54120789086124,
+    32.19215170734344,
+    541.6011371772244
+   ],
+   "dir": [
+    0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    -276.5412078908348,
+    32.19215170733675,
+    541.6011371772311
+   ],
+   "dir": [
+    -0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    -261.80920789083484,
+    50.23509315267434,
+    523.5581957318935
+   ],
+   "dir": [
+    -0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    -256.22120789083476,
+    57.07896749401412,
+    516.7143213905537
+   ],
+   "dir": [
+    -0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    -241.48920789083482,
+    75.12190893935173,
+    498.671379945216
+   ],
+   "dir": [
+    -0.866025403784329,
+    0.3535533905934081,
+    -0.3535533905934081
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    35.052,
+    -256.8353250625778,
+    830.6286139471456
+   ],
+   "dir": [
+    6.123233995737e-17,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    5.588,
+    -256.8353250625778,
+    830.6286139471456
+   ],
+   "dir": [
+    6.123233995737e-17,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    -5.588,
+    -256.8353250625778,
+    830.6286139471456
+   ],
+   "dir": [
+    6.123233995737e-17,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  },
+  {
+   "name": "head:socket_blocks",
+   "tube": true,
+   "at": [
+    -35.052,
+    -256.8353250625778,
+    830.6286139471456
+   ],
+   "dir": [
+    6.123233995737e-17,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "r": 2.76352,
+   "h": 3.4544
+  }
+ ],
+ "seconds": 240,
  "ok": true
 }

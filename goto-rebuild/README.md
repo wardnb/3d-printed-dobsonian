@@ -21,9 +21,9 @@ Design doc: [`../docs/design.md`](../docs/design.md) (exported) · living doc: h
     python focuser_board_fe.py     # plate FE of the focuser board -> out/upper_cage/focuser_board_fe.json
     python ground_ring_fe.py       # ground ring under the az rollers: axis lean vs azimuth -> out/rocker/ground_ring_fe.json (~35 s)
     python assembly_audit.py       # after dob_model.py: every solid must be attached, through touching parts, to the feet -> out/audit/attachment.json (~2 min; --pairs lists touching pairs)
-    python motion_sweep.py         # after dob_model.py: tube through 15-90 deg and rocker through 360 deg against everything fixed -> out/audit/motion_sweep.json (~2 min)
-    python reach_check.py          # after dob_model.py: can a driver or a hand reach every drawn fastener and knob -> out/audit/reach.json (~1.5 min)
-    python soft_parts.py           # cable schedule and shroud pattern from the model -> out/audit/soft_parts.json
+    python reach_check.py          # after dob_model.py: driver on every drawn screw and every empty fastener hole at its build stage (build_order.py), finger room at 15-90 deg -> out/audit/reach.json (~5 min)
+    python motion_sweep.py         # after reach_check.py: tube 15-90 deg, rocker 360 deg, cables, undrawn heads, five setup moves -> out/audit/motion_sweep.json (~8 min)
+    python soft_parts.py           # cable lengths from cables.py's routes and the shroud pattern -> out/audit/soft_parts.json
     python cell_frame_fe.py        # plate FE of the cell frame: tilt + decentre horizon->zenith, rib/thickness variants -> out/cell/frame_fe.json
     python export_rocker.py    # rocker, ground board, bearing layers: fit checks + DXFs + cut layout on 24.4 x 48 AltMill blanks -> out/rocker/
     python cage_fe.py quad     # cage + spider collimation-drift FE

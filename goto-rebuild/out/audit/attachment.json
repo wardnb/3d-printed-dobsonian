@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 354,
+ "solids": 364,
  "tol_in": 0.02,
- "distance_checks": 1186,
- "seconds": 255,
- "connected_to_ground": 354,
+ "distance_checks": 1282,
+ "seconds": 274,
+ "connected_to_ground": 364,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -190,6 +190,12 @@
   },
   {
    "a": "alt_bearing_plain",
+   "b": "cable_trunk",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
    "b": "mirror_cage",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -197,6 +203,12 @@
   {
    "a": "alt_bearing_plain",
    "b": "track_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "trunk_post_axis",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -321,6 +333,12 @@
    "shared_in3": 0
   },
   {
+   "a": "alt_home_switch",
+   "b": "cable_home_switch",
+   "gap_in": 0.013,
+   "shared_in3": 0
+  },
+  {
    "a": "alt_jack_bearing_A",
    "b": "alt_jackshaft_8mm",
    "gap_in": 0.0,
@@ -360,6 +378,12 @@
    "a": "alt_motor_GM9000",
    "b": "alt_motor_flange",
    "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_motor_GM9000",
+   "b": "cable_alt_motor",
+   "gap_in": 0.013,
    "shared_in3": 0
   },
   {
@@ -403,6 +427,12 @@
    "b": "alt_park_pin",
    "gap_in": 0.0,
    "shared_in3": 0.0675
+  },
+  {
+   "a": "alt_park_block",
+   "b": "cable_home_switch",
+   "gap_in": 0.01,
+   "shared_in3": 0
   },
   {
    "a": "alt_park_block",
@@ -714,13 +744,13 @@
    "a": "az_brake_shoe",
    "b": "az_brake_shoe_screw_0",
    "gap_in": 0.0,
-   "shared_in3": 0.0226
+   "shared_in3": 0.0144
   },
   {
    "a": "az_brake_shoe",
    "b": "az_brake_shoe_screw_1",
    "gap_in": 0.0,
-   "shared_in3": 0.0226
+   "shared_in3": 0.0144
   },
   {
    "a": "az_cam",
@@ -786,6 +816,12 @@
    "a": "az_enc_plate",
    "b": "az_enc_reader",
    "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "az_enc_reader",
+   "b": "cable_az_encoder",
+   "gap_in": 0.01,
    "shared_in3": 0
   },
   {
@@ -957,6 +993,12 @@
    "shared_in3": 0
   },
   {
+   "a": "battery",
+   "b": "cable_battery",
+   "gap_in": 0.005,
+   "shared_in3": 0
+  },
+  {
    "a": "battery_shelf",
    "b": "rocker_floor",
    "gap_in": 0.0,
@@ -966,6 +1008,132 @@
    "a": "battery_shelf",
    "b": "rocker_wall_plain",
    "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_alt_motor",
+   "b": "cable_az_motor",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_alt_motor",
+   "b": "cable_home_switch",
+   "gap_in": 0.0138,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_alt_motor",
+   "b": "rocker_ends",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_alt_motor",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_alt_motor",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_az_encoder",
+   "b": "rocker_floor",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_az_encoder",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_az_motor",
+   "b": "rocker_ends",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_az_motor",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_az_motor",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_battery",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_home_switch",
+   "b": "rocker_ends",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_home_switch",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_home_switch",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_rocker_lead",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_rocker_lead",
+   "b": "trunk_post_axis",
+   "gap_in": 0.0037,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_rocker_lead",
+   "b": "trunk_post_horn",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_trunk",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0036,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_trunk",
+   "b": "mirror_cage",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_trunk",
+   "b": "trunk_post_axis",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_trunk",
+   "b": "truss_poles",
+   "gap_in": 0.01,
    "shared_in3": 0
   },
   {
@@ -1115,18 +1283,6 @@
   {
    "a": "cage_finder_cradle",
    "b": "pair_blocks",
-   "gap_in": 0.0071,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_finder_cradle",
-   "b": "pair_dowels",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_finder_cradle",
-   "b": "pair_knobs",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1139,6 +1295,12 @@
   {
    "a": "cage_ring_lower",
    "b": "cage_struts",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ring_lower",
+   "b": "cage_usb_hub",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1617,6 +1779,12 @@
    "shared_in3": 0
   },
   {
+   "a": "rocker_wall_plain",
+   "b": "trunk_post_horn",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
    "a": "secondary_balls",
    "b": "secondary_push_screws",
    "gap_in": 0.0,
@@ -1973,20 +2141,6 @@
    "why": "placeholder focuser: its knobs (z -1.9, r 0.75 ASSUMED) run into a board rail. Measure the FTF2015 knob position and diameter; the rails stand 0.56 in proud of the board at z +/-2.2 to 3.0"
   },
   {
-   "a": "az_brake_shoe",
-   "b": "az_brake_shoe_screw_0",
-   "in3": 0.0226,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "az_brake_shoe",
-   "b": "az_brake_shoe_screw_1",
-   "in3": 0.0226,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "alt_jackshaft_8mm",
    "b": "alt_pinion_hub",
    "in3": 0.0218,
@@ -2032,6 +2186,20 @@
    "a": "alt_pivot_bolt",
    "b": "alt_pivot_spacer",
    "in3": 0.0153,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "az_brake_shoe",
+   "b": "az_brake_shoe_screw_0",
+   "in3": 0.0144,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "az_brake_shoe",
+   "b": "az_brake_shoe_screw_1",
+   "in3": 0.0144,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

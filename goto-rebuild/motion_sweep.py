@@ -15,8 +15,18 @@ is a finding, and anything at zero gap is a collision.
   3. HAND POSITION: both sweeps again for the two drive modules with the clutch levers thrown and the arms dropped
      (the brake rockers are drawn in one position: their pads are then 0.06 in nearer the rims than drawn).
 
-Limits: cables are not modelled; bolt heads that
-are not drawn (D bearing bolts, roller-block cross bolts) cannot collide here. Run after dob_model.py (~3 min):
+  4. CABLES AND UNDRAWN HEADS (2026-12-13). The cables are solids now (cables.py) and are swept like any part; the free
+     span across the altitude axis is swept as the spindle it can occupy with 2 % slack. reach_check.py stands a head on
+     every empty fastener hole and writes them to out/audit/reach.json: they are swept too ("head:<part>").
+  5. SETUP MOVES. The five things that are put together in the field or on the bench by sliding one assembly onto
+     another: rocker onto the pivot post, mirror box onto the rollers, each pole pair into its cups, cage onto the pair
+     blocks, cell up out of the box. The moving group is translated along its way in and must not make a NEW contact
+     (one that does not exist when seated), nor bite deeper into a part it already touches.
+
+OPEN (printed every run, like the audit's): what is known to fail and is waiting for a design decision.
+
+Limits: a cable is checked where it is drawn, tied down; the heads are where reach_check.py put them, not where a
+builder might; the setup moves are straight translations. Run after dob_model.py and reach_check.py (~6 min):
   .venv/bin/python motion_sweep.py        -> out/audit/motion_sweep.json, exit 1 on a collision or an unexplained near miss
 """
 import json
@@ -59,13 +69,25 @@ EXPECTED = {
     ("az_enc", "az_enc"): "az encoder plate on its disc boss; reader over the ring",
     ("az_enc", "pivot_stud"): "az encoder on the pivot post",
     ("az_brake_pad", "ground_ring"): "brake pad hangs 0.06 in off the ring rim in drive",
-    ("az_brake_pad", "az_belt_on_rim"): "brake pad just under the belt",
-    ("az_brake_shoe", "az_belt_on_rim"): "brake shoe body passes outside the belt",
+    ("az_brake_pad", "az_belt_on_rim"): "brake pad on the band just above the belt",
+    ("az_brake_shoe", "az_belt_on_rim"): "brake shoe 0.03 in above the belt and 0.1 in outside it",
     ("az_cam_bracket", "rocker_wall_drive"): "cam bracket foot bolted to the wall",
     ("az_cam_shaft", "rocker_wall_drive"): "cam shaft in its bracket beside the wall",
     ("alt_bearing", "alt_arm_plate"): "arm plates 0.16 in off the D's outer face (nearer by the arm's swing with the lever thrown)",
     ("alt_bearing", "alt_jack_bearing"): "jackshaft bearing flange beside the D",
+    ("trunk_post_axis", "cable_"): "the rocker lead ends in the connectors at the tip of the post on the altitude axis",
+    ("cable_trunk", "cable_rocker_lead"): "trunk plugs into the rocker lead at the tip of the axis post",
+    ("cable_trunk", "cable_free_span_envelope"): "trunk plugs into the rocker lead at the tip of the axis post",
 }
+# Known and NOT solved: listed on every run until the design changes. (moving, fixed, sweep) -> what is wrong
+OPEN = {
+    ("head_screws_and_board_pins", "socket_blocks", "setup: pole pair"):
+        "a pole pair is rigid, so it can only go into its two cups along the pair's bisector, 14.4 deg off each cup's axis. The 1/4-20 screw "
+        "and 0.625 washer hanging from each plug nose then drift 0.26 in sideways per inch of travel inside a 0.70 hole (0.04 in of clearance): "
+        "they hit the hole wall from 0.2 in of travel on. As drawn the pair goes in only by springing each pole about 0.2 in (30 lb/in, ~6 lb). "
+        "Options in docs/joints.md",
+}
+SETUP_STEPS = [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 
 
 def explain(a, b):
@@ -127,6 +149,109 @@ def sweep(movers, fixed, axis0, axis1, angles, label):
     return out
 
 
+def slide(movers, fixed, vec, steps, label, allow=()):
+    """Translate `movers` along vec (unit, mm) by each step (in) from the seated position. A pair may touch on the way
+    only if it touches when seated, and must not share more volume than it does seated."""
+    fbb = [s.BoundingBox() for _, s in fixed]
+    def touching(shift):
+        out = {}
+        for mi, (name, sol) in enumerate(movers):
+            m = sol.translate(vec * (shift * IN)) if shift else sol
+            bb = m.BoundingBox()
+            for fi, ((fname, fs), fb) in enumerate(zip(fixed, fbb)):
+                if near(bb, fb, 0.0):
+                    d = BRepExtrema_DistShapeShape(m.wrapped, fs.wrapped)
+                    if d.IsDone() and d.Value() < 1e-4:
+                        out[(mi, fi)] = m
+        return out
+    def common(a, b):
+        try:
+            return a.intersect(b).Volume() / IN ** 3
+        except Exception:
+            return 0.0
+    seated = touching(0.0)
+    v0, found = {}, {}
+    for st in steps:
+        for (mi, fi), m in touching(st).items():
+            name, fname = movers[mi][0], fixed[fi][0]
+            if any((name.startswith(a) and fname.startswith(b)) or (name.startswith(b) and fname.startswith(a)) for a, b in allow):
+                continue
+            if (mi, fi) in seated:
+                if (mi, fi) not in v0:
+                    v0[(mi, fi)] = common(movers[mi][1], fixed[fi][1])
+                grow = common(m, fixed[fi][1]) - v0[(mi, fi)]
+                if grow < 2e-4:
+                    continue
+                kind = f"bites {grow:.4f} in3 deeper"
+            else:
+                kind = "new contact"
+            rec = found.setdefault((name, fname), dict(moving=name, fixed=fname, min_gap_in=0.0, at=st, from_to=[st, st], sweep=label,
+                                                       why=None, kind="COLLISION", detail=kind))
+            rec["from_to"][1] = st
+    return list(found.values())
+
+
+SETUP_NAMES = ["setup: rocker onto the pivot post", "setup: mirror box onto the rollers", "setup: pole pair into its cups",
+               "setup: cage onto the pair blocks", "setup: cell up out of the box"]
+
+
+def setup_moves(tube, base, ground, rocker, z_alt):
+    import re
+    A0, A1 = cq.Vector(0, 0, z_alt), cq.Vector(1, 0, z_alt)
+    up = lambda lst: [(n, s.rotate(A0, A1, 45)) for n, s in lst]          # the tube parked at the zenith
+    Z = cq.Vector(0, 0, 1)
+    far = SETUP_STEPS + [4.0, 5.0, 6.0]
+    out = []
+    # a. rocker (no tube on it) straight up off the pivot post
+    out += slide(rocker, ground, Z, SETUP_STEPS, SETUP_NAMES[0])
+    # b. mirror box with cell, mirror, D bearings and sockets, lowered onto the rollers at the zenith
+    is_box = re.compile(r"primary_mirror|cell_|mirror_cage|alt_bearing|track_|alt_belt|socket_blocks|gib_clamps|stub_collars|head_screws_and_board_pins|trunk_post_axis")
+    is_truss = re.compile(r"truss_poles|pole_plugs|pair_")
+    box = up([(n, s) for n, s in tube if is_box.match(n)])
+    out += slide(box, base, Z, far + [8.0, 10.0, 12.0, 14.0], SETUP_NAMES[1])
+    # c. each pole pair along the bisector of its two poles, out of the cups. The plug-nose screws go with their plugs.
+    tz = up(tube)
+    poles = [(n, s) for n, s in tz if n == "truss_poles"]
+    plugs = [(n, s) for n, s in tz if n == "pole_plugs"]
+    pairb = [(n, s) for n, s in tz if n in ("pair_blocks", "pair_knobs", "pair_dowels")]
+    nose = [(n, s) for n, s in tz if n == "head_screws_and_board_pins" and any(BRepExtrema_DistShapeShape(s.wrapped, p.wrapped).Value() < 0.5 for _, p in plugs)]
+    seat = [(n, s) for n, s in tz if is_box.match(n) and n != "gib_clamps" and (n, s) not in nose]     # gib pins are drawn engaged: left out
+    for _, blk in [x for x in pairb if x[0] == "pair_blocks"]:
+        c = blk.Center()
+        grp = _pair_group(blk, poles, plugs, pairb, nose)
+        mine = [s for n, s in grp if n == "truss_poles"]
+        lows = [min(s.Vertices(), key=lambda v: v.Z) for s in mine]
+        base_mid = sum((cq.Vector(*v.toTuple()) for v in lows), cq.Vector(0, 0, 0)) * (1.0 / len(lows))
+        d = (c - base_mid).normalized()
+        rest = [(n, s) for n, s in poles + plugs + pairb + nose if all(s is not g for _, g in grp)]
+        out += slide(grp, seat + rest, d, SETUP_STEPS, SETUP_NAMES[2])
+    # d. cage with spider, secondary, focuser, finder, baffle and hub down onto the three pair blocks (knob studs backed off: left out)
+    is_cage = re.compile(r"cage_|quad_|secondary_|feather_touch|eyepiece")
+    cage = [(n, s) for n, s in tz if is_cage.match(n)]
+    under = [(n, s) for n, s in tz if (is_truss.match(n) and n != "pair_knobs") or is_box.match(n) or n == "cable_trunk"]
+    out += slide(cage, under, Z, far, SETUP_NAMES[3], allow=[("cage_usb_hub", "cable_trunk"), ("cage_ring_lower", "cable_trunk")])
+    # e. cell with the mirror straight up through the box's top ring, truss off; bolts out, push screws stay in the board
+    stay = re.compile(r"cell_(collimation_bolts|disc_springs|push_screws|bushings|push_inserts)")
+    cell = [(n, s) for n, s in tz if (n.startswith("cell_") and not stay.match(n)) or n == "primary_mirror"]
+    boxo = [(n, s) for n, s in tz if (is_box.match(n) and not n.startswith("cell_") and n != "primary_mirror") or stay.match(n)]
+    out += slide(cell, boxo, Z, far + [8.0, 10.0, 12.0, 14.0, 16.0], SETUP_NAMES[4])
+    return out
+
+
+def _near(a, b, d):
+    return BRepExtrema_DistShapeShape(a.wrapped, b.wrapped).Value() < d * IN
+
+
+def _pair_group(blk, poles, plugs, pairb, nose):
+    """The rigid pole pair of pair block blk: block, knob, dowel, its two poles, their plugs and the plug-nose screws."""
+    my_poles = [(n, p) for n, p in poles if _near(p, blk, 0.05)]
+    my_plugs = [(n, g) for n, g in plugs if any(_near(g, p, 0.05) for _, p in my_poles)]
+    my_nose = [(n, h) for n, h in nose if any(_near(h, g, 0.05) for _, g in my_plugs)]
+    c = blk.Center()
+    my_blk = [(n, s) for n, s in pairb if (s.Center() - c).Length < 4.5 * IN]
+    return my_blk + my_poles + my_plugs + my_nose
+
+
 def main():
     t0 = time.time()
     P = json.load(open(os.path.join(HERE, "out", "params.json")))
@@ -159,19 +284,56 @@ def main():
     static = [(n, s_) for n, s_ in rocker if not (n.startswith("alt_") or n.startswith("az_")) or n in ("alt_rollers", "az_rollers", "alt_lateral_tabs")]
     r3 += sweep([(n, s_) for n, s_ in hand if "lever" in n or "cam" in n], static, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), [0], "levers thrown vs rocker")
     res += r3
-    bad = [r for r in res if r["kind"] != "expected"]
+    # 4. undrawn heads (from reach_check.py) and the free cable span's slack envelope
+    import cables
+    rj = os.path.join(HERE, "out", "audit", "reach.json")
+    heads = json.load(open(rj)).get("heads", []) if os.path.exists(rj) else []
+    stale = os.path.exists(rj) and os.path.getmtime(rj) < os.path.getmtime(STEP)
+    hs = [(h["name"], h["tube"], cq.Solid.makeCylinder(h["r"], h["h"], cq.Vector(*h["at"]), cq.Vector(*h["dir"]))) for h in heads]
+    t_heads = [(n, s_) for n, t, s_ in hs if t]
+    b_heads = [(n, s_) for n, t, s_ in hs if not t]
+    env, env_numbers = cables.envelopes(P)
+    alts = [a - 45 for a in range(alt_min, 91, ALT_STEP)]
+    r4 = sweep(t_heads, base + b_heads, cq.Vector(0, 0, z_alt), cq.Vector(1, 0, z_alt), alts, "altitude, undrawn heads")
+    r4 += sweep(tube, b_heads + env, cq.Vector(0, 0, z_alt), cq.Vector(1, 0, z_alt), alts, "altitude, undrawn heads and cable slack")
+    for r in r4:
+        r["at"], r["from_to"] = r["at"] + 45, [x + 45 for x in r["from_to"]]
+    g_heads = [(n, s_) for n, s_ in b_heads if n[5:] in GROUND]
+    r_heads = [(n, s_) for n, s_ in b_heads if n[5:] not in GROUND]
+    r4 += sweep([(n, s_) for n, s_ in r_heads if s_.BoundingBox().zmin < zg + 0.5 * IN], ground + g_heads, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1),
+                list(range(0, 360, AZ_STEP)), "azimuth, undrawn heads")
+    r4 += sweep(low, g_heads, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), list(range(0, 360, AZ_STEP)), "azimuth, undrawn heads")
+    res += r4
+    # 5. setup moves
+    moves = setup_moves(tube, base, ground, rocker, z_alt)
+    res += moves
+    for r in res:
+        for (pa, pb, sw), why in OPEN.items():
+            if r["kind"] != "expected" and r["moving"].startswith(pa) and r["fixed"].startswith(pb) and r["sweep"].startswith(sw):
+                r["kind"], r["why"] = "open", why
+    opened = [r for r in res if r["kind"] == "open"]
+    bad = [r for r in res if r["kind"] not in ("expected", "open")]
     out = dict(step=os.path.basename(STEP), near_in=NEAR / IN, alt_range_deg=[alt_min, 90], alt_step_deg=ALT_STEP, az_step_deg=AZ_STEP,
-               tube_solids=len(tube), base_solids=len(base), seconds=round(time.time() - t0),
-               findings=sorted(bad, key=lambda r: r["min_gap_in"]), expected=sorted([r for r in res if r["kind"] == "expected"], key=lambda r: r["moving"]),
+               tube_solids=len(tube), base_solids=len(base), seconds=round(time.time() - t0), undrawn_heads=len(heads),
+               heads_older_than_step=bool(stale), cable_free_span=env_numbers,
+               setup_moves=sorted({r["sweep"] for r in moves} | set(SETUP_NAMES)),
+               findings=sorted(bad, key=lambda r: r["min_gap_in"]), open=opened,
+               expected=sorted([r for r in res if r["kind"] == "expected"], key=lambda r: r["moving"]),
                ok=not bad)
     os.makedirs(os.path.join(HERE, "out", "audit"), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, "out", "audit", "motion_sweep.json"), "w"), indent=1)
     print(f"{len(tube)} tube solids x {len(base)} base solids, alt {alt_min}-90 every {ALT_STEP} deg; {len(low)} low rocker solids x "
           f"{len(ground)} ground solids, az every {AZ_STEP} deg; {out['seconds']} s")
-    print(f"{len(res) - len(bad)} expected close pairs, {len(bad)} finding(s)")
+    print(f"{len(res) - len(bad) - len(opened)} expected close pairs, {len(bad)} finding(s), {len(opened)} open")
+    for r in opened:
+        print(f"  OPEN      {r['sweep']:38s} {r['moving']} / {r['fixed']}  {r.get('detail', '')} from {r['from_to'][0]} to {r['from_to'][1]} in of travel")
+    if opened:
+        print("            " + opened[0]["why"])
     for r in out["findings"]:
-        print(f"  {r['kind']:9s} {r['sweep']:24s} gap {r['min_gap_in']:6.3f} in at {r['at']:4d} deg  {r['moving']} / {r['fixed']}")
-    print("OK" if not bad else "FAIL")
+        print(f"  {r['kind']:9s} {r['sweep']:38s} gap {r['min_gap_in']:6.3f} in at {r['at']:>5}  {r['moving']} / {r['fixed']}  {r.get('detail', '')}")
+    if stale or not heads:
+        print("  NOTE: out/audit/reach.json is missing or older than the STEP: run reach_check.py first for the undrawn heads")
+    print(("OK" if not opened else f"OK except {len(opened)} OPEN") if not bad else "FAIL")
     return 0 if not bad else 1
 
 

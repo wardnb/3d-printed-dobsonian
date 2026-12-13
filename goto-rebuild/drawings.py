@@ -139,10 +139,10 @@ def gib_local():
 
 
 def plate_local():
-    p = cq.Workplane("XY").box(T.PLATE_W * IN, T.PLATE_H * IN, T.PLATE_T * IN)
+    p = cq.Workplane("XY").box(T.PLATE_W * IN, T.PLATE_H * IN, T.PLATE_T * IN).translate((0, T.PLATE_DY * IN, 0))
     p = p.cut(cq.Workplane("XY").circle(0.13 * IN).extrude(1 * IN, both=True))
-    for dt in (-0.55, 0.55):
-        p = p.cut(cq.Workplane("XY").center(dt * IN, 0).circle(0.085 * IN).extrude(1 * IN, both=True))
+    for dt in (-T.RET_DT, T.RET_DT):
+        p = p.cut(cq.Workplane("XY").center(dt * IN, T.RET_DY * IN).circle(0.085 * IN).extrude(1 * IN, both=True))
     return p
 
 
@@ -184,7 +184,7 @@ def sheet_socket(pdf):
     dim(ax, (-Tt / 2, 0), (-Tt / 2, 1.0 + T.GIB_Z), -0.45, f"{1.0 + T.GIB_Z:.3f} to the gib bore axis", vertical=True)
     dim(ax, (-0.8, 1.0 + T.GIB_Z), (0.8, 1.0 + T.GIB_Z), 0.9, "1.600")
     diam(ax, (-0.8, 1.0 + T.GIB_Z), T.GIB_D / 2, f"Ø{T.GIB_D:.3f} × {T.GIB_BORE_DEPTH:.2f} deep (×2)\nhelical with a 1/4 flat, LOC ≥ 1.3", ang=215, L=0.7)
-    diam(ax, (0.8 + 0.55, 1.0 + T.GIB_Z), 0.068, "#8-32 tap drill (0.136) × 0.40 (×4)\nat ±0.55 from each bore", ang=-70, L=0.9)
+    diam(ax, (0.8 + T.RET_DT, 1.0 + T.GIB_Z + T.RET_DY), 0.068, f"#8-32 tap drill (0.136) × 0.40 (×4)\n±{T.RET_DT:.2f} and {T.RET_DY:.2f} above each bore axis", ang=20, L=0.7)
     leader(ax, (-0.8, 1.0), (-2.3, 2.6), "+ = cup apex (inside, 1.0 above the datum)")
     # underside view: look up (+y), up = +z (outside face at the top)
     ax = fig.add_axes([0.04, 0.06, 0.30, 0.40])
@@ -245,12 +245,14 @@ def sheet_gib(pdf):
     leader(ax, (T.GIB_SLOT / 2 + 0.07, -0.3), (0.6, -0.6), "tines 0.14 thick: bear on the\nspherical washer's seat")
     ax = fig.add_axes([0.04, 0.08, 0.45, 0.38])
     draw_view(ax, pl, (0, 0, 1), (0, 1, 0), "RETAINER PLATE, face view")
-    ax.set_xlim(-1.2, 1.2); ax.set_ylim(-1.0, 1.0)
-    dim(ax, (-T.PLATE_W / 2, -T.PLATE_H / 2), (T.PLATE_W / 2, -T.PLATE_H / 2), -0.25, f"{T.PLATE_W:.2f}")
-    dim(ax, (T.PLATE_W / 2, -T.PLATE_H / 2), (T.PLATE_W / 2, T.PLATE_H / 2), 0.25, f"{T.PLATE_H:.2f}", vertical=True)
-    dim(ax, (-0.55, T.PLATE_H / 2), (0.55, T.PLATE_H / 2), 0.25, "1.100")
+    ax.set_xlim(-1.4, 1.4); ax.set_ylim(-0.9, 1.3)
+    _b, _t = T.PLATE_DY - T.PLATE_H / 2, T.PLATE_DY + T.PLATE_H / 2
+    dim(ax, (-T.PLATE_W / 2, _b), (T.PLATE_W / 2, _b), -0.25, f"{T.PLATE_W:.2f}")
+    dim(ax, (T.PLATE_W / 2, _b), (T.PLATE_W / 2, _t), 0.25, f"{T.PLATE_H:.2f}", vertical=True)
+    dim(ax, (-T.RET_DT, _t), (T.RET_DT, _t), 0.25, f"{2 * T.RET_DT:.3f}")
+    dim(ax, (-T.PLATE_W / 2, 0), (-T.PLATE_W / 2, T.RET_DY), -0.25, f"{T.RET_DY:.2f}", vertical=True)
     diam(ax, (0, 0), 0.13, "Ø0.26: press a 1/4-20 PEM nut (or tap + Loctite insert)", ang=-60, L=0.5)
-    diam(ax, (-0.55, 0), 0.085, "Ø0.17 ×2: #8-32 × 1/2 into the block face", ang=120, L=0.4)
+    diam(ax, (-T.RET_DT, T.RET_DY), 0.085, "Ø0.17 ×2: #8-32 × 1/2 into the block face", ang=150, L=0.4)
     notes(fig, [
         "Gib: cut 1.20 from 5/8 drill rod; mill the 0.34 slot 0.60 deep from the tip and the 8° flat along the whole underside with the rod in a V-block on the",
         "AltMill (flat 0.105 below the axis at the tip, 0.154 at 0.35 from the tip = the contact when engaged, 0.27 at the rear). The round top and sides guide it in the bore.",

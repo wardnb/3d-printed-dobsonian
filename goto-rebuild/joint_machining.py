@@ -318,7 +318,7 @@ def gcode_bore(f, g):
 def socket_gib_dxf():
     """Outside (radial) face of the socket block, viewed from outside, block lying on its inside face (no fixture):
     two Ø0.625 gib bores 1.25 deep at t = -/+0.8 (under each cup), axis GIB_Z above the apex level (apex = 1.0 above the
-    datum), and two #8-32 tap drills (0.136) at +/-0.55 either side of each bore for the retainer plate."""
+    datum), and two #8-32 tap drills (0.136) at +/-0.58, 0.56 above each bore's axis, for the retainer plate."""
     T_, R_, H_ = SOCK_STOCK
     w = cq.Workplane("XY").rect(T_ * IN, H_ * IN).extrude(0.1 * IN)              # x = t, y = u
     ys = -H_ / 2                                                                 # datum (stub top) in this view
@@ -328,9 +328,9 @@ def socket_gib_dxf():
         cy = ys + 1.0 + T.GIB_Z
         w = w.cut(cq.Workplane("XY").center(cx * IN, cy * IN).circle(T.GIB_D / 2 * IN).extrude(0.1 * IN))
         holes.append((cx, 1.0 + T.GIB_Z, T.GIB_D, T.GIB_BORE_DEPTH))
-        for dt in (-0.55, 0.55):
-            w = w.cut(cq.Workplane("XY").center((cx + dt) * IN, cy * IN).circle(0.068 * IN).extrude(0.1 * IN))
-            holes.append((cx + dt, 1.0 + T.GIB_Z, 0.136, 0.40))
+        for dt in (-T.RET_DT, T.RET_DT):
+            w = w.cut(cq.Workplane("XY").center((cx + dt) * IN, (cy + T.RET_DY) * IN).circle(0.068 * IN).extrude(0.1 * IN))
+            holes.append((cx + dt, 1.0 + T.GIB_Z + T.RET_DY, 0.136, 0.40))
     cq.exporters.export(w.section(0.05 * IN), os.path.join(OUT, "socket_op2_gib_bores_outside_face.dxf"))
     for old in ("socket_op2_wheel_pockets_outside_face.dxf", "wedge_washer_x6.step"):
         if os.path.exists(os.path.join(OUT, old)):
@@ -353,8 +353,8 @@ def gcode_gib_bores():
             L.append("G0 Z0.5")
     L += ["M5", "( T2 = 1/8 flat end mill: #8-32 tap drills 0.136 x 0.40 deep, peck )", "M0 (change to 1/8 flat, re-zero Z)", f"M3 S{RPM_EIGHTH}", "G4 P3"]
     for side in (-1, 1):
-        for dt in (-0.55, 0.55):
-            cx, cy = 0.8 * side + dt + T_ / 2, 1.0 + T.GIB_Z
+        for dt in (-T.RET_DT, T.RET_DT):
+            cx, cy = 0.8 * side + dt + T_ / 2, 1.0 + T.GIB_Z + T.RET_DY
             L += [f"G0 X{cx:.4f} Y{cy:.4f}", "G0 Z0.1"]
             L += helix_ring(cx, cy, 0.068 - 0.0625, 0.0, -0.40, 0.02, 10)
             L.append("G0 Z0.5")
@@ -364,12 +364,12 @@ def gcode_gib_bores():
 
 
 def plate_dxf():
-    """Steel retainer plate (x6): 1/8 x 1.6 x 1.2, Ø0.26 centre hole (press a 1/4-20 PEM nut in, or tap and Loctite a
-    1/4-20 insert) and two 0.17 clearance holes at +/-0.55 for #8-32 screws into the block face."""
+    """Steel retainer plate (x6): 1/8 x 1.6 x 1.3, Ø0.26 hole for the stud 0.18 below centre (press a 1/4-20 PEM nut in, or tap and Loctite a
+    1/4-20 insert) and two 0.17 clearance holes at +/-0.58, 0.56 above the stud hole, for #8-32 screws into the block face (clear of the knob rim)."""
     w = cq.Workplane("XY").rect(T.PLATE_W * IN, T.PLATE_H * IN).extrude(0.1 * IN)
-    w = w.cut(cq.Workplane("XY").circle(0.13 * IN).extrude(0.1 * IN))
-    for dt in (-0.55, 0.55):
-        w = w.cut(cq.Workplane("XY").center(dt * IN, 0).circle(0.085 * IN).extrude(0.1 * IN))
+    w = w.translate((0, T.PLATE_DY * IN, 0)).cut(cq.Workplane("XY").circle(0.13 * IN).extrude(0.1 * IN))
+    for dt in (-T.RET_DT, T.RET_DT):
+        w = w.cut(cq.Workplane("XY").center(dt * IN, T.RET_DY * IN).circle(0.085 * IN).extrude(0.1 * IN))
     cq.exporters.export(w.section(0.05 * IN), os.path.join(OUT, "gib_retainer_plate_x6_eighth-inch-steel.dxf"))
 
 
@@ -438,7 +438,7 @@ def main():
     rep["ops"] = {
         "socket block (x3: 1 point, 2 back), stock 2-1/4 square bar cut 3.70 (faced to 3.6 t x 2.0 r x 2.1 u)": [
             "Op1 vise: square the stock to 3.60 x 2.00 x 2.10",
-            "Op2 vise, outside (radial) face up: two Ø0.625 gib bores 1.25 deep at t -/+0.8, u 1.00 (helical, 1/4 flat LOC >= 1.3) + four #8-32 tap drills at +/-0.55 (socket_op2 DXF / .nc); tap #8-32 by hand",
+            "Op2 vise, outside (radial) face up: two Ø0.625 gib bores 1.25 deep at t -/+0.8, u 1.00 (helical, 1/4 flat LOC >= 1.3) + four #8-32 tap drills at +/-0.58, 0.56 above the bore axes (socket_op2 DXF / .nc); tap #8-32 by hand",
             "Op3/Op4 printed fixture, station L then R: 60 deg cup + Ø0.70 apex hole (.nc files, touch-plate zero on the post corner)",
             "Op5 vise, underside up: Ø0.504 register 0.12 deep + #7 (0.201) drill 0.70 deep on the centre, tap 1/4-20 0.60 deep (socket_op5 DXF)",
             "Spigot (x3, milled upright in the vise from 1-3/4 square cut 2.40, 0.75 grip): Ø1.569 x 1.50 (fit to the measured stub bore, 0.003 radial bond gap), Ø0.50 x 0.11 pilot on top, 0.266 through hole, Ø0.39 x 0.26 counterbore in the bottom (socket_spigot STEP)",
@@ -503,8 +503,8 @@ def sheet():
     ax.add_patch(Rectangle((-0.1, 0), 0.2, T.SPIGOT_DRILL_DEPTH, fill=False, lw=0.6))
     for s in (-1, 1):
         ax.add_patch(Circle((0.8 * s, 1.0 + T.GIB_Z), T.GIB_D / 2, fill=True, color="#ddd", lw=0))
-        for dt in (-0.55, 0.55):
-            ax.add_patch(Circle((0.8 * s + dt, 1.0 + T.GIB_Z), 0.068, fill=False, lw=0.6))
+        for dt in (-T.RET_DT, T.RET_DT):
+            ax.add_patch(Circle((0.8 * s + dt, 1.0 + T.GIB_Z + T.RET_DY), 0.068, fill=False, lw=0.6))
         ax.plot(0.8 * s, 1.0, "k+", ms=8)
     ax.text(0, -SPIGOT_L / 2, f"turned spigot (separate part)\nØ{d_sp:.3f} x {SPIGOT_L:.2f}, bolted + bonded\n(bond in stub bore)", ha="center", va="center", fontsize=7)
     ax.text(0.8, 1.0 + T.GIB_Z - 0.55, f"gib bore Ø{T.GIB_D:.3f}\n{T.GIB_BORE_DEPTH:.2f} deep\n+ 2x #8-32", ha="center", va="top", fontsize=6)

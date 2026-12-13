@@ -86,6 +86,11 @@ def derive(P, R, swing, panel_x):
     G["foot_h"] = 0.75
     G["ring_z0"] = G["foot_h"] + G["arm_t"]                        # ground ring bottom, 1.5
     G["ground_top"] = G["ring_z0"] + ply                           # ring top (az running surface), 2.21
+    # Az rim bands on the upper ring layer (2026-12-13): the BRAKE band is now on top and the belt under it. With the belt
+    # on top and the pad just under it, lifting the rocker off its pivot post drove the pad into the belt
+    # (motion_sweep.py setup move). The belt's lower edge stays 0.13 above the arm tops (the pinion passes over the arm ends).
+    G["az_pad_z"] = (G["ground_top"] - 0.19, G["ground_top"] - 0.03)
+    G["az_belt_z"] = (G["ground_top"] - 0.58, G["ground_top"] - 0.22)
     G["az_pad_t"] = 0.15
     # --- rollers (roller_study.py): R10 bearing 5/8 x 1-3/8 x 11/32 on a 5/8 shoulder bolt in a 6061 block
     G["roller_od"], G["roller_w"], G["axle_d"] = 1.375, 0.344, 0.625
@@ -168,13 +173,17 @@ BEARING_HOLES = [(_rim_y(-5.6), -5.6, 0.375, "dowel"), (-7.0, 0.9, 0.375, "dowel
                  (-12.6, -1.0, 0.26, "bolt"), (-13.2, 0.9, 0.26, "bolt"), (_rim_y(-3.8), -3.8, 0.26, "bolt")]
 
 
-def bearing_outline(G, thick=None):
+D_CBORE = (0.625, 0.30)     # counterbore for the six D-to-box bolt heads, in the D's OUTER face (2026-12-13): the lateral tabs, the
+#                             parking block, the home switch and arm plate A all run 0.05-0.16 in off that face, so no head may stand proud
+
+
+def bearing_outline(G, thick=None, outer=0):
     """D bearing in the TUBE frame on a YZ workplane (local (Y, Z)): arc toward -Y (mirror), straight edge at
     y = +chord_e, rim + bar + a web at z = 0 that lands on the box's side strip; two lightening windows;
     the dowel and bolt holes of BEARING_HOLES. Extruded +X from x = 0."""
     R, e, t = G["R"], G["chord_e"], (thick or G["bearing_t"])
     c = math.sqrt(R ** 2 - e ** 2)
-    outer = (cq.Workplane("YZ").moveTo(e * IN, -c * IN).threePointArc((-R * IN, 0), (e * IN, c * IN))
+    solid = (cq.Workplane("YZ").moveTo(e * IN, -c * IN).threePointArc((-R * IN, 0), (e * IN, c * IN))
              .close().extrude(t * IN))
     r_in = R - G["rim_w"]
     for sz in (1, -1):
@@ -182,10 +191,13 @@ def bearing_outline(G, thick=None):
         clip = (cq.Workplane("YZ").center(((e - G["bar_w"]) - r_in) / 2 * IN,
                                           sz * (r_in + G["web_w"] / 2) / 2 * IN)
                 .rect((r_in + e - G["bar_w"]) * IN, (r_in - G["web_w"] / 2) * IN).extrude(t * IN))
-        outer = outer.cut(win.intersect(clip))
+        solid = solid.cut(win.intersect(clip))
     for y, z, d, _k in BEARING_HOLES:
-        outer = outer.cut(cq.Workplane("YZ").center(y * IN, z * IN).circle(d / 2 * IN).extrude(t * IN))
-    return outer
+        solid = solid.cut(cq.Workplane("YZ").center(y * IN, z * IN).circle(d / 2 * IN).extrude(t * IN))
+        if outer and _k == "bolt":                                 # outer = +1: the +x face is outboard (drive side); -1: the x = 0 face
+            cb = cq.Workplane("YZ").center(y * IN, z * IN).circle(D_CBORE[0] / 2 * IN).extrude(D_CBORE[1] * IN)
+            solid = solid.cut(cb.translate(((t - D_CBORE[1]) * IN, 0, 0)) if outer > 0 else cb)
+    return solid
 
 
 def bearing_area_in2(G):
@@ -417,8 +429,8 @@ def build(G):
     S["pivot_plate_screws"] = (pps, "BLACK")
     S["pivot_stud"] = (cyl_z(z_pp, ft - z_pp + 0.35, G["pivot_d"] / 2), "ALU")
     # belt (upper 0.36 of the ring rim, teeth out) on the ground ring; no az tape since 2026-11-08 (shaft encoder at the pivot)
-    S["az_belt_on_rim"] = (cyl_z(G["ground_top"] - 0.36, 0.36, G["ring_od"] / 2 + 0.09)
-                           .cut(cyl_z(G["ground_top"] - 0.4, 0.5, G["ring_od"] / 2)), "BLACK")
+    S["az_belt_on_rim"] = (cyl_z(G["az_belt_z"][0], G["az_belt_z"][1] - G["az_belt_z"][0], G["ring_od"] / 2 + 0.09)
+                           .cut(cyl_z(G["az_belt_z"][0] - 0.05, 0.5, G["ring_od"] / 2)), "BLACK")
     # ---- rocker
     floor = box(0, 0, G["floor_z0"] + ply / 2, G["floor_w"], G["floor_l"], ply).cut(cyl_z(0, 5, G["pivot_d"] / 2 + 0.02))
     if rollers:

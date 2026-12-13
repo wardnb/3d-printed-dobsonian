@@ -336,8 +336,8 @@ truss_pairs = truss_assy("truss_pairs", truss, bots, 1.6)
 truss_zigzag = truss_assy("truss_zigzag", truss_zig, zig_bots, 2.6)
 
 # altitude bearings: drive side (+X) laminated, plain side (-X)
-drive_b = rocker.bearing_outline(G).translate(v(G["bearing_x_in"], 0, 0))      # rim + bar + web, chord past the axis
-plain_b = rocker.bearing_outline(G).translate(v(-G["bearing_x_out"], 0, 0))
+drive_b = rocker.bearing_outline(G, outer=1).translate(v(G["bearing_x_in"], 0, 0))      # rim + bar + web, chord past the axis
+plain_b = rocker.bearing_outline(G, outer=-1).translate(v(-G["bearing_x_out"], 0, 0))
 tube.add(drive_b, name="alt_bearing_drive", color=BIRCH)
 tube.add(plain_b, name="alt_bearing_plain", color=BIRCH)
 # ebonystar running edges + encoder strip + cable groove on drive bearing
@@ -518,7 +518,16 @@ print(json.dumps(checks, indent=2))
 # full-scope STEP of the CHOSEN configuration (four-vane spider, wide-pair truss with its real joints), written last
 # because truss_joints reads params.json. assembly_audit.py tests it for parts that touch nothing.
 import truss_joints as _tj
+import cables as _cables
+_D = json.load(open(os.path.join(out, "params.json")))
+_cb, _ct = _cables.build(_D, _tj)                  # cables, the two trunk posts and the cage USB hub (2026-12-13): STEP only;
+_CCOL = cq.Color(0.85, 0.45, 0.10)                 # build_site.py adds them to the viewer's GLBs
 full = cq.Assembly(name="dob16")
+for _k, _s in _cb.items():
+    base.add(_s, name=_k, color=_CCOL if _k.startswith("cable_") else ALU)
+base.save(os.path.join(out, "base.glb"))          # again, now with the rocker's cables (the tube's go into truss_zigzag.glb)
+for _k, _s in _ct.items():
+    tube.add(_s, name=_k, color=_CCOL if _k.startswith("cable_") else (ALU if "post" in _k else BLACK))
 full.add(base, name="base")
 tube.add(_tj.build_viewer(), name="truss")
 tube.add(spider_quad, name="spider")

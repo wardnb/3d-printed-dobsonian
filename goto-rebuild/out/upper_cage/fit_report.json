@@ -21,7 +21,7 @@
   ],
   "weights_lb": {
     "ring_lower": 1.63,
-    "ring_upper": 1.71,
+    "ring_upper": 1.69,
     "struts": 1.65,
     "diagonal_tubes": 0.56,
     "diagonal_nodes": 0.55,
@@ -45,7 +45,7 @@
     9.27,
     9.27
   ],
-  "cage_metal_lb": 9.95,
+  "cage_metal_lb": 9.93,
   "finder_cradle": {
     "finder_axis_r": 13.42,
     "plate_x": [

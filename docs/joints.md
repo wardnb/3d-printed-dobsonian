@@ -21,8 +21,30 @@ How to use it:
 | Sizes of bought parts drawn as boxes | Servo II, boost converter, Pocket Powerbox, USB-C PD adapter, battery, microswitch, spring plunger: ASSUMED until in hand |
 | Small parts with no drawing yet | Brake shoe block, az striker, az cam bracket, parking-lock block, electronics cover, battery shelf: they are solids in the STEP but have no DXF or dimensioned sheet |
 
-Everything else that was on this list is designed and drawn (2026-12-12/13). Cables and the shroud are not solids:
-their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
+**OPEN, found 2026-12-13 by `motion_sweep.py` (setup move "pole pair into its cups"): a pole pair does not slide
+into its two cups as drawn.** The pair is rigid (both poles bonded in the pair block), so it can only travel along
+the pair's bisector, 14.4° off each cup's axis. The cones allow that (30° half angle). The 1/4-20 screw and 0.625"
+spherical washer hanging from each plug nose do not: they sit in a 0.70" hole with 0.04" of clearance and drift
+0.26" sideways per inch of travel, so they meet the hole wall after 0.2" and have about 1" to go. As drawn the pair
+goes in only by springing the two poles about 0.25" each at the tips (a pole is ~29 lb/in as a cantilever, so
+6–8 lb per pole, by hand, with the screw heads scraping the bore). Not acceptable as a nightly routine. Options,
+none drawn yet:
+1. Slot each apex hole along the drift direction (0.70 × ~1.05", toward the other cup of the pair). Costs cone
+   contact on that side below r ~0.6 and needs the gib bore checked against the slot. Cheapest; the socket blocks
+   are not cut yet.
+2. Fit the nose screw and washer AFTER the pair is seated. Not possible as drawn: the hole's lower end opens inside
+   the block above the stub.
+3. Shrink what hangs: a 1/4-20 shoulder stud with a 0.44" ball end in place of head + washer, gib tines bearing on
+   the ball. Drift allowance 0.13" before contact: still not enough alone, but halves the slot in option 1.
+The gib pins are also left out of this move (they are drawn engaged); released they sit 0.2" behind the head.
+
+Everything else that was on this list is designed and drawn (2026-12-12/13). The cables are solids since 2026-12-13
+(`cables.py`; lengths in `out/audit/soft_parts.json`). The shroud is not a solid: its pattern is in the same file.
+
+**"Holes only" below no longer means unchecked.** `reach_check.py` finds every fastener-size hole in every solid, joins
+coaxial holes into fastener lines, tests a driver on each empty line at the stage it is built, and stands a head on it
+that the motion sweep then carries round. Rows marked **Not drawn** (no hole and no screw in the model) are still
+unchecked: they are glued wood joints with screws as clamps, and pulley set screws.
 
 ## Tube: mirror end
 
@@ -40,7 +62,7 @@ their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
 | Box: boards, spacer tubes, side strips | As DobStuff built it; spacer bolts must be tight | Not drawn |
 | Back wings to boards | Glue + Confirmat screws through both boards | Not drawn |
 | Stubs in the box | Two 45 mm clamp collars at the top ring + a 1/4" × 2-3/4" dowel pin through the mirror board edge | Drawn |
-| D bearings to box | Two 3/8" dowels in drill bushings + six 1/4-20 into threaded inserts (`rocker.BEARING_HOLES`) | Holes only |
+| D bearings to box | Two 3/8" dowels in drill bushings + six 1/4-20 into threaded inserts (`rocker.BEARING_HOLES`). Bolt heads sit in 5/8" × 0.30" counterbores in the D's OUTER face (`rocker.D_CBORE`, 2026-12-13): the lateral tabs, parking block, home switch and arm plate run 0.05–0.16" off that face, and a proud head came within 0.06" of a tab in the sweep | Holes and counterbores drawn |
 | D bearing layers | Glue | Not drawn |
 | Roller track strips on the D rims | Epoxy, no screws | Drawn |
 | Alt belt on the rim | Glued teeth-out | Drawn |
@@ -52,6 +74,7 @@ their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
 | Socket block to stub | Bears on the stub end; turned spigot bonded into the stub bore | Drawn |
 | Spigot to socket block | Bonded in a register + 1/4-20 × 1-3/4 SHCS from below | Drawn |
 | Pole plug in socket cup | 60° cone, pulled down by the gib clamp (gib pin, knob, retainer plate) | Drawn |
+| Gib retainer plate to socket block | Two #8-32 × 1/2, 0.56" above the gib bore's axis at ±0.58" (`truss_joints.RET_DT/RET_DY`). Until 2026-12-13 they were on the axis at ±0.55", under the rim of the 1.25" knob, which is captive on the plate: no driver could reach them. Plate now 1.6 × 1.3", stud hole 0.18" below its centre | Holes drawn |
 | Plug to pole | Bonded into the bore | Drawn |
 | Pole to pair block | Bonded 1.08" deep | Drawn |
 | Pair block to cage lower ring | One knob, hung 2-3/4" under the block on a 1/2" extension (straight under the block it was pinched between the poles), on a 1/4-20 stud captive in the block + one 1/4" dowel; the stud screws up into a 1/4-20 Helicoil (1 D) in the ring and ends flush with its top | Drawn; Helicoil hole (17/64) in the ring DXF |
@@ -61,16 +84,17 @@ their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
 | Joint | Held by | In the model |
 | --- | --- | --- |
 | Rings to the four posts | 1/4-20 into each post end, 8 screws | Holes only |
-| Diagonal node and clevis blocks | 1/4-20 to the ring; clevis blocks to the post side faces | Holes only |
+| Diagonal node and clevis blocks | 1/4-20 to the ring; clevis blocks to the post side faces. At 270° the two node-block screws are FLAT HEADS countersunk flush in the lower ring's underside: the 270° pair block seats over them | Holes only |
 | Diagonal tubes in their blocks | Ends seated in the blocks, cross-pinned or bonded | Seats drawn; pin or bond not decided |
 | Board rails to rings | 1/4-20 into the rail ends, 4 screws | Holes only |
 | Focuser board to rails | Three push-pull pairs (1/4-20 pull + set-screw push) | Drawn since 2026-12-12 |
 | Focuser to board | Base screws | NOT DESIGNED (bolt circle unmeasured) |
-| Finder cradle blocks to rings | #10 FHCS through each ring, two per block | Holes only |
+| Finder cradle blocks to rings | #10 FHCS through each ring, two per block, countersunk flush (the 150° pair block seats over the lower pair). Cradle at 153° since 2026-12-13: at 150° its lower-ring holes (r 9.15, 9.85) fell on the pair block's Helicoil (r 9.15) and dowel (r 9.95) holes | Holes only |
 | Cradle bar to blocks | #10 FHCS, two per end | Holes only |
 | Tilt plate on the bar | Three ball-point set screws, two clamp screws, two yaw screws in the yoke | Drawn since 2026-12-12 |
 | Baffle to rings | 0.04" Kydex sheet on eight clips (four per ring), one #6-32 per clip tapped into the ring; sheet riveted or taped to the clips | Drawn; rivets not |
-| Finder in the shoe | Bought Synta-style shoe, #8-32 to the plate | Shoe drawn; hole spacing ASSUMED |
+| Finder in the shoe | Bought Synta-style shoe, #8-32 to the plate, reached down the shoe's channel with the finder out | Shoe drawn as a solid block; hole spacing ASSUMED |
+| USB hub on the cage | Powered 4-port hub (3.5 × 1.2 × 0.8" ASSUMED) on the lower ring's sky face under the focuser, hook-and-loop | Drawn as a box |
 | Vanes to posts | #10-32 stud through each post, nut outside | Drawn |
 | Vanes to hub | Saw slot in the hub wall + two #4-40 pins each | Slot drawn, pins not |
 | Secondary holder to hub | 1/4-20 centre bolt on three disc springs; three push screws with balls in vees | Drawn |
@@ -82,7 +106,7 @@ their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
 | Joint | Held by | In the model |
 | --- | --- | --- |
 | Tube on the rocker | Gravity on four alt rollers; sideways by the roller-block tabs (0.05" gaps) | Drawn |
-| Alt roller blocks to walls | Saddle over the wall top + two 1/4-20 cross bolts | Holes only |
+| Alt roller blocks to walls | Saddle over the wall top + two 1/4-20 cross bolts, put in from OUTBOARD and tapped into the inboard cheek: there is 0.13" between the block and the mirror box, no room for a nut or a head inboard | Holes only |
 | Rollers in blocks | 5/8" shoulder bolts; on the az blocks the head faces OUTBOARD, into the floor cutout's head pocket (it was drawn inboard, 0.1" into the floor, until 2026-12-13) | Drawn |
 | Rocker walls, ends, floor | Glue + screws | Not drawn |
 | Az roller blocks to floor | Hung through floor cutouts under 1/8" flange plates, four #10-32 into the block cheeks | Plates drawn, screws not |
@@ -95,16 +119,16 @@ their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
 | Az encoder | Ring disc pressed on the pivot bolt; plate on the disc boss; #8 shoulder screw in the floor | Drawn (sizes partly ASSUMED) |
 | Alt drive base plate to the wall | 1/4" bolts (`drive.wall_holes`) | Holes only |
 | Drive arm on its pivot | 3/8" shoulder bolt, spacers, nyloc | Drawn |
-| Arm plates A and B | Three #10 standoffs | Drawn |
+| Arm plates A and B | Three #10 standoffs; their six screws are FLAT HEADS countersunk flush in the plates' outer faces (plate A runs 0.1" off the base plate, and the motor flange lies over the +3.10 standoff on plate B). In before the motor | Standoffs drawn, screws as holes |
 | Motor on plate B | Four #6-32 through the flange | Drawn |
 | Pulleys and pinion | Set screws on the shafts | Not drawn |
 | Az bracket to the wall | Angle + screws | Not drawn |
 | Pivot post in the ground hub | 3/8" precision shaft in a reamed 3" × 1/2" 6061 plate under the hub: retaining compound + cross set screw; plate held by four #10 × 1" up into the ply. Nothing on top: the rocker lifts off | Drawn |
 | Feet | Three levelling feet, 3/8-16 stud into a threaded insert in the arm, jam nut | Drawn |
-| Alt clutch lever | Forked cam on a 1/4" cross pin through the guide rod, which is fixed in the spring block | Drawn |
-| Az clutch | Eccentric disc on a vertical 3/8" shaft in a bracket whose foot is bolted through the wall (two 1/4-20); it pushes a block screwed on plate B's tail | Drawn; block screws not |
+| Alt clutch lever | Forked cam on a 1/4" cross pin through the guide rod, which is fixed in the spring block. Grip = a 1/2" bar through both cheeks standing 1.3" outboard of them (as a spacer between the cheeks it sat 0.8" from the D's web at the zenith) | Drawn |
+| Az clutch | Eccentric disc on a vertical 3/8" shaft in a bracket whose foot is bolted through the wall (two 1/4-20); it pushes a block screwed on plate B's tail. The handle is clamped on the shaft so that it stands 26° off the wall in both positions (2.2" from the wall at its tip; it lay along the wall 0.45" off it) | Drawn; block screws not |
 | Brake rockers | 1/4" shoulder screw: alt into an ear of the base plate, az into a 3/16" strip screwed up into the floor (two #10) | Drawn |
-| Brake shoe and pad | Shoe block on two #8 screws through radial slots in the rocker (pad gap adjustment); pad bonded; torsion return spring on the pivot | Drawn |
+| Brake shoe and pad | Shoe block on two #8 screws through radial slots in the rocker (pad gap adjustment); pad bonded; torsion return spring on the pivot. On az the pad runs on the TOP band of the ring rim with the belt under it (`G["az_pad_z"]`, `G["az_belt_z"]`, 2026-12-13): with the belt on top, lifting the rocker off its post drove the pad into the belt | Drawn |
 | Parking lock block | Two 1/4-20 through the drive wall | Holes in the wall DXF; plunger drawn retracted |
 | Home switch | Screwed to the lock block | Drawn as a box |
 | Electronics panel | Four 1/2" standoffs + 1/4-20 bolts at the plain wall's four holes | Drawn |
@@ -112,32 +136,55 @@ their routes and sizes are in `out/audit/soft_parts.json` (`soft_parts.py`).
 | Electronics cover | Five-sided shell over the panel, open along the bottom edge where the cables leave; two screws into the panel's top edge | Shell drawn, screws not |
 | Battery | Stands on a 1/2" shelf on two cleats on the plain wall's outer face; strap | Shelf drawn; strap and shelf screws not |
 
+## Cables (solids since 2026-12-13, `cables.py`)
+
+| Cable | Route and what holds it | In the model |
+| --- | --- | --- |
+| Trunk posts | Two 3/8" standoff posts 2" long on 1/4-20 studs in threaded inserts: one on the plain-side D's outer face ON the altitude axis, one on the plain wall 0.4" past the front horn tip | Drawn; inserts not |
+| Rocker lead (USB3 + 12 V) | Behind the panel, up the plain wall, tied to the horn post, 16" free span to the connectors at the tip of the axis post. The span joins a fixed point to a point on the axis, so it twists 75° and never changes length; cut it 2 % long | Drawn; its slack envelope (1.5" radius at mid-span) is swept |
+| Tube trunk | Plugs in at the axis post, down the post, over the D's straight edge, down its inner face, along the corner with the box's top ring, up the 210→150 pole (three hook-and-loop wraps each night), outside the cage's lower ring to the hub | Drawn; wraps and tie mounts not |
+| Alt and az motor cables, home switch lead | Behind the panel, along the plain wall, round the front end board 7" above the ground, along the drive wall; the last 6–9" to each motor is a free loop | Drawn; tie mounts not |
+| Az encoder lead | Along the floor's underside to the plain-side edge, up to the panel | Drawn; tie mounts not |
+| Battery lead | Along the plain wall, behind the panel | Drawn |
+| Heater + NTC lead | Hub to the secondary along a vane edge | NOT drawn (schedule only) |
+
 ## Checked by a script, and not
 
-- **Attachment and clashes at one pose:** `assembly_audit.py` (altitude 45°). Since 2026-12-13 a fastener overlap is
-  accepted only if the pair is on the reviewed list `audit_fasteners.json` (91 pairs, each looked at); a new one
-  fails until it is reviewed and added with `--pairs --accept-fasteners`. The first review found the az roller
-  bolt heads inside the floor.
-- **Motion:** `motion_sweep.py` turns the whole tube from 15° to 90° every 3° against everything on the base, and
-  everything on the rocker through 360° every 5° against the ground board, in drive and again with both clutch
-  levers thrown. It reports any pair closer than 0.10" that is not on its list of pairs meant to run close. First
-  run found the battery, then drawn on the floor, inside the mirror box's sweep.
-- **Reach:** `reach_check.py` tests every drawn screw for a 4" driver or a 1.2" key along its axis, and every knob
-  and lever for 0.45" of finger room. First run found the pair-block knobs pinched between the poles, the secondary's
-  clocking screws under solid hub plate, and a brake adjusting screw buried under the arm.
-- **Not checked by anything:** fasteners that are not drawn (the "holes only" rows above); the order parts go on
-  in; cable snagging (cables are a schedule, not solids); poses other than 45° for reach.
+- **Attachment and clashes at one pose:** `assembly_audit.py` (altitude 45°), cables included. A fastener overlap is
+  accepted only if the pair is on the reviewed list `audit_fasteners.json`.
+- **Reach, at the stage each fastener goes in:** `reach_check.py` with `build_order.py` (22 stages). Every drawn screw
+  and every empty fastener hole gets a 4" driver or a 1.2" key along its axis with only the parts of its own stage
+  and the stages already in place counted as obstructions. A part drawn over a hole's mouth without its own hole is
+  taken as the part the fastener clamps; a part of another assembly that only seats there in the field is not, and
+  then the head must be flush (listed in the script's `ACCEPT` with the reason). First runs found: the gib retainer
+  screws under their knob, the finder cradle's holes on the pair block's holes, the pad screws under the cell arms
+  (the triangles are built up before they go on), the standoff screws under the motor flange.
+- **Field controls at every altitude:** the same script gives every knob and lever its finger room on the finished
+  scope at 15, 30, 45, 60, 75 and 90°. Knobs need two opposite 60° grips free. The primary's push knobs pass as a
+  two-finger grip only: the collimation bolt's spring stack stands 0.1" from each knob's rim on one side.
+- **Motion:** `motion_sweep.py`: tube 15–90° every 3° against the base, rocker 360° every 5° against the ground
+  board, in drive and with the levers thrown; plus the head stood on every empty hole, the cables, and the free
+  cable span's slack envelope.
+- **Setup moves:** the same script slides the rocker up off the pivot post, the mirror box down onto the rollers, each
+  pole pair into its cups along the pair's bisector, the cage down onto the pair blocks and the cell up out of the
+  box. A move fails on any contact that does not exist when seated.
+- **Not checked by anything:** rows marked Not drawn (glued wood joints, pulley set screws, tie mounts, the heater
+  lead); nuts on the far end of an empty through hole; the order of work inside one build stage; a cable anywhere
+  but where it is drawn, tied down; the gib pins during pole insertion (they are drawn engaged and left out of that
+  move); setup moves that are not straight slides.
 
 ## Field setup order (what is undone and done up each night)
 
-1. Ground board down, level with the three feet. Rocker stays on its pivot post (it lifts off if needed: nothing
-   holds it down but gravity, and the az encoder plate comes off its boss with it).
+1. Ground board down, level with the three feet. Rocker stays on its pivot post (it lifts straight off if needed, in
+   either lever position: nothing holds it down but gravity, and the az encoder plate comes off its boss with it).
 2. Both clutch levers thrown to hand, so the brakes are on.
 3. Mirror box onto the four alt rollers; turn it to the zenith and drop the parking plunger into its bushing.
 4. Three pole pairs: cone plugs into the socket cups, six gib knobs.
 5. Cage onto the three pair blocks (dowel first), three pair knobs from below.
 6. Shroud over the cage's lower ring and down over the box's top ring.
-7. Trunk cable: plug in at the cage hub; it stays clipped at the D and the wall horn.
+7. Trunk cable: it travels coiled on the cage. Three hook-and-loop wraps down the 210→150 pole, along the corner of
+   the box's top ring, up the plain-side D's inner face, over its straight edge, and plug into the rocker lead at
+   the post on the altitude axis. The rocker lead stays on the rocker.
 8. Finder into its shoe, eyepiece, collimate (three secondary knobs, three primary push knobs).
 9. Pull the parking plunger, levers to drive, power on, plate solve.
 
