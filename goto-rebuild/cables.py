@@ -67,25 +67,57 @@ def routes(D, tj=None):
     horn_tie = (x_tip + 0.3, y_tie, z_post)
     axis_end = (x_tip - r - GAP, 0.0, za)
     base = {}
-    # every cable starts in the 1/2 in gap behind the panel (through a grommet in the panel) and runs on the wall face
-    base["cable_rocker_lead"] = ([(xw - r, y_tie, 9.4), (xw - r, y_tie, z_post), horn_tie, axis_end], r)
+    # 2026-12-13 (Nick: "run most of the wire on the inside of the box"): the electronics lie on the rocker floor at the
+    # two ends (rocker.G["elec"]); every cable runs on the floor or in the floor/wall corner and leaves through a
+    # grommet hole (rocker.G["grommets"]) right where it is needed. On the drive-wall corner the cables are stacked
+    # vertically against the wall (an az roller flange plate leaves only 0.4" of floor beside the wall), the one that
+    # leaves first on top.
+    E, wi = G["elec"], G["wall_in"]
+    fz = lambda r_: ft + r_ + GAP                                  # lying on the floor
+    yl, hl, _ = G["lead_hole"]
+    assert abs(yl - y_tie) < 1e-6, "rocker.G['lead_hole'] is not under the horn tie"
+    xin = lambda r_: -(wi - r_ - GAP)                              # on the plain wall's inner face
+    pb = E["powerbox"]
+    base["cable_rocker_lead"] = ([(pb[0] - r - GAP, 11.2, fz(r)), (xin(r), 11.2, fz(r)), (xin(r), y_tie, fz(r)), (xin(r), y_tie, ft + hl),
+                                  (xw - r, y_tie, ft + hl), (xw - r, y_tie, z_post), horn_tie, axis_end], r)
     dz = za - 26.6915                                             # the alt drive hangs from the wall top: its points were set at z_alt 26.69
+    st = E["sitech"]
+    xs = st[1]                                                     # Servo II's face toward the drive wall
+    (ya, ha, _), (yh2, hh2, _) = G["grommets"]["drive"]
+    zh = ft + ha
+    xdv = xo + GAP + R_MOTOR
+    xl = xo + GAP + R_LEAD
+    xwi = lambda r_: wi - r_ - GAP                                 # on the drive wall's inner face
+    # stack against the drive wall, bottom to top: tray link, home switch, alt motor, az motor
+    z1 = fz(R_MOTOR)
+    z2 = z1 + R_MOTOR + R_LEAD + GAP
+    z3 = z2 + R_LEAD + R_MOTOR + GAP
+    z4 = z3 + 2 * R_MOTOR + GAP
+    y0 = st[3] - 1.1                                               # az (joins first, highest) ... link (joins last, on the floor)
     r = R_MOTOR
-    zc, xdv, yf = 7.0, xo + GAP + r, G["floor_l"] / 2 + GAP + r   # height of the run round the front end board; drive wall face; front face
-    zc2 = zc + 2 * r + GAP
-    base["cable_az_motor"] = ([(xw - r, 6.0, zc), (xw - r, yf, zc), (xdv, yf, zc), (xdv, 4.12, zc), (xdv, 4.12, 8.6), (13.95, 4.12, 9.26 + r + GAP),   # leaves the wall at z 8.6: the alt base plate above follows z_alt (its bottom edge came down to 9.52)
-                               (14.92, 4.12, 9.26 + r + GAP)], r)
-    base["cable_alt_motor"] = ([(xw - r, 6.0, zc2), (xw - r, yf, zc2), (xdv, yf, zc2), (xdv, 5.0, zc2), (xdv, 5.0, 9.9 + dz), (xdv, 2.05, 9.9 + dz),
+    base["cable_az_motor"] = ([(xs + r + GAP, y0, fz(r)), (xwi(r), y0, fz(r)), (xwi(r), y0, z4), (xwi(r), ya, z4), (xwi(r), ya, zh), (xdv, ya, zh),
+                               (xdv, ya, 8.6), (13.95, ya, 9.26 + r + GAP), (14.92, ya, 9.26 + r + GAP)], r)
+    y1 = y0 + 2 * r + 0.03
+    base["cable_alt_motor"] = ([(xs + r + GAP, y1, fz(r)), (xwi(r), y1, fz(r)), (xwi(r), y1, z3), (xwi(r), 5.0, z3), (xwi(r), 5.0, zh), (xdv, 5.0, zh),
+                                (xdv, 5.0, 9.9 + dz), (xdv, 2.05, 9.9 + dz),
                                 (18.6, 2.05, 10.6 + dz), (18.6, 2.05, 12.35 + dz), (18.32 + r + GAP, 2.05, 12.35 + dz)], r)
     r = R_LEAD
-    zc3, xl = zc2 + R_MOTOR + r + GAP, xo + GAP + r
+    y2 = y1 + R_MOTOR + r + 0.03
     xb, ys = 12.75, 5.2 - r - GAP                                 # on the parking-lock block's side face, below the switch
-    base["cable_home_switch"] = ([(xw - r, 6.0, zc3), (xw - r, yf - R_MOTOR + r, zc3), (xl, yf - R_MOTOR + r, zc3), (xl, 5.35, zc3), (xl, 5.35, 10.4 + dz),
-                                  (xb, ys, 12.3 + dz), (xb, ys, 14.45 + dz), (12.54 + r + GAP, 5.0, 14.45 + dz)], r)
+    base["cable_home_switch"] = ([(xs + r + GAP, y2, fz(r)), (xwi(r), y2, fz(r)), (xwi(r), y2, z2), (xwi(r), 5.35, z2), (xwi(r), 5.35, zh), (xl, 5.35, zh),
+                                  (xl, 5.35, 10.4 + dz), (xb, ys, 12.3 + dz), (xb, ys, 14.45 + dz), (12.54 + r + GAP, 5.0, 14.45 + dz)], r)
+    r = R_MOTOR                                                    # 12 V pair + USB from the Servo II / boost end to the PC end
+    y3 = y2 + R_LEAD + r + 0.03
+    pd = E["pd_adapter"]
+    base["cable_tray_link"] = ([(xs + r + GAP, y3, z1), (xwi(r), y3, z1), (xwi(r), 11.9, z1), (pd[1] + r + GAP, 11.9, z1)], r)
+    r = R_LEAD
     zu = G["floor_z0"] - r - GAP
-    base["cable_az_encoder"] = ([(-0.45 - r - GAP, 1.4, 3.1), (-0.45 - r - GAP, 3.0, zu), (xw - r, 3.0, zu), (xw - r, 3.0, 4.7)], r)
+    ex, ey, _ = G["enc_hole"]
+    base["cable_az_encoder"] = ([(-0.45 - r - GAP, 1.4, 3.1), (-0.45 - r - GAP, 3.0, zu), (ex, 3.0, zu), (ex, ey, zu), (ex, ey, fz(r)), (st[0] - r - GAP, ey, fz(r))], r)
     r = R_BATT
-    base["cable_battery"] = ([(-12.5, -3.44 + r + GAP, 6.5), (xw - r, -3.0, 6.5), (xw - r, 3.5, 6.5)], r)
+    yb, hb, _ = G["grommets"]["plain"][0]
+    bo = E["boost"]
+    base["cable_battery"] = ([(-12.5, -10.56 - r - GAP, ft + hb), (xw - r, yb, ft + hb), (xin(r), yb, ft + hb), (xin(r), yb, fz(r)), (bo[0] - r - GAP, yb, fz(r))], r)
     # ---- tube frame (origin on the altitude axis, +y to the sky)
     r = R_TRUNK
     e, xi, ytop = G["chord_e"], -G["bearing_x_in"], F["y_mcage_top"]

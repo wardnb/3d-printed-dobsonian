@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 364,
+ "solids": 357,
  "tol_in": 0.02,
- "distance_checks": 1383,
- "seconds": 292,
- "connected_to_ground": 364,
+ "distance_checks": 1485,
+ "seconds": 299,
+ "connected_to_ground": 357,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -384,6 +384,12 @@
    "a": "alt_motor_GM9000",
    "b": "alt_motor_flange",
    "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_motor_GM9000",
+   "b": "cable_alt_motor",
+   "gap_in": 0.013,
    "shared_in3": 0
   },
   {
@@ -1090,7 +1096,13 @@
   },
   {
    "a": "cable_alt_motor",
-   "b": "rocker_ends",
+   "b": "elec_sitech",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_alt_motor",
+   "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1101,8 +1113,8 @@
    "shared_in3": 0
   },
   {
-   "a": "cable_alt_motor",
-   "b": "rocker_wall_plain",
+   "a": "cable_az_encoder",
+   "b": "elec_sitech",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1113,14 +1125,14 @@
    "shared_in3": 0
   },
   {
-   "a": "cable_az_encoder",
-   "b": "rocker_wall_plain",
+   "a": "cable_az_motor",
+   "b": "elec_sitech",
    "gap_in": 0.01,
    "shared_in3": 0
   },
   {
    "a": "cable_az_motor",
-   "b": "rocker_ends",
+   "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1131,8 +1143,14 @@
    "shared_in3": 0
   },
   {
-   "a": "cable_az_motor",
-   "b": "rocker_wall_plain",
+   "a": "cable_battery",
+   "b": "elec_boost",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_battery",
+   "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1150,7 +1168,19 @@
   },
   {
    "a": "cable_home_switch",
-   "b": "rocker_ends",
+   "b": "cable_tray_link",
+   "gap_in": 0.0138,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_home_switch",
+   "b": "elec_sitech",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_home_switch",
+   "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1161,8 +1191,14 @@
    "shared_in3": 0
   },
   {
-   "a": "cable_home_switch",
-   "b": "rocker_wall_plain",
+   "a": "cable_rocker_lead",
+   "b": "elec_powerbox",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_rocker_lead",
+   "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1181,6 +1217,30 @@
   {
    "a": "cable_rocker_lead",
    "b": "trunk_post_horn",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_tray_link",
+   "b": "elec_pd_adapter",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_tray_link",
+   "b": "elec_sitech",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_tray_link",
+   "b": "rocker_floor",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_tray_link",
+   "b": "rocker_wall_drive",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1474,91 +1534,49 @@
   },
   {
    "a": "elec_boost",
-   "b": "electronics_bolts",
+   "b": "electronics_lids",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "elec_boost",
-   "b": "electronics_panel",
+   "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "elec_minipc",
-   "b": "electronics_bolts",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "elec_minipc",
-   "b": "electronics_panel",
+   "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "elec_pd_adapter",
-   "b": "electronics_panel",
+   "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "elec_powerbox",
-   "b": "electronics_bolts",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "elec_powerbox",
-   "b": "electronics_panel",
+   "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "elec_sitech",
-   "b": "electronics_bolts",
+   "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "elec_sitech",
-   "b": "electronics_panel",
+   "a": "electronics_lids",
+   "b": "rocker_ends",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "electronics_bolts",
-   "b": "electronics_panel",
-   "gap_in": 0.0,
-   "shared_in3": 0.0492
-  },
-  {
-   "a": "electronics_bolts",
-   "b": "electronics_standoffs",
-   "gap_in": 0.0,
-   "shared_in3": 0.098
-  },
-  {
-   "a": "electronics_bolts",
-   "b": "rocker_wall_plain",
-   "gap_in": 0.005,
-   "shared_in3": 0
-  },
-  {
-   "a": "electronics_cover",
-   "b": "electronics_panel",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "electronics_panel",
-   "b": "electronics_standoffs",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "electronics_standoffs",
-   "b": "rocker_wall_plain",
+   "a": "electronics_lids",
+   "b": "rocker_floor",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1941,13 +1959,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "electronics_bolts",
-   "b": "electronics_standoffs",
-   "in3": 0.098,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "cage_board_rails",
    "b": "cage_board_screws",
    "in3": 0.098,
@@ -2014,13 +2025,6 @@
    "a": "pivot_plate",
    "b": "pivot_stud",
    "in3": 0.0552,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "electronics_bolts",
-   "b": "electronics_panel",
-   "in3": 0.0492,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

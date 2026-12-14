@@ -8,8 +8,8 @@
  "alt_step_deg": 3,
  "az_step_deg": 5,
  "tube_solids": 191,
- "base_solids": 173,
- "seconds": 519,
+ "base_solids": 166,
+ "seconds": 743,
  "undrawn_heads": 141,
  "heads_older_than_step": false,
  "cable_free_span": {

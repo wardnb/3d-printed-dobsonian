@@ -8,9 +8,9 @@
   75,
   90
  ],
- "drawn_screws": 56,
- "hole_lines": 221,
- "lines_with_a_drawn_part": 62,
+ "drawn_screws": 52,
+ "hole_lines": 217,
+ "lines_with_a_drawn_part": 58,
  "empty_lines": 159,
  "controls": 15,
  "unstaged_parts": [],
@@ -206,13 +206,6 @@
   {
    "kind": "drawn screw",
    "part": "cage_board_screws",
-   "dia_in": "",
-   "result": "driver",
-   "count": 4
-  },
-  {
-   "kind": "drawn screw",
-   "part": "electronics_bolts",
    "dia_in": "",
    "result": "driver",
    "count": 4
@@ -2781,6 +2774,6 @@
    "h": 3.4544
   }
  ],
- "seconds": 270,
+ "seconds": 271,
  "ok": true
 }

@@ -19,7 +19,7 @@ How to use it:
 | --- | --- |
 | Focuser to board | FTF2015 base bolt circle not measured. The placeholder focuser's knobs run into a board rail (the one overlap `assembly_audit.py` still lists): measure the knob shaft's height above the base, its offset from the drawtube axis, the knob diameters and the tip-to-tip length |
 | Sizes of bought parts drawn as boxes | Servo II, boost converter, Pocket Powerbox, USB-C PD adapter, battery, microswitch, spring plunger: ASSUMED until in hand |
-| Small parts with no drawing yet | Brake shoe block, az striker, az cam bracket, parking-lock block, electronics cover, battery shelf: they are solids in the STEP but have no DXF or dimensioned sheet |
+| Small parts with no drawing yet | Brake shoe block, az striker, az cam bracket, parking-lock block, electronics lids, battery shelf: they are solids in the STEP but have no DXF or dimensioned sheet |
 
 **Pole pair into its cups (found OPEN and fixed 2026-12-13; `pole_insertion.py`).** A pair is rigid, so it enters its
 two cups along the bisector of its pole axes, 12.1–12.4° off each cup's axis. The cones allow that; the screw and
@@ -132,9 +132,9 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Brake shoe and pad | Shoe block on two #8 screws through radial slots in the rocker (pad gap adjustment); pad bonded; torsion return spring on the pivot. On az the pad runs on the TOP band of the ring rim with the belt under it (`G["az_pad_z"]`, `G["az_belt_z"]`, 2026-12-13): with the belt on top, lifting the rocker off its post drove the pad into the belt | Drawn |
 | Parking lock block | Two 1/4-20 through the drive wall | Holes in the wall DXF; plunger drawn retracted |
 | Home switch | Screwed to the lock block | Drawn as a box |
-| Electronics panel | Four 1/2" standoffs + 1/4-20 bolts at the plain wall's four holes | Drawn |
-| Servo II, boost, mini PC, Powerbox on the panel | Screws or straps to the panel | Drawn as boxes touching the panel |
-| Electronics cover | Five-sided shell over the panel, open along the bottom edge where the cables leave; two screws into the panel's top edge | Shell drawn, screws not |
+| Servo II, boost (rear end), mini PC, Powerbox, PD adapter (front end) → rocker floor | Lying on the floor inside the rocker: Servo II on four #8 wood screws through the 3/16" holes in its plate (99 × 148 mm pattern) into the floor, the rest on screws or hook-and-loop | Boxes drawn touching the floor; screws not |
+| Electronics lids (two) → floor | 1/4" ply lid on four 1/4" standoffs, screws up through the floor | Lids and standoffs drawn, screws not |
+| Cable holes | Ø0.75 × 2 in the drive wall (y 4.12 and 5.17, 2.97" above the floor), Ø0.6 behind the battery and Ø0.9 under the front horn post in the plain wall, Ø0.5 in the floor at (−1.6, −5.9); rubber grommets | Holes drawn and in the DXFs; grommets not |
 | Battery | Stands on a 1/2" shelf on two cleats on the plain wall's outer face; strap | Shelf drawn; strap and shelf screws not |
 
 ## Cables (solids since 2026-12-13, `cables.py`)
@@ -142,11 +142,11 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Cable | Route and what holds it | In the model |
 | --- | --- | --- |
 | Trunk posts | Two 3/8" standoff posts 2" long on 1/4-20 studs in threaded inserts: one on the plain-side D's outer face ON the altitude axis, one on the plain wall 0.4" past the front horn tip | Drawn; inserts not |
-| Rocker lead (USB3 + 12 V) | Behind the panel, up the plain wall, tied to the horn post, 16" free span to the connectors at the tip of the axis post. The span joins a fixed point to a point on the axis, so it twists 75° and never changes length; cut it 2 % long | Drawn; its slack envelope (1.5" radius at mid-span) is swept |
+| Rocker lead (USB3 + 12 V) | From the Powerbox along the floor to the plain wall, up its inner face, out through the hole under the horn post, tied to the post, 16" free span to the connectors at the tip of the axis post. The span joins a fixed point to a point on the axis, so it twists 75° and never changes length; cut it 2 % long | Drawn; its slack envelope (1.5" radius at mid-span) is swept |
 | Tube trunk | Plugs in at the axis post, down the post, over the D's straight edge, down its inner face, along the corner with the box's top ring, up the 210→150 pole (three hook-and-loop wraps each night), outside the cage's lower ring to the hub | Drawn; wraps and tie mounts not |
-| Alt and az motor cables, home switch lead | Behind the panel, along the plain wall, round the front end board 7" above the ground, along the drive wall; the last 6–9" to each motor is a free loop | Drawn; tie mounts not |
-| Az encoder lead | Along the floor's underside to the plain-side edge, up to the panel | Drawn; tie mounts not |
-| Battery lead | Along the plain wall, behind the panel | Drawn |
+| Alt and az motor cables, home switch lead, tray link | From the Servo II across the floor to the drive wall, stacked against the wall in the floor corner (tie mounts), out through the two wall holes beside the drives; the last 6–9" to each motor is a free loop | Drawn; tie mounts not |
+| Az encoder lead | Along the floor's underside, up through the floor hole, to the Servo II | Drawn; tie mounts not |
+| Battery lead | Through the plain wall behind the battery, down to the floor, to the boost converter | Drawn |
 | Heater + NTC lead | Hub to the secondary along a vane edge | NOT drawn (schedule only) |
 
 ## Checked by a script, and not

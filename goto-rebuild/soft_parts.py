@@ -34,8 +34,8 @@ def main():
     _env, span = cables.envelopes(D)
     vane = 8.5
     cables_ = [
-        dict(name="Rocker lead: USB3 + 12 V pair, panel to the connectors on the altitude axis", part="cable_rocker_lead",
-             route="behind the panel - up the plain wall - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
+        dict(name="Rocker lead: USB3 + 12 V pair, Powerbox and PC (inside, front) to the connectors on the altitude axis", part="cable_rocker_lead",
+             route="along the floor to the plain wall - up its inner face - out through a hole under the front horn tip - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
              length_in=L["cable_rocker_lead"], free_span_in=span["span_in"], twist_deg=90 - G["alt_min"],
              note=f"cut the free span {span['slack_in']} in over ({int(cables.SLACK * 100)} %): it twists, it does not stretch. Stays on the rocker"),
         dict(name="Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage", part="cable_trunk",
@@ -44,19 +44,20 @@ def main():
              length_in=L["cable_trunk"], note="travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"),
         dict(name="Secondary heater + NTC lead", part=None, route="from the cage hub along the lower ring, up a post, down the 135 deg vane's trailing edge to the hub bore",
              length_in=round((10.0 + 8.0 + vane + 4.0) * ALLOW), note="flat ribbon or 28 AWG pair taped to the vane edge-on; NOT drawn"),
-        dict(name="Alt motor + encoder (SiTech standard cable)", part="cable_alt_motor", route="behind the panel - along the plain wall - round the front end board "
-             "7 in above the ground ring - along the drive wall - under the base plate - loop to the back of the motor",
+        dict(name="Alt motor + encoder (SiTech standard cable)", part="cable_alt_motor", route="Servo II (inside, rear) - across the floor - floor/drive-wall corner - out through the wall hole at y 5.2 - up the wall - loop to the back of the motor",
              length_in=L["cable_alt_motor"], note="the motor rides on the arm: the last 9 in is a free loop"),
-        dict(name="Az motor + encoder (SiTech standard cable)", part="cable_az_motor", route="with the alt cable to the drive wall, then out to the top of the az motor",
+        dict(name="Az motor + encoder (SiTech standard cable)", part="cable_az_motor", route="with the alt cable along the inside corner, out through its own hole at y 4.1, to the top of the az motor",
              length_in=L["cable_az_motor"], note="free loop from the wall to the motor"),
-        dict(name="Az scope encoder reader", part="cable_az_encoder", route="reader under the floor - along the floor's underside to the plain-side edge - up to the panel",
+        dict(name="Az scope encoder reader", part="cable_az_encoder", route="reader under the floor - along the floor's underside - up through a 1/2 in hole in the floor - to the Servo II",
              length_in=L["cable_az_encoder"], note="the reader turns with the rocker: no slack loop needed; tie mounts under the floor"),
         dict(name="Finder cable: USB3 + 12 V pair, altitude axis to the hub on the finder cradle", part="cable_finder",
              route="axis post - down the outer face of the D's web - through the lightening window below the back wing - under the box's top ring - down the cradle bar",
              length_in=L["cable_finder"], note="stays on the mirror box; unplug at the axis post"),
         dict(name="Finder camera lead (USB3, hub to the G3M662C)", part="cable_finder_camera", route="hub - out past the bar - to the camera", length_in=L["cable_finder_camera"], note="short patch lead"),
-        dict(name="Home switch", part="cable_home_switch", route="with the motor cables - up the drive wall beside the lock block", length_in=L["cable_home_switch"], note=""),
-        dict(name="Battery lead (fused at the battery)", part="cable_battery", route="battery - along the plain wall - behind the panel", length_in=L["cable_battery"], note="14 AWG, 15 A fuse"),
+        dict(name="Home switch", part="cable_home_switch", route="with the alt motor cable through the wall hole - up the drive wall beside the lock block", length_in=L["cable_home_switch"], note=""),
+        dict(name="Tray link: 12 V pair + USB, Servo II end to the PC end", part="cable_tray_link", route="inside, along the floor/drive-wall corner under the motor cables",
+             length_in=L["cable_tray_link"], note="lies in the corner; tie mounts on the wall"),
+        dict(name="Battery lead (fused at the battery)", part="cable_battery", route="battery - through the plain wall behind it - down to the floor - to the boost converter", length_in=L["cable_battery"], note="14 AWG, 15 A fuse"),
     ]
     cables = cables_
     y_top, y_ring = F["y_mcage_top"], F["y_ring_lo"]

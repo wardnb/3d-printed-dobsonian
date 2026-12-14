@@ -129,6 +129,15 @@ def derive(P, R, swing, panel_x):
     G["h_dip"] = G["h_alt"] - G["arc_r"]
     G["h_horn"] = G["h_alt"] - G["arc_r"] * math.cos(math.radians(G["horn_angle"]))
     G["y_horn"] = G["arc_r"] * math.sin(math.radians(G["horn_angle"]))
+    # electronics on the floor (x0, x1, y0, y1, height), lids (x0, x1, y0, y1, underside), cable holes: see build()
+    G["elec"] = dict(sitech=(0.6, 5.128, -12.0, -5.7, 0.83), boost=(-2.7, 0.2, -12.8, -9.9, 1.3),
+                     minipc=(0.6, 5.76, 9.41, 12.6, 0.72), powerbox=(-2.2, 0.4, 8.7, 12.6, 1.0), pd_adapter=(6.25, 7.15, 10.4, 12.8, 0.8),
+                     lids=[(0.2, 5.55, -13.0, -5.4, 1.13), (-2.7, 6.1, 8.4, 13.0, 1.3)])
+    G["enc_hole"] = (-1.6, -5.9, 0.25)                                               # az encoder lead up through the floor
+    _slope = (G["h_horn"] - G["end_h"]) / (G["L"] / 2 - G["y_horn"])
+    G["lead_hole"] = (G["y_horn"] + 0.4 - 0.1875 - 0.20 - 0.01, G["h_horn"] - _slope * 0.4 - 0.6 - 0.9, 0.45)   # under the horn post (cables.py)
+    G["grommets"] = dict(drive=[(4.12, 2.97, 0.375), (5.17, 2.97, 0.375)],          # az motor; alt motor + home switch
+                         plain=[(-11.6, 2.47, 0.30), G["lead_hole"]])                # battery lead; lead to the altitude axis
     G["y_pad"] = R * math.sin(math.radians(G["pad_angle"]))
     # end boards must stay under the box's swing circle (0.3 clearance)
     d = G["depth"] / 2
@@ -295,10 +304,10 @@ def wall_flat(G, drive, thick):
     if drive:
         import drive
         holes += [(y_, z_ - G["floor_top"]) for y_, z_ in drive.wall_holes(G)]       # alt base plate + az bracket leg
-    else:
-        holes += [(yb, hz) for yb in (4.5, 9.5) for hz in (1.5, 4.5)]               # electronics box (plain wall)
     for y, h in holes:
         w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(0.13 * IN).extrude(thick * IN))
+    for y, h, r_ in G["grommets"]["drive" if drive else "plain"]:                    # cable holes (2026-12-13: wiring inside the rocker)
+        w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(r_ * IN).extrude(thick * IN))
     return w, holes
 
 
@@ -479,6 +488,7 @@ def build(G):
             cut = (cq.Workplane("XY").box((G["blk_w"] + 0.54) * IN, (G["blk_l"] + 0.04) * IN, 3 * IN).translate(v(0.25, 0, 0))
                    .rotate((0, 0, 0), (0, 0, 1), a).translate(v(x, y, G["floor_z0"] + ply / 2)))
             floor = floor.cut(cut)
+    floor = floor.cut(cyl_z(0, 5, G["enc_hole"][2]).translate(v(G["enc_hole"][0], G["enc_hole"][1], 0)))
     S["rocker_floor"] = (floor, "BIRCH")
     wd, holes_d = wall(G, +1, True)
     wp, holes_p = wall(G, -1, False)
@@ -546,36 +556,30 @@ def build(G):
     G["az_enc_floor_pocket"] = max(0.0, G["az_enc_block_top"] - G["floor_z0"] + 0.05)   # pocket depth into the floor underside
     assert G["az_enc_floor_pocket"] <= ply - 0.3, "az encoder block would break through the floor"
     assert z_plate0 + PLATE_T <= G["floor_z0"] - 0.02, "az encoder plate hits the floor underside"
-    # ---- electronics box on the plain wall, front
-    # Electronics panel (2026-12-12; was one placeholder box on two strips). A 1/4" birch or 1/8" aluminium panel
-    # 10.5 x 7.2" stands 1/2" off the plain wall's outer face on four standoffs at the wall's existing 1/4" holes
-    # (y 4.5 / 9.5, 1.5 / 4.5 above the floor top); everything is screwed to its outer face; a cover goes over it (not
-    # drawn). Sizes: mini PC 131 x 81 x 18.3 mm from the listing; Servo II, boost converter and Pocket Powerbox ASSUMED
-    # until measured. Nothing here crosses an axis: motor and encoder leads run along the walls to the two drives.
+    # ---- electronics INSIDE the rocker, on the floor at the two ends (2026-12-13, Nick: "I like on the floor much
+    # better"; was a 10.5 x 7.2" panel + cover on the plain wall's outer face). floor_map (scratch study, numbers in
+    # docs/requests.md): the lowest thing over the floor is the box-mounted finder + camera, a strip x -4.7..-2.8 that
+    # comes to 0.58" above the floor at the centre and 2.7" at y = +/-9.6; the mirror box itself is 1.5" at the centre
+    # and >= 2.3" beyond |y| = 5.8 on the +x half. So: nothing on the finder strip inboard of |y| = 9, everything else
+    # on the +x half, and a 1/4" ply lid on four 1/4" standoffs over each group (dew and dust fall on the lid; the
+    # sides are open for the cables). Servo II 160 x 115 x 21 mm MEASURED (holes 99 x 148 mm); mini PC 131 x 81 x 18.3
+    # from the listing; boost, Powerbox and PD adapter sizes ASSUMED. Connector edges of the Servo II not known yet:
+    # it lies long side along y so both long edges face open floor.
+    E = G["elec"]
+    def _fl(k):                                     # a component lying on the floor
+        x0, x1, y0, y1, h_ = E[k]
+        return box((x0 + x1) / 2, (y0 + y1) / 2, ft + h_ / 2, x1 - x0, y1 - y0, h_)
+    for k in ("sitech", "boost", "minipc", "powerbox", "pd_adapter"):
+        S["elec_" + k] = (_fl(k), "ELEC")
+    lids = None
+    for x0, x1, y0, y1, zu_ in E["lids"]:           # underside zu_ above the floor
+        l_ = box((x0 + x1) / 2, (y0 + y1) / 2, ft + zu_ + 0.125, x1 - x0, y1 - y0, 0.25)
+        for px in (x0 + 0.18, x1 - 0.18):
+            for py in (y0 + 0.18, y1 - 0.18):
+                l_ = l_.union(cyl_z(ft, zu_, 0.125).translate(v(px, py, 0)))
+        lids = l_ if lids is None else lids.union(l_)
+    S["electronics_lids"] = (lids, "BIRCH")
     xw = -G["wall_out"]
-    def _el(yc, zc, sy, sz, dx):                    # a component on the panel's outer face
-        return box(xw - 0.75 - dx / 2, yc, ft + zc, dx, sy, sz)
-    S["electronics_panel"] = (box(xw - 0.5 - 0.125, 7.0, ft + 3.9, 0.25, 10.5, 7.2), "BIRCH")
-    so = bo = None
-    for yb in (4.5, 9.5):
-        for hz in (1.5, 4.5):
-            q = cq.Workplane("YZ").center(yb * IN, (ft + hz) * IN).circle(0.25 * IN).extrude(-0.5 * IN).translate(v(xw, 0, 0))
-            r_ = cq.Workplane("YZ").center(yb * IN, (ft + hz) * IN).circle(0.125 * IN).extrude(-1.25 * IN).translate(v(xw + 0.5, 0, 0))
-            so = q if so is None else so.union(q)
-            bo = r_ if bo is None else bo.union(r_)
-    S["electronics_standoffs"] = (so, "ALU")
-    S["electronics_bolts"] = (bo, "BLACK")
-    S["elec_minipc"] = (_el(4.9, 2.2, 5.16, 3.19, 0.72), "ELEC")
-    S["elec_powerbox"] = (_el(9.9, 2.2, 3.9, 2.6, 1.0), "ELEC")            # Pegasus Pocket Powerbox  ASSUMED size
-    S["elec_sitech"] = (_el(4.9, 5.55, 5.0, 2.6, 1.25), "ELEC")            # Servo II                  ASSUMED size
-    S["elec_boost"] = (_el(9.9, 5.55, 2.9, 2.9, 1.3), "ELEC")              # 12 -> 24 V boost, >= 6 A  ASSUMED size
-    S["elec_pd_adapter"] = (_el(7.92, 5.55, 0.9, 2.6, 0.8), "ELEC")        # 12 V -> USB-C PD for the mini PC  ASSUMED size
-    # cover: a five-sided 0.08" shell (printed ASA or bent aluminium) over the panel, open along the bottom edge, which is
-    # where every cable leaves (drip loop); two screws into the panel's top edge (not drawn). Inline blade fuses at the
-    # battery lead and at each branch, inside the cover.
-    cov = (box(xw - 0.75 - 0.775, 7.0, ft + 3.9, 1.55, 10.5, 7.2)
-           .cut(box(xw - 0.75 - 0.735, 7.0, ft + 3.9 - 0.08, 1.47, 10.34, 7.2)))
-    S["electronics_cover"] = (cov, "BLACK")
     # battery: 12.8 V 20 Ah LiFePO4 (181 x 77 x 170 mm ASSUMED, ~5.5 lb). NOT on the floor: motion_sweep.py found the
     # mirror box sweeps down to 1.5" above the floor at the centre and 3.0" at y = +/-9, so only a strip 3.8" long by the
     # end boards is 3" high (the bring-up plan said "floor, front"). It stands on a 1/2" shelf on the plain wall's outer
@@ -662,4 +666,5 @@ def _flat_floor(G):
     pts += [(x, sy * (G["depth"] / 2 + ply / 2)) for sy in (1, -1) for x in (-7, 0, 7)]
     for x, y in pts:
         f = f.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(0.07 * IN).extrude(0.1 * IN))
+    f = f.cut(cq.Workplane("XY").center(G["enc_hole"][0] * IN, G["enc_hole"][1] * IN).circle(G["enc_hole"][2] * IN).extrude(0.1 * IN))
     return f

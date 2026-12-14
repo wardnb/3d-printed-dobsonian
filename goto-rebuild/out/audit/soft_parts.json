@@ -4,7 +4,7 @@
    "name": "Rocker lead: USB3 + 12 V pair, panel to the connectors on the altitude axis",
    "part": "cable_rocker_lead",
    "route": "behind the panel - up the plain wall - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
-   "length_in": 24,
+   "length_in": 42,
    "free_span_in": 15.4,
    "twist_deg": 75,
    "note": "cut the free span 0.31 in over (2 %): it twists, it does not stretch. Stays on the rocker"
@@ -26,21 +26,21 @@
   {
    "name": "Alt motor + encoder (SiTech standard cable)",
    "part": "cable_alt_motor",
-   "route": "behind the panel - along the plain wall - round the front end board 7 in above the ground ring - along the drive wall - under the base plate - loop to the back of the motor",
-   "length_in": 59,
+   "route": "Servo II (inside, rear) - across the floor - floor/drive-wall corner - out through the wall hole at y 5.2 - up the wall - loop to the back of the motor",
+   "length_in": 38,
    "note": "the motor rides on the arm: the last 9 in is a free loop"
   },
   {
    "name": "Az motor + encoder (SiTech standard cable)",
    "part": "cable_az_motor",
-   "route": "with the alt cable to the drive wall, then out to the top of the az motor",
-   "length_in": 51,
+   "route": "with the alt cable along the inside corner, out through its own hole at y 4.1, to the top of the az motor",
+   "length_in": 28,
    "note": "free loop from the wall to the motor"
   },
   {
    "name": "Az scope encoder reader",
    "part": "cable_az_encoder",
-   "route": "reader under the floor - along the floor's underside to the plain-side edge - up to the panel",
+   "route": "reader under the floor - along the floor's underside - up through a 1/2 in hole in the floor - to the Servo II",
    "length_in": 16,
    "note": "the reader turns with the rocker: no slack loop needed; tie mounts under the floor"
   },
@@ -61,15 +61,22 @@
   {
    "name": "Home switch",
    "part": "cable_home_switch",
-   "route": "with the motor cables - up the drive wall beside the lock block",
-   "length_in": 51,
+   "route": "with the alt motor cable through the wall hole - up the drive wall beside the lock block",
+   "length_in": 31,
    "note": ""
+  },
+  {
+   "name": "Tray link: 12 V pair + USB, Servo II end to the PC end",
+   "part": "cable_tray_link",
+   "route": "inside, along the floor/drive-wall corner under the motor cables",
+   "length_in": 31,
+   "note": "lies in the corner; tie mounts on the wall"
   },
   {
    "name": "Battery lead (fused at the battery)",
    "part": "cable_battery",
-   "route": "battery - along the plain wall - behind the panel",
-   "length_in": 8,
+   "route": "battery - through the plain wall behind it - down to the floor - to the boost converter",
+   "length_in": 14,
    "note": "14 AWG, 15 A fuse"
   }
  ],
