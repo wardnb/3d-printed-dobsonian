@@ -188,6 +188,14 @@ D_CBORE = (0.625, 0.30)     # counterbore for the six D-to-box bolt heads, in th
 #                             parking block, the home switch and arm plate A all run 0.05-0.16 in off that face, so no head may stand proud
 
 
+# Spoked D (Nick 2026-12-13, antique look): a hub on the altitude axis and ONE spoke each side of the web at 38 deg, rim unchanged.
+# The 210/330 deg socket blocks and their gib knobs stand through the D's plane at D-frame y -3.6..-1.7, z -6.7..-4.2
+# (49-76 deg from the web, r 5.5-6.9): a spoke there (the first try, 38 + 70 deg) cut the knobs; nothing may go between
+# ~45 and ~86 deg. bearing_fe.py spoked: windup 0.053 in/in-lb at 15 deg (two plain windows 0.058), 3 g bolt 160 lb (175),
+# 7.4 lb per D (6.6).
+D_SPOKES = dict(angles=(38,), w=1.0, hub_r=2.2, fillet=0.35)        # angles from the web (toward the mirror), deg; {} = two plain windows
+
+
 def bearing_outline(G, thick=None, outer=0):
     """D bearing in the TUBE frame on a YZ workplane (local (Y, Z)): arc toward -Y (mirror), straight edge at
     y = +chord_e, rim + bar + a web at z = 0 that lands on the box's side strip; two lightening windows;
@@ -197,12 +205,32 @@ def bearing_outline(G, thick=None, outer=0):
     solid = (cq.Workplane("YZ").moveTo(e * IN, -c * IN).threePointArc((-R * IN, 0), (e * IN, c * IN))
              .close().extrude(t * IN))
     r_in = R - G["rim_w"]
+    sp = D_SPOKES
     for sz in (1, -1):
         win = cq.Workplane("YZ").circle(r_in * IN).extrude(t * IN)
         clip = (cq.Workplane("YZ").center(((e - G["bar_w"]) - r_in) / 2 * IN,
                                           sz * (r_in + G["web_w"] / 2) / 2 * IN)
                 .rect((r_in + e - G["bar_w"]) * IN, (r_in - G["web_w"] / 2) * IN).extrude(t * IN))
-        solid = solid.cut(win.intersect(clip))
+        win = win.intersect(clip)
+        if sp:
+            win = win.cut(cq.Workplane("YZ").circle(sp["hub_r"] * IN).extrude(t * IN))
+            for a in sp["angles"]:
+                L = r_in + 0.5
+                bar = (cq.Workplane("YZ").center(-L / 2 * IN, 0).rect(L * IN, sp["w"] * IN).extrude(t * IN)
+                       .rotate((0, 0, 0), (1, 0, 0), -sz * a))
+                win = win.cut(bar)
+            for piece in win.solids().vals():                       # each opening, corners rounded
+                if piece.Volume() / (t * IN) / IN ** 2 < 1.0:       # a sliver under 1 in^2 is left solid
+                    continue
+                for f in (sp["fillet"], sp["fillet"] / 2, 0.126):
+                    try:
+                        piece_f = cq.Workplane("YZ").add(piece).edges("|X").fillet(f * IN)
+                        break
+                    except Exception:
+                        piece_f = None
+                solid = solid.cut(piece_f if piece_f is not None else cq.Workplane("YZ").add(piece))
+        else:
+            solid = solid.cut(win)
     for y, z, d, _k in G.get("bearing_holes", BEARING_HOLES):
         solid = solid.cut(cq.Workplane("YZ").center(y * IN, z * IN).circle(d / 2 * IN).extrude(t * IN))
         if outer and _k == "bolt":                                 # outer = +1: the +x face is outboard (drive side); -1: the x = 0 face
@@ -553,10 +581,13 @@ def build(G):
     # end boards is 3" high (the bring-up plan said "floor, front"). It stands on a 1/2" shelf on the plain wall's outer
     # face, rear half (the panel is on the front half), on two cleats, held by a strap (not drawn).
     bx_ = xw - 0.05 - 3.03 / 2
-    S["battery"] = (box(bx_, -7.0, ft + 0.5 + 6.7 / 2, 3.03, 7.13, 6.7), "ELEC")
-    S["battery_shelf"] = (box(xw - 1.75, -7.0, ft + 0.25, 3.5, 7.6, 0.5)
-                          .union(box(xw - 1.5, -7.0 - 3.3, ft - 0.75, 3.0, 0.5, 1.5))
-                          .union(box(xw - 1.5, -7.0 + 3.3, ft - 0.75, 3.0, 0.5, 1.5)), "BIRCH")
+    bd = 0.6                                                               # shelf dropped 0.6 (2026-12-13): with the measured cage weight the axis and the
+    #                                                                        rear roller block came down 0.33 onto the battery top and its cross bolts sat behind it
+    S["battery"] = (box(bx_, -7.0, ft - bd + 0.5 + 6.7 / 2, 3.03, 7.13, 6.7), "ELEC")
+    # cleats 0.9 tall (were 1.5): their underside is 0.36 above the ground ring and 0.23 above the az track
+    S["battery_shelf"] = (box(xw - 1.75, -7.0, ft - bd + 0.25, 3.5, 7.6, 0.5)
+                          .union(box(xw - 1.5, -7.0 - 3.3, ft - bd - 0.45, 3.0, 0.5, 0.9))
+                          .union(box(xw - 1.5, -7.0 + 3.3, ft - bd - 0.45, 3.0, 0.5, 0.9)), "BIRCH")
 
     # ---- 2D flats for the DXFs (XY plane, inches -> mm, thickness 0.1 to section)
     F = {}

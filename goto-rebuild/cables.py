@@ -93,7 +93,7 @@ def routes(D, tj=None):
     tube = {}
     xc = xi + r + GAP                                             # in the corner between the D's inner face and the box's top ring
     pts = [(x_tip, off, 0.0), (xd - r - GAP, off, 0.0), (xd - r - GAP, e - 0.3, 0.0), (xd - r - GAP, e + r + GAP, 0.0), (xc, e + r + GAP, 0.0),
-           (xc, ytop + r + GAP, 0.0), (xc, ytop + r + GAP, -2.9), (xc, -2.1, -2.9)]
+           (xc, ytop + r + GAP, 0.0), (xc, ytop + r + GAP, -2.9), (xc, ytop + 2.5, -2.9)]      # follows the box top (was a fixed y -2.1: clipped the socket block when the axis moved 2026-12-13)
     # 2026-12-13: the finder and the USB hub moved to the mirror box (upper_cage.FINDER_ON = "box"). The hub sits on the
     # inner face of the cradle bar, under the tube; the trunk to the cage only carries the secondary heater and a camera lead.
     import upper_cage as uc
@@ -117,7 +117,7 @@ def routes(D, tj=None):
         n = [c / ln for c in n]                                    # outward, square to the pole
         o = tj.POLE_OD / 2 + r + GAP
         on = lambda s: tuple(B[i] + d[i] * s + n[i] * o for i in range(3))
-        s0, s1 = (-0.8 - B[1]) / d[1], (31.0 - B[1]) / d[1]
+        s0, s1 = (ytop + 3.8 - B[1]) / d[1], (31.0 - B[1]) / d[1]
         ro = 10.25 + r + GAP                                       # outside the cage lower ring's edge
         a1, a2 = math.radians(164), math.radians(168)
         s1 = (29.0 - B[1]) / d[1]

@@ -21,7 +21,7 @@
  "drawn_swing_arcmin": 0.35,
  "sight": {
   "finder_axis_r_in": 14.02,
-  "objective_y_in": -3.88,
+  "objective_y_in": -3.44,
   "cone_len_in": 48.0,
   "hits": {},
   "shroud_margin_in": 1.48,

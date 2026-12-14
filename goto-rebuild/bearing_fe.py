@@ -46,7 +46,7 @@ W_PAD = TUBE_LB / 2                          # pad reaction per bearing (lb)
 Y_BOX_TOP = F["y_mcage_top"]
 
 
-def outline(fasteners, rib=0.0, windows=True, rim_w=None):
+def outline(fasteners, rib=0.0, windows=True, rim_w=None, spokes=None):
     """D bearing as a shapely polygon in the tube frame (Y along the tube, Z across), same as rocker.bearing_outline.
     rib > 0 adds a diagonal rib of that width across each window, from the web root to the rim/bar corner."""
     d = Point(0, 0).buffer(R, 256).intersection(box(-R - 1, -R - 1, E_CH, R + 1))
@@ -63,6 +63,14 @@ def outline(fasteners, rib=0.0, windows=True, rim_w=None):
         for sz in (1, -1):
             d = d.union(LineString([(-9.5, 0), (yb + 0.3, sz * (zc + 0.3))]).buffer(rib / 2, cap_style=2)
                         .intersection(Point(0, 0).buffer(R - 0.05, 256)))
+    sp = rocker.D_SPOKES if spokes is None else spokes
+    if sp and windows:               # spokes from a hub on the altitude axis out to the rim (rocker.D_SPOKES)
+        from shapely.geometry import LineString
+        d = d.union(Point(0, 0).buffer(sp["hub_r"], 64))
+        for a in sp["angles"]:
+            for sz in (1, -1):
+                c, s_ = -math.cos(math.radians(a)), sz * math.sin(math.radians(a))
+                d = d.union(LineString([(0, 0), (c * (r_in + 0.3), s_ * (r_in + 0.3))]).buffer(sp["w"] / 2, cap_style=2))
     d = d.intersection(Point(0, 0).buffer(R, 256).intersection(box(-R - 1, -R - 1, E_CH, R + 1)))
     for f in fasteners:
         d = d.difference(Point(f["y"], f["z"]).buffer(f["d"] / 2, 24))
@@ -376,5 +384,32 @@ def plots_only():
     w.save(os.path.join(OUT, "compare_windup.png"))
 
 
+def spoked():
+    """Antique D (2026-12-13): spokes from a hub on the axis, rim width traded against them."""
+    res = {}
+    for label, kw in [("two windows, rim 2.6 (as cut until 2026-12-13)", dict(spokes={})),
+                      ("1 spoke/side at 38 deg, 1.0 wide, rim 2.6 (DRAWN)", dict(spokes=dict(angles=(38,), w=1.0, hub_r=2.2))),
+                      ("1 spoke/side at 52 deg, 1.1 wide, rim 2.6 (hits the gib knobs)", dict(spokes=dict(angles=(52,), w=1.1, hub_r=2.2))),
+                      ("1 spoke/side, rim 2.3", dict(spokes=dict(angles=(52,), w=1.1, hub_r=2.2), rim_w=2.3)),
+                      ("1 spoke/side, rim 2.0", dict(spokes=dict(angles=(52,), w=1.1, hub_r=2.2), rim_w=2.0)),
+                      ("2 spokes/side at 38/70, 1.0 wide, rim 2.3", dict(spokes=dict(angles=(38, 70), w=1.0, hub_r=2.2), rim_w=2.3)),
+                      ("2 spokes/side, rim 2.0", dict(spokes=dict(angles=(38, 70), w=1.0, hub_r=2.2), rim_w=2.0)),
+                      ("2 spokes/side 0.8 wide, rim 2.0", dict(spokes=dict(angles=(38, 70), w=0.8, hub_r=2.2), rim_w=2.0))]:
+        out = {}
+        for j in ("clamped", "slipped"):
+            m = Model(joint=j, fasteners=WING_FASTENERS, panel=WING, **kw)
+            rows = sweep(m)
+            gp = [r["grav_pinion_as"] for r in rows]
+            U = m.solve([(yz, 3 * f, s) for yz, f, s in pad_loads(15)])
+            out[j] = dict(lb=round(m.lb, 2), windup15=round(rows[0]["drive_pinion_as_per_inlb"], 4),
+                          windup45=round(rows[2]["drive_pinion_as_per_inlb"], 4), grav_range_as=round(max(gp) - min(gp), 1),
+                          shock3g_lb=round(max(x[3] for x in m.spring_forces(U))))
+        res[label] = out
+        c, s_ = out["clamped"], out["slipped"]
+        print(f"{label:48s} {c['lb']:5.2f} lb  windup 15deg {c['windup15']:.4f} ({s_['windup15']:.4f} slipped)  45deg {c['windup45']:.4f}"
+              f"  gravity range {c['grav_range_as']:.1f} as  3 g bolt {c['shock3g_lb']} lb")
+    json.dump(res, open(os.path.join(OUT, "spoked.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
-    plots_only() if "plots" in sys.argv else main()
+    spoked() if "spoked" in sys.argv else plots_only() if "plots" in sys.argv else main()

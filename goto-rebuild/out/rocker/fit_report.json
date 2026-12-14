@@ -2,14 +2,14 @@
   "box_swing_ok": true,
   "bearing_clashes_in3": {},
   "bearing_hole_edge_in": {
-    "dowel_y-11.40_z-5.6": 5.13,
-    "dowel_y-7.00_z0.9": 1.35,
-    "bolt_y-7.20_z-0.9": 1.61,
-    "bolt_y-10.00_z0.9": 4.41,
-    "bolt_y-10.00_z-0.9": 4.41,
-    "bolt_y-12.60_z-1.0": 3.99,
-    "bolt_y-13.20_z0.9": 3.39,
-    "bolt_y-12.12_z-3.8": 4.47
+    "dowel_y-11.40_z-5.6": 4.69,
+    "dowel_y-7.00_z0.9": 1.79,
+    "bolt_y-7.20_z-0.9": 2.05,
+    "bolt_y-10.00_z0.9": 4.85,
+    "bolt_y-10.00_z-0.9": 4.85,
+    "bolt_y-12.60_z-1.0": 3.55,
+    "bolt_y-13.20_z0.9": 2.95,
+    "bolt_y-12.12_z-3.8": 4.03
   },
   "bearing_holes_in_panel_ok": true,
   "pad_inside_running_band": true,
@@ -49,7 +49,7 @@
       "qty": 1,
       "size_in": [
         27.42,
-        11.33
+        10.97
       ],
       "stock": "18 mm Baltic birch",
       "dxf": "rocker_wall_drive_18mm-birch.dxf",
@@ -60,7 +60,7 @@
       "qty": 1,
       "size_in": [
         27.42,
-        11.33
+        10.97
       ],
       "stock": "18 mm Baltic birch",
       "dxf": "rocker_wall_plain_18mm-birch.dxf",
@@ -149,27 +149,27 @@
     "drive": [
       [
         -0.75,
-        6.94
+        6.59
       ],
       [
         -0.75,
-        5.84
+        5.49
       ],
       [
         3.45,
-        6.94
+        6.59
       ],
       [
         3.45,
-        5.84
+        5.49
       ],
       [
         5.58,
-        8.11
+        7.76
       ],
       [
         5.58,
-        8.51
+        8.16
       ],
       [
         2.32,
@@ -212,14 +212,14 @@
     "box_clearance": 0.48,
     "floor_w": 24.06,
     "floor_l": 27.42,
-    "h_alt": 22.03,
-    "h_pad": 9.91,
-    "h_dip": 7.63,
-    "h_horn": 11.33,
+    "h_alt": 21.68,
+    "h_pad": 9.55,
+    "h_dip": 7.28,
+    "h_horn": 10.97,
     "y_horn": 9.64,
     "end_h": 4.0,
-    "end_h_max": 4.57,
-    "rocker_top": 15.36,
+    "end_h_max": 4.66,
+    "rocker_top": 15.0,
     "chord_e": 3.62,
     "alt_min": 15,
     "pad_angle": 30,
@@ -227,10 +227,10 @@
     "ring_id": 23.0,
     "foot_r": 14.0,
     "az_pad_r": 12.75,
-    "cap_z": 11.72
+    "cap_z": 11.37
   },
   "ev6_ok_under_23in": true,
-  "bearing_lb_each": 6.55,
+  "bearing_lb_each": 7.29,
   "drive": {
     "2:1": {
       "jack_teeth": 32,

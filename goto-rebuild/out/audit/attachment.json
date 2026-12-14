@@ -2,8 +2,8 @@
  "step": "dob16_alt45.step",
  "solids": 363,
  "tol_in": 0.02,
- "distance_checks": 1285,
- "seconds": 298,
+ "distance_checks": 1287,
+ "seconds": 277,
  "connected_to_ground": 363,
  "floating": [],
  "ok": true,
@@ -1011,12 +1011,6 @@
    "shared_in3": 0
   },
   {
-   "a": "battery_shelf",
-   "b": "rocker_wall_plain",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
    "a": "box_usb_hub",
    "b": "boxfinder_cradle",
    "gap_in": 0.01,
@@ -1764,6 +1758,12 @@
    "a": "quad_studs",
    "b": "quad_vanes",
    "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_vanes",
+   "b": "secondary_push_screws",
+   "gap_in": 0.02,
    "shared_in3": 0
   },
   {

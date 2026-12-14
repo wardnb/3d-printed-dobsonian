@@ -32,7 +32,7 @@ P = dict(
     # Primary mirror (ASSUMED until measured)
     mirror_dia=16.0,          # Hubble Optics 16" f/4 sandwich: 406 mm
     mirror_thick=1.65,        # 42 mm (Hubble Optics spec)
-    mirror_lb=23.1,           # 10.5 kg (Hubble Optics spec)
+    mirror_lb=23.0,           # MEASURED 2026-12-13, debonded, a little silicone left (Hubble spec 10.5 kg = 23.1)
     # Mirror cage as built by DobStuff (measured 2026-10-18, see docs/measurements.md)
     mirror_face_below_axis=None,  # None = solve for balance (the as-built axis is ~7" above the mirror face)
     alt_bearing_radius=14.0,      # DESIGN: rebuilt bearings (as-built DobStuff D is 12 3/16" radius)
@@ -89,8 +89,8 @@ P = dict(
     # keep these lumps in step with its groups). The old list left out the focuser (3 lb), socket blocks, gib clamps,
     # collars, baffle, hub, cable and shroud and had the cell at 4.9 lb: the tube is ~93 lb, not 74, and was 137 in-lb top heavy.
     cell_lb=7.3, cell_cg_below_face=3.64,            # frame + bars + triangles + posts + hardware + fan
-    mcage_lb_per_in=1.14, mcage_cg_below_mid=1.24,   # box 14.6 lb, NOT WEIGHED; the mirror board is heavier than the top ring
-    bearings_lb=13.5, bearings_cg=-4.9,              # two Ds + track strips, CG from the axis (they move with the axis)
+    mcage_lb_per_in=1.32, mcage_cg_below_mid=1.24,   # box 16.9 lb: 13.2 MEASURED 2026-12-13 (ply, 7 spacers, baffle, feet) + three stubs 2.0 + two back wings 1.9 - hooks 0.2; was 14.6 unweighed. CG ASSUMED
+    bearings_lb=15.0, bearings_cg=-4.95,              # two SPOKED Ds (7.4 lb each since 2026-12-13) + track strips, CG from the axis (they move with the axis)
     sockets_lb=7.6, sockets_above_top=1.26,          # socket blocks + spigots + gib clamps + collars + board pins
     poles_lb=7.5, poles_cg_frac=0.577,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage
     upper_cage_lb=10.8, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, baffle (finder and hub moved to the box 2026-12-13)

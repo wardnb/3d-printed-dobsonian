@@ -1,0 +1,114 @@
+{
+ "two windows, rim 2.6 (as cut until 2026-12-13)": {
+  "clamped": {
+   "lb": 6.63,
+   "windup15": 0.0577,
+   "windup45": 0.0203,
+   "grav_range_as": 31.9,
+   "shock3g_lb": 175
+  },
+  "slipped": {
+   "lb": 6.63,
+   "windup15": 0.1328,
+   "windup45": 0.0591,
+   "grav_range_as": 74.1,
+   "shock3g_lb": 176
+  }
+ },
+ "1 spoke/side at 52 deg, 1.1 wide, rim 2.6": {
+  "clamped": {
+   "lb": 7.44,
+   "windup15": 0.0499,
+   "windup45": 0.0168,
+   "grav_range_as": 28.9,
+   "shock3g_lb": 174
+  },
+  "slipped": {
+   "lb": 7.44,
+   "windup15": 0.1295,
+   "windup45": 0.0579,
+   "grav_range_as": 71.6,
+   "shock3g_lb": 175
+  }
+ },
+ "1 spoke/side, rim 2.3": {
+  "clamped": {
+   "lb": 7.07,
+   "windup15": 0.0536,
+   "windup45": 0.0173,
+   "grav_range_as": 31.0,
+   "shock3g_lb": 191
+  },
+  "slipped": {
+   "lb": 7.07,
+   "windup15": 0.1355,
+   "windup45": 0.0591,
+   "grav_range_as": 75.1,
+   "shock3g_lb": 176
+  }
+ },
+ "1 spoke/side, rim 2.0": {
+  "clamped": {
+   "lb": 6.68,
+   "windup15": 0.0577,
+   "windup45": 0.0179,
+   "grav_range_as": 33.0,
+   "shock3g_lb": 208
+  },
+  "slipped": {
+   "lb": 6.68,
+   "windup15": 0.1438,
+   "windup45": 0.0606,
+   "grav_range_as": 79.8,
+   "shock3g_lb": 178
+  }
+ },
+ "2 spokes/side at 38/70, 1.0 wide, rim 2.3": {
+  "clamped": {
+   "lb": 7.64,
+   "windup15": 0.0498,
+   "windup45": 0.0172,
+   "grav_range_as": 27.5,
+   "shock3g_lb": 170
+  },
+  "slipped": {
+   "lb": 7.64,
+   "windup15": 0.1286,
+   "windup45": 0.0577,
+   "grav_range_as": 69.2,
+   "shock3g_lb": 173
+  }
+ },
+ "2 spokes/side, rim 2.0": {
+  "clamped": {
+   "lb": 7.28,
+   "windup15": 0.0541,
+   "windup45": 0.0183,
+   "grav_range_as": 29.9,
+   "shock3g_lb": 186
+  },
+  "slipped": {
+   "lb": 7.28,
+   "windup15": 0.1355,
+   "windup45": 0.0594,
+   "grav_range_as": 73.1,
+   "shock3g_lb": 174
+  }
+ },
+ "2 spokes/side 0.8 wide, rim 2.0": {
+  "clamped": {
+   "lb": 7.01,
+   "windup15": 0.0555,
+   "windup45": 0.0186,
+   "grav_range_as": 31.0,
+   "shock3g_lb": 189
+  },
+  "slipped": {
+   "lb": 7.01,
+   "windup15": 0.1371,
+   "windup45": 0.0598,
+   "grav_range_as": 74.5,
+   "shock3g_lb": 174
+  }
+ }
+}

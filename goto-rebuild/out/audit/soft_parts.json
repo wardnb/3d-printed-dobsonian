@@ -13,7 +13,7 @@
    "name": "Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage",
    "part": "cable_trunk",
    "route": "axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps each night) - cage lower ring, ends under the focuser (the hub is on the mirror box now)",
-   "length_in": 64,
+   "length_in": 63,
    "note": "travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"
   },
   {
@@ -27,7 +27,7 @@
    "name": "Alt motor + encoder (SiTech standard cable)",
    "part": "cable_alt_motor",
    "route": "behind the panel - along the plain wall - round the front end board 7 in above the ground ring - along the drive wall - under the base plate - loop to the back of the motor",
-   "length_in": 60,
+   "length_in": 59,
    "note": "the motor rides on the arm: the last 9 in is a free loop"
   },
   {
@@ -62,7 +62,7 @@
    "name": "Home switch",
    "part": "cable_home_switch",
    "route": "with the motor cables - up the drive wall beside the lock block",
-   "length_in": 52,
+   "length_in": 51,
    "note": ""
   },
   {
@@ -95,6 +95,6 @@
   "length_change_in": 0.0,
   "span_in": 15.4,
   "slack_in": 0.31,
-  "sag_in": 1.54
+  "sag_in": 1.53
  }
 }

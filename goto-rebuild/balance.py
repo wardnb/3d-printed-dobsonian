@@ -19,7 +19,7 @@ P = json.load(open("out/params.json"))
 PP = P["params"]
 # first match wins: (pattern, density lb/in3 or None, fixed total lb or None, note)
 RULES = [
-    (r"primary_mirror", None, PP["mirror_lb"], "Hubble figure, not weighed"),
+    (r"primary_mirror", None, PP["mirror_lb"], "MEASURED 2026-12-13"),
     (r"cell_pads", 0.051, None, "Delrin"),
     (r"cell_fan", None, 0.20, "80 mm fan"),
     (r"cell_(collimation_bolts|disc_springs|push_pads)", STEEL, None, ""),
@@ -27,7 +27,7 @@ RULES = [
     (r"cell_(bushings|push_inserts)", 0.31, None, "bronze / brass"),
     (r"cell_", AL, None, ""),
     (r"mirror_cage_tubes", None, 3.9, "3 stubs 45 x 2.5 mm + 7 spacers, drawn solid: weight from the tube sections"),
-    (r"mirror_cage", PLY, None, "birch box, not weighed"),
+    (r"mirror_cage", None, 13.0, "MEASURED 2026-12-13: cage with baffle, feet, bolts and 7 spacers 13.2 lb by subtraction (38.4 - mirror 23.0 - triangle 2.2); here minus the spacers (1.9, in mirror_cage_tubes) and hooks (0.2), plus the two new back wings (1.9, ASSUMED density)"),
     (r"alt_bearing", PLY, None, ""),
     (r"alt_belt", 0.045, None, ""),
     (r"(cage_waypoint_finder|boxfinder_waypoint)", None, 1.14, "515 g measured"),

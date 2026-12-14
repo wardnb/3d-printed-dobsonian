@@ -100,7 +100,7 @@ ul.meas li > span:first-child { min-width: 0; }
 <div class="wrap">
   <header>
     <h1>16-inch Dob Rebuild</h1>
-    <p class="sub">Model v7, 13 Dec: finder and USB hub on the mirror box, focuser measured (taller than drawn: focus provisionally 13.2″ from the secondary until a corrector is bought and measured), focuser board bolted solid, 1 lb ballast for light eyepieces · Hubble Optics 16″ f/3.9 · SiTech + Nexus GoTo · <b>poles, Ds and rocker walls not to be cut yet: corrector and tube weight first</b></p>
+    <p class="sub">Model v8, 13 Dec: spoked D bearings, mirror and mirror cage weighed (23.0 and 13.2 lb), finder and USB hub on the mirror box, focuser measured (taller than drawn: focus provisionally 13.2″ from the secondary until a corrector is bought and measured), focuser board bolted solid, 1 lb ballast for light eyepieces · Hubble Optics 16″ f/3.9 · SiTech + Nexus GoTo · <b>poles, Ds and rocker walls not to be cut yet: corrector and tube weight first</b></p>
   </header>
 
   <div class="grid">
@@ -407,7 +407,7 @@ function prepFinish(obj) {
 }
 const finishInfo = {
   drawn: "Colours as the model draws them: bare birch, grey aluminium, black hardware.",
-  antique: "A finish study on the same parts, nothing re-shaped: birch stained dark walnut, aluminium bead-blasted and clear anodized, brass for everything the hand touches (knobs, levers, collars, pulleys), blued steel screws, cloth-braided cable. Not shown because they are not drawn yet: a spoked D bearing, an engraved altitude scale, the waxed-canvas shroud, leather handles.",
+  antique: "The planned finish (chosen 13 Dec): birch stained dark walnut under satin varnish, aluminium bead-blasted and clear or black anodized, brass knobs and levers, blued steel screws, cloth-braided cable. The D bearings are now spoked (a hub on the altitude axis and a spoke each side, slightly stiffer than the plain windows). Not drawn yet: an engraved altitude scale, the cloth shroud, carry handles.",
 };
 function setFinish(kind) {
   for (const m of finishMeshes) m.material = m.userData[kind];

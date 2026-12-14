@@ -49,7 +49,7 @@ motion; a star drift or plate-solve series measures pointing.
 
 | ID | Prediction | Value | Assumptions / notes | Model | How to measure | Measured |
 | --- | --- | --- | --- | --- | --- | --- |
-| B1 | Tube windup vs the alt pinion per in-lb of drive torque, 15° / 45° / 90°, bolts tight | 0.058 / 0.021 / 0.008 "/in-lb | Box side = 3" strip + back wing; 2 dowels + 6 bolts; ply E 1.2 Msi in-plane | `bearing_fe.py` wing_clamped | Lock the motor (or hold the pinion), hang 5 lb at the eyepiece (≈ 320 in-lb) and read the eyepiece/laser shift: expect ~19" at 15°, ~7" at 45° | |
+| B1 | Tube windup vs the alt pinion per in-lb of drive torque, 15° / 45° / 90°, bolts tight (spoked D since 2026-12-13: 0.053 at 15°, 0.019 at 45°; figures here are the plain-window D) | 0.058 / 0.021 / 0.008 "/in-lb | Box side = 3" strip + back wing; 2 dowels + 6 bolts; ply E 1.2 Msi in-plane | `bearing_fe.py` wing_clamped | Lock the motor (or hold the pinion), hang 5 lb at the eyepiece (≈ 320 in-lb) and read the eyepiece/laser shift: expect ~19" at 15°, ~7" at 45° | |
 | B2 | Same with bolts slipped (dowels only) | 0.133 / 0.059 / 0.045 "/in-lb | | `bearing_fe.py` wing_slipped | If B1 reads ≈ 2× prediction, the bolts have slipped: re-torque | |
 | B3 | Tube rotation vs pinion from gravity alone over the 15→90 sweep (repeatable, pointing-model term) | 25" | | `bearing_fe.py` | Shows as a smooth altitude-dependent pointing term in the SiTech model | |
 | B4 | Rim read-head sees gravity term 15→90 | 3.3" → −1.1" (≈ 4" range) | | `bearing_fe.py` | Plate-solve vs tape encoder over the sweep (needs the tape) | |
