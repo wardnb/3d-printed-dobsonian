@@ -232,3 +232,4 @@ Focuser with its BA20FL base and screws, without the red printed plate: 974 g = 
 - 2026-12-13 SiTech Servo II mounting plate about 160 x 115 mm = 6.3 x 4.5" (Nick). Model had the unit as 5.0 x 2.6 x 1.25" ASSUMED on a 10.5 x 7.2" panel: it no longer fits that layout. Need: height, hole pattern in the plate, connector faces.
 - 2026-12-13 SiTech Servo II about 21 mm (0.83") thick (Nick; model 1.25" ASSUMED).
 - 2026-12-13 SiTech plate mounting holes: 99 x 148 mm rectangle (Nick; read as the hole pattern on the 115 x 160 plate, 8 mm and 6 mm from the edges). Hole diameter not given.
+- 2026-12-13 Mini PC is a MeLE Quieter with the N100 (Nick) = Quieter 4C, 131 x 81 x 18.3 mm; ~4-5 W idle, 12-15 W loaded (from reviews, not measured). Power estimate visual ~19 W -> ~12 h on 20 Ah. Nexus DSC: left off the scope for now (Nick).
