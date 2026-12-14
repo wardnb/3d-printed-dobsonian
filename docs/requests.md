@@ -265,3 +265,4 @@ the preload window by turns and the push-path stiffness.
 
 - **[done 2026-12-13]** Real Feather Touch in the model (height, travel, base, knobs, 2.15 lb); L provisional 13.2"; secondary stays 3.5" (Nick). Open: corrector to buy and measure → final L → poles and wedge fixtures; drawtube projection below the base; solid focuser board? (bending now 0.085 mm on three points); ballast mount to draw.
 - **[done 2026-12-13]** Focuser board bolted solid (Nick accepted): 0.014 mm. Viewer has a Finish toggle (As drawn / Antique): a colour study only; spoked D, altitude scale, shroud, handles are not drawn.
+- **[open 2026-12-13]** ES HR coma corrector ordered (Nick). When it arrives: measure H (focal plane above the barrel shoulder, helical at 13.5 mm), barrel length, weight → fix L → pole cut length, wedge fixture angles, balance.
