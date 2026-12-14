@@ -26,6 +26,7 @@ RULES = [
     (r"cell_push_screws", 0.12, None, "steel screw + phenolic knob, mixed"),
     (r"cell_(bushings|push_inserts)", 0.31, None, "bronze / brass"),
     (r"cell_", AL, None, ""),
+    (r"mirror_cage_liner", None, 0.0, "plastic baffle sheet: inside the measured cage weight"),
     (r"mirror_cage_tubes", None, 3.9, "3 stubs 45 x 2.5 mm + 7 spacers, drawn solid: weight from the tube sections"),
     (r"mirror_cage", None, 13.0, "MEASURED 2026-12-13: cage with baffle, feet, bolts and 7 spacers 13.2 lb by subtraction (38.4 - mirror 23.0 - triangle 2.2); here minus the spacers (1.9, in mirror_cage_tubes) and hooks (0.2), plus the two new back wings (1.9, ASSUMED density)"),
     (r"alt_bearing", PLY, None, ""),

@@ -91,6 +91,10 @@ SPIGOT_TAP_DEPTH, SPIGOT_DRILL_DEPTH = 0.60, 0.70  # 1/4-20 in the block (#7 dri
 # tube is bonded (it was 0.43": the tube stopped 0.6" short of the node); the bore floor locates the tube length
 TUBE_PAST_APEX = 0.05                          # was 0.30: trimmed 2026-11-03 so two poles come out of one 72" tube
 COLLAR_OD, COLLAR_W = 2.75, 0.55               # 45 mm two-piece shaft clamp collars, one each side of the box's top ring
+COLLAR_FLAT_R = 9.06        # 2026-12-13: both collars on the POINT stub get a flat on the side facing the tube axis, 1.19 from the
+#                             stub centre (0.185 off the OD, 0.30 of wall left, mid-way between the clamp screws; drawn as the
+#                             r 9.06 arc): as bought they stood 0.125 inside the top ring's 18 in hole, in the baffle sheet and
+#                             0.125 from the cell on its way out
 # board pin (2026-10-31): the stubs end flush with the mirror board's underside and a collar on top of the board would
 # hit the bearing wings, so each stub is also pinned at the mirror board by a 1/4" steel dowel drilled radially in from
 # the board's edge through both stub walls (double shear). mcage_fe: stubs held at both boards 0.023 mm vs 0.059 at the
@@ -351,6 +355,8 @@ def stub_and_ring(b):
     for y0 in (F["y_mcage_top"], F["y_mcage_top"] - PR["ply"] - COLLAR_W):   # above and below the box's top ring
         c = cyl(COLLAR_OD / 2, COLLAR_W, (bx, y0, bz), (0, 1, 0)).cut(cyl(STUB_OD / 2, COLLAR_W, (bx, y0, bz), (0, 1, 0)))
         collars = c if collars is None else collars.union(c)
+    if math.hypot(bx, bz) - COLLAR_OD / 2 < COLLAR_FLAT_R:           # the point stub (r 10.25): its collars reach r 8.875
+        collars = collars.cut(cyl(COLLAR_FLAT_R, 6, (0, F["y_mcage_top"] - 3, 0), (0, 1, 0)))
     return stub, ring.union(collars) if False else ring, collars
 
 

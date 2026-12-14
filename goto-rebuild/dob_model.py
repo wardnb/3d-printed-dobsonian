@@ -79,9 +79,9 @@ P = dict(
     mcage_tube_od=1.772,          # measured 2026-10-19 (calipers): DobStuff struts 45 mm OD x 40 mm ID, ring holes 45 mm
     mcage_tube_wall=0.098,        # 2.5 mm wall
     mcage_tube_angles=(90, 210, 330),   # point hole at 90 (square to the bearings), back holes 30 deg off the bearing axis
-    mcage_tube_radii=(10.25, 10.625, 10.625),   # strut bolt holes in the upper-ring and printed-cage STEPs; straight struts, so the box holes match
+    mcage_tube_radii=(10.25, 10.70, 10.70),     # front 10.25 MEASURED 2026-12-13 (= the STEP pilots); back 10.70: three readings 10.69-10.75 on the cage (the STEP said 10.625). Calipers or a photo survey before the poles are cut
     mcage_spacer_od=1.25,         # measured: seven short tubes between the two rings
-    mcage_spacer_angles=(20, 60, 120, 160, 240, 270, 300),   # seven, from the overhead photo (+/-10 deg): three across the back (270 side), two per side
+    mcage_spacer_angles=(30, 60, 120, 150, 240, 270, 300),   # seven, read off the top-ring screws in the straight-down photo of 2026-12-13 (+/-4 deg; were 20 and 160 from an oblique photo): three across the back (270 side), two per side
     stub_proud=1.0,               # stub tubes stand this far above the top ring; sockets plug into them
     socket_node_above_stub=1.0,   # cone apex (truss node) above the stub top: room for the drawbolt thumbwheel pocket (2026-10-31)
     # Masses for balance (ASSUMED)
@@ -249,7 +249,7 @@ def shield_y(y0, thick, rin):
          .lineTo(-fx * IN, 0).threePointArc((-mx * IN, mz * IN), (-qx * IN, qz * IN))
          .lineTo(0, tip * IN).lineTo(qx * IN, qz * IN).threePointArc((mx * IN, mz * IN), (fx * IN, 0)).close())
     if rin:
-        w = w.circle(rin * IN)
+        w = w.moveTo(0, 0).circle(rin * IN)      # 2026-12-13: without the moveTo the hole was centred on the OUTLINE's centroid, not the tube axis
     return w.extrude(-thick * IN).translate(v(0, y0, 0))
 
 
@@ -335,6 +335,14 @@ for a in P["mcage_tube_angles"]:                                                
     tubes = t_ if tubes is None else tubes.union(t_)
 tube.add(tubes, name="mirror_cage_tubes", color=cq.Color(0.72, 0.73, 0.75))
 tube.add(mc, name="mirror_cage", color=BIRCH)
+# light baffle: the kit's rolled plastic sheet (about 55 x 11.4 in). Its groove in the mirror board is 17.5 in across and
+# 1/4 in wide, the lift-out cell is 17.5 in across: so since 2026-12-13 (Nick) the sheet stands at the groove's OUTER edge
+# and is tacked round the inside of the top ring's 18 in hole (outer face r 9.0), 0.21 in clear of the cell. At 18 in it is
+# ~1.5 in short of closing: a cover strip over the seam (not drawn). Thickness ASSUMED.
+_lt = _cell.C["liner_t"]
+_lin = cyl_y(y_mcage_bot + P["ply"], y_mcage_top - y_mcage_bot - P["ply"], P["mcage_ring_id"] / 2 - 0.01).cut(
+    cyl_y(y_mcage_bot, y_mcage_top - y_mcage_bot + 1, P["mcage_ring_id"] / 2 - _lt))
+tube.add(_lin, name="mirror_cage_liner", color=BLACK)
 
 # trusses are separate assemblies so the viewer can swap them
 def truss_assy(name, poles_list, bottom_angles, blk_w):

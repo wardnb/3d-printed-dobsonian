@@ -51,7 +51,8 @@ C = dict(
     # (74,000 lb/in, 0.008 mm shift; r_max 10.82, trapped by the spacer tubes)
     gusset_t=2.0, gusset_base=0.6, gusset_top=0.6,
     handle_lugs=(60, 240), handle_r=8.3,   # lugs on a diameter (clear of the arms/gussets; 0/180 would overrun the 17 x 18 plate) with 3/8-16 holes for screw-in lifting handles
-    lift_out=True, ring_id=18.0, lift_clear=0.25,   # the unit must pass the box's 18" top ring with 0.25" radial clearance;
+    lift_out=True, ring_id=18.0, liner_t=0.04,   # liner_t: the cage's plastic light baffle, tacked inside the top ring's 18 in hole (2026-12-13; thickness ASSUMED)
+          lift_clear=0.25,   # the unit must pass the box's 18" top ring with 0.25" radial clearance;
                                                     # frame and posts are clipped to r = ring_id/2 - lift_clear
     arm_w=1.5, hub_r=2.45, branch_w=1.4, fan_holes=2.815,
     edge_pad_t=0.125, edge_pad_h=1.4,     # Delrin face on the load posts, spans both plates

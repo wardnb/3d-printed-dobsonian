@@ -3,7 +3,7 @@
  "pairs": [
   {
    "pair": 30,
-   "off_axis_deg": 12.35,
+   "off_axis_deg": 12.41,
    "bites": {},
    "min_clear_in": {
     "screw at 330": 0.03,
@@ -18,7 +18,7 @@
   },
   {
    "pair": 150,
-   "off_axis_deg": 12.35,
+   "off_axis_deg": 12.41,
    "bites": {},
    "min_clear_in": {
     "screw at 90": 0.03,
@@ -33,7 +33,7 @@
   },
   {
    "pair": 270,
-   "off_axis_deg": 12.61,
+   "off_axis_deg": 12.71,
    "bites": {},
    "min_clear_in": {
     "screw at 210": 0.03,
@@ -47,7 +47,7 @@
    "ok": true
   }
  ],
- "cone_seat_kept_fraction": 0.784,
+ "cone_seat_kept_fraction": 0.782,
  "cone_seat_widest_gap_deg": 150.5,
  "gib_travel_in": 0.47,
  "gib_travel_needed_in": 0.425,

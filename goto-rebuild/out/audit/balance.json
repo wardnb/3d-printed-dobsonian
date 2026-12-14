@@ -1,8 +1,8 @@
 {
  "tube_lb": 95.9,
- "moment_along_in_lb": 43.2,
- "moment_across_in_lb": 51.3,
- "moment_light_eyepiece_in_lb": 12.8,
+ "moment_along_in_lb": 43.3,
+ "moment_across_in_lb": 52.5,
+ "moment_light_eyepiece_in_lb": 12.9,
  "bias_wanted_in_lb": 15.0,
  "mirror_face_below_axis_now_in": 11.25,
  "axis_shift_still_needed_in": -0.03,
@@ -164,15 +164,22 @@
    "part": "mirror_cage_tubes",
    "lb": 3.9,
    "along_in": -10.39,
-   "across_in": 0.28,
+   "across_in": 0.08,
    "note": "3 stubs 45 x 2.5 mm + 7 spacers, drawn solid: weight from the tube sections"
   },
   {
    "part": "mirror_cage",
    "lb": 13.0,
    "along_in": -12.38,
-   "across_in": 0.84,
+   "across_in": 0.97,
    "note": "MEASURED 2026-12-13: cage with baffle, feet, bolts and 7 spacers 13.2 lb by subtraction (38.4 - mirror 23.0 - triangle 2.2); here minus the spacers (1.9, in mirror_cage_tubes) and hooks (0.2), plus the two new back wings (1.9, ASSUMED density)"
+  },
+  {
+   "part": "mirror_cage_liner",
+   "lb": 0.0,
+   "along_in": -10.3,
+   "across_in": 0.0,
+   "note": "plastic baffle sheet: inside the measured cage weight"
   },
   {
    "part": "alt_bearing_drive",
@@ -394,8 +401,8 @@
   {
    "part": "cable_trunk",
    "lb": 0.29,
-   "along_in": 10.42,
-   "across_in": 0.34,
+   "along_in": 10.41,
+   "across_in": 0.35,
    "note": "ASSUMED"
   },
   {
@@ -428,16 +435,16 @@
   },
   {
    "part": "truss_poles",
-   "lb": 2.69,
+   "lb": 2.7,
    "along_in": 16.29,
-   "across_in": 0.06,
+   "across_in": 0.08,
    "note": ""
   },
   {
    "part": "pole_plugs",
    "lb": 1.5,
    "along_in": -0.41,
-   "across_in": 0.12,
+   "across_in": 0.14,
    "note": ""
   },
   {
@@ -465,28 +472,28 @@
    "part": "socket_blocks",
    "lb": 4.49,
    "along_in": -2.59,
-   "across_in": 0.12,
+   "across_in": 0.15,
    "note": ""
   },
   {
    "part": "gib_clamps",
    "lb": 1.73,
    "along_in": -2.12,
-   "across_in": 0.13,
+   "across_in": 0.15,
    "note": "steel gib and plate, Al spacer, plastic knob: mixed, ASSUMED"
   },
   {
    "part": "head_screws_and_board_pins",
    "lb": 0.29,
-   "along_in": -8.14,
-   "across_in": 0.13,
+   "along_in": -8.08,
+   "across_in": 0.11,
    "note": ""
   },
   {
    "part": "stub_collars",
-   "lb": 1.12,
+   "lb": 1.1,
    "along_in": -4.6,
-   "across_in": 0.13,
+   "across_in": 0.29,
    "note": ""
   },
   {

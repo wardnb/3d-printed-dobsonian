@@ -13,7 +13,7 @@
    "name": "Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage",
    "part": "cable_trunk",
    "route": "axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps each night) - cage lower ring, ends under the focuser (the hub is on the mirror box now)",
-   "length_in": 63,
+   "length_in": 64,
    "note": "travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"
   },
   {
@@ -82,9 +82,9 @@
   "cut_length_in": 41.2,
   "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the two hems stays outside the poles and the 8 in beam",
   "bottom_outline_extent_in": [
-   -10.9,
+   -11.0,
    -10.7,
-   10.9,
+   11.0,
    12.1
   ]
  },

@@ -53,15 +53,15 @@
     ],
     "mcage_tube_radii": [
       10.25,
-      10.625,
-      10.625
+      10.7,
+      10.7
     ],
     "mcage_spacer_od": 1.25,
     "mcage_spacer_angles": [
-      20,
+      30,
       60,
       120,
-      160,
+      150,
       240,
       270,
       300
@@ -101,7 +101,7 @@
     "lower_tube_swing_radius_in": 21.18,
     "secondary_y_in": 37.95,
     "truss_pole_length_in": 36.0,
-    "truss_zigzag_pole_length_in": 37.02,
+    "truss_zigzag_pole_length_in": 37.03,
     "eyepiece_height_zenith_in": 63.7,
     "nested_transport_height_in": 13.5,
     "rocker_wall_height_at_pads_in": 9.55,
@@ -430,12 +430,12 @@
         10.25
       ],
       "210": [
-        -9.20151991520966,
-        -5.312500000000001
+        -9.266471820493493,
+        -5.3500000000000005
       ],
       "330": [
-        9.201519915209659,
-        -5.312500000000004
+        9.26647182049349,
+        -5.350000000000004
       ]
     }
   }

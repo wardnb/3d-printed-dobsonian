@@ -57,9 +57,12 @@ rep["frame_r_max_in"] = round(max(math.hypot(x, z) for x, z in frame.exterior.co
 r_unit = max([rep["frame_r_max_in"], R + c["guard_gap"] + c["post_guard"][0]] +
              [math.hypot(v.X, v.Z) / IN for v in P["edge_posts"].vertices().vals()])
 rep["lift_out_unit_r_max_in"] = round(r_unit, 2)
-rep["lift_out_clearance_to_top_ring_in"] = round(c["ring_id"] / 2 - r_unit, 2)
+rep["lift_out_clearance_to_top_ring_in"] = round(c["ring_id"] / 2 - c["liner_t"] - r_unit, 2)      # to the baffle sheet lining the hole
 rep["lift_out_clearance_to_socket_blocks_in"] = round(min(r for _, r in stubs) - 1.0 - r_unit, 2)
-rep["lift_out_ok"] = rep["lift_out_clearance_to_top_ring_in"] >= 0.2 and rep["lift_out_clearance_to_socket_blocks_in"] >= 0.2
+import truss_joints as _tj
+rep["lift_out_clearance_to_stub_collars_in"] = round(min(max(r - _tj.COLLAR_OD / 2, _tj.COLLAR_FLAT_R) for _, r in stubs) - r_unit, 2)
+rep["lift_out_ok"] = (rep["lift_out_clearance_to_top_ring_in"] >= 0.2 and rep["lift_out_clearance_to_socket_blocks_in"] >= 0.2
+                      and rep["lift_out_clearance_to_stub_collars_in"] >= 0.2)
 rep["bolt_circle_r_in"] = c["r_bolt"]
 
 # --- cut files

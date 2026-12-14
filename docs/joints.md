@@ -64,6 +64,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | D bearing layers | Glue | Not drawn |
 | Roller track strips on the D rims | Epoxy, no screws | Drawn |
 | Alt belt on the rim | Glued teeth-out | Drawn |
+| Light baffle sheet (`mirror_cage_liner`) → mirror cage | stands at the outer edge of the 1/4" groove in the mirror board; flat staples or tacks into the edge of the top ring's 18" hole; cover strip over the seam | not drawn (staples, strip); 2026-12-13. Nothing proud of the sheet: the cell passes 0.21" away |
+| Point-stub collars (two) → stub | as the other collars, each with a 0.185" flat facing the tube axis, mid-way between its clamp screws | flat drawn; 2026-12-13. File or mill; 0.30" of wall left |
 
 ## Tube: truss
 

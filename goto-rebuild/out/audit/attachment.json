@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 363,
+ "solids": 364,
  "tol_in": 0.02,
- "distance_checks": 1287,
- "seconds": 277,
- "connected_to_ground": 363,
+ "distance_checks": 1383,
+ "seconds": 292,
+ "connected_to_ground": 364,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -1632,7 +1632,7 @@
    "a": "head_screws_and_board_pins",
    "b": "mirror_cage",
    "gap_in": 0.0,
-   "shared_in3": 0.4093
+   "shared_in3": 0.4019
   },
   {
    "a": "head_screws_and_board_pins",
@@ -1648,9 +1648,15 @@
   },
   {
    "a": "mirror_cage",
+   "b": "mirror_cage_liner",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage",
    "b": "mirror_cage_tubes",
    "gap_in": 0.0,
-   "shared_in3": 10.491
+   "shared_in3": 10.6182
   },
   {
    "a": "mirror_cage",
@@ -1867,7 +1873,7 @@
   {
    "a": "mirror_cage",
    "b": "mirror_cage_tubes",
-   "in3": 10.491,
+   "in3": 10.6182,
    "kind": "by_design",
    "why": "stub and spacer tubes drawn solid through boards drawn without their holes"
   },
@@ -1909,7 +1915,7 @@
   {
    "a": "head_screws_and_board_pins",
    "b": "mirror_cage",
-   "in3": 0.4093,
+   "in3": 0.4019,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
