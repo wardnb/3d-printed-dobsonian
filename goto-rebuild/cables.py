@@ -113,7 +113,8 @@ def routes(D, tj=None):
     r = R_LEAD
     zu = G["floor_z0"] - r - GAP
     ex, ey, _ = G["enc_hole"]
-    base["cable_az_encoder"] = ([(-0.45 - r - GAP, 1.4, 3.1), (-0.45 - r - GAP, 3.0, zu), (ex, 3.0, zu), (ex, ey, zu), (ex, ey, fz(r)), (st[0] - r - GAP, ey, fz(r))], r)
+    base["cable_az_encoder"] = ([(-0.45 - r - GAP, 1.4, 3.1), (-0.45 - r - GAP, 3.0, zu), (-1.6, 3.0, zu), (-1.6, ey, zu), (ex, ey, zu), (ex, ey, fz(r)),
+                                 (ex, st[3] - 0.12, fz(r)), (xs + r + GAP, st[3] - 0.12, fz(r))], r)      # round the pivot under the floor, up beside the Servo II's connector edge
     r = R_BATT
     yb, hb, _ = G["grommets"]["plain"][0]
     bo = E["boost"]

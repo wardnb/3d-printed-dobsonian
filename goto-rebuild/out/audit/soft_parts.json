@@ -1,9 +1,9 @@
 {
  "cables": [
   {
-   "name": "Rocker lead: USB3 + 12 V pair, panel to the connectors on the altitude axis",
+   "name": "Rocker lead: USB3 + 12 V pair, Powerbox and PC (inside, front) to the connectors on the altitude axis",
    "part": "cable_rocker_lead",
-   "route": "behind the panel - up the plain wall - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
+   "route": "along the floor to the plain wall - up its inner face - out through a hole under the front horn tip - tied to the post under the front horn tip - free span to the tip of the post on the D at the altitude axis",
    "length_in": 42,
    "free_span_in": 15.4,
    "twist_deg": 75,
@@ -41,7 +41,7 @@
    "name": "Az scope encoder reader",
    "part": "cable_az_encoder",
    "route": "reader under the floor - along the floor's underside - up through a 1/2 in hole in the floor - to the Servo II",
-   "length_in": 16,
+   "length_in": 23,
    "note": "the reader turns with the rocker: no slack loop needed; tie mounts under the floor"
   },
   {

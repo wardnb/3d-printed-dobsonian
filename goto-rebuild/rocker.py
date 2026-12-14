@@ -133,7 +133,7 @@ def derive(P, R, swing, panel_x):
     G["elec"] = dict(sitech=(0.6, 5.128, -12.0, -5.7, 0.83), boost=(-2.7, 0.2, -12.8, -9.9, 1.3),
                      minipc=(0.6, 5.76, 9.41, 12.6, 0.72), powerbox=(-2.2, 0.4, 8.7, 12.6, 1.0), pd_adapter=(6.25, 7.15, 10.4, 12.8, 0.8),
                      lids=[(0.2, 5.55, -13.0, -5.4, 1.13), (-2.7, 6.1, 8.4, 13.0, 1.3)])
-    G["enc_hole"] = (-1.6, -5.9, 0.25)                                               # az encoder lead up through the floor
+    G["enc_hole"] = (5.9, -5.3, 0.25)                                               # az encoder lead up through the floor
     _slope = (G["h_horn"] - G["end_h"]) / (G["L"] / 2 - G["y_horn"])
     G["lead_hole"] = (G["y_horn"] + 0.4 - 0.1875 - 0.20 - 0.01, G["h_horn"] - _slope * 0.4 - 0.6 - 0.9, 0.45)   # under the horn post (cables.py)
     G["grommets"] = dict(drive=[(4.12, 2.97, 0.375), (5.17, 2.97, 0.375)],          # az motor; alt motor + home switch
@@ -563,8 +563,8 @@ def build(G):
     # and >= 2.3" beyond |y| = 5.8 on the +x half. So: nothing on the finder strip inboard of |y| = 9, everything else
     # on the +x half, and a 1/4" ply lid on four 1/4" standoffs over each group (dew and dust fall on the lid; the
     # sides are open for the cables). Servo II 160 x 115 x 21 mm MEASURED (holes 99 x 148 mm); mini PC 131 x 81 x 18.3
-    # from the listing; boost, Powerbox and PD adapter sizes ASSUMED. Connector edges of the Servo II not known yet:
-    # it lies long side along y so both long edges face open floor.
+    # from the listing; boost, Powerbox and PD adapter sizes ASSUMED. The Servo II's connectors are all on ONE long
+    # edge (Nick 2026-12-13): it lies long side along y with that edge toward the drive wall (+x), 6" of floor for the plugs.
     E = G["elec"]
     def _fl(k):                                     # a component lying on the floor
         x0, x1, y0, y1, h_ = E[k]

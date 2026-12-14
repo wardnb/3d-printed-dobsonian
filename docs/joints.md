@@ -134,7 +134,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Home switch | Screwed to the lock block | Drawn as a box |
 | Servo II, boost (rear end), mini PC, Powerbox, PD adapter (front end) → rocker floor | Lying on the floor inside the rocker: Servo II on four #8 wood screws through the 3/16" holes in its plate (99 × 148 mm pattern) into the floor, the rest on screws or hook-and-loop | Boxes drawn touching the floor; screws not |
 | Electronics lids (two) → floor | 1/4" ply lid on four 1/4" standoffs, screws up through the floor | Lids and standoffs drawn, screws not |
-| Cable holes | Ø0.75 × 2 in the drive wall (y 4.12 and 5.17, 2.97" above the floor), Ø0.6 behind the battery and Ø0.9 under the front horn post in the plain wall, Ø0.5 in the floor at (−1.6, −5.9); rubber grommets | Holes drawn and in the DXFs; grommets not |
+| Cable holes | Ø0.75 × 2 in the drive wall (y 4.12 and 5.17, 2.97" above the floor), Ø0.6 behind the battery and Ø0.9 under the front horn post in the plain wall, Ø0.5 in the floor at (5.9, −5.3); rubber grommets | Holes drawn and in the DXFs; grommets not |
 | Battery | Stands on a 1/2" shelf on two cleats on the plain wall's outer face; strap | Shelf drawn; strap and shelf screws not |
 
 ## Cables (solids since 2026-12-13, `cables.py`)

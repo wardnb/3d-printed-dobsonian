@@ -234,3 +234,4 @@ Focuser with its BA20FL base and screws, without the red printed plate: 974 g = 
 - 2026-12-13 SiTech plate mounting holes: 99 x 148 mm rectangle (Nick; read as the hole pattern on the 115 x 160 plate, 8 mm and 6 mm from the edges). Hole diameter not given.
 - 2026-12-13 Mini PC is a MeLE Quieter with the N100 (Nick) = Quieter 4C, 131 x 81 x 18.3 mm; ~4-5 W idle, 12-15 W loaded (from reviews, not measured). Power estimate visual ~19 W -> ~12 h on 20 Ah. Nexus DSC: left off the scope for now (Nick).
 - 2026-12-13 SiTech plate mounting holes are 3/16" (Nick): #8 or #10 screws into the rocker floor.
+- 2026-12-13 SiTech Servo II: all connectors on one long edge ("bottom", Nick). On the rocker floor that edge faces the drive wall (+x).

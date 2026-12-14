@@ -141,13 +141,13 @@ ul.meas li > span:first-child { min-width: 0; }
         <p class="note" id="spiderNote"></p>
         <div class="seg" role="radiogroup" aria-label="Finish">
           <span class="seg-l">Finish</span>
-          <label><input type="radio" name="finish" value="drawn" checked> As drawn</label>
-          <label><input type="radio" name="finish" value="antique"> Antique</label>
+          <label><input type="radio" name="finish" value="drawn"> As drawn</label>
+          <label><input type="radio" name="finish" value="antique" checked> Antique</label>
         </div>
         <p class="note" id="finishNote"></p>
         <div class="toggles">
-          <label><input id="beam" type="checkbox" checked> Light path</label>
-          <label><input id="tags" type="checkbox" checked> Labels</label>
+          <label><input id="beam" type="checkbox"> Light path</label>
+          <label><input id="tags" type="checkbox"> Labels</label>
         </div>
       </section>
 
@@ -414,8 +414,8 @@ function setFinish(kind) {
   document.getElementById("finishNote").textContent = finishInfo[kind];
 }
 document.querySelectorAll('input[name="finish"]').forEach(r => r.addEventListener("change", () => setFinish(r.value)));
-if (new URLSearchParams(location.search).get("finish") === "antique" || location.hash === "#antique")
-  document.querySelector('input[name="finish"][value="antique"]').checked = true;
+if (new URLSearchParams(location.search).get("finish") === "drawn" || location.hash === "#drawn")
+  document.querySelector('input[name="finish"][value="drawn"]').checked = true;
 const trussInfo = {
   zigzag: { len: C.truss_zigzag_pole_length_in, note: "1.24″ × 0.058″ carbon (Rock West 45562), three pre-joined pairs on a ±60° base, cone sockets on the 45 mm stubs",
     text: "Chosen after the truss review. Each pre-joined pair meets at one block under the lower ring and spreads 120° to two cone sockets on the mirror cage; neighbouring pairs share a socket block, so the six poles form a fully triangulated octahedron. Twice as stiff as the narrow layout (0.04 vs 0.09 mm of focal-point drift with ideal joints at the measured 38.5″); the joints, not the poles, decide the rest. Each cone is pulled into its cup by a gib clamp (a knob on the socket's outside face drives a wedge under a cap screw in the plug nose), because two poles go into tension (up to 27 lb) near the horizon; collars on the stubs at the top ring and a cross pin at the mirror board take the 46 lb uplift. Three units to carry; six gib knobs and three knobs at setup." },
@@ -458,6 +458,8 @@ altInput.addEventListener("input", () => setAlt(+altInput.value));
 setAlt(+altInput.value);
 document.getElementById("beam").addEventListener("change", e => { beam.visible = e.target.checked; });
 document.getElementById("tags").addEventListener("change", e => { labelHost.hidden = !e.target.checked; });
+beam.visible = document.getElementById("beam").checked;        // both start off; a reload keeps what was ticked
+labelHost.hidden = !document.getElementById("tags").checked;
 
 const views = {
   three:  { pos: [2300, 1650, 2500], tgt: [0, 700, -150] },
