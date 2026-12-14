@@ -29,6 +29,9 @@ report = {}
 swing, za, bx = G["swing"], G["z_alt"], F["bearing_x_in"]
 clear = {}
 for name, (sol, _) in solids.items():
+    if name.startswith(("elec_", "electronics_lids")):
+        continue      # 2026-12-13: the floor electronics sit INSIDE the swing circle on purpose (under the parts of the circle the box
+        #               never fills: 0.95" or more to the real tube at every altitude). motion_sweep.py checks them against the real solids.
     worst = None
     for sub in sol.solids().vals():                    # unions of separate pieces: check each piece
         bb = sub.BoundingBox()
