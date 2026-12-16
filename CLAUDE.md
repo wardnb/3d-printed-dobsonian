@@ -19,7 +19,7 @@ decisions; this file is the working knowledge needed to continue the engineering
 
 ## Sessions (changed 2026-12-12)
 
-The local session on beast owns everything now, model code and `out/` included. Nick dropped the two-session rule on 2026-12-12 when the cloud session could not be found; he found it again the same day (its knowledge stops at 2026-11-11) and confirmed the work stays in the local session ("we can keep working here"). **A cloud session must not edit `goto-rebuild/*.py` or regenerate `out/` unless Nick says the ownership has changed.** Venv `goto-rebuild/.venv` (scikit-fem and `triangle` installed 2026-12-12, so the FE scripts run in it). `docs/requests.md` is now the open-items log. CadQuery DXF/STEP output is not byte-stable: after a re-run, `git checkout` the files whose geometry did not change.
+The local session on beast owns everything now, model code and `out/` included. Nick dropped the two-session rule on 2026-12-12 when the cloud session could not be found; he found it again the same day (its knowledge stops at 2026-11-11) and confirmed the work stays in the local session ("we can keep working here"). **A cloud session must not edit `goto-rebuild/*.py` or regenerate `out/` unless Nick says the ownership has changed.** Venv `goto-rebuild/.venv` (scikit-fem and `triangle` installed 2026-12-12, so the FE scripts run in it). `docs/requests.md` is now the open-items log. CadQuery DXF/STEP output is not byte-stable: after a re-run, `git checkout` the files whose geometry did not change. **Decide that with `dxf_changed.py`** (compares geometry with HEAD), never by diff size: on 2026-12-15 a size rule was found to have thrown away a moved hole in the rocker floor.
 
 ## Owner and working style
 
