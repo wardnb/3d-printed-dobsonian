@@ -1,0 +1,1027 @@
+{
+ "inputs": {
+  "E": 1300000.0,
+  "tube_lb": 95.7,
+  "roller_lb": 27.6,
+  "K_BOLT": 50000.0,
+  "wall": {
+   "t_in": 0.709,
+   "clamped_floor_edge": false,
+   "block_height_in": 7.82,
+   "k_sway_lbin": 1442,
+   "k_yaw_lbin": 4144,
+   "sway_hz": 24.3,
+   "yaw_hz": 19.0,
+   "name": "18 mm wall, floor edge hinged"
+  },
+  "bolts": [
+   [
+    -7.2,
+    -0.9
+   ],
+   [
+    -10.0,
+    0.9
+   ],
+   [
+    -10.0,
+    -0.9
+   ],
+   [
+    -12.6,
+    -1.0
+   ],
+   [
+    -13.2,
+    0.9
+   ],
+   [
+    -12.118168178400563,
+    -3.8
+   ]
+  ]
+ },
+ "cases": {
+  "drawn": {
+   "label": "AS DRAWN, bolts tight, panel edges clamped",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 777,
+     "k_back": 5526,
+     "k_sway": 984,
+     "k_yaw": 2215,
+     "sway_hz": 15.5,
+     "yaw_hz": 9.8,
+     "yaw_arcsec_per_inlb": 0.729,
+     "gravity_rim_mil": [
+      0.91,
+      0.33
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 1018,
+     "k_back": 15951,
+     "k_sway": 1560,
+     "k_yaw": 2473,
+     "sway_hz": 17.5,
+     "yaw_hz": 10.2,
+     "yaw_arcsec_per_inlb": 0.679,
+     "gravity_rim_mil": [
+      0.63,
+      0.16
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 1495,
+     "k_back": 55934,
+     "k_sway": 2725,
+     "k_yaw": 3128,
+     "sway_hz": 19.6,
+     "yaw_hz": 10.9,
+     "yaw_arcsec_per_inlb": 0.59,
+     "gravity_rim_mil": [
+      0.36,
+      0.11
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 2583,
+     "k_back": 65263,
+     "k_sway": 5350,
+     "k_yaw": 4640,
+     "sway_hz": 21.5,
+     "yaw_hz": 12.1,
+     "yaw_arcsec_per_inlb": 0.481,
+     "gravity_rim_mil": [
+      0.17,
+      0.05
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 5526,
+     "k_back": 16453,
+     "k_sway": 11679,
+     "k_yaw": 6405,
+     "sway_hz": 22.9,
+     "yaw_hz": 13.0,
+     "yaw_arcsec_per_inlb": 0.418,
+     "gravity_rim_mil": [
+      0.07,
+      0.06
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 15951,
+     "k_back": 5343,
+     "k_sway": 11204,
+     "k_yaw": 6226,
+     "sway_hz": 22.9,
+     "yaw_hz": 12.9,
+     "yaw_arcsec_per_inlb": 0.423,
+     "gravity_rim_mil": [
+      0.06,
+      0.1
+     ]
+    }
+   ]
+  },
+  "hinged": {
+   "label": "Panel edges hinged (soft glue lines)",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 684,
+     "k_back": 3748,
+     "k_sway": 806,
+     "k_yaw": 2049,
+     "sway_hz": 14.5,
+     "yaw_hz": 9.6,
+     "yaw_arcsec_per_inlb": 0.767,
+     "gravity_rim_mil": [
+      1.53,
+      0.77
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 869,
+     "k_back": 8584,
+     "k_sway": 1222,
+     "k_yaw": 2224,
+     "sway_hz": 16.4,
+     "yaw_hz": 9.8,
+     "yaw_arcsec_per_inlb": 0.727,
+     "gravity_rim_mil": [
+      1.15,
+      0.47
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 1223,
+     "k_back": 20769,
+     "k_sway": 2047,
+     "k_yaw": 2649,
+     "sway_hz": 18.6,
+     "yaw_hz": 10.4,
+     "yaw_arcsec_per_inlb": 0.651,
+     "gravity_rim_mil": [
+      0.75,
+      0.29
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 1972,
+     "k_back": 23827,
+     "k_sway": 3845,
+     "k_yaw": 3461,
+     "sway_hz": 20.7,
+     "yaw_hz": 11.2,
+     "yaw_arcsec_per_inlb": 0.558,
+     "gravity_rim_mil": [
+      0.42,
+      0.16
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 3748,
+     "k_back": 9444,
+     "k_sway": 7543,
+     "k_yaw": 4165,
+     "sway_hz": 22.2,
+     "yaw_hz": 11.8,
+     "yaw_arcsec_per_inlb": 0.507,
+     "gravity_rim_mil": [
+      0.21,
+      0.16
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 8584,
+     "k_back": 3783,
+     "k_sway": 7499,
+     "k_yaw": 4040,
+     "sway_hz": 22.2,
+     "yaw_hz": 11.7,
+     "yaw_arcsec_per_inlb": 0.514,
+     "gravity_rim_mil": [
+      0.17,
+      0.23
+     ]
+    }
+   ]
+  },
+  "worst": {
+   "label": "Hinged edges AND strip-to-wing glue line carries nothing",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 664,
+     "k_back": 3603,
+     "k_sway": 777,
+     "k_yaw": 2017,
+     "sway_hz": 14.4,
+     "yaw_hz": 9.5,
+     "yaw_arcsec_per_inlb": 0.776,
+     "gravity_rim_mil": [
+      1.95,
+      0.94
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 842,
+     "k_back": 8258,
+     "k_sway": 1177,
+     "k_yaw": 2179,
+     "sway_hz": 16.3,
+     "yaw_hz": 9.8,
+     "yaw_arcsec_per_inlb": 0.737,
+     "gravity_rim_mil": [
+      1.45,
+      0.54
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 1182,
+     "k_back": 19769,
+     "k_sway": 1969,
+     "k_yaw": 2571,
+     "sway_hz": 18.4,
+     "yaw_hz": 10.3,
+     "yaw_arcsec_per_inlb": 0.663,
+     "gravity_rim_mil": [
+      0.92,
+      0.32
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 1900,
+     "k_back": 22283,
+     "k_sway": 3720,
+     "k_yaw": 3307,
+     "sway_hz": 20.6,
+     "yaw_hz": 11.1,
+     "yaw_arcsec_per_inlb": 0.572,
+     "gravity_rim_mil": [
+      0.47,
+      0.16
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 3603,
+     "k_back": 8770,
+     "k_sway": 7334,
+     "k_yaw": 3918,
+     "sway_hz": 22.2,
+     "yaw_hz": 11.6,
+     "yaw_arcsec_per_inlb": 0.523,
+     "gravity_rim_mil": [
+      0.2,
+      0.17
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 8258,
+     "k_back": 3532,
+     "k_sway": 7165,
+     "k_yaw": 3778,
+     "sway_hz": 22.2,
+     "yaw_hz": 11.5,
+     "yaw_arcsec_per_inlb": 0.532,
+     "gravity_rim_mil": [
+      0.17,
+      0.25
+     ]
+    }
+   ]
+  },
+  "loose": {
+   "label": "Bolts with no preload, hinged edges",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 589,
+     "k_back": 2911,
+     "k_sway": 667,
+     "k_yaw": 1842,
+     "sway_hz": 13.7,
+     "yaw_hz": 9.2,
+     "yaw_arcsec_per_inlb": 0.825,
+     "gravity_rim_mil": [
+      2.24,
+      1.26
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 741,
+     "k_back": 6318,
+     "k_sway": 997,
+     "k_yaw": 1979,
+     "sway_hz": 15.5,
+     "yaw_hz": 9.5,
+     "yaw_arcsec_per_inlb": 0.786,
+     "gravity_rim_mil": [
+      1.71,
+      0.79
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 1022,
+     "k_back": 13728,
+     "k_sway": 1657,
+     "k_yaw": 2235,
+     "sway_hz": 17.8,
+     "yaw_hz": 9.8,
+     "yaw_arcsec_per_inlb": 0.725,
+     "gravity_rim_mil": [
+      1.1,
+      0.49
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 1598,
+     "k_back": 14671,
+     "k_sway": 3027,
+     "k_yaw": 2750,
+     "sway_hz": 20.0,
+     "yaw_hz": 10.5,
+     "yaw_arcsec_per_inlb": 0.637,
+     "gravity_rim_mil": [
+      0.57,
+      0.32
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 2911,
+     "k_back": 6731,
+     "k_sway": 5820,
+     "k_yaw": 3122,
+     "sway_hz": 21.7,
+     "yaw_hz": 10.9,
+     "yaw_arcsec_per_inlb": 0.591,
+     "gravity_rim_mil": [
+      0.32,
+      0.32
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 6318,
+     "k_back": 2907,
+     "k_sway": 5773,
+     "k_yaw": 3039,
+     "sway_hz": 21.7,
+     "yaw_hz": 10.8,
+     "yaw_arcsec_per_inlb": 0.6,
+     "gravity_rim_mil": [
+      0.31,
+      0.37
+     ]
+    }
+   ]
+  },
+  "mesh": {
+   "label": "Mesh check: as drawn, elements half the area",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 780,
+     "k_back": 5560,
+     "k_sway": 989,
+     "k_yaw": 2220,
+     "sway_hz": 15.5,
+     "yaw_hz": 9.8,
+     "yaw_arcsec_per_inlb": 0.728,
+     "gravity_rim_mil": [
+      0.91,
+      0.32
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 1022,
+     "k_back": 16059,
+     "k_sway": 1568,
+     "k_yaw": 2482,
+     "sway_hz": 17.5,
+     "yaw_hz": 10.2,
+     "yaw_arcsec_per_inlb": 0.678,
+     "gravity_rim_mil": [
+      0.62,
+      0.16
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 1503,
+     "k_back": 56360,
+     "k_sway": 2740,
+     "k_yaw": 3143,
+     "sway_hz": 19.7,
+     "yaw_hz": 10.9,
+     "yaw_arcsec_per_inlb": 0.589,
+     "gravity_rim_mil": [
+      0.36,
+      0.11
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 2598,
+     "k_back": 65922,
+     "k_sway": 5378,
+     "k_yaw": 4669,
+     "sway_hz": 21.6,
+     "yaw_hz": 12.1,
+     "yaw_arcsec_per_inlb": 0.479,
+     "gravity_rim_mil": [
+      0.16,
+      0.05
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 5560,
+     "k_back": 16581,
+     "k_sway": 11724,
+     "k_yaw": 6457,
+     "sway_hz": 22.9,
+     "yaw_hz": 13.0,
+     "yaw_arcsec_per_inlb": 0.417,
+     "gravity_rim_mil": [
+      0.07,
+      0.06
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 16059,
+     "k_back": 5376,
+     "k_sway": 11249,
+     "k_yaw": 6275,
+     "sway_hz": 22.9,
+     "yaw_hz": 12.9,
+     "yaw_arcsec_per_inlb": 0.422,
+     "gravity_rim_mil": [
+      0.06,
+      0.1
+     ]
+    }
+   ]
+  },
+  "old_like": {
+   "label": "STAND-IN for the old kit joint: one 18 mm layer, plain 3 in strip, two bolts without preload (new outline; real bolt places unknown)",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 63,
+     "k_back": 260,
+     "k_sway": 66,
+     "k_yaw": 211,
+     "sway_hz": 5.1,
+     "yaw_hz": 3.7,
+     "yaw_arcsec_per_inlb": 5.243,
+     "gravity_rim_mil": [
+      13.0,
+      14.11
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 77,
+     "k_back": 589,
+     "k_sway": 97,
+     "k_yaw": 224,
+     "sway_hz": 6.1,
+     "yaw_hz": 3.8,
+     "yaw_arcsec_per_inlb": 4.946,
+     "gravity_rim_mil": [
+      12.96,
+      10.54
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 101,
+     "k_back": 1737,
+     "k_sway": 159,
+     "k_yaw": 237,
+     "sway_hz": 7.7,
+     "yaw_hz": 3.9,
+     "yaw_arcsec_per_inlb": 4.703,
+     "gravity_rim_mil": [
+      11.38,
+      6.45
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 148,
+     "k_back": 2950,
+     "k_sway": 277,
+     "k_yaw": 288,
+     "sway_hz": 9.7,
+     "yaw_hz": 4.2,
+     "yaw_arcsec_per_inlb": 3.914,
+     "gravity_rim_mil": [
+      8.51,
+      2.72
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 260,
+     "k_back": 1737,
+     "k_sway": 551,
+     "k_yaw": 383,
+     "sway_hz": 12.8,
+     "yaw_hz": 4.8,
+     "yaw_arcsec_per_inlb": 3.003,
+     "gravity_rim_mil": [
+      5.08,
+      1.28
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 589,
+     "k_back": 589,
+     "k_sway": 931,
+     "k_yaw": 431,
+     "sway_hz": 15.2,
+     "yaw_hz": 5.1,
+     "yaw_arcsec_per_inlb": 2.697,
+     "gravity_rim_mil": [
+      2.42,
+      2.41
+     ]
+    }
+   ]
+  },
+  "v_panel": {
+   "label": "Variant: box side rigid (what the panel contributes)",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 989,
+     "k_back": 13903,
+     "k_sway": 1473,
+     "k_yaw": 2476,
+     "sway_hz": 17.3,
+     "yaw_hz": 10.2,
+     "yaw_arcsec_per_inlb": 0.679,
+     "gravity_rim_mil": [
+      0.35,
+      0.1
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 1392,
+     "k_back": 84546,
+     "k_sway": 2523,
+     "k_yaw": 2995,
+     "sway_hz": 19.4,
+     "yaw_hz": 10.8,
+     "yaw_arcsec_per_inlb": 0.605,
+     "gravity_rim_mil": [
+      0.24,
+      0.04
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 2271,
+     "k_back": 629351,
+     "k_sway": 4539,
+     "k_yaw": 4513,
+     "sway_hz": 21.2,
+     "yaw_hz": 12.0,
+     "yaw_arcsec_per_inlb": 0.487,
+     "gravity_rim_mil": [
+      0.16,
+      0.03
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 4670,
+     "k_back": 984438,
+     "k_sway": 9288,
+     "k_yaw": 9306,
+     "sway_hz": 22.6,
+     "yaw_hz": 13.8,
+     "yaw_arcsec_per_inlb": 0.367,
+     "gravity_rim_mil": [
+      0.09,
+      0.01
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 13903,
+     "k_back": 70169,
+     "k_sway": 23562,
+     "k_yaw": 22863,
+     "sway_hz": 23.6,
+     "yaw_hz": 15.3,
+     "yaw_arcsec_per_inlb": 0.3,
+     "gravity_rim_mil": [
+      0.05,
+      0.02
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 84546,
+     "k_back": 11664,
+     "k_sway": 20711,
+     "k_yaw": 20292,
+     "sway_hz": 23.5,
+     "yaw_hz": 15.2,
+     "yaw_arcsec_per_inlb": 0.306,
+     "gravity_rim_mil": [
+      0.02,
+      0.03
+     ]
+    }
+   ]
+  },
+  "v_solid": {
+   "label": "Variant: D with no windows",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 1849,
+     "k_back": 8746,
+     "k_sway": 2121,
+     "k_yaw": 5446,
+     "sway_hz": 18.7,
+     "yaw_hz": 12.5,
+     "yaw_arcsec_per_inlb": 0.447,
+     "gravity_rim_mil": [
+      0.92,
+      0.45
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 2349,
+     "k_back": 20487,
+     "k_sway": 3234,
+     "k_yaw": 6051,
+     "sway_hz": 20.2,
+     "yaw_hz": 12.8,
+     "yaw_arcsec_per_inlb": 0.428,
+     "gravity_rim_mil": [
+      0.69,
+      0.24
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 3206,
+     "k_back": 59137,
+     "k_sway": 5453,
+     "k_yaw": 6877,
+     "sway_hz": 21.6,
+     "yaw_hz": 13.1,
+     "yaw_arcsec_per_inlb": 0.407,
+     "gravity_rim_mil": [
+      0.43,
+      0.12
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 4880,
+     "k_back": 68073,
+     "k_sway": 10107,
+     "k_yaw": 8287,
+     "sway_hz": 22.7,
+     "yaw_hz": 13.6,
+     "yaw_arcsec_per_inlb": 0.381,
+     "gravity_rim_mil": [
+      0.22,
+      0.05
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 8746,
+     "k_back": 20337,
+     "k_sway": 19739,
+     "k_yaw": 8861,
+     "sway_hz": 23.4,
+     "yaw_hz": 13.7,
+     "yaw_arcsec_per_inlb": 0.373,
+     "gravity_rim_mil": [
+      0.08,
+      0.06
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 20487,
+     "k_back": 8225,
+     "k_sway": 18701,
+     "k_yaw": 8553,
+     "sway_hz": 23.4,
+     "yaw_hz": 13.7,
+     "yaw_arcsec_per_inlb": 0.377,
+     "gravity_rim_mil": [
+      0.06,
+      0.07
+     ]
+    }
+   ]
+  },
+  "v_thick": {
+   "label": "Variant: third 18 mm layer on the D",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 1829,
+     "k_back": 8792,
+     "k_sway": 1995,
+     "k_yaw": 6275,
+     "sway_hz": 18.5,
+     "yaw_hz": 12.9,
+     "yaw_arcsec_per_inlb": 0.422,
+     "gravity_rim_mil": [
+      0.76,
+      0.39
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 2241,
+     "k_back": 20891,
+     "k_sway": 2973,
+     "k_yaw": 6341,
+     "sway_hz": 19.9,
+     "yaw_hz": 12.9,
+     "yaw_arcsec_per_inlb": 0.42,
+     "gravity_rim_mil": [
+      0.56,
+      0.22
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 3045,
+     "k_back": 61659,
+     "k_sway": 5052,
+     "k_yaw": 6818,
+     "sway_hz": 21.4,
+     "yaw_hz": 13.1,
+     "yaw_arcsec_per_inlb": 0.408,
+     "gravity_rim_mil": [
+      0.35,
+      0.11
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 4737,
+     "k_back": 69650,
+     "k_sway": 10154,
+     "k_yaw": 7876,
+     "sway_hz": 22.7,
+     "yaw_hz": 13.5,
+     "yaw_arcsec_per_inlb": 0.388,
+     "gravity_rim_mil": [
+      0.16,
+      0.05
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 8792,
+     "k_back": 22678,
+     "k_sway": 23914,
+     "k_yaw": 8619,
+     "sway_hz": 23.6,
+     "yaw_hz": 13.7,
+     "yaw_arcsec_per_inlb": 0.376,
+     "gravity_rim_mil": [
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 20891,
+     "k_back": 9017,
+     "k_sway": 24167,
+     "k_yaw": 8519,
+     "sway_hz": 23.6,
+     "yaw_hz": 13.6,
+     "yaw_arcsec_per_inlb": 0.377,
+     "gravity_rim_mil": [
+      0.05,
+      0.09
+     ]
+    }
+   ]
+  },
+  "v_rim": {
+   "label": "Variant: rim 3.2 in wide instead of 2.6",
+   "rows": [
+    {
+     "alt": 15,
+     "k_front": 857,
+     "k_back": 5873,
+     "k_sway": 1072,
+     "k_yaw": 2479,
+     "sway_hz": 15.9,
+     "yaw_hz": 10.2,
+     "yaw_arcsec_per_inlb": 0.678,
+     "gravity_rim_mil": [
+      0.88,
+      0.33
+     ]
+    },
+    {
+     "alt": 30,
+     "k_front": 1123,
+     "k_back": 16494,
+     "k_sway": 1696,
+     "k_yaw": 2768,
+     "sway_hz": 17.8,
+     "yaw_hz": 10.5,
+     "yaw_arcsec_per_inlb": 0.634,
+     "gravity_rim_mil": [
+      0.61,
+      0.17
+     ]
+    },
+    {
+     "alt": 45,
+     "k_front": 1644,
+     "k_back": 56373,
+     "k_sway": 2968,
+     "k_yaw": 3458,
+     "sway_hz": 19.9,
+     "yaw_hz": 11.2,
+     "yaw_arcsec_per_inlb": 0.558,
+     "gravity_rim_mil": [
+      0.35,
+      0.11
+     ]
+    },
+    {
+     "alt": 60,
+     "k_front": 2805,
+     "k_back": 65630,
+     "k_sway": 5829,
+     "k_yaw": 4996,
+     "sway_hz": 21.7,
+     "yaw_hz": 12.3,
+     "yaw_arcsec_per_inlb": 0.465,
+     "gravity_rim_mil": [
+      0.16,
+      0.05
+     ]
+    },
+    {
+     "alt": 75,
+     "k_front": 5873,
+     "k_back": 16924,
+     "k_sway": 12656,
+     "k_yaw": 6652,
+     "sway_hz": 23.0,
+     "yaw_hz": 13.1,
+     "yaw_arcsec_per_inlb": 0.412,
+     "gravity_rim_mil": [
+      0.07,
+      0.06
+     ]
+    },
+    {
+     "alt": 90,
+     "k_front": 16494,
+     "k_back": 5704,
+     "k_sway": 12233,
+     "k_yaw": 6485,
+     "sway_hz": 23.0,
+     "yaw_hz": 13.0,
+     "yaw_arcsec_per_inlb": 0.416,
+     "gravity_rim_mil": [
+      0.06,
+      0.1
+     ]
+    }
+   ]
+  }
+ },
+ "abuse": {
+  "rows": [
+   {
+    "alt": 15,
+    "roller": "front",
+    "push": "out",
+    "bolt_lb_per_lb": 2.89
+   },
+   {
+    "alt": 15,
+    "roller": "front",
+    "push": "in",
+    "bolt_lb_per_lb": 1.06
+   },
+   {
+    "alt": 15,
+    "roller": "back",
+    "push": "out",
+    "bolt_lb_per_lb": 1.63
+   },
+   {
+    "alt": 15,
+    "roller": "back",
+    "push": "in",
+    "bolt_lb_per_lb": 0.37
+   },
+   {
+    "alt": 45,
+    "roller": "front",
+    "push": "out",
+    "bolt_lb_per_lb": 2.04
+   },
+   {
+    "alt": 45,
+    "roller": "front",
+    "push": "in",
+    "bolt_lb_per_lb": 0.64
+   },
+   {
+    "alt": 45,
+    "roller": "back",
+    "push": "out",
+    "bolt_lb_per_lb": 0.74
+   },
+   {
+    "alt": 45,
+    "roller": "back",
+    "push": "in",
+    "bolt_lb_per_lb": 0.25
+   },
+   {
+    "alt": 90,
+    "roller": "front",
+    "push": "out",
+    "bolt_lb_per_lb": 1.25
+   },
+   {
+    "alt": 90,
+    "roller": "front",
+    "push": "in",
+    "bolt_lb_per_lb": 0.31
+   },
+   {
+    "alt": 90,
+    "roller": "back",
+    "push": "out",
+    "bolt_lb_per_lb": 1.26
+   },
+   {
+    "alt": 90,
+    "roller": "back",
+    "push": "in",
+    "bolt_lb_per_lb": 0.85
+   }
+  ],
+  "worst": {
+   "alt": 15,
+   "roller": "front",
+   "push": "out",
+   "bolt_lb_per_lb": 2.89
+  },
+  "one_g_sideways_lb": 277,
+  "shock_3g_down_lb": {
+   "15": 17,
+   "30": 14,
+   "45": 11,
+   "60": 9,
+   "75": 8,
+   "90": 10
+  }
+ }
+}
