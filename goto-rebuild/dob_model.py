@@ -315,6 +315,8 @@ if upper_cage.FINDER_ON == "box":                                               
     for _r in upper_cage.FCB["ring_screw_r"]:
         _x, _z = polar(_r, upper_cage.FCB["angle"])
         mc = mc.cut(cyl_y(y_mcage_bot - 0.1, P["mcage_height"] + 0.2, 0.201 / 2, _x, _z))
+for sx in (-1, 1):                                                                       # side struts: 1/4-20 up through the top ring
+    mc = mc.cut(cyl_y(y_mcage_top - P["ply"] - 0.1, P["ply"] + 0.2, rocker.STRUT["hole"] / 2, sx * rocker.STRUT["ring_x"], rocker.STRUT["ring_z"]))
 for sx in (-1, 1):                                                                       # bearing side strips
     mc = mc.union(box(sx * (panel_x + P["ply"] / 2), (y_mcage_top + y_mcage_bot) / 2, 0,
                       P["ply"], y_mcage_top - y_mcage_bot, 3.0))
@@ -373,6 +375,9 @@ drive_b = rocker.bearing_outline(G, outer=1).translate(v(G["bearing_x_in"], 0, 0
 plain_b = rocker.bearing_outline(G, outer=-1).translate(v(-G["bearing_x_out"], 0, 0))
 tube.add(drive_b, name="alt_bearing_drive", color=BIRCH)
 tube.add(plain_b, name="alt_bearing_plain", color=BIRCH)
+_st, G["strut_len"] = rocker.strut_parts(G, y_mcage_top, P["ply"])                        # side struts, D tip to the box's top ring
+for _k, _s in _st.items():
+    tube.add(_s, name=_k, color=BLACK if "screws" in _k else ALU)
 # ebonystar running edges + encoder strip + cable groove on drive bearing
 def rim(x_mid, width, r_out, r_in):
     w = (cq.Workplane("YZ").moveTo(0, -r_out * IN)

@@ -21,7 +21,7 @@ STAGES = [
     ("mirror on the cell", r"primary_mirror", ["cell (bench)"]),
     ("mirror box", r"mirror_cage|stub_collars|head_screws_and_board_pins|socket_blocks|gib_clamps", []),
     ("finder cradle on the box", r"boxfinder_(cradle|adjuster|screws)|box_usb_hub", ["mirror box"]),
-    ("D bearings on the box", r"alt_bearing|track_|alt_belt|trunk_post_axis", ["mirror box"]),
+    ("D bearings on the box", r"alt_bearing|d_strut|track_|alt_belt|trunk_post_axis", ["mirror box"]),
     ("cell into the box", r"cell_", ["cell (bench)", "mirror on the cell", "mirror box", "D bearings on the box"]),
     ("pole pairs (bench)", r"truss_poles|pole_plugs|pair_", []),
     ("secondary holder (bench)", r"secondary_(?!centre_bolt|bolt_stack|push_screws|plate_screws)", []),

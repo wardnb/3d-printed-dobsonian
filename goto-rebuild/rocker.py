@@ -133,7 +133,7 @@ def derive(P, R, swing, panel_x):
     G["elec"] = dict(sitech=(0.6, 5.128, -12.0, -5.7, 0.83), boost=(-2.7, 0.2, -12.8, -9.9, 1.3),
                      minipc=(0.6, 5.76, 9.41, 12.6, 0.72), powerbox=(-2.2, 0.4, 8.7, 12.6, 1.0), pd_adapter=(6.25, 7.15, 10.4, 12.8, 0.8),
                      lids=[(0.2, 5.55, -13.0, -5.4, 1.13), (-2.7, 6.1, 8.4, 13.0, 1.3)])
-    G["enc_hole"] = (5.9, -5.3, 0.25)                                               # az encoder lead up through the floor
+    G["enc_hole"] = (5.9, -6.3, 0.25)                                               # az encoder lead up through the floor
     _slope = (G["h_horn"] - G["end_h"]) / (G["L"] / 2 - G["y_horn"])
     G["lead_hole"] = (G["y_horn"] + 0.4 - 0.1875 - 0.20 - 0.01, G["h_horn"] - _slope * 0.4 - 0.6 - 0.9, 0.45)   # under the horn post (cables.py)
     G["grommets"] = dict(drive=[(4.12, 2.97, 0.375), (5.17, 2.97, 0.375)],          # az motor; alt motor + home switch
@@ -205,6 +205,53 @@ D_CBORE = (0.625, 0.30)     # counterbore for the six D-to-box bolt heads, in th
 D_SPOKES = dict(angles=(38,), w=1.0, hub_r=2.2, fillet=0.35)        # angles from the web (toward the mirror), deg; {} = two plain windows
 
 
+# Side struts (2026-12-15, Nick: "What can we do to stiffen"): the D's belly-side tip carries the front roller at low altitude
+# and hangs ~8 in past the box with nothing to hold it sideways. One 5/8 x 0.058 6061 tube per side triangulates it to the
+# box's top ring. Each tube end has a bonded, turned 7/8 plug whose head is mitred flat to the wood and tapped 1/4-20 square to the
+# mitre: one screw through the D (head in a counterbore), one up through the ring. bearing_lateral_fe.py "strut".
+STRUT = dict(y=3.02, z=-12.15, ring_x=5.6, ring_z=-10.25, od=0.625, wall=0.058, head_d=0.875, head_l=1.35, shank_l=0.8, hole=0.266)
+
+
+def strut_parts(G, y_ring_top, ply):
+    """-> {name: Workplane} in the tube frame, both sides. Axis from the D's inner face to the ring's top face."""
+    S = STRUT
+    tubes, ends, screws = [], [], []
+    for sx in (1, -1):
+        a = v(sx * G["bearing_x_in"], S["y"], S["z"])
+        b = v(sx * S["ring_x"], y_ring_top, S["ring_z"])
+        d = (b - a).normalized()
+        L = (b - a).Length
+        hl = S["head_l"] * IN
+        for p, u, n in ((a, d, v(-sx, 0, 0)), (b, d * -1, v(0, 1, 0))):       # n = wood face normal, toward the strut
+            head = cq.Solid.makeCylinder(S["head_d"] / 2 * IN, hl + 2 * IN, p - u * (2 * IN), u)
+            keep = cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.normalized().toTuple())).rect(8 * IN, 8 * IN).extrude(4 * IN)
+            ends.append(cq.Workplane("XY").add(head).intersect(keep).val())
+        tubes.append(cq.Solid.makeCylinder(S["od"] / 2 * IN, L - 2 * hl, a + d * hl, d))
+        shaft = cq.Solid.makeCylinder(0.125 * IN, 1.5 * IN, v(sx * (G["bearing_x_out"] - D_CBORE[1]), S["y"], S["z"]), cq.Vector(-sx, 0, 0))
+        hd = cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, v(sx * (G["bearing_x_out"] - D_CBORE[1]), S["y"], S["z"]), cq.Vector(sx, 0, 0))
+        yb = y_ring_top - ply
+        s2 = cq.Solid.makeCylinder(0.125 * IN, 1.125 * IN, v(sx * S["ring_x"], yb, S["ring_z"]), cq.Vector(0, 1, 0))
+        h2 = cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, v(sx * S["ring_x"], yb, S["ring_z"]), cq.Vector(0, -1, 0))
+        screws += [shaft.fuse(hd), s2.fuse(h2)]
+    wp = lambda lst: cq.Workplane("XY").add(cq.Compound.makeCompound(lst))
+    return dict(d_strut_tubes=wp(tubes), d_strut_ends=wp(ends), d_strut_screws=wp(screws)), round(L / IN, 2)
+
+
+# Corner gussets (2026-12-15, rocker_base_fe.py): two per wall, inside, standing across the wall/floor corner. They beat cleats
+# and outside ribs: without them the wall hinges on its bottom edge. y 6.2 is the one station clear of the az flange plates (y 6.8 out)
+# and the swinging box. Notch = cable pass and glue relief in the corner. Glue + two #8 x 1-1/2 from the wall, two up through the floor.
+GUSSET = dict(y=6.2, leg=4.0, tip=0.7, sag=0.35, notch=0.5, wall_pilots=(1.2, 3.2), floor_pilots=(1.2, 3.2))
+
+
+def gusset_flat(G, thick=0.1):
+    """XY solid: local x = distance in from the wall, y = height above the floor."""
+    g = GUSSET
+    a, t, n = g["leg"], g["tip"], g["notch"]
+    m = (a + t) / 2 - g["sag"] / math.sqrt(2)
+    return (cq.Workplane("XY").moveTo(n * IN, 0).lineTo(a * IN, 0).lineTo(a * IN, t * IN).threePointArc((m * IN, m * IN), (t * IN, a * IN))
+            .lineTo(0, a * IN).lineTo(0, n * IN).lineTo(n * IN, n * IN).close().extrude(thick * IN))
+
+
 def bearing_outline(G, thick=None, outer=0):
     """D bearing in the TUBE frame on a YZ workplane (local (Y, Z)): arc toward -Y (mirror), straight edge at
     y = +chord_e, rim + bar + a web at z = 0 that lands on the box's side strip; two lightening windows;
@@ -240,7 +287,7 @@ def bearing_outline(G, thick=None, outer=0):
                 solid = solid.cut(piece_f if piece_f is not None else cq.Workplane("YZ").add(piece))
         else:
             solid = solid.cut(win)
-    for y, z, d, _k in G.get("bearing_holes", BEARING_HOLES):
+    for y, z, d, _k in list(G.get("bearing_holes", BEARING_HOLES)) + [(STRUT["y"], STRUT["z"], STRUT["hole"], "bolt")]:
         solid = solid.cut(cq.Workplane("YZ").center(y * IN, z * IN).circle(d / 2 * IN).extrude(t * IN))
         if outer and _k == "bolt":                                 # outer = +1: the +x face is outboard (drive side); -1: the x = 0 face
             cb = cq.Workplane("YZ").center(y * IN, z * IN).circle(D_CBORE[0] / 2 * IN).extrude(D_CBORE[1] * IN)
@@ -499,6 +546,13 @@ def build(G):
         e = box(0, sy * (G["depth"] / 2 + ply / 2), ft + G["end_h"] / 2, 2 * G["wall_in"], ply, G["end_h"])
         ends = e if ends is None else ends.union(e)
     S["rocker_ends"] = (ends, "BIRCH")
+    gus = []
+    for sx in (1, -1):
+        for sy in (1, -1):
+            s_ = gusset_flat(G, ply).translate(v(0, 0, -ply / 2)).rotate((0, 0, 0), (1, 0, 0), 90)     # height -> z, thickness -> y
+            s_ = s_.mirror("YZ") if sx > 0 else s_
+            gus.append(s_.translate(v(sx * G["wall_in"], sy * GUSSET["y"], ft)).val())
+    S["rocker_gussets"] = (cq.Workplane("XY").add(cq.Compound.makeCompound(gus)), "BIRCH")
     if rollers:
         S.update(roller_parts(G))
     else:
@@ -601,6 +655,11 @@ def build(G):
                                   size=(G["L"], G["h_horn"]))
     F["rocker_wall_plain"] = dict(solid=wall_flat(G, False, 0.1)[0], stock="18 mm Baltic birch", qty=1,
                                   size=(G["L"], G["h_horn"]))
+    for n_ in ("rocker_wall_drive", "rocker_wall_plain"):                              # pilots for the gusset screws (from outside)
+        for sy in (1, -1):
+            for h_ in GUSSET["wall_pilots"]:
+                F[n_]["solid"] = F[n_]["solid"].cut(cq.Workplane("XY").center(sy * GUSSET["y"] * IN, h_ * IN).circle(0.07 * IN).extrude(0.1 * IN))
+    F["rocker_gusset"] = dict(solid=gusset_flat(G), stock="18 mm Baltic birch", qty=4, size=(GUSSET["leg"], GUSSET["leg"]))
     F["rocker_end"] = dict(solid=cq.Workplane("XY").rect(2 * G["wall_in"] * IN, G["end_h"] * IN).extrude(0.1 * IN),
                            stock="18 mm Baltic birch", qty=2, size=(2 * G["wall_in"], G["end_h"]))
     F["ground_hub"] = dict(solid=cq.Workplane("XY").circle(4.0 * IN).circle(G["pivot_d"] / 2 * IN).extrude(0.1 * IN),
@@ -664,6 +723,7 @@ def _flat_floor(G):
     # screw pilots up into the walls and end boards (countersink from below)
     pts = [(sx * (G["wall_in"] + ply / 2), y) for sx in (1, -1) for y in (-12, -6, 0, 6, 12)]
     pts += [(x, sy * (G["depth"] / 2 + ply / 2)) for sy in (1, -1) for x in (-7, 0, 7)]
+    pts += [(sx * (G["wall_in"] - d_), sy * GUSSET["y"]) for sx in (1, -1) for sy in (1, -1) for d_ in GUSSET["floor_pilots"]]
     for x, y in pts:
         f = f.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(0.07 * IN).extrude(0.1 * IN))
     f = f.cut(cq.Workplane("XY").center(G["enc_hole"][0] * IN, G["enc_hole"][1] * IN).circle(G["enc_hole"][2] * IN).extrude(0.1 * IN))

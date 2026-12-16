@@ -1,0 +1,54 @@
+{
+ "cases": [
+  {
+   "name": "no stiffeners (until 2026-12-15)",
+   "k_sway": 1443,
+   "k_yaw": 4158
+  },
+  {
+   "name": "cleat 0.75 in, full length",
+   "k_sway": 2883,
+   "k_yaw": 4937
+  },
+  {
+   "name": "outside ribs at the roller blocks, 6.5 tall",
+   "k_sway": 1495,
+   "k_yaw": 4337
+  },
+  {
+   "name": "2 gussets/wall at y 6.2, 4 x 4 (DRAWN)",
+   "k_sway": 4559,
+   "k_yaw": 6435
+  },
+  {
+   "name": "2 gussets/wall at y 11.5, 4 x 4",
+   "k_sway": 2773,
+   "k_yaw": 5846
+  },
+  {
+   "name": "cleat + outside ribs",
+   "k_sway": 3699,
+   "k_yaw": 5988
+  },
+  {
+   "name": "cleat + gussets at 6.2",
+   "k_sway": 4595,
+   "k_yaw": 6480
+  },
+  {
+   "name": "gussets at 6.2 + ribs",
+   "k_sway": 5830,
+   "k_yaw": 7928
+  },
+  {
+   "name": "wall doubled, hinged",
+   "k_sway": 11542,
+   "k_yaw": 33263
+  },
+  {
+   "name": "wall doubled + cleat",
+   "k_sway": 14008,
+   "k_yaw": 34587
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 357,
+ "solids": 371,
  "tol_in": 0.02,
- "distance_checks": 1489,
+ "distance_checks": 1509,
  "seconds": 301,
- "connected_to_ground": 357,
+ "connected_to_ground": 371,
  "floating": [],
  "ok": true,
  "touching_pairs": [
@@ -178,6 +178,18 @@
   },
   {
    "a": "alt_bearing_drive",
+   "b": "d_strut_ends",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
+   "b": "d_strut_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
    "b": "mirror_cage",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -198,6 +210,18 @@
    "a": "alt_bearing_plain",
    "b": "cable_trunk",
    "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "d_strut_ends",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "d_strut_screws",
+   "gap_in": 0.0,
    "shared_in3": 0
   },
   {
@@ -1096,12 +1120,6 @@
   },
   {
    "a": "cable_alt_motor",
-   "b": "elec_sitech",
-   "gap_in": 0.01,
-   "shared_in3": 0
-  },
-  {
-   "a": "cable_alt_motor",
    "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
@@ -1121,12 +1139,6 @@
   {
    "a": "cable_az_encoder",
    "b": "rocker_floor",
-   "gap_in": 0.01,
-   "shared_in3": 0
-  },
-  {
-   "a": "cable_az_motor",
-   "b": "elec_sitech",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1174,12 +1186,6 @@
   },
   {
    "a": "cable_home_switch",
-   "b": "elec_sitech",
-   "gap_in": 0.01,
-   "shared_in3": 0
-  },
-  {
-   "a": "cable_home_switch",
    "b": "rocker_floor",
    "gap_in": 0.01,
    "shared_in3": 0
@@ -1223,12 +1229,6 @@
   {
    "a": "cable_tray_link",
    "b": "elec_pd_adapter",
-   "gap_in": 0.01,
-   "shared_in3": 0
-  },
-  {
-   "a": "cable_tray_link",
-   "b": "elec_sitech",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1533,6 +1533,24 @@
    "shared_in3": 0
   },
   {
+   "a": "d_strut_ends",
+   "b": "d_strut_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0784
+  },
+  {
+   "a": "d_strut_ends",
+   "b": "d_strut_tubes",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "d_strut_ends",
+   "b": "mirror_cage",
+   "gap_in": 0.0146,
+   "shared_in3": 0
+  },
+  {
    "a": "elec_boost",
    "b": "electronics_lids",
    "gap_in": 0.0,
@@ -1810,12 +1828,30 @@
   },
   {
    "a": "rocker_floor",
+   "b": "rocker_gussets",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_floor",
    "b": "rocker_wall_drive",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "rocker_floor",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_gussets",
+   "b": "rocker_wall_drive",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "rocker_gussets",
    "b": "rocker_wall_plain",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -1997,6 +2033,13 @@
    "a": "feet",
    "b": "foot_studs",
    "in3": 0.0828,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "d_strut_ends",
+   "b": "d_strut_screws",
+   "in3": 0.0784,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

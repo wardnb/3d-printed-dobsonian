@@ -61,6 +61,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Back wings to boards | Glue + Confirmat screws through both boards | Not drawn |
 | Stubs in the box | Two 45 mm clamp collars at the top ring + a 1/4" × 2-3/4" dowel pin through the mirror board edge | Drawn |
 | D bearings to box | Two 3/8" dowels in drill bushings + six 1/4-20 into threaded inserts (`rocker.BEARING_HOLES`). Bolt heads sit in 5/8" × 0.30" counterbores in the D's OUTER face (`rocker.D_CBORE`, 2026-12-13): the lateral tabs, parking block, home switch and arm plate run 0.05–0.16" off that face, and a proud head came within 0.06" of a tab in the sweep | Holes and counterbores drawn |
+| Side struts (two, 2026-12-15): D tip to the box's top ring | 5/8 × 0.058 6061 tube, ends bonded on turned 7/8 plugs mitred to the wood; 1/4-20 × 1-1/2 SHCS through the D from outside (head in a counterbore), 1/4-20 × 1-1/4 SHCS up through the top ring. Fit AFTER the D is bolted and doweled, tighten the ring end last so the strut does not pull the D over | Drawn (bonded shanks and washers not drawn) |
 | D bearing layers | Glue | Not drawn |
 | Roller track strips on the D rims | Epoxy, no screws | Drawn |
 | Alt belt on the rim | Glued teeth-out | Drawn |
@@ -109,6 +110,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Tube on the rocker | Gravity on four alt rollers; sideways by the roller-block tabs (0.05" gaps) | Drawn |
 | Alt roller blocks to walls | Saddle over the wall top + two 1/4-20 cross bolts, put in from OUTBOARD and tapped into the inboard cheek: there is 0.13" between the block and the mirror box, no room for a nut or a head inboard | Holes only |
 | Rollers in blocks | 5/8" shoulder bolts; on the az blocks the head faces OUTBOARD, into the floor cutout's head pocket (it was drawn inboard, 0.1" into the floor, until 2026-12-13) | Drawn |
+| Corner gussets (four, 2026-12-15) to wall and floor | Glue on both legs + two #8 × 1-1/2 from outside the wall and two up through the floor, each. Put them in BEFORE the az drive (its cam bracket and spring post cover the front drive-side screws) | Gussets drawn; screws not drawn, pilots in the DXFs |
 | Rocker walls, ends, floor | Glue + screws | Not drawn |
 | Az roller blocks to floor | Hung through floor cutouts under 1/8" flange plates, four #10-32 into the block cheeks | Plates drawn, screws not |
 | Rocker on the ground ring | Gravity on four az rollers; centred by the pivot bolt in an FR6 bearing | Drawn |

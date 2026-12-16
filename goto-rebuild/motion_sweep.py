@@ -202,7 +202,7 @@ def setup_moves(tube, base, ground, rocker, z_alt):
     # a. rocker (no tube on it) straight up off the pivot post
     out += slide(rocker, ground, Z, SETUP_STEPS, SETUP_NAMES[0])
     # b. mirror box with cell, mirror, D bearings and sockets, lowered onto the rollers at the zenith
-    is_box = re.compile(r"primary_mirror|cell_|mirror_cage|alt_bearing|track_|alt_belt|socket_blocks|gib_clamps|stub_collars|head_screws_and_board_pins|trunk_post_axis")
+    is_box = re.compile(r"primary_mirror|cell_|mirror_cage|alt_bearing|d_strut|track_|alt_belt|socket_blocks|gib_clamps|stub_collars|head_screws_and_board_pins|trunk_post_axis")
     is_truss = re.compile(r"truss_poles|pole_plugs|pair_")
     box = up([(n, s) for n, s in tube if is_box.match(n)])
     out += slide(box, base, Z, far + [8.0, 10.0, 12.0, 14.0], SETUP_NAMES[1])

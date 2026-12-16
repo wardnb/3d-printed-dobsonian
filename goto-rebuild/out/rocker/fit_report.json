@@ -67,6 +67,17 @@
       "fits_altmill": true
     },
     {
+      "part": "rocker_gusset",
+      "qty": 4,
+      "size_in": [
+        4.0,
+        4.0
+      ],
+      "stock": "18 mm Baltic birch",
+      "dxf": "rocker_gusset_18mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
       "part": "rocker_end",
       "qty": 2,
       "size_in": [
@@ -180,11 +191,11 @@
         2.28
       ],
       [
-        6.33,
+        6.88,
         1.41
       ],
       [
-        6.93,
+        7.43,
         1.41
       ]
     ],
@@ -477,7 +488,11 @@
         "bearing_layer",
         "rocker_end",
         "rocker_end",
-        "ground_hub"
+        "ground_hub",
+        "rocker_gusset",
+        "rocker_gusset",
+        "rocker_gusset",
+        "rocker_gusset"
       ],
       "inside_margin": true,
       "fits_altmill": true

@@ -8,9 +8,9 @@
   75,
   90
  ],
- "drawn_screws": 52,
- "hole_lines": 217,
- "lines_with_a_drawn_part": 58,
+ "drawn_screws": 56,
+ "hole_lines": 219,
+ "lines_with_a_drawn_part": 60,
  "empty_lines": 159,
  "controls": 15,
  "unstaged_parts": [],
@@ -206,6 +206,13 @@
   {
    "kind": "drawn screw",
    "part": "cage_board_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "drawn screw",
+   "part": "d_strut_screws",
    "dia_in": "",
    "result": "driver",
    "count": 4
@@ -554,7 +561,7 @@
    "tube": false,
    "at": [
     287.5153,
-    160.71431481539,
+    174.68431481539,
     138.0871
    ],
    "dir": [
@@ -569,14 +576,14 @@
    "name": "head:rocker_wall_drive",
    "tube": false,
    "at": [
-    339.81390000000005,
-    175.95431481539,
+    287.5153,
+    188.65431481539,
     138.0871
    ],
    "dir": [
-    1.0,
-    -1.110223024625e-16,
-    1.110223024625e-16
+    -1.0,
+    1.110223024625e-16,
+    -1.110223024625e-16
    ],
    "r": 5.283200000000001,
    "h": 6.604
@@ -2774,6 +2781,6 @@
    "h": 3.4544
   }
  ],
- "seconds": 271,
+ "seconds": 270,
  "ok": true
 }

@@ -447,8 +447,8 @@ def module(G, axis, ratio="2:1", engaged=True):
         Pc, Cc, Hc = cam_points(engaged, wall_deg + AZ_HANDLE_OUT_DEG - (270.0 - CAM_THROW_DEG))
         S["az_tail_block"] = (_box(pl, sgn, U_TAIL, tw, sT, 0.6, 0.6, 0.35), "ALU")
         S["az_cam"] = (_cyl(pl, sgn, Cc[0], Cc[1], sT + 0.03, PLATE_T, CAM_RC), "BLACK")
-        foot = cq.Workplane("XY").box(0.6 * IN, 1.1 * IN, 0.75 * IN).translate(cq.Vector(
-            (G["wall_out"] + 0.3) * IN, (Oy + U_TAIL * eu[1] + twl * ew[1]) * IN, (F["O"][2] + sT + 0.40 + 0.375) * IN))
+        foot = cq.Workplane("XY").box(0.6 * IN, CAM_FOOT[1] * IN, 0.75 * IN).translate(cq.Vector(
+            (G["wall_out"] + 0.3) * IN, (Oy + U_TAIL * eu[1] + twl * ew[1] + CAM_FOOT[0]) * IN, (F["O"][2] + sT + 0.40 + 0.375) * IN))
         S["az_cam_bracket"] = (_box(pl, sgn, U_TAIL, (0.35 + twl - 0.25) / 2, sT + 0.40, 0.9, twl - 0.25 - 0.35, 0.75)
                                .union(foot), "ALU")                             # foot flat on the wall face, two 1/4-20 through the wall
         S["az_cam_shaft"] = (_cyl(pl, sgn, Pc[0], Pc[1], sT + 0.03, 0.40 + 0.75 + 0.27, 0.1875), "ALU")
@@ -478,6 +478,11 @@ def module(G, axis, ratio="2:1", engaged=True):
     return S
 
 
+# az cam bracket foot: (shift toward the front, length, bolt places) along y from the cam shaft line. Moved forward 2026-12-15: the
+# rocker's corner gusset (y 5.85-6.55 inside the wall) covered the rear bolt
+CAM_FOOT = (0.27, 1.64, (0.25, 0.80))
+
+
 def wall_holes(G):
     """1/4" bolt holes the drive brackets need in the drive wall, as (y, z_world)."""
     F = frames(G)
@@ -493,7 +498,7 @@ def wall_holes(G):
     twl_ = ((G["wall_out"] - az["O"][0]) * az["e_w"][0] + (ty - az["O"][1]) * az["e_w"][1])
     cy = ty + twl_ * az["e_w"][1]
     zc = az["O"][2] + sB + PLATE_T + 0.40 + 0.375
-    hol += [(cy - 0.3, zc), (cy + 0.3, zc)]                                      # az cam bracket foot
+    hol += [(cy + h_, zc) for h_ in CAM_FOOT[2]]                                      # az cam bracket foot
     return hol
 
 

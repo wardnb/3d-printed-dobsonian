@@ -93,7 +93,7 @@ def routes(D, tj=None):
     z2 = z1 + R_MOTOR + R_LEAD + GAP
     z3 = z2 + R_LEAD + R_MOTOR + GAP
     z4 = z3 + 2 * R_MOTOR + GAP
-    y0 = st[3] - 1.1                                               # az (joins first, highest) ... link (joins last, on the floor)
+    y0 = st[3] + 0.46                                              # az (joins first, highest) ... link (joins last, on the floor)
     r = R_MOTOR
     base["cable_az_motor"] = ([(xs + r + GAP, y0, fz(r)), (xwi(r), y0, fz(r)), (xwi(r), y0, z4), (xwi(r), ya, z4), (xwi(r), ya, zh), (xdv, ya, zh),
                                (xdv, ya, 8.6), (13.95, ya, 9.26 + r + GAP), (14.92, ya, 9.26 + r + GAP)], r)
@@ -114,7 +114,7 @@ def routes(D, tj=None):
     zu = G["floor_z0"] - r - GAP
     ex, ey, _ = G["enc_hole"]
     base["cable_az_encoder"] = ([(-0.45 - r - GAP, 1.4, 3.1), (-0.45 - r - GAP, 3.0, zu), (-1.6, 3.0, zu), (-1.6, ey, zu), (ex, ey, zu), (ex, ey, fz(r)),
-                                 (ex, st[3] - 0.12, fz(r)), (xs + r + GAP, st[3] - 0.12, fz(r))], r)      # round the pivot under the floor, up beside the Servo II's connector edge
+                                 (xs + r + GAP, ey, fz(r))], r)      # round the pivot under the floor, up beside the Servo II's connector edge
     r = R_BATT
     yb, hb, _ = G["grommets"]["plain"][0]
     bo = E["boost"]

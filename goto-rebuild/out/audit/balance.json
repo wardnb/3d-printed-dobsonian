@@ -1,8 +1,8 @@
 {
- "tube_lb": 95.9,
- "moment_along_in_lb": 43.3,
- "moment_across_in_lb": 52.5,
- "moment_light_eyepiece_in_lb": 12.9,
+ "tube_lb": 96.4,
+ "moment_along_in_lb": 43.0,
+ "moment_across_in_lb": 58.1,
+ "moment_light_eyepiece_in_lb": 12.6,
  "bias_wanted_in_lb": 15.0,
  "mirror_face_below_axis_now_in": 11.25,
  "axis_shift_still_needed_in": -0.03,
@@ -29,9 +29,9 @@
    "moment_in_lb": -73
   },
   "cage, spider, secondary, finder, hub": {
-   "lb": 10.8,
-   "cg_along_in": 38.4,
-   "moment_in_lb": 414
+   "lb": 11.3,
+   "cg_along_in": 36.6,
+   "moment_in_lb": 413
   },
   "finder + hub on the box": {
    "lb": 2.3,
@@ -185,14 +185,35 @@
    "part": "alt_bearing_drive",
    "lb": 7.28,
    "along_in": -4.75,
-   "across_in": -0.0,
+   "across_in": -0.01,
    "note": ""
   },
   {
    "part": "alt_bearing_plain",
    "lb": 7.28,
    "along_in": -4.75,
-   "across_in": -0.0,
+   "across_in": -0.01,
+   "note": ""
+  },
+  {
+   "part": "d_strut_tubes",
+   "lb": 0.15,
+   "along_in": -0.61,
+   "across_in": 11.2,
+   "note": "two 5/8 x 0.058 tubes, drawn solid"
+  },
+  {
+   "part": "d_strut_ends",
+   "lb": 0.32,
+   "along_in": -0.58,
+   "across_in": 11.2,
+   "note": ""
+  },
+  {
+   "part": "d_strut_screws",
+   "lb": 0.04,
+   "along_in": -0.42,
+   "across_in": 11.3,
    "note": ""
   },
   {

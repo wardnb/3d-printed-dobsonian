@@ -30,6 +30,7 @@ RULES = [
     (r"mirror_cage_tubes", None, 3.9, "3 stubs 45 x 2.5 mm + 7 spacers, drawn solid: weight from the tube sections"),
     (r"mirror_cage", None, 13.0, "MEASURED 2026-12-13: cage with baffle, feet, bolts and 7 spacers 13.2 lb by subtraction (38.4 - mirror 23.0 - triangle 2.2); here minus the spacers (1.9, in mirror_cage_tubes) and hooks (0.2), plus the two new back wings (1.9, ASSUMED density)"),
     (r"alt_bearing", PLY, None, ""),
+    (r"d_strut_tubes", None, 0.15, "two 5/8 x 0.058 tubes, drawn solid"),
     (r"alt_belt", 0.045, None, ""),
     (r"(cage_waypoint_finder|boxfinder_waypoint)", None, 1.14, "515 g measured"),
     (r"cage_baffle$", 0.049, None, "Kydex"),

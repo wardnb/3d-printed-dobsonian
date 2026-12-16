@@ -29,7 +29,7 @@ report = {}
 swing, za, bx = G["swing"], G["z_alt"], F["bearing_x_in"]
 clear = {}
 for name, (sol, _) in solids.items():
-    if name.startswith(("elec_", "electronics_lids")):
+    if name.startswith(("elec_", "electronics_lids", "rocker_gussets")):
         continue      # 2026-12-13: the floor electronics sit INSIDE the swing circle on purpose (under the parts of the circle the box
         #               never fills: 0.95" or more to the real tube at every altitude). motion_sweep.py checks them against the real solids.
     worst = None
@@ -169,7 +169,7 @@ def placed(name, x, y, rot=0):
 Lw, s_wall = G["L"], 13.0                   # the second wall nests inverted, shifted 13" along the first
 LAYOUT = {
     "bearing 1 (+ ends, hub)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("rocker_end", 29.5, 0.5, 90), ("rocker_end", 34.0, 0.5, 90),
-                                        ("ground_hub", 38.5, 0.5, 0)]),
+                                        ("ground_hub", 38.5, 0.5, 0)] + [("rocker_gusset", 38.5 + 4.5 * (i_ % 2), 9.2 + 4.5 * (i_ // 2), 0) for i_ in range(4)]),
     "bearing 2 (+ box wings)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("box_side_wing", 29.5, 0.5, 0), ("box_side_wing", 35.0, 0.5, 0)]),
     # lower ring layer (2026-12-12): its three segments go in the spare corners of the bearing 3 and 4 blanks
     "bearing 3 (+ 2 lower ring)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("ground_ring_lower", 23.0, 0.5, 0), ("ground_ring_lower", 28.0, 8.0, 140)]),
