@@ -17,8 +17,8 @@
     "mcage_flat_half_width": 10.13,
     "mcage_ring_id": 18.0,
     "mboard_opening": 10.0,
-    "mcage_top_above_mirror": 7.0,
-    "mcage_height": 12.8,
+    "mcage_top_above_mirror": 8.25,
+    "mcage_height": 14.049,
     "cell_depth": 3.0,
     "alt_pad_angle": 30,
     "bearing_kind": "rollers",
@@ -66,19 +66,19 @@
       270,
       300
     ],
-    "stub_proud": 1.0,
-    "socket_node_above_stub": 1.0,
+    "stub_proud": 0.0,
+    "socket_node_above_stub": 0.75,
     "cell_lb": 7.3,
     "cell_cg_below_face": 3.64,
-    "mcage_lb_per_in": 1.32,
-    "mcage_cg_below_mid": 1.24,
+    "mcage_lb_per_in": 1.715,
+    "mcage_cg_below_mid": 1.9,
     "bearings_lb": 15.0,
     "bearings_cg": -4.95,
-    "sockets_lb": 7.6,
-    "sockets_above_top": 1.26,
-    "poles_lb": 7.5,
-    "poles_cg_frac": 0.577,
-    "upper_cage_lb": 10.8,
+    "sockets_lb": 4.5,
+    "sockets_above_top": 1.2,
+    "poles_lb": 8.1,
+    "poles_cg_frac": 0.53,
+    "upper_cage_lb": 11.3,
     "upper_cage_cg": 0.26,
     "finder_box_lb": 2.2,
     "finder_box_above_mid": 0.9,
@@ -99,14 +99,14 @@
     "focal_length_in": 62.4,
     "z_alt_axis_in": 25.71,
     "lower_tube_swing_radius_in": 21.18,
-    "secondary_y_in": 37.95,
+    "secondary_y_in": 38.55,
     "truss_pole_length_in": 36.0,
     "truss_zigzag_pole_length_in": 37.03,
-    "eyepiece_height_zenith_in": 63.7,
-    "nested_transport_height_in": 13.5,
-    "rocker_wall_height_at_pads_in": 9.55,
-    "rocker_wall_height_horns_in": 10.97,
-    "rocker_overall_height_in": 15.0,
+    "eyepiece_height_zenith_in": 64.3,
+    "nested_transport_height_in": 14.8,
+    "rocker_wall_height_at_pads_in": 9.56,
+    "rocker_wall_height_horns_in": 10.98,
+    "rocker_overall_height_in": 15.01,
     "rocker_inside_width_in": 22.64,
     "rocker_box_clearance_in": 0.48,
     "rocker_floor_in": [
@@ -118,16 +118,16 @@
       4.66
     ],
     "bearing_chord_offset_in": 3.62,
-    "bearing_above_box_top_ring_in": 7.87,
+    "bearing_above_box_top_ring_in": 6.02,
     "bearing_lb_each": 7.29,
     "min_altitude_deg": 15,
-    "mirror_face_below_axis_in": 11.25,
-    "tube_weight_lb": 95.7,
-    "net_moment_lb_in": 45.0,
+    "mirror_face_below_axis_in": 10.65,
+    "tube_weight_lb": 100.9,
+    "net_moment_lb_in": 46.0,
     "net_moment_light_eyepiece_lb_in": 15.0,
-    "dobstuff_layout_counterweight_lb": 26.7,
-    "counterweight_lb_at_mirror_end": 2.7,
-    "counterweight_arm_in": 16.6,
+    "dobstuff_layout_counterweight_lb": 23.8,
+    "counterweight_lb_at_mirror_end": 2.9,
+    "counterweight_arm_in": 15.9,
     "alt_external_ratio": 112.0,
     "az_external_ratio": 120.0,
     "coma_corrector_fit": {
@@ -159,7 +159,7 @@
   "rocker": {
     "ply": 0.709,
     "R": 14.0,
-    "swing": 21.175105666796565,
+    "swing": 21.18,
     "bearing_t": 1.418,
     "bearing_x_in": 10.839,
     "bearing_x_out": 12.257,
@@ -170,7 +170,7 @@
     "rim_w": 2.6,
     "bar_w": 1.2,
     "web_w": 3.0,
-    "box_inside_h": 11.382000000000001,
+    "box_inside_h": 12.631,
     "wing_z": [
       -6.4,
       -1.5
@@ -241,8 +241,8 @@
     "az_stack": 1.1535,
     "floor_z0": 3.3215000000000003,
     "floor_top": 4.0305,
-    "z_alt": 25.705605666796565,
-    "h_alt": 21.675105666796565,
+    "z_alt": 25.7105,
+    "h_alt": 21.68,
     "arc_r": 14.4,
     "lam_t": 0.06,
     "pad_seat_r": 14.25,
@@ -257,9 +257,9 @@
     "depth": 26.0,
     "L": 27.418,
     "end_h": 4.0,
-    "h_pad": 9.550750013814422,
-    "h_dip": 7.275105666796565,
-    "h_horn": 10.973820179922088,
+    "h_pad": 9.555644347017857,
+    "h_dip": 7.279999999999999,
+    "h_horn": 10.978714513125523,
     "y_horn": 9.63548073156756,
     "elec": {
       "sitech": [
@@ -321,7 +321,7 @@
     ],
     "lead_hole": [
       9.637980731567561,
-      8.789024579816262,
+      1.5,
       0.45
     ],
     "grommets": {
@@ -345,13 +345,13 @@
         ],
         [
           9.637980731567561,
-          8.789024579816262,
+          1.5,
           0.45
         ]
       ]
     },
     "y_pad": 6.999999999999999,
-    "end_h_max": 4.660288886466604,
+    "end_h_max": 4.65898328450091,
     "floor_w": 24.057,
     "floor_l": 27.418,
     "ring_od": 30.0,
@@ -371,7 +371,7 @@
     ],
     "pivot_d": 0.375,
     "pinion_pd": 0.5,
-    "cap_z": 11.365605666796565,
+    "cap_z": 11.3705,
     "alt_head_angle": -50,
     "lateral_stop_angle": 37,
     "az_y": 6.0,
@@ -382,59 +382,59 @@
     ],
     "az_ratio": 120.48,
     "alt_ratio": 112.48,
-    "rocker_top": 15.004320179922088,
+    "rocker_top": 15.009214513125523,
     "bearing_holes": [
       [
-        -11.398684134583254,
-        -5.6,
+        -11.298229949863828,
+        5.8,
         0.375,
         "dowel"
       ],
       [
-        -7.0,
-        0.9,
+        -11.298229949863828,
+        -5.8,
         0.375,
         "dowel"
       ],
       [
-        -7.2,
-        -0.9,
+        -9.863569333664158,
+        8.0,
         0.26,
         "bolt"
       ],
       [
-        -10.0,
+        -9.863569333664158,
+        -8.0,
+        0.26,
+        "bolt"
+      ],
+      [
+        -12.290240030202828,
+        3.2,
+        0.26,
+        "bolt"
+      ],
+      [
+        -12.290240030202828,
+        -3.2,
+        0.26,
+        "bolt"
+      ],
+      [
+        -6.2,
         0.9,
         0.26,
         "bolt"
       ],
       [
-        -10.0,
+        -6.2,
         -0.9,
-        0.26,
-        "bolt"
-      ],
-      [
-        -12.6,
-        -1.0,
-        0.26,
-        "bolt"
-      ],
-      [
-        -13.2,
-        0.9,
-        0.26,
-        "bolt"
-      ],
-      [
-        -12.118168178400563,
-        -3.8,
         0.26,
         "bolt"
       ]
     ],
-    "bearing_hole_span_in": 6.2,
-    "strut_len": 9.68,
+    "bearing_hole_span_in": 6.09,
+    "strut_len": 8.33,
     "az_enc_anchor_y": 5.118110236220473,
     "az_enc_block_top": 3.349732283464567,
     "az_enc_floor_pocket": 0.07823228346456652
@@ -443,27 +443,27 @@
     "drive": [
       [
         -0.75,
-        6.585105666796565
+        6.59
       ],
       [
         -0.45,
-        5.485105666796565
+        5.49
       ],
       [
         3.45,
-        6.585105666796565
+        6.59
       ],
       [
         3.45,
-        5.485105666796565
+        5.49
       ],
       [
         5.575,
-        7.755105666796565
+        7.76
       ],
       [
         5.575,
-        8.155105666796565
+        8.16
       ],
       [
         2.3186655297302727,
@@ -485,13 +485,13 @@
     "plain": []
   },
   "frame": {
-    "z_alt": 25.705605666796565,
-    "y_sec": 37.95,
-    "y_mirror": -11.25,
-    "y_ring_hi": 41.95,
-    "y_ring_lo": 33.95,
-    "y_mcage_top": -4.25,
-    "y_mcage_bot": -17.05,
+    "z_alt": 25.7105,
+    "y_sec": 38.550000000000004,
+    "y_mirror": -10.65,
+    "y_ring_hi": 42.550000000000004,
+    "y_ring_lo": 34.550000000000004,
+    "y_mcage_top": -2.4000000000000004,
+    "y_mcage_bot": -16.448999999999998,
     "focuser_x": -12.9375,
     "bearing_x": 11.548,
     "R": 14.0,

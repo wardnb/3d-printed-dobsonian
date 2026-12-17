@@ -32,15 +32,15 @@
   "cage_metal_lb": 9.23,
   "finder_cradle": {
     "where": "box",
-    "angle": 255,
-    "half_gap": 5.691,
-    "board_t": 0.709,
+    "angle": 270,
+    "half_gap": 3.75,
+    "board_t": 0.25,
     "finder_y": 2.0,
-    "finder_axis_r": 14.02,
-    "bar_len": 12.8,
+    "finder_axis_r": 12.788,
+    "bar_len": 12.64,
     "plate_x": [
-      11.77,
-      12.02
+      10.538,
+      10.788
     ],
     "pitch_arcmin_per_turn": 23.1,
     "yaw_arcmin_per_turn": 29.0,
@@ -48,25 +48,13 @@
     "yaw_range_deg": 1.16,
     "bar_holes": [
       [
-        4.6,
+        5.57,
         0,
         0.201,
         "#10 FHCS to angle block, csk outer face"
       ],
       [
-        -4.6,
-        0,
-        0.201,
-        "#10 FHCS to angle block, csk outer face"
-      ],
-      [
-        5.9,
-        0,
-        0.201,
-        "#10 FHCS to angle block, csk outer face"
-      ],
-      [
-        -5.9,
+        -5.57,
         0,
         0.201,
         "#10 FHCS to angle block, csk outer face"

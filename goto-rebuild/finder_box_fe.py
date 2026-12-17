@@ -65,17 +65,18 @@ def sight():
     A0, A1 = cq.Vector(0, 0, za), cq.Vector(1, 0, za)
     info = uc.finder_cradle("box")["info"]
     rf = info["finder_axis_r"]
-    ymid = (F["y_mcage_top"] + F["y_mcage_bot"]) / 2
+    import mirror_box as mb
+    ymid = mb.levels(F["y_mirror"])["mid"]
     y_obj = ymid + C["finder_y"] + C["finder_len"] / 2
     Lc = 48.0
     # zenith pose: tube y -> world z, the belly side (tube -z) -> world +y
     cone = cq.Solid.makeCone(1.0 * IN, (1.0 + Lc * math.tan(math.radians(1.0))) * IN, Lc * IN,
-                             cq.Vector(rf * math.cos(math.radians(C["angle"])) * IN, -rf * math.sin(math.radians(C["angle"])) * IN, za + y_obj * IN), cq.Vector(0, 0, 1))
+                             cq.Vector((mb.M["finder_x"] + rf * math.cos(math.radians(C["angle"]))) * IN, -rf * math.sin(math.radians(C["angle"])) * IN, za + y_obj * IN), cq.Vector(0, 0, 1))
     parts = list(ms.load(ms.STEP))
     hits = {}
     cz = cone.rotate(A0, A1, -45)                                   # the STEP holds the tube at 45 deg
     fnd = [s for n, t, s in parts if n == "boxfinder_waypoint"][0]
-    back = cq.Solid.makeCylinder(0.9 * IN, 1.0 * IN, cq.Vector(rf * math.cos(math.radians(C["angle"])) * IN, -rf * math.sin(math.radians(C["angle"])) * IN, za + (y_obj - 1.0) * IN), cq.Vector(0, 0, 1)).rotate(A0, A1, -45)
+    back = cq.Solid.makeCylinder(0.9 * IN, 1.0 * IN, cq.Vector((mb.M["finder_x"] + rf * math.cos(math.radians(C["angle"]))) * IN, -rf * math.sin(math.radians(C["angle"])) * IN, za + (y_obj - 1.0) * IN), cq.Vector(0, 0, 1)).rotate(A0, A1, -45)
     seen = 3.0 - back.intersect(fnd).Volume() / IN ** 3            # sanity: the inch behind the cone's start is inside the finder (2.5 in3)
     for n, t, s in parts:
         if t and n != "boxfinder_waypoint":

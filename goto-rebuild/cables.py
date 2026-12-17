@@ -129,14 +129,13 @@ def routes(D, tj=None):
            (xc, ytop + r + GAP, 0.0), (xc, ytop + r + GAP, -2.9), (xc, ytop + 2.5, -2.9)]      # follows the box top (was a fixed y -2.1: clipped the socket block when the axis moved 2026-12-13)
     # 2026-12-13: the finder and the USB hub moved to the mirror box (upper_cage.FINDER_ON = "box"). The hub sits on the
     # inner face of the cradle bar, under the tube; the trunk to the cage only carries the secondary heater and a camera lead.
+    # 2026-12-17 (new box): the hub is on the OUTSIDE of the back wall beside the finder cradle; the finder cable goes through the D's
+    # window and a hole in the side panel, and out again through a hole in the back wall.
+    import mirror_box as mb
     import upper_cage as uc
-    c = uc.FCB
-    ply = D["params"]["ply"]
-    ymid, yu = (F["y_mcage_top"] + F["y_mcage_bot"]) / 2, F["y_mcage_top"] - ply     # box mid-height, top ring's underside
-    rb = c["blk_x1"]                                               # cradle bar's inner face (radius, at the cradle's angle)
-    ca, sa = math.cos(math.radians(c["angle"])), math.sin(math.radians(c["angle"]))
-    loc = lambda rho, y, tz: (rho * ca - tz * sa, y, rho * sa + tz * ca)     # cradle frame (radial, y, tangential) -> tube frame
-    hub = dict(rho=(rb - GAP - 0.8, rb - GAP), y=(ymid - 3.9, ymid - 2.7), t=(-1.75, 1.75), angle=c["angle"])
+    c, m, Lv = uc.FCB, mb.M, mb.levels(F["y_mirror"])
+    ymid, zb = Lv["mid"], m["z_back"]
+    hub = dict(x=(-8.3, -4.8), y=(ymid - 0.6, ymid + 0.6), z=(zb - GAP - 0.8, zb - GAP))
     if tj is not None:
         A, B = tj.node_points(150, 1)                              # apex end, base end of the pole from the 210 stub to the 150 block
         d = [a - b for a, b in zip(A, B)]
@@ -156,22 +155,16 @@ def routes(D, tj=None):
         s1 = (29.0 - B[1]) / d[1]
         pts += [on(s0), on(s1), (ro * math.cos(a1), F["y_ring_lo"] - 0.6, ro * math.sin(a1)), (ro * math.cos(a2), F["y_ring_lo"] + 0.125, ro * math.sin(a2))]
     tube["cable_trunk"] = (pts, r)
-    # finder cable (USB + 12 V): from the axis post down the outer face of the D's web, through the lightening window below
-    # the back wing, along the underside of the box's top ring to the cradle, down the bar to the hub
+    # finder cable (USB + 12 V): axis post, outer face of the D's web, lightening window, through the side panel and the back wall, hub
     r = R_MOTOR
     xf_ = xd - r - GAP
-    yr = yu - r - GAP
-    ring = [(9.16 * math.cos(math.radians(a)), yr, 9.16 * math.sin(math.radians(a))) for a in (232, 240, 248)]   # inside the 240 deg spacer tube
-    rc = rb - c["yoke_base"] - r - GAP                             # down the bar, inboard of the yaw yoke's base
-    tz = -(c["blk_w"] / 2 + r + GAP)
-    tube["cable_finder"] = ([(x_tip, -off, 0.0), (xf_, -off, 0.0), (xf_, -5.5, -1.0), (xf_, -8.0, -7.2), (-8.9, -8.0, -7.2), (-8.9, yr, -7.6)] + ring
-                            + [loc(9.3, yr, tz), loc(rc, yr, tz), loc(rc, hub["y"][1] + r + GAP, tz)], r)
+    (yh, zh_), xh, zo = m["cable_yz"], m["cable_x"], zb - r - GAP
+    tube["cable_finder"] = ([(x_tip, -off, 0.0), (xf_, -off, 0.0), (xf_, -5.5, -1.0), (xf_, yh, zh_), (xh, yh, zh_), (xh, yh, zo), (xh, ymid, zo), (hub["x"][0] - r - GAP, ymid, zo)], r)
     r = R_LEAD                                                     # hub -> camera on the back of the Waypoint
-    tl = hub["t"][1] + r + GAP
     rf = uc.finder_cradle("box")["info"]["finder_axis_r"]
     ycam = ymid + c["finder_y"] - c["finder_len"] / 2 - c["cam_len"]
-    rh = sum(hub["rho"]) / 2
-    tube["cable_finder_camera"] = ([loc(rh, sum(hub["y"]) / 2, tl), loc(rh, ycam - 0.5, tl), loc(rf, ycam - r - GAP, 0.0)], r)
+    xc_, zh2 = -5.6, -(abs(hub["z"][0]) - 0.4)
+    tube["cable_finder_camera"] = ([(xc_, hub["y"][0] - r - GAP, zh2), (xc_, ycam - 0.5, zh2), (m["finder_x"], ycam - r - GAP, -rf)], r)
     posts = dict(horn=((-(xo), y_post, z_post), (x_tip, y_post, z_post)), axis=((xd, 0.0, 0.0), (x_tip, 0.0, 0.0)))
     return dict(base=base, tube=tube, posts=posts, hub=hub, free_span=(horn_tie, axis_end))
 
@@ -186,8 +179,8 @@ def build(D, tj=None):
         d = _v(b) - _v(a)
         where["trunk_post_" + key] = cq.Workplane("XY").add(cq.Solid.makeCylinder(POST_R * IN, d.Length, _v(a), d.normalized()))
     h = R["hub"]
-    tube["box_usb_hub"] = (cq.Workplane("XY").box((h["rho"][1] - h["rho"][0]) * IN, (h["y"][1] - h["y"][0]) * IN, (h["t"][1] - h["t"][0]) * IN)
-                           .translate(_v((sum(h["rho"]) / 2, sum(h["y"]) / 2, sum(h["t"]) / 2))).rotate((0, 0, 0), (0, 1, 0), -h["angle"]))
+    tube["box_usb_hub"] = (cq.Workplane("XY").box(*[(h[k][1] - h[k][0]) * IN for k in "xyz"])
+                           .translate(_v([sum(h[k]) / 2 for k in "xyz"])))
     return base, tube
 
 

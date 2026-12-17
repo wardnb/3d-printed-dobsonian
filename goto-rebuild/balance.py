@@ -26,26 +26,25 @@ RULES = [
     (r"cell_push_screws", 0.12, None, "steel screw + phenolic knob, mixed"),
     (r"cell_(bushings|push_inserts)", 0.31, None, "bronze / brass"),
     (r"cell_", AL, None, ""),
-    (r"mirror_cage_liner", None, 0.0, "plastic baffle sheet: inside the measured cage weight"),
-    (r"mirror_cage_tubes", None, 3.9, "3 stubs 45 x 2.5 mm + 7 spacers, drawn solid: weight from the tube sections"),
-    (r"mirror_cage", None, 13.0, "MEASURED 2026-12-13: cage with baffle, feet, bolts and 7 spacers 13.2 lb by subtraction (38.4 - mirror 23.0 - triangle 2.2); here minus the spacers (1.9, in mirror_cage_tubes) and hooks (0.2), plus the two new back wings (1.9, ASSUMED density)"),
+    (r"mirror_cage_feet", 0.04, None, "rubber"),
+    (r"mirror_cage", PLY, None, "new birch box (mirror_box.py): weigh it"),
+    (r"corner_(levers|studs|block_screws)", STEEL, None, "levers drawn solid: zinc body, steel handle"),
     (r"alt_bearing", PLY, None, ""),
     (r"d_strut_tubes", None, 0.15, "two 5/8 x 0.058 tubes, drawn solid"),
     (r"alt_belt", 0.045, None, ""),
     (r"(cage_waypoint_finder|boxfinder_waypoint)", None, 1.14, "515 g measured"),
     (r"cage_baffle$", 0.049, None, "Kydex"),
     (r"(cage|box)_usb_hub", None, 0.30, "ASSUMED"),
-    (r"cage_.*screws|boxfinder_screws|quad_studs|quad_vanes|secondary_(vee_plate|balls|push_screws|plate_screws|centre_bolt|bolt_stack)|head_screws_and_board_pins|pair_dowels", STEEL, None, ""),
+    (r"cage_.*screws|boxfinder_screws|quad_studs|quad_vanes|secondary_(vee_plate|balls|push_screws|plate_screws|centre_bolt|bolt_stack)|pair_dowels", STEEL, None, ""),
     (r"feather_touch", None, 2.15, "Feather Touch + BA20FL base + screws, 974 g MEASURED 2026-12-13"),
     (r"eyepiece", None, PP["eyepiece_lb"], "eyepiece + ES coma corrector (P['eyepiece_lb'])"),
     (r"secondary_mirror", GLASS, None, ""),
     (r"cable_trunk", 0.04, None, "ASSUMED"),
     (r"truss_poles", CF, None, ""),
     (r"pair_knobs", 0.10, None, "stud + plastic knob, mixed"),
-    (r"gib_clamps", 0.16, None, "steel gib and plate, Al spacer, plastic knob: mixed, ASSUMED"),
     (r".*", AL, None, ""),
 ]
-EXTRA = [("shroud (not a solid)", 0.8, None, "ASSUMED, at mid-truss")]
+EXTRA = [("latches, box screws, glue, finish", 1.5, None, "ASSUMED, at mid-box"), ("shroud (not a solid)", 0.8, None, "ASSUMED, at mid-truss")]
 
 
 def main():
@@ -68,8 +67,10 @@ def main():
         rows.append(dict(part=n, lb=round(lb, 2), along_in=round(vz / v, 2), across_in=round(vy / v, 2), note=note))
         W += lb; Mz += lb * vz / v; My += lb * vy / v
     zs = [r["along_in"] for r in rows if r["part"] == "truss_poles"][0]
+    zbx = [r["along_in"] for r in rows if r["part"] == "mirror_cage_sides"][0]
     for n, lb, _, note in EXTRA:
-        rows.append(dict(part=n, lb=lb, along_in=zs, across_in=0.0, note=note)); W += lb; Mz += lb * zs
+        z_ = zs if "shroud" in n else zbx
+        rows.append(dict(part=n, lb=lb, along_in=z_, across_in=0.0, note=note)); W += lb; Mz += lb * z_
     ep = [r for r in rows if r["part"] == "eyepiece"][0]
     light = PP.get("eyepiece_light_lb", ep["lb"])
     M_light = Mz - (ep["lb"] - light) * ep["along_in"]
@@ -78,8 +79,8 @@ def main():
     groups = collections.OrderedDict()
     for r in rows:
         g = ("mirror" if r["part"] == "primary_mirror" else "cell" if r["part"].startswith("cell_") else
-             "box" if r["part"].startswith("mirror_cage") else "finder + hub on the box" if re.match(r"boxfinder|box_usb", r["part"]) else "bearings + track" if re.match(r"alt_|track_", r["part"]) else
-             "sockets, clamps, collars" if re.match(r"socket|gib|stub|head_screws", r["part"]) else
+             "box" if r["part"].startswith(("mirror_cage", "latches")) else "finder + hub on the box" if re.match(r"boxfinder|box_usb", r["part"]) else "bearings + track" if re.match(r"alt_|track_", r["part"]) else
+             "corner joints" if re.match(r"corner_", r["part"]) else
              "poles, plugs, pair blocks, shroud, cable" if re.match(r"truss|pole|pair|shroud|cable|trunk", r["part"]) else
              "focuser + eyepiece + corrector" if re.match(r"feather|eyepiece", r["part"]) else "cage, spider, secondary, finder, hub")
         a = groups.setdefault(g, [0.0, 0.0]); a[0] += r["lb"]; a[1] += r["lb"] * r["along_in"]

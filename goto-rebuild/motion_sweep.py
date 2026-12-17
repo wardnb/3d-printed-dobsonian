@@ -58,6 +58,7 @@ EXPECTED = {
     ("track_drive", "alt_brake_pad"): "brake pad runs beside the track strip, on the rim's bare outer band",
     ("alt_bearing", "alt_park_pin"): "parking plunger, retracted 0.03 in off the D's outer face",
     ("alt_bearing", "alt_home_switch"): "home switch roller rides the D's outer face",
+    ("head:alt_bearing", "alt_home_switch"): "D bolt heads sit 0.05 in below the D's outer face in their counterbores, under the switch that rides that face",
     ("alt_bearing", "alt_park_block"): "parking-lock block stands 0.06 in off the D's outer face",
     ("az_pinion", "az_belt_on_rim"): "pinion in the ring belt",
     ("az_pinion", "ground_ring"): "pinion beside the ring rim",
@@ -202,7 +203,7 @@ def setup_moves(tube, base, ground, rocker, z_alt):
     # a. rocker (no tube on it) straight up off the pivot post
     out += slide(rocker, ground, Z, SETUP_STEPS, SETUP_NAMES[0])
     # b. mirror box with cell, mirror, D bearings and sockets, lowered onto the rollers at the zenith
-    is_box = re.compile(r"primary_mirror|cell_|mirror_cage|alt_bearing|d_strut|track_|alt_belt|socket_blocks|gib_clamps|stub_collars|head_screws_and_board_pins|trunk_post_axis")
+    is_box = re.compile(r"primary_mirror|cell_|mirror_cage|alt_bearing|d_strut|track_|alt_belt|corner_|trunk_post_axis")
     is_truss = re.compile(r"truss_poles|pole_plugs|pair_")
     box = up([(n, s) for n, s in tube if is_box.match(n)])
     out += slide(box, base, Z, far + [8.0, 10.0, 12.0, 14.0], SETUP_NAMES[1])
@@ -211,8 +212,13 @@ def setup_moves(tube, base, ground, rocker, z_alt):
     poles = [(n, s) for n, s in tz if n == "truss_poles"]
     plugs = [(n, s) for n, s in tz if n == "pole_plugs"]
     pairb = [(n, s) for n, s in tz if n in ("pair_blocks", "pair_knobs", "pair_dowels")]
-    nose = [(n, s) for n, s in tz if n == "head_screws_and_board_pins" and any(BRepExtrema_DistShapeShape(s.wrapped, p.wrapped).Value() < 0.5 for _, p in plugs)]
-    seat = [(n, s) for n, s in tz if is_box.match(n) and n != "gib_clamps" and (n, s) not in nose]     # gib pins are drawn engaged: left out
+    nose = []
+    seat = [(n, s) for n, s in tz if is_box.match(n) and n not in ("corner_forks", "corner_levers")]     # drawn clamped: replaced by the released ones
+    import truss_joints as tj
+    for b_ in (90, 210, 330):
+        c_ = tj.corner(b_, released=True)
+        for k_ in ("fork", "lever"):
+            seat += [("corner_" + k_ + "s_released", q.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90).translate(cq.Vector(0, 0, z_alt))) for q in c_[k_].solids().vals()]
     for _, blk in [x for x in pairb if x[0] == "pair_blocks"]:
         c = blk.Center()
         grp = _pair_group(blk, poles, plugs, pairb, nose)

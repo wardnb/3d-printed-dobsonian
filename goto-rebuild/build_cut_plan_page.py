@@ -41,9 +41,9 @@ BARS = [
     dict(id="angles", stock="6061 angle: 2 × 2 × 1/4 and 3/4 × 3/4 × 1/8", order="1\" and 2\"", cuts="1 × 1.00\"; 1 × 1.40\"", parts="Azimuth arm's wall angle; azimuth spring anchor. Not yet ordered"),
     dict(id="rods", stock="Ground steel rod 3/8\" and 1/4\"; 1/2\" brass rod", order="12\" each", cuts="3/8: 1.91 + 1.42; 1/4: 3.12; brass: 1.30 + 0.25", parts="Altitude arm pivot stud, azimuth cam shaft, altitude guide rod, clutch grip (sheet 9). Not yet ordered"),
     dict(id="rd3", stock="6061 round bar 3\"", order="6\"", cuts="1 × 5\"", parts="Secondary holder body (45° face milled)"),
-    dict(id="sq214", stock="6061 square bar 2 1/4\" × 2 1/4\"", order="12\"", cuts="3 × 3.70\"", parts="Truss socket blocks (faced to 3.6 × 2.0 × 2.1)"),
-    dict(id="sq134", stock="6061 square bar 1 3/4\" × 1 3/4\"", order="20\"", cuts="3 × 3.70\" + 3 × 2.40\"", parts="Truss pair blocks (faced to 1.6 × 1.6) and socket spigots (milled upright, 0.75\" grip)"),
-    dict(id="rd138", stock="6061 round bar 1 3/8\"", order="48\"", cuts="12 × 3.10\"", parts="Truss cone plugs (1.25\" max dia) if made in-house; skip if the turning service supplies material"),
+    dict(id="sq214", stock="6061 square bar 2 1/4\" × 2 1/4\"", order="12\"", cuts="3 × 3.70\"", parts="Corner blocks on the mirror box (faced to 3.6 × 2.0 × 1.7)"),
+    dict(id="sq134", stock="6061 square bar 1 3/4\" × 1 3/4\"", order="20\"", cuts="3 × 3.70\"", parts="Truss pair blocks (faced to 1.6 × 1.6); the socket spigots are gone, so ~8\" is spare"),
+    dict(id="rd138", stock="6061 round bar 1 3/8\"", order="48\"", cuts="6 × 4.1\"", parts="Pole plugs (the 1.375\" lip is the bar's own surface; sheet 3) if made in-house; skip if the turning service supplies material"),
     # roller bearings (2026-11-07, roller_study.py): not yet ordered
     dict(id="bar1520", stock="6061 rectangular bar 1 1/2\" × 2\"", order="18\"", cuts="4 × 2.20\" + 4 × 1.50\"", parts="Alt roller blocks (2.2 tall, saddle over the wall) and four az roller blocks (1.5, roller down, hung through the floor at its corners); faced to 1.4 wide"),
     dict(id="fl116x58", stock="6061-T6 flat bar 1/16\" × 5/8\"", order="2 × 48\"", cuts="2 × ~40\" (trim on the rim)", parts="Alt roller tracks, bent around the D rims and epoxy-bonded (elastic at R 14: strap-clamp while curing)"),
@@ -54,7 +54,7 @@ OTHER = [
     dict(id="delrin18", stock="Delrin sheet 1/8\"", order="small offcut", cuts="2 × 0.5\" × 1.4\"", parts="Edge gusset faces"),
     dict(id="cork", stock="Cork sheet 1/16\"", order="6\" × 6\"", cuts="9 × 1\" discs", parts="Pad faces"),
     dict(id="ss020", stock="301/302 stainless strip 0.020\" × 1.5\"", order="36\"", cuts="4 × 8.5\"", parts="Quad spider vanes"),
-    dict(id="carbon", stock="Roll-wrapped carbon tube, Rock West 45562: 1.125\" ID × 1.240\" OD × 72\", unidirectional", order="3 × 72\" (ORDERED 3 Nov, ~$564 delivered)", cuts="35.87\" ×2 and 35.92\" ×4, two per tube (pair-block bond trimmed to 1.08\" so a pair fits in 72\")", parts="Truss poles. Also priced: Clearwater 1.125-1.253-TW-72 $164 ea (twill skin, $535 shipped), DragonPlate FDPT1.125*1.25*72 $169.43 ea."),
+    dict(id="carbon", stock="Roll-wrapped carbon tube, Rock West 45562: 1.125\" ID × 1.240\" OD × 72\", unidirectional", order="3 × 72\" (ORDERED 3 Nov, ~$564 delivered)", cuts="34.26\" ×2 and 34.33\" ×4 at L = 13.2 (PROVISIONAL, do not cut), two per tube (pair-block bond trimmed to 1.08\" so a pair fits in 72\")", parts="Truss poles. Also priced: Clearwater 1.125-1.253-TW-72 $164 ea (twill skin, $535 shipped), DragonPlate FDPT1.125*1.25*72 $169.43 ea."),
 ]
 
 # Everything else to buy (2026-10-31). when: "now" = drawn and fixed; "measure" = wait for a measurement or the part it
@@ -66,17 +66,12 @@ def B(id, item, n, spec, when, src=""):
 BUY = [
     dict(group="Truss and joints", items=[
         B("turn", "Turning job: cone plugs (only if not made in-house)", 1, "12 plugs from the pole_plug STEP, 6061; skip if the rotary-axis trial plug seats well. Plug shank is sized to a 1.126\" bore: send the measured carbon bore with the order. Spigots are milled on the AltMill", "measure", "local shop / Xometry"),
-        B("collar45", "45 mm two-piece shaft collar", 6, "Aluminium or steel clamp collar, 45 mm bore, ~2.75\" OD; one each side of the box's top ring on every stub", "now", "Ruland / McMaster"),
-        B("pin14x234", "Steel dowel pin 1/4\" × 2-3/4\"", 3, "Board pins, radial through the mirror board's edge and both stub walls", "now", "McMaster"),
         B("pin14x34", "Steel dowel pin 1/4\" × 3/4\"", 3, "Pair block locating dowels (reamed 0.250\")", "now", "McMaster"),
-        B("shcs14", "1/4-20 × 1\" SHCS, alloy steel", 8, "Head screws in the plug noses (6 + 2 spare), head down; the gib wedges under the washer on the head", "now", "McMaster"),
-        B("sphw14", "1/4\" spherical washer set (ball + seat), steel", 6, "On each head screw: the screw leans 13° and the gib is horizontal", "now", "McMaster"),
-        B("gibrod", "5/8\" O1 drill rod, 12\"", 1, "Six 1.15\" gibs (flush with the block face when tight): 0.34 slot 0.6 deep from the tip, underside milled to an 8° wedge, 0.26 hole + 1/16 roll pin at the rear for the captive stud tip", "now", "McMaster"),
-        B("gibknob", "1/4-20 × 1-3/4\" stud knob, Ø1.25", 6, "Gib clamp knobs on the socket blocks' outside faces (~9.5 turns engaged ↔ released); cut a 0.09 groove near the tip for the roll pin", "now", "McMaster"),
+        B("cornerlever", "Ratcheting clamp lever, 1/4-20 female, ~2-1/2\" handle (Kipp / Vlier type) + 1/4-20 threaded rod + washers", 3, "Corner clamps: one lever per corner pulls both poles down through a 3/8\" plate. Stud in a steel thread insert in the block", "test", "McMaster"),
+        B("bar38", "6061 flat bar 3/8 × 2-1/2 × 13\"", 1, "Three corner clamp plates (corner_clamp_plate DXF); 1/4\" was too weak", "now", "OnlineMetals"),
+        B("cornerscr", "1/4-20 × 1-1/4\" button-head screws + washers", 12, "Corner blocks to the box's top ring from below (10 used), with epoxy", "now", "McMaster"),
         B("pairknob", "1/4-20 knob Ø0.9\" on a 1/2\" × 2-3/4\" extension (1/4-20 male-female standoff or turned 6061) + 1/4-20 stud", 3, "Pair-block knobs: hung 2-3/4\" under the block, because straight under it the knob is pinched between the two poles (reach_check.py, 2026-12-13)", "now", "McMaster"),
-        B("gibplate", "1/8\" steel strip 1-1/4 × 12\" + 1/4-20 PEM nuts (6) + #8-32 × 1 screws (12)", 1, "Six gib retainer plates 1.6 × 1.3 (gib_retainer_plate DXF), each on a 1/2 × 1.6 × 1.3 6061 spacer with a 0.64 hole (gib_retainer_spacer DXF, from the 1/2 plate offcut) that the gib backs out into", "now", "McMaster"),
-        B("rollpin", "1/16\" roll pin × 5/8\"", 8, "Captive stud tip in each gib (6 + 2 spare)", "now", "McMaster"),
-        B("epoxy", "Structural epoxy + gun + nozzles", 1, "3M DP420 or DP460 (50 ml cartridges, 3): plugs in poles, poles in pair blocks, spigots in blocks and stubs, and the 1/16\" roller track strips on the D rims", "now", ""),
+        B("epoxy", "Structural epoxy + gun + nozzles", 1, "3M DP420 or DP460 (50 ml cartridges, 3): plugs in poles, poles in pair blocks, corner blocks on the ring, and the 1/16\" roller track strips on the D rims", "now", ""),
     ]),
     dict(group="Upper cage, spider, finder", items=[
         B("cage14", "1/4-20 stainless FHCS / SHCS assortment", 1, "~24 screws: 8 ring-to-post, 6 diagonal node, 4 focuser rails, 4 focuser board screws; buy 5/8\" and 3/4\" lengths", "now", "McMaster / Bolt Depot"),
@@ -111,12 +106,14 @@ BUY = [
         B("wiresaw", "Debonding line (braided fishing line or 0.010\" piano wire)", 1, "Saw through the 9 old glue dabs", "now", ""),
     ]),
     dict(group="Birch, bearings, rocker, ground board", items=[
-        B("birch", "Baltic birch 18 mm, 5 × 5 ft — BOUGHT 2026-11-07, ~$460 for three sheets ripped to 24-3/8\" strips", 3, "D bearings, rocker, ground board, box wings. Measure the real thickness with calipers before cutting (model uses 0.71\"; 18 mm birch runs 17.5–18.2) and put it in P[\"ply\"]", "now", "bought"),
+        B("birch", "Baltic birch 18 mm, 5 × 5 ft — BOUGHT 2026-11-07, ~$460 for three sheets ripped to 24-3/8\" strips", 3, "D bearings, rocker, ground board. Measure the real thickness with calipers before cutting (model uses 0.71\"; 18 mm birch runs 17.5–18.2) and put it in P[\"ply\"]", "now", "bought"),
         B("r10", "R10-2RS or R10-ZZ ball bearing (5/8 × 1-3/8 × 11/32)", 9, "Roller wheels: 4 alt + 4 az + spare (roller_study.py: 21–34 lb each, Hertz ≤ 130 MPa at 3 g on 6061). ZZ shields drag ~1/5 of 2RS seals", "now", "McMaster / VXB"),
         B("sb58", "5/8\" × 1\" shoulder bolt, 1/2-13 thread, 18-8", 8, "Roller axles; the far cheek of each block is tapped 1/2-13", "now", "McMaster"),
         B("fr6", "FR6-2RS flanged bearing (3/8 × 7/8 × 9/32) + 3/8 × 1-1/2 shoulder bolt", 1, "Zero-play az pivot in a 6061 housing on the floor; 5/16-18 steel insert in the ground hub", "now", "McMaster"),
-        B("thandle", "3/8-16 T handles (or lifting eye bolts), 5.5\" rod", 2, "Screw into the cell frame's lugs at 60/240° to lift the mirror + cell out through the top ring; removed for observing (`cell_case.py`)", "later", "McMaster"),
-        B("case", "Mirror-cell case: 1/2\" birch 19 × 19 × 8\" (or 18 mm offcuts), 3/4\" closed-cell foam ring, weatherstrip, 2 side handles, 2 draw latches", 1, "Mirror + cell lives in it between sessions; three blocks with two 5/16 pins locate the frame (DXFs out/cell/case_*). ~16 lb case, ~45 lb carried", "later", ""),
+        B("thandle", "3/8-16 T handles (or lifting eye bolts), 5.5\" rod", 2, "Screw into the cell frame's lugs at 60/240° to lift the mirror + cell out through the top ring; removed for observing", "later", "McMaster"),
+        B("boxply", "Baltic birch: ONE MORE 5 × 5 sheet of 18 mm, a 2 × 4 ft piece of 6 mm, a 20 × 20\" piece of 12 mm", 1, "New mirror box: 18 mm sides, mirror board, top ring; 6 mm front and back walls and bottom cover; 12 mm lid. DXFs box_* and case_* in out/rocker", "now", ""),
+        B("boxhw", "Box hardware: #8 × 1-1/2 (20) and #6 × 1 (28) flat-head wood screws, 2 draw latches, 4 turn buttons, 4 rubber feet 3/4 × 3/8\", foam weatherstrip, 3/8\" closed-cell foam", 1, "Lid latches, bottom cover, foam ring that stops the mirror lifting", "now", ""),
+        B("truck", "Folding hand truck, 100+ lb, big wheels, + strap", 1, "Moves the closed box; nothing bolted to the box that could hit the rocker", "later", ""),
         B("xbolt", "1/4-20 × 2\" bolts + nyloc nuts", 8, "Alt roller block cross bolts, through both cheeks and the wall", "now", ""),
         B("trackscr", "#8 × 3/4\" stainless FHCS (az track segments, countersunk flush) + #10 × 1\" wood screws (flange plates)", 1, "~20 of the #8, 16 of the #10 (flange plates: #10-32 × 3/4 machine screws into the block cheeks, 16)", "now", ""),
         B("ptfe", "Virgin PTFE sheet 1/16\"", 1, "Lateral tab faces (4) on the alt roller blocks, 0.05\" off the D; 3 × 3\"", "now", ""),
@@ -126,7 +123,6 @@ BUY = [
         B("strutscr", "1/4-20 × 1-1/2\" SHCS (2) + 1/4-20 × 1-1/4\" SHCS (2) + washers", 1, "Side struts: the long ones through the D from outside (head in a counterbore), the short ones up through the box's top ring", "now", ""),
         B("gussetscr", "#8 × 1-1/2\" flat-head wood screws", 16, "Four corner gussets in the rocker: two from outside the wall, two up through the floor, each; glue does the work", "now", ""),
         B("bolt14", "1/4-20 bolts + threaded inserts for ply", 12, "D bearing to box side (6 per side)", "now", ""),
-        B("confirmat", "Confirmat screws + step drill", 1, "Box back wings through both boards (8)", "now", ""),
         B("feet", "Levelling feet: Ø2\" pad on a 3/8-16 stud + jam nut + 3/8-16 threaded insert for ply", 3, "Ground board feet at r 14\", under the arms; hard pads, not rubber", "now", ""),
         B("pivotpost", "3/8\" hardened precision shaft × 4-1/8\" + retaining compound (Loctite 638) + #10-32 set screw", 1, "Az pivot post: reamed into a 3\" × 1/2\" 6061 plate screwed under the ground hub (four #10 × 1\"). No head on top: the box passes 0.2\" over the bearing housing", "now", "McMaster"),
         B("glue", "Wood glue (Titebond III)", 1, "Laminating the D layers and the ground ring's second layer (three segments under the ring between the arms; glue the butt ends to the arm sides tight) (no laminate: the rollers run on aluminium tracks)", "now", ""),
@@ -160,7 +156,7 @@ BUY = [
     dict(group="Cutting tools, workholding and shop consumables (2026-11-09: everything needed to cut the whole build)", items=[
         # --- aluminium end mills (ER20 collets 1/8, 1/4, 3/8, 1/2: check the AltMill's set) ---
         B("em14al", "1/4\" single-flute (O-flute) upcut carbide for aluminium, 1\" CL, ×3", 3, "The workhorse on a router: cage rings, cell frame/triangles, arm and base plates, roller blocks, spider blocks, focuser board, az track. One flute keeps the chip load right at 8–24k rpm (0.002\"/tooth = 36 ipm at 18k) and clears the slot; a 3-flute would need 50–145 ipm and welds when the feed drops", "now", "Amana 51411 / SpeTool / Datron-style"),
-        B("em14long", "1/4\" 2-flute carbide for aluminium, 1-1/2\" LOC × 4\" (GS Tooling/Sowa Green 101022, $35.89 at Zoro 2026-11-09)", 2, "Socket cup roughing (1.4\" deep), gib bores 1.25 deep, roller-block axle slot 1.19 deep, F608 bores, AND the pair-block Ø1.244 bores (no 1/2\" end mill or collet needed). Kodiak's equivalent is $69", "now", "Zoro"),
+        B("em14long", "1/4\" 2-flute carbide for aluminium, 1-1/2\" LOC × 4\" (GS Tooling/Sowa Green 101022, $35.89 at Zoro 2026-11-09)", 2, "Socket cup roughing (1.4\" deep), roller-block axle slot 1.19 deep, F608 bores, AND the pair-block Ø1.244 bores (no 1/2\" end mill or collet needed). Kodiak's equivalent is $69", "now", "Zoro"),
         B("em18ball", "1/8\" 2FL ball carbide, ≥ 1.5\" reach (reduced neck)", 2, "Socket cup 60° cone finish spiral to the apex 1.4\" down; one spare: they snap", "now", ""),
         B("em18flat", "1/8\" 2FL flat carbide, ≥ 1.5\" reach, ×3", 3, "#8-32 tap drills in the blocks, #10 holes and slots in plates, small pockets; spares", "now", ""),
         B("em38al", "3/8\" 2FL carbide for aluminium, 1\" LOC (optional)", 1, "Faster roughing of the 1/2\" cell frame and 1-1/2 × 2 roller-block bar", "later", ""),
@@ -168,27 +164,26 @@ BUY = [
         B("csk82", "82° countersink, 3/8\" body, 1/4\" shank (3- or 6-flute)", 1, "#8 and #10 flat-head screws: ring-to-post FHCS, az track #8 FHCS, finder cradle. 90° V-bits are the wrong angle for FHCS", "now", ""),
         B("emsteel", "1/4\" 4FL carbide (AlTiN) for steel", 1, "Gib pins: 0.34 slot and the 8° wedge face in O1 rod (annealed), light cuts at the spindle's lowest rpm; the 1/8\" steel retainer plates can be sawn/drilled by hand instead", "now", ""),
         # --- birch ---
-        B("comp14", "1/4\" compression bit, 1\" CL, 1/4\" shank, ×2", 2, "Profiling the 18 mm birch (walls, floor, D bearings, ring thirds, wings): clean top and bottom edges in 2 passes", "now", "Amana 46170 / SpeTool"),
+        B("comp14", "1/4\" compression bit, 1\" CL, 1/4\" shank, ×2", 2, "Profiling the 18 mm birch (walls, floor, D bearings, ring thirds, mirror box): clean top and bottom edges in 2 passes", "now", "Amana 46170 / SpeTool"),
         B("down14", "1/4\" downcut spiral, ×2", 2, "Pockets, notches and the D lightening windows (keeps the face clean); one spare", "now", ""),
         B("down18", "1/8\" downcut spiral", 1, "Small holes/pilots in birch, the encoder plate relief pocket", "now", ""),
         B("fors", "Forstner bits 1/2\" and 1-3/4\"", 1, "Drill-bushing seats (1/2\" OD) in the box strips; 45 mm stub holes if any ply is re-drilled (1-3/4 = 44.5 mm, then ream/sand)", "now", ""),
         # --- drills, taps, reamers (hand/drill press unless noted) ---
-        B("tapset", "Taps: #8-32, #10-32, 1/4-20, 5/16-18, 3/8-16, 1/2-13 (plug/bottoming) + tap wrench", 1, "#8 retainer plates, #10 spider studs/standoffs, 1/4-20 everywhere (plug noses, spigots, pair knobs, cross bolts), 5/16-18 pivot insert, 3/8-16 lifting lugs, 1/2-13 roller-block cheeks", "now", ""),
+        B("tapset", "Taps: #8-32, #10-32, 1/4-20, 5/16-18, 3/8-16, 1/2-13 (plug/bottoming) + tap wrench", 1, "#8 retainer plates, #10 spider studs/standoffs, 1/4-20 everywhere (corner blocks, pair knobs, cross bolts), 5/16-18 pivot insert, 3/8-16 lifting lugs, 1/2-13 roller-block cheeks", "now", ""),
         B("drills", "Tap/clearance drills: #29, #21, #7, F, 5/16, 27/64, 17/64, 0.201 stub (for the 0.29 bushing), 1/4, 3/8, 13/32", 1, "Number/letter set covers it; cobalt or carbide-tipped for the 1/8\" steel strip", "now", ""),
         B("reamers", "Chucking reamers: 0.2495\" (press) and 0.2510\" (slip) for 1/4\" dowels; 0.3745\" for the 3/8\" D dowels; 5/8\" (0.6250) for the roller axles", 1, "Pair-block dowels press in the block (0.2495) and slip in the cage ring (0.2510); 5/8 shoulder bolts want ≤ 0.001 clearance in the block cheeks, or helix-bore to 0.627 and skip the reamer", "now", "McMaster"),
         B("inserts14", "Threaded inserts: 1/4-20 brass EZ-Lok for wood (×30), 5/16-24 steel Keensert/Heli-Coil kit (×3), 5/16-18 steel insert (×1), 1/2-13 Heli-Coil (optional, roller block cheeks if 6061 threads gall)", 1, "D-to-box bolts (12), cell push screws (3), fixture/misc; cell collimation bolts in cast plate", "now", "McMaster"),
         # --- workholding ---
-        B("vise", "Low-profile 3\" or 4\" CNC vise (fixed jaw ≤ 2.5\" tall) + parallels + soft jaws stock", 1, "Socket Op2 (gib bores, block on its inside face) and Op5 (underside), pair-block top holes, roller blocks, spigots upright, gib pins. Bolts to the spoilboard inserts", "now", "Sienci / Amazon 4\" low-profile"),
+        B("vise", "Low-profile 3\" or 4\" CNC vise (fixed jaw ≤ 2.5\" tall) + parallels + soft jaws stock", 1, "Socket Op2 (stud tap) and Op5 (underside), pair-block top holes, roller blocks, plates. Bolts to the spoilboard inserts", "now", "Sienci / Amazon 4\" low-profile"),
         B("clamps", "Spoilboard T-track hold-down kit + 1/4-20 hold-down bolts, strap clamps (×6, ≤ 0.35\" tall over the block) + 1/4-20 × 1-1/2 SHCS, cam clamps (×4)", 1, "Fixtures (two straps each), plate blanks, birch blanks; the 8 printed fixtures already have the 2 heat-set inserts each", "now", ""),
         B("tapeca", "Blue painter's tape (2\") + thin CA glue + activator; double-sided CNC tape", 1, "Holding the 21\" ring discs, arm plates and the 1/8\" track ring flat on the spoilboard with no clamps in the tool path", "now", ""),
         B("spoil", "3/4\" MDF spoilboard sheet + 1/4-20 threaded inserts (×30)", 1, "A fresh surfaced spoilboard before the rings: flatness sets the 1/4\" ring's thickness uniformity", "now", ""),
         # --- rotary ---
-        B("vortex", "Vortex rotary: 4-jaw chuck + tailstock live centre (if not already in the kit), 1-3/8 round stock stubs", 1, "Cone plugs (12) and spigots (3) as continuous spirals; a 60° centre drill for the tailstock end", "now", "Sienci"),
+        B("vortex", "Vortex rotary: 4-jaw chuck + tailstock live centre (if not already in the kit), 1-3/8 round stock stubs", 1, "Pole plugs (6) as continuous spirals; a 60° centre drill for the tailstock end", "now", "Sienci"),
         # --- measuring and finishing ---
         B("meas", "Dial test indicator 0.0005\" + magnetic base; 1-2-3 blocks (pair); gauge pins 0.250 / 0.625 / 1.100 (or a pin set 0.251–0.500); thread pitch gauge", 1, "Tram the fixtures and vise, check cup apex depth and bore sizes, verify the plug shank against the measured 1.10 bore before bonding", "now", ""),
         B("finish", "Deburring tool + blades, needle files, Scotch-Brite, 1/4-20 and 10-32 thread chasers", 1, "Every edge before bead blasting; chasing threads after anodize", "now", ""),
         B("cool", "Aluminium cutting fluid (A9 / WD-40 Specialist) in a spray bottle; air blast nozzle; chip brush; shop vac with a cyclone", 1, "Mist or air blast on every aluminium cut (dry 6061 at router rpm welds to the tool whatever the flute count); set feeds from chip load (≥ 0.001\"/tooth, aim 0.002) not by feel; vacuum off the birch", "now", ""),
-        B("bush29", "Drill bushing 0.29\" OD × 0.201\" ID", 1, "Plug-nose drill guide: pressed into a socket cup's stud hole so the tap drill follows the cone axis", "now", "McMaster"),
         B("hsi", "1/4-20 heat-set inserts (16) + 1/4-20 × 1-1/2 SHCS (16)", 1, "The 8 printed fixtures (2 each)", "now", ""),
         B("fil", "ASA filament, 2 kg", 1, "8 wedge fixtures (~1.7 kg total; two printed by 2026-11-09)", "now", ""),
         B("loctite", "Loctite 243 (blue) + 263 (red)", 1, "Spigot bolts, head screws in the plug noses, set screws", "now", ""),

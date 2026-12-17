@@ -13,7 +13,7 @@
    "name": "Tube trunk: secondary heater pair + camera USB3, altitude axis to the cage",
    "part": "cable_trunk",
    "route": "axis post - over the D's straight edge - down its inner face to the box top ring - up the 210->150 pole (three hook-and-loop wraps each night) - cage lower ring, ends under the focuser (the hub is on the mirror box now)",
-   "length_in": 64,
+   "length_in": 60,
    "note": "travels coiled on the cage; with the rocker lead the USB3 run is about 2.5 m with a connector pair in the middle, near the 3 m passive limit: the hub must be powered"
   },
   {
@@ -48,14 +48,14 @@
    "name": "Finder cable: USB3 + 12 V pair, altitude axis to the hub on the finder cradle",
    "part": "cable_finder",
    "route": "axis post - down the outer face of the D's web - through the lightening window below the back wing - under the box's top ring - down the cradle bar",
-   "length_in": 40,
+   "length_in": 24,
    "note": "stays on the mirror box; unplug at the axis post"
   },
   {
    "name": "Finder camera lead (USB3, hub to the G3M662C)",
    "part": "cable_finder_camera",
    "route": "hub - out past the bar - to the camera",
-   "length_in": 6,
+   "length_in": 9,
    "note": "short patch lead"
   },
   {
@@ -82,17 +82,17 @@
  ],
  "shroud": {
   "top_circumference_in": 64.4,
-  "bottom_perimeter_in": 71.4,
-  "length_in": 38.2,
+  "bottom_perimeter_in": 83.5,
+  "length_in": 37.0,
   "cut_top_in": 58.0,
-  "cut_bottom_in": 64.3,
-  "cut_length_in": 41.2,
-  "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the two hems stays outside the poles and the 8 in beam",
+  "cut_bottom_in": 75.2,
+  "cut_length_in": 40.0,
+  "note": "four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the corner blocks and inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the two hems stays outside the poles and the 8 in beam",
   "bottom_outline_extent_in": [
-   -11.0,
-   -10.7,
-   11.0,
-   12.1
+   -10.8,
+   -9.7,
+   10.8,
+   11.3
   ]
  },
  "allowance": 1.1,

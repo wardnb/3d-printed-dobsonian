@@ -82,7 +82,8 @@ if __name__ == "__main__":
     g = lambda y, h, d: [dict(y=s * y, h=h, d=d) for s in (1, -1)]
     cases = [("no stiffeners (until 2026-12-15)", {}), ("cleat 0.75 in, full length", dict(cleat=dict(h=0.75, spans=full))),
              ("outside ribs at the roller blocks, 6.5 tall", dict(ribs=g(7.7, 6.5, 0))),
-             ("2 gussets/wall at y 6.2, 4 x 4 (DRAWN)", dict(gussets=g(6.2, 4.0, 4.0))),
+             ("2 gussets/wall at y 6.2, 3 x 3 (DRAWN since 2026-12-17)", dict(gussets=g(6.2, 3.0, 3.0))),
+             ("4 x 4 gussets at y 6.2 (until 2026-12-17)", dict(gussets=g(6.2, 4.0, 4.0))),
              ("2 gussets/wall at y 11.5, 4 x 4", dict(gussets=g(11.5, 4.0, 4.0))),
              ("cleat + outside ribs", dict(cleat=dict(h=0.75, spans=full), ribs=g(7.7, 6.5, 0))),
              ("cleat + gussets at 6.2", dict(cleat=dict(h=0.75, spans=full), gussets=g(6.2, 4.0, 4.0))),

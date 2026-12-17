@@ -61,3 +61,5 @@ corner), clear of the sloped body so a 1/4" screw head seats on the flat slab to
 - Z need with the socket fixtures: ~5.7" from spoilboard to collet nut at full retract (stack 3.65" + 0.5"
   retract + ~1.55" tool stickout). Measure this before cutting the sockets.
 - Feeds in the `.nc` files are conservative guesses: cut one cup in scrap first.
+
+**2026-12-17:** the socket-block fixtures are gone (the new mirror box has corner blocks, whose fixtures wait for L). The pair fixtures here are for L = 12.5 and must be re-made at the final L.

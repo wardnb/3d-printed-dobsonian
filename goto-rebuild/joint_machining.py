@@ -624,6 +624,7 @@ def fixture_view(label="socket_back_L"):
 
 
 if __name__ == "__main__":
+    raise SystemExit("""The socket-block half of this package belongs to the gib-clamp blocks that the corner clamp replaced on 2026-12-17.\nRedo it for truss_joints.corner() once L is fixed; until then nothing here is to be cut.""")
     if not os.environ.get("SHEET_ONLY"):
         main()
     fixture_view()

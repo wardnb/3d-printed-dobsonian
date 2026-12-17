@@ -37,32 +37,25 @@ rep["clashes_in3"] = [(a, b, round(pa.intersect(pb).val().Volume() / IN ** 3, 4)
                       for (a, pa), (b, pb) in itertools.combinations(P.items(), 2)
                       if "fan" not in (a, b) and {a, b} not in skip
                       and pa.intersect(pb).val().Volume() / IN ** 3 > 1e-4]
-# --- against the box: stubs (45 mm) and spacer tubes at the model's positions, mirror board opening ASSUMED
+# --- against the mirror box (mirror_box.py, 2026-12-17): frame inside the walls, unit out through the ring past the corner blocks
 params = json.load(open("out/params.json"))["params"]
 stubs = list(zip(params["mcage_tube_angles"], params["mcage_tube_radii"]))
+import mirror_box as _mb
 R = c["mirror_dia"] / 2
 frame = cell.frame_poly()
-from shapely.geometry import Point
-hits = []
-for a, r in stubs:
-    if frame.intersects(Point(*cell.pol(r, a)).buffer(params["mcage_tube_od"] / 2 + 0.1)):
-        hits.append(f"stub {a}")
-for a in params["mcage_spacer_angles"]:
-    if frame.intersects(Point(*cell.pol(9.9, a)).buffer(params["mcage_spacer_od"] / 2 + 0.1)):
-        hits.append(f"spacer {a}")
-rep["box_clashes"] = hits
+x0_, z0_, x1_, z1_ = frame.bounds
+_xi = _mb.M["xo"] - _mb.M["ply"]
+rep["frame_to_box_walls_in"] = round(min(_xi - max(x1_, -x0_), _mb.M["z_front"] - _mb.M["wall"] - z1_, z0_ - _mb.M["z_back"] - _mb.M["wall"]), 2)
+rep["box_clashes"] = [] if rep["frame_to_box_walls_in"] > 0.2 else ["wall"]
 rep["frame_r_max_in"] = round(max(math.hypot(x, z) for x, z in frame.exterior.coords), 2)
 # lift-out: the whole unit (frame, posts, mirror) must pass the top ring's ID with margin, and clear the socket blocks'
 # inner faces above the ring (block 2.0 wide centred on the stub: inner face at stub r - 1.0)
 r_unit = max([rep["frame_r_max_in"], R + c["guard_gap"] + c["post_guard"][0]] +
              [math.hypot(v.X, v.Z) / IN for v in P["edge_posts"].vertices().vals()])
 rep["lift_out_unit_r_max_in"] = round(r_unit, 2)
-rep["lift_out_clearance_to_top_ring_in"] = round(c["ring_id"] / 2 - c["liner_t"] - r_unit, 2)      # to the baffle sheet lining the hole
-rep["lift_out_clearance_to_socket_blocks_in"] = round(min(r for _, r in stubs) - 1.0 - r_unit, 2)
-import truss_joints as _tj
-rep["lift_out_clearance_to_stub_collars_in"] = round(min(max(r - _tj.COLLAR_OD / 2, _tj.COLLAR_FLAT_R) for _, r in stubs) - r_unit, 2)
-rep["lift_out_ok"] = (rep["lift_out_clearance_to_top_ring_in"] >= 0.2 and rep["lift_out_clearance_to_socket_blocks_in"] >= 0.2
-                      and rep["lift_out_clearance_to_stub_collars_in"] >= 0.2)
+rep["lift_out_clearance_to_top_ring_in"] = round(_mb.M["open_r"] - r_unit, 2)
+rep["lift_out_clearance_to_corner_blocks_in"] = round(min(r for _, r in stubs) - 1.0 - r_unit, 2)      # clamp plates slid off or lifted away
+rep["lift_out_ok"] = rep["lift_out_clearance_to_top_ring_in"] >= 0.2 and rep["lift_out_clearance_to_corner_blocks_in"] >= 0.2
 rep["bolt_circle_r_in"] = c["r_bolt"]
 
 # --- cut files

@@ -1,6 +1,7 @@
-"""New mirror box (concept, 2026-12-17) against the DobStuff box: same poles, cage, mirror, cell and error metric as mcage_fe.py, the box as
-glued panels (shell_fe.py). RIGID: cage, mirror + cell, pole ends, joint blocks, glue lines, the Ds (the side panel is held at the D's
-fasteners). ASSUMED: birch E 1.3 Msi / G 0.11 Msi, cell bolts spread over a 1.4 in patch. -> out/box_concept/fe.json
+"""Mirror box (mirror_box.py) as glued panels (shell_fe.py) with the poles, cage, mirror and cell: focal-plane drift horizon -> zenith and
+the truss's stiffness on the box. The 2026-12-17 comparison with the DobStuff box (0.23-0.25 mm) is in git, commit 6b6971a.
+RIGID: cage, mirror + cell, pole ends, corner blocks, glue lines, the Ds (the side panel is held at the D's fasteners). Left out: cleats,
+the skirt's belly-side strip. ASSUMED: birch E 1.3 Msi / G 0.11 Msi, cell bolts spread over a 1.4 in patch. -> out/mirror_box/fe.json
 Run from goto-rebuild/ after dob_model.py."""
 import json
 import math
@@ -15,14 +16,12 @@ from shell_fe import Shell, lines
 from cage_fe import RIGID
 
 E_PLY, G_PLY, AL = 1.3e6, 0.11e6, (10.0e6, 3.8e6)
-B = dict(x=10.4845,            # side panel mid-plane (outer face = the D's inner face, as now)
-         zf=10.25, zb=-9.55,   # front (sky side) and back (belly) wall mid-planes; the front wall stands right under the 90 deg joint
-         y_bot=-18.0,          # skirt: the box stands on it (cell knobs end at -17.69)
-         y_board=-16.6945, y_top=-3.355,       # mid-planes of the mirror board and the top ring (its top face at -3.0)
-         open_top=9.0, open_board=5.15,
-         t_side=0.709, t_wall=0.472, t_board=0.709, t_ring=0.709, ring_al=False, y_node=-2.25)
-R_IN = M.PP["mirror_dia"]
-D_PTS = [(y, z) for y, z in ((-11.27, 5.8), (-11.27, -5.8), (-12.2, 3.6), (-12.2, -3.6), (-12.7, 0.0), (-7.0, 0.9), (-7.0, -0.9))]
+import mirror_box as mb
+_L, _m = mb.levels(M.F["y_mirror"]), mb.M
+B = dict(x=_m["xo"] - _m["ply"] / 2, zf=_m["z_front"] - _m["wall"] / 2, zb=_m["z_back"] + _m["wall"] / 2, y_bot=_L["bot"], step_z=_m["step_z"],
+         y_board=_L["board_top"] - _m["ply"] / 2, y_top=_L["top"] - _m["ply"] / 2, open_top=_m["open_r"], open_board=_m["board_open"] / 2,
+         t_side=_m["ply"], t_wall=_m["wall"], t_board=_m["ply"], t_ring=_m["ply"], ring_al=False, y_node=_L["top"] + 0.75)
+D_PTS = [(y, z) for y, z, _d, _k in M.P["rocker"]["bearing_holes"]]
 CELL = [(6.5, a) for a in (90, 210, 330)]
 
 
@@ -50,14 +49,14 @@ def build(h=0.9, walls=True, d_pts=D_PTS, old=False, **kw):
     m0 += [(mir, M.PP["mirror_lb"]), (cell, M.PP["cell_lb"])]
     # panels
     X, ZF, ZB = b["x"], b["zf"], b["zb"]
-    gx, gz = lines(-X, X, h), lines(ZB, ZF, h, *((-6.4, 1.5) if old else ()))
+    gx, gz = lines(-X, X, h), lines(ZB, ZF, h, b["step_z"])
     shield = lambda p, q: not old or math.hypot(p, q) < 12.4               # old boards: corners off (outline ASSUMED, as in dob_model)
     gy = lines(b["y_bot"], b["y_top"], h, b["y_board"])
     P_ = (E_PLY, G_PLY)
     lb = {}
-    lb["sides"] = sum(fr.panel((s * X, 0, 0), (0, 1, 0), (0, 0, 1), gy, gz, b["t_side"], *P_, keep=lambda p, q: not old or -6.4 < q < 1.5) for s in (1, -1))
+    lb["sides"] = sum(fr.panel((s * X, 0, 0), (0, 1, 0), (0, 0, 1), gy, gz, b["t_side"], *P_, keep=lambda p, q: p > b["y_board"] or q > b["step_z"]) for s in (1, -1))
     if walls:
-        lb["walls"] = sum(fr.panel((0, 0, z), (1, 0, 0), (0, 1, 0), gx, gy, b["t_wall"], *P_) for z in (ZF, ZB))
+        lb["walls"] = sum(fr.panel((0, 0, z), (1, 0, 0), (0, 1, 0), gx, gy, b["t_wall"], *P_, keep=lambda p, q, z=z: z > 0 or q > b["y_board"]) for z in (ZF, ZB))
     lb["board"] = fr.panel((0, b["y_board"], 0), (1, 0, 0), (0, 0, 1), gx, gz, b["t_board"], *P_, keep=lambda p, q: math.hypot(p, q) > b["open_board"] and shield(p, q))
     rp = AL if b["ring_al"] else P_
     gz2 = gz if old else gz + [ZF + 1.0]                                             # the ring oversails the front wall a little
@@ -103,13 +102,6 @@ def build(h=0.9, walls=True, d_pts=D_PTS, old=False, **kw):
     return fr, m0 + fr.masses, dict(cage=cage, sec=cage, eyep=eyep, mir=mir), lb
 
 
-def build_old(h=0.9, t_spacer=0.058):
-    """The DobStuff box with its back wings and collars/pins, in the same panel model: boards, side strip + wing, 7 spacers, 3 stubs."""
-    old = dict(y_bot=-16.6945, y_top=-4.6045, zf=11.6, zb=-10.5, y_node=-2.25)
-    keep_fe = dict(walls=False, d_pts=[(y, z) for y, z, _d, k in M.P["rocker"]["bearing_holes"]], old=True)
-    return build(h=h, **old, **keep_fe)
-
-
 def metric(fr, masses, ids):
     res = [M.error_at(fr, masses, ids, a)[0] for a in (0, 30, 45, 60, 90)]
     fr.loads = {}
@@ -121,21 +113,12 @@ def metric(fr, masses, ids):
 
 
 if __name__ == "__main__":
-    os.makedirs("out/box_concept", exist_ok=True)
+    os.makedirs("out/mirror_box", exist_ok=True)
     out = {}
-    for name, kw in (("OLD box, stubs pinned at both boards (mcage_fe)", dict(stub_axial="both", truss_kw=dict(od=1.24, wall=0.0575, E=13.3e6))),
-                     ("rigid box (mcage_fe)", dict(box="rigid", truss_kw=dict(od=1.24, wall=0.0575, E=13.3e6)))):
-        fr, ms, ids = M.build(**kw)
-        out[name] = metric(fr, ms, ids)
-    for name, h in (("OLD box with wings, panel model", 0.9), ("  mesh check, finer", 0.6)):
-        fr, ms, ids, lb = build_old(h)
-        out["OLD " + name] = metric(fr, ms, ids)
-    for name, kw in (("NEW: 18 mm sides/board/ring, 12 mm walls", {}), ("  mesh check, finer", dict(h=0.6)), ("  6 mm walls", dict(t_wall=0.236)),
-                     ("  no front/back walls (open)", dict(walls=False)), ("  12 mm sides, 6 mm walls", dict(t_side=0.472, x=10.603, t_wall=0.236)),
-                     ("  6 mm walls, 1/4 aluminium ring", dict(t_wall=0.236, t_ring=0.25, ring_al=True)),
-                     ("  6 mm walls, 12 mm board", dict(t_wall=0.236, t_board=0.472))):
+    for name, kw in (("as drawn", {}), ("mesh 0.6", dict(h=0.6)), ("mesh 0.5", dict(h=0.5)), ("12 mm walls", dict(t_wall=0.472, h=0.6)), ("birch 25 % softer", dict(h=0.6, soft=0.75))):
+        k = kw.pop("soft", 1.0)
+        E_PLY, G_PLY = 1.3e6 * k, 0.11e6 * k
         fr, ms, ids, lb = build(**kw)
-        out[name] = dict(metric(fr, ms, ids), panel_lb={k: round(v, 1) for k, v in lb.items()})
-    for k, v in out.items():
-        print(f"{k:50s}", v)
-    json.dump(out, open("out/box_concept/fe.json", "w"), indent=1)
+        out[name] = dict(metric(fr, ms, ids), panel_lb=round(lb["total"], 1))
+        print(f"{name:20s}", out[name], flush=True)
+    json.dump(out, open("out/mirror_box/fe.json", "w"), indent=1)

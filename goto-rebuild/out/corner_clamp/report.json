@@ -1,0 +1,124 @@
+{
+ "corners": {
+  "90": {
+   "overlap_plate_plug": [
+    0.0,
+    0.0
+   ],
+   "seat_gap_in": [
+    0.0,
+    0.0
+   ],
+   "overlap_block_plug": [
+    0.0,
+    0.0
+   ],
+   "plate_to_pole_in": [
+    0.341,
+    0.341
+   ],
+   "released_plate_to_plug_in": [
+    0.062,
+    0.062
+   ],
+   "lever_to_pole_in": [
+    0.248,
+    0.248
+   ],
+   "solids": {
+    "block": 1,
+    "fork": 1
+   }
+  },
+  "210": {
+   "overlap_plate_plug": [
+    0.0,
+    0.0
+   ],
+   "seat_gap_in": [
+    0.0,
+    0.0
+   ],
+   "overlap_block_plug": [
+    0.0,
+    0.0
+   ],
+   "plate_to_pole_in": [
+    0.334,
+    0.334
+   ],
+   "released_plate_to_plug_in": [
+    0.062,
+    0.062
+   ],
+   "lever_to_pole_in": [
+    0.248,
+    0.248
+   ],
+   "solids": {
+    "block": 1,
+    "fork": 1
+   }
+  },
+  "330": {
+   "overlap_plate_plug": [
+    0.0,
+    0.0
+   ],
+   "seat_gap_in": [
+    0.0,
+    0.0
+   ],
+   "overlap_block_plug": [
+    0.0,
+    0.0
+   ],
+   "plate_to_pole_in": [
+    0.334,
+    0.334
+   ],
+   "released_plate_to_plug_in": [
+    0.062,
+    0.062
+   ],
+   "lever_to_pole_in": [
+    0.248,
+    0.248
+   ],
+   "solids": {
+    "block": 1,
+    "fork": 1
+   }
+  }
+ },
+ "strength": {
+  "lever_torque_in_lb": 37.5,
+  "stud_pull_lb": 750,
+  "per_pole_lb": 375,
+  "pole_lean_deg": 13.5,
+  "stud_stress_ksi": 23.6,
+  "plate_span_stud_to_plug_in": 0.97,
+  "plate_bending_ksi": 6.7,
+  "lip_contact_ksi": 28.7,
+  "note": "6061-T6 yield 40 ksi bending; contact is fine below ~64 ksi. Largest uplift on one corner 46 lb at 1 g (truss_fe)"
+ },
+ "plate_fe": [
+  {
+   "t_in": 0.25,
+   "stress_99pct_ksi": 38.6,
+   "peak_ksi": 42.3,
+   "lift_at_the_tips_in": 0.0377
+  },
+  {
+   "t_in": 0.375,
+   "stress_99pct_ksi": 17.1,
+   "peak_ksi": 18.8,
+   "lift_at_the_tips_in": 0.0112
+  }
+ ],
+ "carbon_cut_in": [
+  34.26,
+  34.33
+ ],
+ "ok": true
+}

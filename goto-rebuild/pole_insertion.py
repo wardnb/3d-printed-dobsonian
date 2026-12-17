@@ -105,4 +105,5 @@ def main():
 
 
 if __name__ == "__main__":
+    raise SystemExit("""Checks the gib-clamp socket blocks, replaced 2026-12-17. motion_sweep.py slides each pole pair into the new corner blocks.""")
     main()

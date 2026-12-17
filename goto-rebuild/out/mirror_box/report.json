@@ -1,0 +1,18 @@
+{
+ "levels": {
+  "top": -2.4,
+  "ring_bot": -3.109,
+  "board_top": -15.74,
+  "board_bot": -16.449,
+  "bot": -17.6,
+  "mid": -9.425
+ },
+ "swing": 20.43,
+ "height_with_Ds": 21.6,
+ "outside": [
+  21.68,
+  20.04,
+  15.2
+ ],
+ "lid_cover_lb": 5.1
+}

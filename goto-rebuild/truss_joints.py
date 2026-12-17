@@ -40,7 +40,18 @@ HALF = math.radians(30)                        # 60 deg included cone
 NOSE_D = 0.40
 S_NOSE = (NOSE_D / 2) / math.tan(HALF)         # apex -> nose along the pole axis
 S_SHOULDER = (POLE_OD / 2) / math.tan(HALF)    # apex -> full diameter
-SHOULDER_L, SHANK_L = 0.40, 1.75
+SHANK_L = 1.75
+# CORNER CLAMP (2026-12-17) replaces the gib clamps, stubs, collars and board pins: both plugs of a corner have a lip and a groove
+# (positions along the pole axis from the cone's apex); one forked plate, captive on a 1/4-20 stud between the poles, slides outward
+# into both grooves and one ratchet lever on the stud pulls both cones into their cups. Poles off: lift the lever, slide the plate in.
+# The poles lean 13 deg and the plate is level, so the lip's upper face is a SPHERE centred on the pole axis: the slot is centred
+# straight above the sphere, so it bears on both edges whatever the lean, and the pull stays on the axis (a flat lip would bear on one edge, 0.6 in off it).
+LIP, GROOVE, SH_END, LIP_D, GRV_D = (1.35, 1.487), (1.487, 2.15), 2.40, 1.375, 0.75
+LIP_SPHERE = (0.876, 0.92)      # centre along the axis, radius: tangent at 45 deg at r 0.65, so an ordinary 45 deg V-bit chamfer seats flat on it
+FORK_CHAMFER = 0.05             # on the underside of the plate's slots
+FORK_SLOT_R = 0.63
+CORNER = dict(t=3.6, r=2.0, top=0.95, fork_t=0.375, fork_slide=0.80, stud_r=0.125, stud_in=0.55, trim_x=10.75, screw_tap=0.50, screw_l=1.25)
+SHOULDER_L = SH_END - S_SHOULDER
 BLOCK_T, BLOCK_R, BLOCK_H = 3.6, 2.0, 2.1      # socket block: tangential x radial x tall (2.1: room for the wheel pocket)
 # GIB CLAMP (2026-11-08) replaces the drawbolt + thumbwheel of 2026-10-31: that wheel sat 1.0" inside the block behind a
 # 1.0 x 0.75 pocket mouth and could not be reached, let alone turned to 100 lb. Now: a 1/4-20 x 1 SHCS screwed into the
@@ -201,7 +212,10 @@ def pole_parts(A, B, full_pole=True):
     L = math.dist(A, B)
     # cone plug at the base: nose at S_NOSE from the apex point B, growing toward the pole
     plug = cone(NOSE_D / 2, POLE_OD / 2, S_SHOULDER - S_NOSE, along(B, d_up, S_NOSE), d_up)
-    plug = plug.union(cyl(POLE_OD / 2, SHOULDER_L, along(B, d_up, S_SHOULDER), d_up))
+    for r, s0, s1 in ((POLE_OD / 2, S_SHOULDER, LIP[0]), (GRV_D / 2, LIP[0], GROOVE[1]), (POLE_OD / 2, GROOVE[1], SH_END)):
+        plug = plug.union(cyl(r, s1 - s0, along(B, d_up, s0), d_up))
+    ball = cq.Workplane("XY").sphere(LIP_SPHERE[1] * IN).translate(v(*along(B, d_up, LIP_SPHERE[0])))
+    plug = plug.union(cyl(LIP_D / 2, 0.5, along(B, d_up, LIP[0]), d_up).intersect(ball))
     plug = plug.union(cyl(SHANK_D / 2, SHANK_L, along(B, d_up, S_SHOULDER + SHOULDER_L), d_up))
     tube_start = S_SHOULDER + SHOULDER_L
     tube_len = (L + TUBE_PAST_APEX - tube_start) if full_pole else 4.0
@@ -402,28 +416,73 @@ def build_full():
     return a
 
 
+def corner(b, released=False):
+    """The pole joint at corner b: dict(block, fork, stud, lever, screws)."""
+    import mirror_box as mb
+    C, (rd, td), (bx, bz) = CORNER, rad_tan(b), base_xz(b)
+    y_ring = Y_STUB_TOP
+    at = lambda t, u, y: (bx + td[0] * t + rd[0] * u, Y_NODE + y, bz + td[2] * t + rd[2] * u)
+    blk = block(at(0, 0, (C["top"] + y_ring - Y_NODE) / 2), b, C["t"], C["top"] - (y_ring - Y_NODE), C["r"], top_round=0.2)
+    if b != 90:                                                  # stays inboard of the D
+        s = 1 if b == 330 else -1
+        blk = blk.cut(mb.box(s * C["trim_x"], s * 14, -20, 20, -14, 2))
+    cen, yf = [], None
+    for side in (-1, 1):
+        A, B = node_points((b - 60 * side) % 360, side)
+        d = cq.Vector(*[a - c for a, c in zip(A, B)]).normalized()
+        s0 = 0.02 / math.tan(HALF)
+        blk = blk.cut(cone(0.02, 3 * math.tan(HALF), 3 - s0, along(B, d, s0), d)).cut(cyl(0.22, 0.5, along(B, d, 0.40), d * -1))
+        q = along(B, d, LIP_SPHERE[0])
+        yf = q[1] - Y_NODE + LIP_SPHERE[1] * math.sqrt(2) - FORK_SLOT_R - FORK_CHAMFER + C["fork_t"] / 2
+        cen.append(((q[0] - bx) * td[0] + (q[2] - bz) * td[2], (q[0] - bx) * rd[0] + (q[2] - bz) * rd[2]))
+    uc = sum(c[1] for c in cen) / 2
+    back, T_, R6 = (-C["fork_slide"] if released else 0.0), C["fork_t"], FORK_SLOT_R
+    fork = block(at(0, uc - 0.10 + back, yf), b, 2 * abs(cen[0][0]) + 1.9, T_, 2.0, fillet=0.15)
+    fork = fork.union(block(at(0, uc + 0.60 + back, yf), b, 0.68, T_, 1.1, fillet=0.15))      # tongue: keeps the stud slot closed, the plate cannot fall off
+    for t, u in cen:
+        sg = 1 if t > 0 else -1
+        fork = (fork.cut(cyl(R6, 2, at(t, u + back, yf - 1), (0, 1, 0))).cut(block(at(t, u + back + 1.0, yf), b, 2 * R6, 1, 2.0, fillet=0))
+                .cut(block(at(t + sg * 0.95, u + back + 1.2, yf), b, 1.2, 1, 2.0, fillet=0)))
+        fork = fork.cut(cq.Workplane("XY").add(cq.Solid.makeCone((R6 + FORK_CHAMFER) * IN, R6 * IN, FORK_CHAMFER * IN, v(*at(t, u + back, yf - T_ / 2)), v(0, 1, 0))))
+        fork = fork.cut(cq.Workplane("XY").polyline([((R6 + FORK_CHAMFER) * s_ * IN, 0) for s_ in (-1, 1)] + [(R6 * IN, FORK_CHAMFER * IN), (-R6 * IN, FORK_CHAMFER * IN)]).close()
+                        .extrude(-1.0 * IN).val().moved(cq.Plane(origin=v(*at(t, u + back, yf - T_ / 2)), xDir=cq.Vector(*td), normal=cq.Vector(-rd[0], 0, -rd[2])).location))
+    n = C["fork_slide"]
+    sl = cyl(0.14, 2, at(0, uc + back, yf - 1), (0, 1, 0)).union(cyl(0.14, 2, at(0, uc + back + n, yf - 1), (0, 1, 0)))
+    fork = fork.cut(sl.union(block(at(0, uc + back + n / 2, yf), b, 0.28, 2, n, fillet=0)))
+    stud = cyl(C["stud_r"], yf + 1.10, at(0, uc, -C["stud_in"]), (0, 1, 0))
+    blk = blk.cut(cyl(C["stud_r"], 2, at(0, uc, -C["stud_in"]), (0, 1, 0)))
+    y1 = yf + T_ / 2
+    lever = cyl(0.36, 0.87, at(0, uc, y1), (0, 1, 0)).cut(cyl(C["stud_r"], 3, at(0, uc, 0), (0, 1, 0)))
+    a = math.radians({90: 90, 210: 252, 330: 288}[b])          # handle between the poles, clear of them and of the D
+    lever = lever.union(cyl(0.17, 2.4, at(0, uc, y1 + 0.6), cq.Vector(math.cos(a), 0.55, math.sin(a)))).cut(cyl(C["stud_r"], 3, at(0, uc, 0), (0, 1, 0)))
+    screws = None
+    for x, z in mb.block_screw_xz(b, (bx, bz)):                  # 1/4-20 button heads up through the ring into the block
+        y0 = y_ring - mb.M["ply"]
+        s = cyl(0.125, C["screw_l"] - 0.04, (x, y0, z), (0, 1, 0)).union(cyl(0.22, 0.14, (x, y0, z), (0, -1, 0)))
+        screws = s if screws is None else screws.union(s)
+        blk = blk.cut(cyl(0.125, C["screw_l"] - mb.M["ply"] + 0.02, (x, y_ring, z), (0, 1, 0)))
+    return dict(block=blk, fork=fork, stud=stud, lever=lever, screws=screws)
+
+
 def build_viewer():
-    """The chosen truss as the main 3D viewer shows it: poles, plugs, pair blocks with knobs and dowels, socket
-    blocks with head screws and gib clamps, stub collars (the stubs and rings come from dob_model)."""
+    """The chosen truss as the main 3D viewer and the STEP have it: poles, plugs, pair blocks with knobs and dowels, corner blocks with
+    their clamp plate, stud, lever and screws."""
     a = cq.Assembly(name="truss_zigzag")
-    poles = plugs = pblk = pk = dw = None
     U = lambda acc, s: s if acc is None else acc.union(s)
+    poles = plugs = pblk = pk = dw = None
     for t in TOPS:
         pb = pair_block(t)
         pblk, pk, dw = U(pblk, pb["block"]), U(pk, pb["knob"]), U(dw, pb["dowels"])
         for side in (-1, 1):
-            A, B = node_points(t, side)
-            plug, tube, _ = pole_parts(A, B)
+            plug, tube, _ = pole_parts(*node_points(t, side))
             plugs, poles = U(plugs, plug), U(poles, tube)
-    sb_ = wh = st = col = None
+    cs = {}
     for b in (90, 210, 330):
-        sb = socket_block(b)
-        sb_, wh, st = U(U(sb_, sb["block"]), sb["spigot"]), U(wh, sb["knobs"]), U(st, sb["pads"])
-        col = U(col, stub_and_ring(b)[2])
-        st = U(st, board_pin(b)[0])
+        for k, s in corner(b).items():
+            cs[k] = U(cs.get(k), s)
     for name, part, color in (("truss_poles", poles, CARBON), ("pole_plugs", plugs, ALU), ("pair_blocks", pblk, ALU),
-                              ("pair_knobs", pk, KNOB), ("pair_dowels", dw, BRASS), ("socket_blocks", sb_, ALU),
-                              ("gib_clamps", wh, KNOB), ("head_screws_and_board_pins", st, BRASS), ("stub_collars", col, KNOB)):
+                              ("pair_knobs", pk, KNOB), ("pair_dowels", dw, BRASS), ("corner_blocks", cs["block"], ALU), ("corner_forks", cs["fork"], BRASS),
+                              ("corner_studs", cs["stud"], STUB), ("corner_levers", cs["lever"], KNOB), ("corner_block_screws", cs["screws"], STUB)):
         a.add(part, name=name, color=color)
     return a
 

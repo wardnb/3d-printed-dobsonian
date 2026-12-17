@@ -21,20 +21,9 @@ How to use it:
 | Sizes of bought parts drawn as boxes | Servo II, boost converter, Pocket Powerbox, USB-C PD adapter, battery, microswitch, spring plunger: ASSUMED until in hand |
 | Parts with a STEP solid but no dimensioned sheet | Cage posts, node and clevis blocks, focuser rails, spider hub and studs, secondary holder body, cell guard posts, pivot posts, trunk posts, baffle clips. Cut sizes are in the cut plan; hole positions only in the STEP. (Sheets 5-9 of `out/drawings/all_sheets.pdf`, 2026-12-16, cover the drive, strut and base blocks) |
 
-**Pole pair into its cups (found OPEN and fixed 2026-12-13; `pole_insertion.py`).** A pair is rigid, so it enters its
-two cups along the bisector of its pole axes, 12.1–12.4° off each cup's axis. The cones allow that; the screw and
-washer under each plug nose did not. Three changes to the socket block and clamp:
-1. Beside the Ø0.70 apex hole there is a second Ø0.70 hole LEANING along the insertion direction, from the washer's
-   seated level up to 1.12" above the apex (`truss_joints.apex_relief`; cut in the same cup fixture by the same
-   1/4" tool, it is in the cup G-code). A plain slot was tried first and is not enough: the washer catches the cone
-   above the hole. Cone seat left: 79 % of the band, contact round at least 208° at every radius.
-2. Gib travel 0.35 → 0.47" (9.5 turns, was 7): at 0.35 the released gib cleared the screw head but still lay over the
-   washer's rim.
-3. The retainer plate now sits on a 1/2" 6061 spacer (1.6 × 1.3", Ø0.64 hole) and the gib is 1.15" long, flush with
-   the face when tight. As first drawn the plate was ON the face behind a 1.20" gib, which could not back out at all.
-Clearance of the washer to the hole walls on the way in is 0.030–0.037" all round, the same as the straight hole
-had: both feet of a pair have to be guided into their holes within that before the cones take over. If that proves
-fiddly, a 1/2" OD spherical washer set gives 0.09". Not modelled: pole bending, the washer rocking on its seat.
+**Pole pair into its cups.** A pair is rigid and enters its two cups about 12° off each cup's axis. With the corner clamp
+(2026-12-17) nothing hangs below the plug, so the cones just guide it in; `motion_sweep.py` slides every pair in with the
+clamp plates drawn back. (The gib clamps before it needed leaning relief holes; git history has them.)
 
 Everything else that was on this list is designed and drawn (2026-12-12/13). The cables are solids since 2026-12-13
 (`cables.py`; lengths in `out/audit/soft_parts.json`). The shroud is not a solid: its pattern is in the same file.
@@ -57,25 +46,22 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Guard posts to frame | One #10 per post through a radial slot | Slots only |
 | Fan to frame | 4 × #6 | Holes only |
 | Cell to mirror board | Three 5/16-24 bolts through flanged bronze bushings in the board into steel inserts in the frame, each on two disc springs; three 1/4-20 push screws in flanged brass inserts carry the weight | Drawn (bushing and insert sizes ASSUMED; board opening 10" ASSUMED) |
-| Box: boards, spacer tubes, side strips | As DobStuff built it; spacer bolts must be tight | Not drawn |
-| Back wings to boards | Glue + Confirmat screws through both boards | Not drawn |
-| Stubs in the box | Two 45 mm clamp collars at the top ring + a 1/4" × 2-3/4" dowel pin through the mirror board edge | Drawn |
+| Mirror box panels (2026-12-17) | Glue, plus #8 × 1-1/2 flat heads from the top ring into the side edges and #6 × 1 through the thin walls into the side edges; mirror board in a 1/4" dado in both sides; 18 mm cleats under the ring | Holes only (`mirror_box.flats`) |
+| Corner block to the top ring | 1/4-20 × 1-1/4 button heads from below (4 at 90°, 3 at 210/330°) and thickened epoxy, set with the poles in place so the cups line up by themselves | Screws drawn, glue not |
+| Lid and bottom cover (transport only) | Two draw latches; four turn buttons. The foam ring in the lid rests on the guard-post tabs and stops the mirror lifting | NOT drawn; bought parts, sizes ASSUMED |
+| Rubber feet | One screw each into the skirt | Feet drawn |
 | D bearings to box | Two 3/8" dowels in drill bushings + six 1/4-20 into threaded inserts (`rocker.BEARING_HOLES`). Bolt heads sit in 5/8" × 0.30" counterbores in the D's OUTER face (`rocker.D_CBORE`, 2026-12-13): the lateral tabs, parking block, home switch and arm plate run 0.05–0.16" off that face, and a proud head came within 0.06" of a tab in the sweep | Holes and counterbores drawn |
 | Side struts (two, 2026-12-15): D tip to the box's top ring | 5/8 × 0.058 6061 tube, ends bonded on turned 7/8 plugs mitred to the wood; 1/4-20 × 1-1/2 SHCS through the D from outside (head in a counterbore), 1/4-20 × 1-1/4 SHCS up through the top ring. Ring screw at x ±6.10, z −8.65 from the tube axis, 0.86" in from the ring's modelled back edge along z (the edge comes from the old upper ring: check on the box before drilling). Foot moved 2026-12-16: it was 0.54" outside the ring. Fit AFTER the D is bolted and doweled, tighten the ring end last so the strut does not pull the D over | Drawn (bonded shanks and washers not drawn) |
 | D bearing layers | Glue | Not drawn |
 | Roller track strips on the D rims | Epoxy, no screws | Drawn |
 | Alt belt on the rim | Glued teeth-out | Drawn |
-| Light baffle sheet (`mirror_cage_liner`) → mirror cage | stands at the outer edge of the 1/4" groove in the mirror board; flat staples or tacks into the edge of the top ring's 18" hole; cover strip over the seam | not drawn (staples, strip); 2026-12-13. Nothing proud of the sheet: the cell passes 0.21" away |
-| Point-stub collars (two) → stub | as the other collars, each with a 0.185" flat facing the tube axis, mid-way between its clamp screws | flat drawn; 2026-12-13. File or mill; 0.30" of wall left |
 
 ## Tube: truss
 
 | Joint | Held by | In the model |
 | --- | --- | --- |
-| Socket block to stub | Bears on the stub end; turned spigot bonded into the stub bore | Drawn |
-| Spigot to socket block | Bonded in a register + 1/4-20 × 1-3/4 SHCS from below | Drawn |
-| Pole plug in socket cup | 60° cone, pulled down by the gib clamp (gib pin, knob, retainer plate) | Drawn |
-| Gib retainer plate and spacer to socket block | Two #8-32 × 1 through the 1/8" steel plate and the 1/2" spacer, 0.56" above the gib bore's axis at ±0.58" (`truss_joints.RET_DT/RET_DY`). Until 2026-12-13 they were on the axis at ±0.55", under the rim of the 1.25" knob, which is captive on the plate: no driver could reach them. Plate now 1.6 × 1.3", stud hole 0.18" below its centre | Holes drawn |
+| Clamp stud to corner block | 1/4-20 threaded rod, bonded into a steel thread insert | Drawn |
+| Pole plugs in the corner block | 60° cones, pulled down together by the clamp plate on the plugs' rounded lips; one ratchet lever (`corner_clamp.py`) | Drawn |
 | Plug to pole | Bonded into the bore | Drawn |
 | Pole to pair block | Bonded 1.08" deep | Drawn |
 | Pair block to cage lower ring | One knob, hung 2-3/4" under the block on a 1/2" extension (straight under the block it was pinched between the poles), on a 1/4-20 stud captive in the block + one 1/4" dowel; the stud screws up into a 1/4-20 Helicoil (1 D) in the ring and ends flush with its top | Drawn; Helicoil hole (17/64) in the ring DXF |
@@ -90,13 +76,13 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Board rails to rings | 1/4-20 into the rail ends, 4 screws | Holes only |
 | Focuser board to rails | Four 1/4-20 screws from the rails' outer faces into the board (tapped), board flat on the rails; squaring is done at the focuser base's levelling screws (2026-12-13; was three push-pull pairs) | Drawn |
 | Focuser to board | Base screws | NOT DESIGNED (bolt circle unmeasured) |
-| Finder cradle blocks to the mirror box (2026-12-13; was the cage rings at 153°) | Angle block on the inner face of each board at 255°, two #10-32 FHCS through the 18 mm board into the block (holes at r 9.5 / 10.2), countersunk flush with a finish washer; bar to blocks 4 × #10 FHCS | Holes drawn, screws not; spacer-tube angles ASSUMED |
+| Finder cradle to the mirror box | Two 1/2" 6061 spacer blocks, each with two #10-32 from inside through the back wall and its 18 mm pad; the bar on one #10-32 per block | Drawn / holes |
 | Cradle bar to blocks | #10 FHCS, two per end | Holes only |
 | Tilt plate on the bar | Three ball-point set screws, two clamp screws, two yaw screws in the yoke | Drawn since 2026-12-12 |
 | Baffle to rings | 0.04" Kydex sheet on eight clips (four per ring), one #6-32 per clip tapped into the ring; sheet riveted or taped to the clips | Drawn; rivets not |
 | Finder in the shoe | Bought Synta-style shoe, #8-32 to the plate, reached down the shoe's channel with the finder out | Shoe drawn as a solid block; hole spacing ASSUMED |
 | USB hub on the finder cradle bar | Powered 4-port hub (3.5 × 1.2 × 0.8" ASSUMED) on the bar's inner face between the boards, hook-and-loop | Drawn as a box |
-| Finder cable | From the axis post down the outer face of the plain D's web (two adhesive clips), through the lightening window below the back wing, under the box's top ring (three clips), down the cradle bar to the hub; 40" | Drawn; clips not |
+| Finder cable | From the axis post down the outer face of the plain D's web (two adhesive clips), through the lightening window, a hole in the side panel and one in the back wall (three clips), to the cradle bar to the hub; 40" | Drawn; clips not |
 | Vanes to posts | #10-32 stud through each post, nut outside | Drawn |
 | Vanes to hub | Saw slot in the hub wall + two #4-40 pins each | Slot drawn, pins not |
 | Secondary holder to hub | 1/4-20 centre bolt on three disc springs; three push screws with balls in vees | Drawn |
@@ -147,7 +133,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Cable | Route and what holds it | In the model |
 | --- | --- | --- |
 | Trunk posts | Two 3/8" standoff posts 2" long on 1/4-20 studs in threaded inserts: one on the plain-side D's outer face ON the altitude axis, one on the plain wall 0.4" past the front horn tip | Drawn; inserts not |
-| Rocker lead (USB3 + 12 V) | From the Powerbox along the floor to the plain wall, up its inner face, out through the hole under the horn post, tied to the post, 16" free span to the connectors at the tip of the axis post. The span joins a fixed point to a point on the axis, so it twists 75° and never changes length; cut it 2 % long | Drawn; its slack envelope (1.5" radius at mid-span) is swept |
+| Rocker lead (USB3 + 12 V) | From the Powerbox along the floor to the plain wall, out through the hole 1.5" above the floor, up the outside of the wall, tied to the horn post, 16" free span to the connectors at the tip of the axis post. The span joins a fixed point to a point on the axis, so it twists 75° and never changes length; cut it 2 % long | Drawn; its slack envelope (1.5" radius at mid-span) is swept |
 | Tube trunk | Plugs in at the axis post, down the post, over the D's straight edge, down its inner face, along the corner with the box's top ring, up the 210→150 pole (three hook-and-loop wraps each night), outside the cage's lower ring to the hub | Drawn; wraps and tie mounts not |
 | Alt and az motor cables, home switch lead, tray link | From the Servo II across the floor to the drive wall, stacked against the wall in the floor corner (tie mounts), out through the two wall holes beside the drives; the last 6–9" to each motor is a free loop | Drawn; tie mounts not |
 | Az encoder lead | Along the floor's underside, up through the floor hole, to the Servo II | Drawn; tie mounts not |
@@ -185,7 +171,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
    either lever position: nothing holds it down but gravity, and the az encoder plate comes off its boss with it).
 2. Both clutch levers thrown to hand, so the brakes are on.
 3. Mirror box onto the four alt rollers; turn it to the zenith and drop the parking plunger into its bushing.
-4. Three pole pairs: cone plugs into the socket cups, six gib knobs.
+4. Lid off, bottom cover off. Three pole pairs: cones into the corner blocks, slide the three clamp plates out over the
+   plugs, three levers.
 5. Cage onto the three pair blocks (dowel first), three pair knobs from below.
 6. Shroud over the cage's lower ring and down over the box's top ring.
 7. Trunk cable: it travels coiled on the cage. Three hook-and-loop wraps down the 210→150 pole, along the corner of

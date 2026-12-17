@@ -42,9 +42,6 @@ import re
 FASTENER = re.compile(r"bolt|screw|stud|shaft|axle|pin|rod|dowel|knob|standoff|spacer|bushing|insert|spring|nut|anchor|boss|jack_bearing|gib")
 # 2. pairs that share volume on purpose (sorted names) -> why
 BY_DESIGN = {
-    ("mirror_cage", "mirror_cage_tubes"): "stub and spacer tubes drawn solid through boards drawn without their holes",
-    ("mirror_cage_tubes", "socket_blocks"): "socket spigot inside the stub, which is drawn as a solid bar",
-    ("mirror_cage", "socket_blocks"): "spigot passes the top ring, which is drawn without its 45 mm holes",
     ("eyepiece", "feather_touch"): "eyepiece barrel in the drawtube",
     ("cage_diagonal_nodes", "cage_diagonal_tubes"): "tube ends seat in the node and clevis blocks",
     ("az_enc_disc", "az_enc_ring"): "magnetic ring on its disc",

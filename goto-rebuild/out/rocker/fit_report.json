@@ -2,14 +2,14 @@
   "box_swing_ok": true,
   "bearing_clashes_in3": {},
   "bearing_hole_edge_in": {
-    "dowel_y-11.40_z-5.6": 4.69,
-    "dowel_y-7.00_z0.9": 1.79,
-    "bolt_y-7.20_z-0.9": 2.05,
-    "bolt_y-10.00_z0.9": 4.85,
-    "bolt_y-10.00_z-0.9": 4.85,
-    "bolt_y-12.60_z-1.0": 3.55,
-    "bolt_y-13.20_z0.9": 2.95,
-    "bolt_y-12.12_z-3.8": 4.03
+    "dowel_y-11.30_z5.8": 4.19,
+    "dowel_y-11.30_z-5.8": 4.19,
+    "bolt_y-9.86_z8.0": 5.69,
+    "bolt_y-9.86_z-8.0": 5.69,
+    "bolt_y-12.29_z3.2": 3.26,
+    "bolt_y-12.29_z-3.2": 3.26,
+    "bolt_y-6.20_z0.9": 2.9,
+    "bolt_y-6.20_z-0.9": 2.9
   },
   "bearing_holes_in_panel_ok": true,
   "pad_inside_running_band": true,
@@ -32,7 +32,7 @@
       1.41
     ]
   },
-  "floor_hole_to_cutout_in": 1.73,
+  "floor_hole_to_cutout_in": 1.53,
   "floor_holes_clear_of_cutouts": true,
   "parts": [
     {
@@ -51,7 +51,7 @@
       "qty": 1,
       "size_in": [
         27.42,
-        10.97
+        10.98
       ],
       "stock": "18 mm Baltic birch",
       "dxf": "rocker_wall_drive_18mm-birch.dxf",
@@ -62,7 +62,7 @@
       "qty": 1,
       "size_in": [
         27.42,
-        10.97
+        10.98
       ],
       "stock": "18 mm Baltic birch",
       "dxf": "rocker_wall_plain_18mm-birch.dxf",
@@ -116,8 +116,8 @@
       "part": "rocker_gusset",
       "qty": 4,
       "size_in": [
-        4.0,
-        4.0
+        3.0,
+        3.0
       ],
       "stock": "18 mm Baltic birch",
       "dxf": "rocker_gusset_18mm-birch.dxf",
@@ -190,14 +190,91 @@
       "fits_altmill": true
     },
     {
-      "part": "box_side_wing",
-      "qty": 2,
+      "part": "box_side_drive",
+      "qty": 1,
       "size_in": [
-        4.9,
-        11.38
+        19.56,
+        14.49
       ],
       "stock": "18 mm Baltic birch",
-      "dxf": "box_side_wing_18mm-birch.dxf",
+      "dxf": "box_side_drive_18mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "box_side_plain",
+      "qty": 1,
+      "size_in": [
+        19.56,
+        14.49
+      ],
+      "stock": "18 mm Baltic birch",
+      "dxf": "box_side_plain_18mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "box_mirror_board",
+      "qty": 1,
+      "size_in": [
+        20.74,
+        19.56
+      ],
+      "stock": "18 mm Baltic birch",
+      "dxf": "box_mirror_board_18mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "box_top_ring",
+      "qty": 1,
+      "size_in": [
+        21.68,
+        20.99
+      ],
+      "stock": "18 mm Baltic birch",
+      "dxf": "box_top_ring_18mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "box_wall_front",
+      "qty": 1,
+      "size_in": [
+        21.68,
+        14.49
+      ],
+      "stock": "6 mm Baltic birch",
+      "dxf": "box_wall_front_6mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "box_wall_back",
+      "qty": 1,
+      "size_in": [
+        21.68,
+        13.34
+      ],
+      "stock": "6 mm Baltic birch",
+      "dxf": "box_wall_back_6mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "case_bottom_cover",
+      "qty": 1,
+      "size_in": [
+        20.2,
+        16.66
+      ],
+      "stock": "6 mm Baltic birch",
+      "dxf": "case_bottom_cover_6mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "case_lid",
+      "qty": 1,
+      "size_in": [
+        18.9,
+        18.9
+      ],
+      "stock": "12 mm Baltic birch",
+      "dxf": "case_lid_12mm-birch.dxf",
       "fits_altmill": true
     }
   ],
@@ -253,13 +330,13 @@
     "floor_w": 24.06,
     "floor_l": 27.42,
     "h_alt": 21.68,
-    "h_pad": 9.55,
+    "h_pad": 9.56,
     "h_dip": 7.28,
-    "h_horn": 10.97,
+    "h_horn": 10.98,
     "y_horn": 9.64,
     "end_h": 4.0,
     "end_h_max": 4.66,
-    "rocker_top": 15.0,
+    "rocker_top": 15.01,
     "chord_e": 3.62,
     "alt_min": 15,
     "pad_angle": 30,
@@ -466,7 +543,7 @@
         -12.24,
         -5.0
       ],
-      "wall_to_nearest_D_hole_in": 0.4,
+      "wall_to_nearest_D_hole_in": 0.53,
       "nearest_is": "dowel",
       "ok": true,
       "note": "1/4 ID x 1/2 OD drill bushing, outer face of the drive-side D only; drill with the tube locked plumb"
@@ -607,15 +684,39 @@
       "fits_altmill": true
     },
     {
-      "blank": "bearing 2 (+ box wings)",
+      "blank": "bearing 2",
       "size_in": [
         48.0,
         24.4
       ],
       "parts": [
-        "bearing_layer",
-        "box_side_wing",
-        "box_side_wing"
+        "bearing_layer"
+      ],
+      "inside_margin": true,
+      "fits_altmill": true
+    },
+    {
+      "blank": "mirror box 1",
+      "size_in": [
+        48.0,
+        24.4
+      ],
+      "parts": [
+        "box_side_drive",
+        "box_side_plain"
+      ],
+      "inside_margin": true,
+      "fits_altmill": true
+    },
+    {
+      "blank": "mirror box 2",
+      "size_in": [
+        48.0,
+        24.4
+      ],
+      "parts": [
+        "box_mirror_board",
+        "box_top_ring"
       ],
       "inside_margin": true,
       "fits_altmill": true
@@ -684,10 +785,14 @@
     "battery_shelf": 1,
     "battery_shelf_cheek": 2,
     "electronics_lid_rear": 1,
-    "electronics_lid_front": 1
+    "electronics_lid_front": 1,
+    "box_wall_front": 1,
+    "box_wall_back": 1,
+    "case_bottom_cover": 1,
+    "case_lid": 1
   },
   "floor_note": "rocker_floor: rip the 24.4 strip to 24.06 and crosscut to 27.42 on the table saw; the AltMill does the pivot, the four roller cutouts and the screw holes, underside up",
-  "sheets_5x5": "3: each ripped into two 24.4 x 60 strips; sheet 3 strip B = floor (27.4) + ring thirds blank (32.3)",
+  "sheets_5x5": "4: each ripped into two 24.4 x 60 strips; sheet 3 strip B = floor (27.4) + ring thirds blank (32.3); sheet 4 = the mirror box",
   "layout_ok": true,
   "az_track_nest_12x48_ok": true,
   "az_track_quarter_bbox_in": [

@@ -1,17 +1,18 @@
-"""D bearing on the new box's full side panel (concept, 2026-12-17): the in-plane and sideways models of bearing_fe.py / bearing_lateral_fe.py
-with the panel z -9.5..+10.2, y -16.3..-3.7, no struts, no wings. Same RIGID / ASSUMED lists as those scripts. -> out/box_concept/bearing.json"""
+"""D bearing on the mirror box's side panel: the in-plane and sideways models of bearing_fe.py / bearing_lateral_fe.py on the panel of
+mirror_box.py (above the mirror board; the step, dado and cable hole left out). Same RIGID / ASSUMED lists as those scripts. -> out/mirror_box/bearing.json"""
 import json
 
 import bearing_fe as B
+import mirror_box as mb
 from shapely.geometry import box
-B.Y_PANEL_TOP, B.Y_PANEL_BOT = -3.709, -16.34
+_L = mb.levels(B.F["y_mirror"])
+B.Y_PANEL_TOP, B.Y_PANEL_BOT = _L["ring_bot"], _L["board_top"]
 B.panel_poly = lambda zr: box(B.Y_PANEL_BOT + B.OFF, zr[0], B.Y_PANEL_TOP + B.OFF, zr[1])
-Z = (-9.3, 10.0)
-F = [B._D(B.onrim(5.8), 5.8), B._D(B.onrim(-5.8), -5.8), B._B(B.onrim(8.0), 8.0), B._B(B.onrim(-8.0), -8.0), B._B(B.onrim(3.2), 3.2), B._B(B.onrim(-3.2), -3.2),
-     B._B(-6.2, 0.9), B._B(-6.2, -0.9)]
+Z = (mb.M["z_back"] + mb.M["wall"], mb.M["z_front"] - mb.M["wall"])
+F = [(B._D if k == "dowel" else B._B)(y, z) for y, z, _d, k in B.P["rocker"]["bearing_holes"]]
 import bearing_lateral_fe as L
 res = {}
-for label, fs in (("2 dowels + 6 bolts", F), ("2 dowels + 4 bolts", F[:4] + F[6:]), ("2 dowels + 4 rim bolts", F[:6])):
+for label, fs in (("as drawn", F),):
     for j in ("clamped", "slipped"):
         m = B.Model(joint=j, fasteners=fs, panel=Z)
         r = B.sweep(m); U = m.solve([(yz, 3 * f, s) for yz, f, s in B.pad_loads(15)])
@@ -21,4 +22,4 @@ for label, fs in (("2 dowels + 6 bolts", F), ("2 dowels + 4 bolts", F[:4] + F[6:
     for st in (0.0, L.K_STRUT):
         _, rows = L.report(f"{label}, strut {st:.0f}", edges="hinged", bolts=b, zr=Z, strut=st)
         res[f"{label}, sideways, strut {st:.0f}"] = rows
-json.dump(res, open("out/box_concept/bearing.json", "w"), indent=1)
+json.dump(res, open("out/mirror_box/bearing.json", "w"), indent=1)

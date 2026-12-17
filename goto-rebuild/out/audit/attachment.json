@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 373,
+ "solids": 381,
  "tol_in": 0.02,
- "distance_checks": 1531,
- "seconds": 312,
- "connected_to_ground": 373,
+ "distance_checks": 1435,
+ "seconds": 284,
+ "connected_to_ground": 381,
  "floating": [],
  "ok": true,
  "lone_screws": [],
@@ -185,7 +185,19 @@
   },
   {
    "a": "alt_bearing_drive",
-   "b": "mirror_cage",
+   "b": "mirror_cage_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
+   "b": "mirror_cage_sides",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_drive",
+   "b": "mirror_cage_walls",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -221,7 +233,19 @@
   },
   {
    "a": "alt_bearing_plain",
-   "b": "mirror_cage",
+   "b": "mirror_cage_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "mirror_cage_sides",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_bearing_plain",
+   "b": "mirror_cage_walls",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1097,12 +1121,6 @@
   },
   {
    "a": "box_usb_hub",
-   "b": "boxfinder_cradle",
-   "gap_in": 0.01,
-   "shared_in3": 0
-  },
-  {
-   "a": "box_usb_hub",
    "b": "cable_finder",
    "gap_in": 0.01,
    "shared_in3": 0
@@ -1110,6 +1128,12 @@
   {
    "a": "box_usb_hub",
    "b": "cable_finder_camera",
+   "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "box_usb_hub",
+   "b": "mirror_cage_walls",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1132,12 +1156,6 @@
    "shared_in3": 0
   },
   {
-   "a": "boxfinder_adjuster",
-   "b": "cable_finder",
-   "gap_in": 0.01,
-   "shared_in3": 0
-  },
-  {
    "a": "boxfinder_cradle",
    "b": "boxfinder_screws",
    "gap_in": 0.0,
@@ -1145,13 +1163,13 @@
   },
   {
    "a": "boxfinder_cradle",
-   "b": "cable_finder",
-   "gap_in": 0.01,
+   "b": "mirror_cage_ring",
+   "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "boxfinder_cradle",
-   "b": "mirror_cage",
+   "b": "mirror_cage_walls",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1229,7 +1247,7 @@
   },
   {
    "a": "cable_finder",
-   "b": "mirror_cage",
+   "b": "mirror_cage_walls",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1301,13 +1319,7 @@
   },
   {
    "a": "cable_trunk",
-   "b": "cage_ring_lower",
-   "gap_in": 0.0063,
-   "shared_in3": 0
-  },
-  {
-   "a": "cable_trunk",
-   "b": "mirror_cage",
+   "b": "mirror_cage_ring",
    "gap_in": 0.01,
    "shared_in3": 0
   },
@@ -1481,9 +1493,9 @@
   },
   {
    "a": "cell_bushings",
-   "b": "mirror_cage",
+   "b": "mirror_cage_board",
    "gap_in": 0.0,
-   "shared_in3": 0.0063
+   "shared_in3": 0.0054
   },
   {
    "a": "cell_collimation_bolts",
@@ -1571,7 +1583,7 @@
   },
   {
    "a": "cell_push_inserts",
-   "b": "mirror_cage",
+   "b": "mirror_cage_board",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1584,6 +1596,60 @@
   {
    "a": "cell_push_pads",
    "b": "cell_ribs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_block_screws",
+   "b": "corner_blocks",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_block_screws",
+   "b": "mirror_cage_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_blocks",
+   "b": "corner_studs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_blocks",
+   "b": "mirror_cage_ring",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_blocks",
+   "b": "pole_plugs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_forks",
+   "b": "corner_levers",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_forks",
+   "b": "corner_studs",
+   "gap_in": 0.015,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_forks",
+   "b": "pole_plugs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "corner_levers",
+   "b": "corner_studs",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1601,13 +1667,13 @@
   },
   {
    "a": "d_strut_ends",
-   "b": "mirror_cage",
+   "b": "mirror_cage_ring",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
    "a": "d_strut_screws",
-   "b": "mirror_cage",
+   "b": "mirror_cage_ring",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1678,18 +1744,6 @@
    "shared_in3": 0.1821
   },
   {
-   "a": "gib_clamps",
-   "b": "head_screws_and_board_pins",
-   "gap_in": 0.0,
-   "shared_in3": 0.0132
-  },
-  {
-   "a": "gib_clamps",
-   "b": "socket_blocks",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
    "a": "ground_board",
    "b": "ground_ring",
    "gap_in": 0.0,
@@ -1726,56 +1780,62 @@
    "shared_in3": 0
   },
   {
-   "a": "head_screws_and_board_pins",
-   "b": "mirror_cage",
-   "gap_in": 0.0,
-   "shared_in3": 0.4019
-  },
-  {
-   "a": "head_screws_and_board_pins",
-   "b": "mirror_cage_tubes",
-   "gap_in": 0.0,
-   "shared_in3": 0.2604
-  },
-  {
-   "a": "head_screws_and_board_pins",
-   "b": "pole_plugs",
+   "a": "mirror_cage_board",
+   "b": "mirror_cage_cleats",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "mirror_cage",
-   "b": "mirror_cage_liner",
+   "a": "mirror_cage_board",
+   "b": "mirror_cage_sides",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "mirror_cage",
-   "b": "mirror_cage_tubes",
-   "gap_in": 0.0,
-   "shared_in3": 10.6182
-  },
-  {
-   "a": "mirror_cage",
-   "b": "socket_blocks",
-   "gap_in": 0.0,
-   "shared_in3": 2.7708
-  },
-  {
-   "a": "mirror_cage",
-   "b": "stub_collars",
+   "a": "mirror_cage_board",
+   "b": "mirror_cage_walls",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "mirror_cage_tubes",
-   "b": "socket_blocks",
+   "a": "mirror_cage_cleats",
+   "b": "mirror_cage_ring",
    "gap_in": 0.0,
-   "shared_in3": 8.4117
+   "shared_in3": 0
   },
   {
-   "a": "mirror_cage_tubes",
-   "b": "stub_collars",
+   "a": "mirror_cage_cleats",
+   "b": "mirror_cage_sides",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage_cleats",
+   "b": "mirror_cage_walls",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage_feet",
+   "b": "mirror_cage_sides",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage_ring",
+   "b": "mirror_cage_sides",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage_ring",
+   "b": "mirror_cage_walls",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "mirror_cage_sides",
+   "b": "mirror_cage_walls",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1819,12 +1879,6 @@
    "a": "pivot_stud",
    "b": "rocker_floor",
    "gap_in": 0.02,
-   "shared_in3": 0
-  },
-  {
-   "a": "pole_plugs",
-   "b": "socket_blocks",
-   "gap_in": 0.0,
    "shared_in3": 0
   },
   {
@@ -1986,27 +2040,6 @@
  ],
  "shared_volume": [
   {
-   "a": "mirror_cage",
-   "b": "mirror_cage_tubes",
-   "in3": 10.6182,
-   "kind": "by_design",
-   "why": "stub and spacer tubes drawn solid through boards drawn without their holes"
-  },
-  {
-   "a": "mirror_cage_tubes",
-   "b": "socket_blocks",
-   "in3": 8.4117,
-   "kind": "by_design",
-   "why": "socket spigot inside the stub, which is drawn as a solid bar"
-  },
-  {
-   "a": "mirror_cage",
-   "b": "socket_blocks",
-   "in3": 2.7708,
-   "kind": "by_design",
-   "why": "spigot passes the top ring, which is drawn without its 45 mm holes"
-  },
-  {
    "a": "cage_diagonal_nodes",
    "b": "cage_diagonal_tubes",
    "in3": 0.5544,
@@ -2024,20 +2057,6 @@
    "a": "az_axles",
    "b": "az_rollers",
    "in3": 0.422,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "head_screws_and_board_pins",
-   "b": "mirror_cage",
-   "in3": 0.4019,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "head_screws_and_board_pins",
-   "b": "mirror_cage_tubes",
-   "in3": 0.2604,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2287,13 +2306,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "gib_clamps",
-   "b": "head_screws_and_board_pins",
-   "in3": 0.0132,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "alt_brake_pivot_screw",
    "b": "alt_brake_rocker",
    "in3": 0.0123,
@@ -2353,13 +2365,6 @@
    "a": "alt_brake_pivot_screw",
    "b": "alt_brake_pivot_spacer",
    "in3": 0.0068,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "cell_bushings",
-   "b": "mirror_cage",
-   "in3": 0.0063,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2437,6 +2442,13 @@
    "a": "cage_baffle_screws",
    "b": "cage_ring_upper",
    "in3": 0.006,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "cell_bushings",
+   "b": "mirror_cage_board",
+   "in3": 0.0054,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

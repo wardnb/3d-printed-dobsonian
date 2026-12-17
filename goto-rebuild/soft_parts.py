@@ -75,12 +75,12 @@ def main():
                     if y0 * IN <= y <= y1 * IN:
                         out.append((x / IN, z / IN))
         return out
-    bot = MultiPoint(pts({"mirror_cage", "socket_blocks"}, y_top - 0.8, y_top + 2.5)).convex_hull
+    bot = MultiPoint(pts({"mirror_cage_ring", "corner_blocks"}, y_top - 0.8, y_top + 2.5)).convex_hull
     top_c = math.pi * D["params"]["ring_od"] if "params" in D and "ring_od" in D["params"] else math.pi * 20.5
     length = y_ring - y_top
     shroud = dict(top_circumference_in=round(top_c, 1), bottom_perimeter_in=round(bot.length, 1), length_in=round(length, 1),
                   cut_top_in=round(top_c * 0.9, 1), cut_bottom_in=round(bot.length * 0.9, 1), cut_length_in=round(length + 3.0, 1),
-                  note="four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the socket blocks and "
+                  note="four-way stretch Lycra cut 10 % under size, elastic hem top and bottom; the bottom hem goes over the corner blocks and "
                        "inside the D bearings; the hem passes over the top end of the finder cradle bar on the box at 255 deg (finder moved off the cage 2026-12-13: no slit in the shroud); the hull between the "
                        "two hems stays outside the poles and the 8 in beam",
                   bottom_outline_extent_in=[round(v, 1) for v in bot.bounds])

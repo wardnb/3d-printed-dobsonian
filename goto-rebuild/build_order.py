@@ -19,8 +19,8 @@ STAGES = [
     ("cell triangles (bench)", r"cell_(triangles|pads)", []),
     ("cell (bench)", r"cell_(?!collimation|push_screws|bushings|push_inserts|disc_springs)", ["cell triangles (bench)"]),
     ("mirror on the cell", r"primary_mirror", ["cell (bench)"]),
-    ("mirror box", r"mirror_cage|stub_collars|head_screws_and_board_pins|socket_blocks|gib_clamps", []),
-    ("finder cradle on the box", r"boxfinder_(cradle|adjuster|screws)|box_usb_hub", ["mirror box"]),
+    ("mirror box", r"mirror_cage|corner_", []),
+    ("finder cradle (bench), then onto the back wall", r"boxfinder_(cradle|adjuster|screws)|box_usb_hub", []),
     ("D bearings on the box", r"alt_bearing|d_strut|track_|alt_belt|trunk_post_axis", ["mirror box"]),
     ("cell into the box", r"cell_", ["cell (bench)", "mirror on the cell", "mirror box", "D bearings on the box"]),
     ("pole pairs (bench)", r"truss_poles|pole_plugs|pair_", []),
@@ -29,7 +29,7 @@ STAGES = [
     ("spider", r"quad_", ["cage frame"]),
     ("secondary into the hub", r"secondary_", ["cage frame", "spider", "secondary holder (bench)"]),
     ("cage fittings", r"cage_(?!waypoint_finder)|feather_touch", ["cage frame", "spider", "secondary holder (bench)", "secondary into the hub"]),
-    ("finder and eyepiece (field)", r"cage_waypoint_finder|boxfinder_waypoint|eyepiece", ["mirror box", "finder cradle on the box", "cage frame", "spider", "secondary holder (bench)", "secondary into the hub", "cage fittings"]),
+    ("finder and eyepiece (field)", r"cage_waypoint_finder|boxfinder_waypoint|eyepiece", ["mirror box", "finder cradle (bench), then onto the back wall", "cage frame", "spider", "secondary holder (bench)", "secondary into the hub", "cage fittings"]),
     ("cables", r"cable_", []),
 ]
 _RX = [(n, re.compile(p)) for n, p, _ in STAGES]

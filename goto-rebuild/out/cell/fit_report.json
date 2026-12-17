@@ -93,12 +93,12 @@
  "bar_top_to_triangle_in": 1.02,
  "push_knob_to_bolt_head_in": 0.17,
  "clashes_in3": [],
+ "frame_to_box_walls_in": 1.41,
  "box_clashes": [],
  "frame_r_max_in": 8.75,
  "lift_out_unit_r_max_in": 8.75,
- "lift_out_clearance_to_top_ring_in": 0.21,
- "lift_out_clearance_to_socket_blocks_in": 0.5,
- "lift_out_clearance_to_stub_collars_in": 0.31,
+ "lift_out_clearance_to_top_ring_in": 0.25,
+ "lift_out_clearance_to_corner_blocks_in": 0.5,
  "lift_out_ok": true,
  "bolt_circle_r_in": 6.5
 }

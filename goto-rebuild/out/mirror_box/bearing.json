@@ -1,0 +1,184 @@
+{
+ "as drawn, clamped": {
+  "windup15": 0.0174,
+  "windup45": 0.0071,
+  "shock3g_lb": 123
+ },
+ "as drawn, slipped": {
+  "windup15": 0.0947,
+  "windup45": 0.0393,
+  "shock3g_lb": 176
+ },
+ "as drawn, sideways, strut 0": [
+  {
+   "alt": 15,
+   "k_front": 954,
+   "k_back": 7510,
+   "k_sway": 1305,
+   "k_yaw": 2412,
+   "sway_hz": 19.2,
+   "yaw_hz": 10.3,
+   "yaw_arcsec_per_inlb": 0.625,
+   "gravity_rim_mil": [
+    0.53,
+    0.43
+   ]
+  },
+  {
+   "alt": 30,
+   "k_front": 1318,
+   "k_back": 15466,
+   "k_sway": 2038,
+   "k_yaw": 3006,
+   "sway_hz": 22.4,
+   "yaw_hz": 11.1,
+   "yaw_arcsec_per_inlb": 0.539,
+   "gravity_rim_mil": [
+    0.38,
+    0.32
+   ]
+  },
+  {
+   "alt": 45,
+   "k_front": 2049,
+   "k_back": 30805,
+   "k_sway": 3462,
+   "k_yaw": 4316,
+   "sway_hz": 26.0,
+   "yaw_hz": 12.4,
+   "yaw_arcsec_per_inlb": 0.433,
+   "gravity_rim_mil": [
+    0.27,
+    0.19
+   ]
+  },
+  {
+   "alt": 60,
+   "k_front": 3693,
+   "k_back": 36112,
+   "k_sway": 6467,
+   "k_yaw": 6952,
+   "sway_hz": 29.8,
+   "yaw_hz": 14.0,
+   "yaw_arcsec_per_inlb": 0.34,
+   "gravity_rim_mil": [
+    0.2,
+    0.11
+   ]
+  },
+  {
+   "alt": 75,
+   "k_front": 7510,
+   "k_back": 26779,
+   "k_sway": 12150,
+   "k_yaw": 11339,
+   "sway_hz": 32.6,
+   "yaw_hz": 15.4,
+   "yaw_arcsec_per_inlb": 0.282,
+   "gravity_rim_mil": [
+    0.16,
+    0.07
+   ]
+  },
+  {
+   "alt": 90,
+   "k_front": 15466,
+   "k_back": 14143,
+   "k_sway": 15688,
+   "k_yaw": 13962,
+   "sway_hz": 33.5,
+   "yaw_hz": 15.9,
+   "yaw_arcsec_per_inlb": 0.264,
+   "gravity_rim_mil": [
+    0.11,
+    0.09
+   ]
+  }
+ ],
+ "as drawn, sideways, strut 15500": [
+  {
+   "alt": 15,
+   "k_front": 12122,
+   "k_back": 9488,
+   "k_sway": 9419,
+   "k_yaw": 12238,
+   "sway_hz": 31.6,
+   "yaw_hz": 15.6,
+   "yaw_arcsec_per_inlb": 0.275,
+   "gravity_rim_mil": [
+    0.07,
+    0.35
+   ]
+  },
+  {
+   "alt": 30,
+   "k_front": 8941,
+   "k_back": 16451,
+   "k_sway": 8713,
+   "k_yaw": 17281,
+   "sway_hz": 31.2,
+   "yaw_hz": 16.3,
+   "yaw_arcsec_per_inlb": 0.25,
+   "gravity_rim_mil": [
+    0.17,
+    0.31
+   ]
+  },
+  {
+   "alt": 45,
+   "k_front": 6386,
+   "k_back": 30964,
+   "k_sway": 8674,
+   "k_yaw": 13587,
+   "sway_hz": 31.2,
+   "yaw_hz": 15.8,
+   "yaw_arcsec_per_inlb": 0.266,
+   "gravity_rim_mil": [
+    0.22,
+    0.19
+   ]
+  },
+  {
+   "alt": 60,
+   "k_front": 6665,
+   "k_back": 36292,
+   "k_sway": 10170,
+   "k_yaw": 12614,
+   "sway_hz": 31.9,
+   "yaw_hz": 15.6,
+   "yaw_arcsec_per_inlb": 0.272,
+   "gravity_rim_mil": [
+    0.22,
+    0.1
+   ]
+  },
+  {
+   "alt": 75,
+   "k_front": 9488,
+   "k_back": 27329,
+   "k_sway": 13750,
+   "k_yaw": 14439,
+   "sway_hz": 33.0,
+   "yaw_hz": 16.0,
+   "yaw_arcsec_per_inlb": 0.262,
+   "gravity_rim_mil": [
+    0.18,
+    0.06
+   ]
+  },
+  {
+   "alt": 90,
+   "k_front": 16451,
+   "k_back": 14484,
+   "k_sway": 15753,
+   "k_yaw": 15072,
+   "sway_hz": 33.5,
+   "yaw_hz": 16.0,
+   "yaw_arcsec_per_inlb": 0.259,
+   "gravity_rim_mil": [
+    0.12,
+    0.08
+   ]
+  }
+ ]
+}

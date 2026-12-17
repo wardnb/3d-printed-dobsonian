@@ -71,11 +71,22 @@ bar_ops = [X.csk(s_ * y, 0, "#10", why="into the angle blocks") for y in _c["bar
 bar_ops.append(X.csk(sum(_c["yoke_y"]) / 2, 0, "#10", why="into the yaw yoke"))
 
 
+def finder_block():
+    """On the mirror box the bar stands on two plain 1/2 in 6061 spacers (1.5 x 1.0): #10-32 tapped for the bar in the middle, two from the back wall."""
+    if uc.FINDER_ON != "box":
+        return flat_dxf(flats["finder_block"], "finder_cradle_angle-block_x2_half-inch-6061", uc.FC["blk_w"])
+    t = uc.FCB["blk_x1"] - uc.FCB["blk_x0"]
+    s = cq.Workplane("XY").box(uc.FCB["blk_h"] * IN, uc.FCB["blk_w"] * IN, t * IN, centered=(True, True, False))
+    for x in (0, uc.FCB["blk_screw_dy"], -uc.FCB["blk_screw_dy"]):
+        s = s.cut(cq.Workplane("XY").center(x * IN, 0).circle(0.159 / 2 * IN).extrude(t * IN))
+    return flat_dxf(s, "finder_spacer_block_x2_half-inch-6061", t, notes=["3 x D0.159: #10-32 tap (centre: bar; outer two: from inside the back wall)"])
+
+
 secs = {
     "ring_lower": flat_dxf(flats["lower"], "ring_lower_quarter-inch-6061", ops=lo_ops, notes=["UNDERSIDE (mirror side) UP"] + X.hole_notes(_lo)),
     "ring_upper": flat_dxf(flats["upper"], "ring_upper_quarter-inch-6061", notes=X.hole_notes(info["upper_holes"])),
     "focuser_board": flat_dxf(flats["board"], "focuser_board_quarter-inch-6061", uc.TB, notes=["4 x D0.136: #8-32 tap, focuser base", "4 x D0.201: 1/4-20 tap, from the rails"]),
-    "finder_block": flat_dxf(flats["finder_block"], "finder_cradle_angle-block_x2_half-inch-6061", uc.FC["blk_w"]),
+    "finder_block": finder_block(),
     "finder_bar": flat_dxf(flats["finder_bar"], "finder_cradle_bar_quarter-inch-6061", uc.FC["bar_t"], ops=bar_ops, notes=["OUTER FACE UP. D0.159: #10-32 tap"]),
     "finder_plate": flat_dxf(flats["finder_plate"], "finder_tilt_plate_quarter-inch-6061", uc.FC["plate_t"]),
     "finder_yoke": flat_dxf(flats["finder_yoke"], "finder_yaw_yoke_half-inch-6061", uc.FC["yoke_y"][1] - uc.FC["yoke_y"][0]),
@@ -217,7 +228,7 @@ draw(axs[1, 0], secs["finder_plate"], "Tilt plate (1 off)",
      "1/4\" 6061 · 6.00\" × 0.85\" · hinge clamp 0.221\" + 2 ball-point set-screw taps at ±0.30\" · pull slot 0.20 × 0.45\" across · push set-screw tap\n"
      "2× #8-32 shoe taps at ±0.55\" ASSUMED: drill to the shoe you buy\n"
      "pitch %.0f′/turn, ±%.1f° · yaw %.0f′/turn, ±%.1f° (10-32 screws)" % (fi["pitch_arcmin_per_turn"], fi["pitch_range_deg"], fi["yaw_arcmin_per_turn"], fi["yaw_range_deg"]))
-draw(axs[0, 1], secs["finder_block"], "Angle block (2 off, side profile)",
+draw(axs[0, 1], secs["finder_block"], "Finder spacer block (2 off)",
      "1/2\" 6061 · ring face down at y = 0\n2× #10-32 tap 0.4\" deep into the ring face (r 9.15 / 9.85\")\n2× #10-32 tap 0.45\" deep into the outer leg (bar screws)\nlower block = same part, flipped")
 draw(axs[1, 1], secs["finder_yoke"], "Yaw yoke (1 off, end profile)",
      "1/2\" 6061 · wraps the bar\n#10-32 tap into the base (bar screw)\n2× 10-32 yaw screws through the arms, opposed")

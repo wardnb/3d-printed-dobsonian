@@ -38,9 +38,9 @@ import motion_sweep as ms
 IN = 25.4
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCREW = re.compile(r"screw|bolt|stud$|studs$|_pin$|pins$|anchor")
-KNOB = re.compile(r"knob|lever|handle|gib_clamps|push_screws")
+KNOB = re.compile(r"knob|lever|handle|push_screws")
 # drawn parts that match SCREW but are not put in with a driver
-SKIP = re.compile(r"pivot_stud|collimation_bolts|case_|dowel|board_pin|gib_pin|cam_pin|park_pin|foot_studs")
+SKIP = re.compile(r"pivot_stud|collimation_bolts|case_|dowel|cam_pin|park_pin|foot_studs")
 SKIP_WHY = ("pressed or hand-fitted, no driver: pivot post, dowels and pins, the parking plunger, foot studs (turned by the foot); "
             "collimation bolts are snugged once by their heads under the mirror board with the box on its side")
 HOLE_D = (0.08, 0.42)
@@ -50,7 +50,10 @@ NOT_FASTENER = [
     ("secondary_carrier", None, "dowel holes (carrier to body) and the wire slot: pressed, no driver"),
     ("alt_bearing", 0.375, "3/8 dowels pressed into the D, running in drill bushings in the box side"),
     ("cage_ring_lower$", 0.25, "pair-block dowel holes"),
+    ("corner_forks", 0.28, "the clamp plate's sliding slot: the clamp stud (drawn, tested on its own) stands at its end"),
 ]
+# fasteners the design puts in from OUTBOARD where either end would do (docs/joints.md): the swept head must be on that side
+FROM_OUTSIDE = [r"alt_roller_blocks \+ rocker_wall"]
 # reviewed by hand: (part pattern, result) -> why it is acceptable
 ACCEPT = [
     dict(part="arm_plate", dia=0.201, result="head fouls", blockers=["alt_base_plate", "alt_motor_flange", "az_motor_flange", "alt_arm_plate_A", "az_arm_plate_A",
@@ -327,8 +330,11 @@ def main():
             row["clamps"] = sorted({items[i][0] for i in clamped})
         obst = obstructions(st)
         res, by, pick = "BLOCKED", {}, None
+        first = (1, -1)
+        if any(re.search(p, row["part"]) for p in FROM_OUTSIDE) and (q + d * t1).x * d.x < 0:
+            first = (-1, 1)                                            # the end away from the middle of the scope
         for label, length in (("driver", DRIVER), ("short key", SHORT)):
-            for sgn in (1, -1):
+            for sgn in first:
                 t_end = ends[sgn][0]
                 if t_end is None:
                     by[f"{label} {'+' if sgn > 0 else '-'}"] = ["buried in " + ", ".join(sorted({items[i][0] for i in ends[sgn][1]}))]

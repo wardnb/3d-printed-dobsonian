@@ -135,7 +135,7 @@ def derive(P, R, swing, panel_x):
                      lids=[(0.2, 5.55, -13.0, -5.4, 1.125), (-2.7, 6.1, 8.4, 13.0, 1.25)])      # undersides = stock standoff lengths
     G["enc_hole"] = (5.9, -6.3, 0.25)                                               # az encoder lead up through the floor
     _slope = (G["h_horn"] - G["end_h"]) / (G["L"] / 2 - G["y_horn"])
-    G["lead_hole"] = (G["y_horn"] + 0.4 - 0.1875 - 0.20 - 0.01, G["h_horn"] - _slope * 0.4 - 0.6 - 0.9, 0.45)   # under the horn post (cables.py)
+    G["lead_hole"] = (G["y_horn"] + 0.4 - 0.1875 - 0.20 - 0.01, 1.5, 0.45)   # low, under the horn post: higher up the box passes 0.07 in from a cable on the wall (cables.py)
     G["grommets"] = dict(drive=[(4.12, 2.97, 0.375), (5.17, 2.97, 0.375)],          # az motor; alt motor + home switch
                          plain=[(-11.6, 2.47, 0.30), G["lead_hole"]])                # battery lead; lead to the altitude axis
     G["y_pad"] = R * math.sin(math.radians(G["pad_angle"]))
@@ -180,14 +180,11 @@ def _rim_y(z, r=12.7):
 PANEL_EDGE = 0.75           # top holes at least this far below the side panel's top edge (the top ring's underside)
 
 
-def bearing_holes(y_panel_top=None):
-    """D-to-box holes in the tube frame. The top dowel and top bolt FOLLOW THE BOX (2026-12-13): the axis moved 0.66 in
-    toward the sky in the balance re-solve and the fixed y = -7.0 dowel's bushing broke out of the panel's top edge.
-    The real axis position comes from weighing the tube, so anything placed from the axis must be checked against the box."""
-    top = -7.0 if y_panel_top is None else min(-7.0, y_panel_top - PANEL_EDGE)
-    return [(_rim_y(-5.6), -5.6, 0.375, "dowel"), (top, 0.9, 0.375, "dowel"),
-            (top - 0.2, -0.9, 0.26, "bolt"), (-10.0, 0.9, 0.26, "bolt"), (-10.0, -0.9, 0.26, "bolt"),
-            (-12.6, -1.0, 0.26, "bolt"), (-13.2, 0.9, 0.26, "bolt"), (_rim_y(-3.8), -3.8, 0.26, "bolt")]
+def bearing_holes():
+    """D-to-box holes in the tube frame (y, z, dia, kind), since the new box (2026-12-17) has full side panels: two dowels and four
+    bolts on the rim, two bolts on the web. box_bearing_fe.py: windup 0.017 in/in-lb at 15 deg, 3 g bolt 116 lb."""
+    return ([(_rim_y(5.8), z, 0.375, "dowel") for z in (5.8, -5.8)] + [(_rim_y(q), s * q, 0.26, "bolt") for q in (8.0, 3.2) for s in (1, -1)]
+            + [(-6.2, 0.9, 0.26, "bolt"), (-6.2, -0.9, 0.26, "bolt")])
 
 
 BEARING_HOLES = bearing_holes()
@@ -264,7 +261,7 @@ def strut_parts(G, y_ring_top, ply):
 # Corner gussets (2026-12-15, rocker_base_fe.py): two per wall, inside, standing across the wall/floor corner. They beat cleats
 # and outside ribs: without them the wall hinges on its bottom edge. y 6.2 is the one station clear of the az flange plates (y 6.8 out)
 # and the swinging box. Notch = cable pass and glue relief in the corner. Glue + two #8 x 1-1/2 from the wall, two up through the floor.
-GUSSET = dict(y=6.2, leg=4.0, tip=0.7, sag=0.35, notch=0.5, wall_pilots=(1.2, 3.2), floor_pilots=(1.2, 3.2))
+GUSSET = dict(y=6.2, leg=3.0, tip=0.7, sag=0.25, notch=0.5, wall_pilots=(1.0, 2.4), floor_pilots=(1.0, 2.4))    # 4 -> 3 in 2026-12-17: the box's skirt
 
 
 def gusset_flat(G, thick=0.1):
@@ -814,22 +811,7 @@ def build(G):
     bl = bl.rotate((0, 0, 0), (0, 1, 0), 90).translate((0, 0, 0.1 * IN))
     bl = cq.Workplane("XY").add(bl.val())          # re-home on XY so section()/DXF cut the flat, not the edge
     F["bearing_layer"] = dict(solid=bl, stock="18 mm Baltic birch", qty=4, size=(2 * R, R + G["chord_e"]))
-    F["box_side_wing"] = dict(solid=wing_flat(G), stock="18 mm Baltic birch", qty=2,
-                              size=(G["wing_z"][1] - G["wing_z"][0], G["box_inside_h"]))
     return S, F, dict(drive=holes_d, plain=holes_p)
-
-
-def wing_flat(G, thick=0.1):
-    """New back wing of the box side, as an XY flat: X = z (tube frame), Y = height above the mirror board's top face.
-    Glued to the strip's back edge and between the boards (Confirmat screws down through the top ring and up through
-    the mirror board at z -2.3 and -3.6, clear of the stub collar). The D's dowel bushing and insert holes are drilled
-    through the D as a template, so the flat carries only the outline; it is the same part for both sides (flip it)."""
-    z0, z1 = G["wing_z"]
-    h = G["box_inside_h"]
-    nz0, nz1, nd = G["wing_notch"]
-    pts = [(z0, 0), (z1, 0), (z1, h), (nz1, h), (nz1, h - nd), (z0, h - nd)]
-    return (cq.Workplane("XY").polyline([(a * IN, b * IN) for a, b in pts]).close().extrude(thick * IN)
-            .translate((-(z0 + z1) / 2 * IN, -h / 2 * IN, 0)))
 
 
 def floor_screws(G):

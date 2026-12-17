@@ -87,6 +87,11 @@ report["rim_bands_from_inner_face_in"] = G["bands"]
 # ---- parts, DXFs and sizes (countersinks, counterbores, pockets on their own layers: dxf_ops.py)
 import dxf_ops
 EXTRA = rocker.dxf_extras(G)
+import cell as _cell
+import mirror_box
+_bf = mirror_box.flats(F["y_mirror"], {int(k): tuple(q) for k, q in F["stub_xz"].items()}, G["bearing_holes"], _cell.C,
+                       (rocker.STRUT["ring_x"], rocker.STRUT["ring_z"], rocker.STRUT["hole"]))
+flats.update(_bf); EXTRA.update(_bf)
 for side in ("drive", "plain"):
     o_ = rocker.bearing_outer(G, side)
     dxf_ops.write(o_["solid"], 0.05, os.path.join(OUT, f"bearing_outer_{side}_18mm-birch.dxf"), ops=o_["ops"], notes=o_["notes"], mirror=o_["mirror"])
@@ -180,7 +185,9 @@ Lw, s_wall = G["L"], 13.0                   # the second wall nests inverted, sh
 LAYOUT = {
     "bearing 1 (+ ends, hub)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("rocker_end", 29.5, 0.5, 90), ("rocker_end", 34.0, 0.5, 90),
                                         ("ground_hub", 38.5, 0.5, 0)] + [("rocker_gusset", 38.5 + 4.5 * (i_ % 2), 9.2 + 4.5 * (i_ // 2), 0) for i_ in range(4)]),
-    "bearing 2 (+ box wings)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("box_side_wing", 29.5, 0.5, 0), ("box_side_wing", 35.0, 0.5, 0)]),
+    "bearing 2": (BLANK, [("bearing_layer", 0.5, 0.5, 0)]),
+    "mirror box 1": (BLANK, [("box_side_drive", 0.5, 0.5, 90), ("box_side_plain", 16.0, 0.5, 90)]),
+    "mirror box 2": (BLANK, [("box_mirror_board", 0.5, 0.5, 0), ("box_top_ring", 22.3, 0.5, 0)]),
     # lower ring layer (2026-12-12): its three segments go in the spare corners of the bearing 3 and 4 blanks
     "bearing 3 (+ 2 lower ring)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("ground_ring_lower", 23.0, 0.5, 0), ("ground_ring_lower", 28.0, 8.0, 140)]),
     "bearing 4 (+ 1 lower ring)": (BLANK, [("bearing_layer", 0.5, 0.5, 0), ("ground_ring_lower", 23.0, 0.5, 0)]),
@@ -204,7 +211,7 @@ for bname, (size, items) in LAYOUT.items():
                 overlaps.append((bname, ps[i][0], ps[j][0], round(d, 3)))
     blank_report.append(dict(blank=bname, size_in=size, parts=[n for n, _ in ps], inside_margin=inside,
                              fits_altmill=size[0] <= ALTMILL[0] and size[1] <= ALTMILL[1]))
-THIN = [n for n, f in flats.items() if f.get("thick")]                     # 1/4 and 1/2 in ply: cut from offcuts, not on these blanks
+THIN = [n for n, f in flats.items() if f.get("thick", "18mm") != "18mm"]                     # 1/4 and 1/2 in ply: cut from offcuts, not on these blanks
 placed_counts = {}
 for _, (_, items) in LAYOUT.items():
     for n, *_ in items:
@@ -214,10 +221,10 @@ report["blanks"] = blank_report
 report["blank_overlaps"] = overlaps
 report["blank_parts_unplaced"] = missing            # rocker_floor is table-sawn (see floor_note)
 report["floor_note"] = FLOOR_NOTE
-report["sheets_5x5"] = "3: each ripped into two 24.4 x 60 strips; sheet 3 strip B = floor (27.4) + ring thirds blank (32.3)"
+report["sheets_5x5"] = "4: each ripped into two 24.4 x 60 strips; sheet 3 strip B = floor (27.4) + ring thirds blank (32.3); sheet 4 = the mirror box"
 report["layout_ok"] = all(b["inside_margin"] and b["fits_altmill"] for b in blank_report) and not overlaps and set(missing) == {"rocker_floor", *THIN}
 
-fig, axes = plt.subplots(2, 4, figsize=(22, 11.5))
+fig, axes = plt.subplots(3, 4, figsize=(22, 17))
 axes = axes.ravel()
 for ax, (bname, (size, _)) in zip(axes, LAYOUT.items()):
     ax.add_patch(plt.Rectangle((0, 0), *size, fill=False, lw=1.5, color="#888"))
@@ -234,7 +241,7 @@ for ax, (bname, (size, _)) in zip(axes, LAYOUT.items()):
     ax.set_xlim(-1, 49); ax.set_ylim(-1, 25.4); ax.set_aspect("equal")
     ax.set_title(f"{bname}  ({size[0]:.1f} x {size[1]:.1f} blank)", fontsize=10); ax.set_xlabel("in")
 ax = axes[len(LAYOUT)]
-axes[-1].axis("off")
+[a_.axis("off") for a_ in axes[len(LAYOUT) + 1:]]
 fw, fl_ = G["floor_w"], G["floor_l"]
 ax.add_patch(plt.Rectangle((0, 0), fl_, fw, fill=False, lw=1.5, color="#888"))
 fp = placed("rocker_floor", 0, 0, 90)
@@ -243,7 +250,7 @@ for ring in fp.interiors:
 ax.text(fl_ / 2, fw / 2, "rocker floor\n(table saw; AltMill drills)", ha="center", va="center", fontsize=8, color="#844")
 ax.set_xlim(-1, 49); ax.set_ylim(-1, 25.4); ax.set_aspect("equal")
 ax.set_title(f"floor  ({fl_:.2f} x {fw:.2f}, ripped from a 24.4 strip)", fontsize=10); ax.set_xlabel("in")
-fig.suptitle("Cut layout, 18 mm Baltic birch: three 5 x 5 sheets ripped into 24.4 x 60 strips; every blank fits the AltMill 2x4 (48.6 x 24.4)", fontsize=11)
+fig.suptitle("Cut layout, 18 mm Baltic birch: four 5 x 5 sheets ripped into 24.4 x 60 strips; every blank fits the AltMill 2x4 (48.6 x 24.4)", fontsize=11)
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "cut_sheet_rocker.png"), dpi=110)
 # ---- roller bearings (2026-11-07): az track ring thirds + flange plates (1/8 6061 DXF, nested on a 12 x 48 blank),

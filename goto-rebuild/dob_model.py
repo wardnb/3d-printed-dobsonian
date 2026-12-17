@@ -46,8 +46,8 @@ P = dict(
     mcage_flat_half_width=10.13,  # measured: 21 11/16" across the side strips' outer faces, minus the 18 mm strip
     mcage_ring_id=18.0,           # measured
     mboard_opening=10.0,          # ASSUMED (about 10" from a photo): the mirror board's central hole
-    mcage_top_above_mirror=7.0,   # measured: top ring's top face above the mirror face
-    mcage_height=12.8,            # measured: 11 3/8" between the boards + two 18 mm boards
+    mcage_top_above_mirror=8.25,   # mirror_box.M: ring's top face above the mirror face
+    mcage_height=14.049,   # ring top to the mirror board's underside; the skirt goes 1.15 lower (mirror_box.M)
     cell_depth=3.0,               # measured: mirror face down to the bottom of the cell triangle
     # Rocker / ground board (DESIGN, 2026-10-19: rebuild on the AltMill, see rocker.py)
     alt_pad_angle=30,             # alt rollers (were PTFE pads) +/-30 deg from the bottom of the bearing arc
@@ -82,18 +82,18 @@ P = dict(
     mcage_tube_radii=(10.25, 10.70, 10.70),     # front 10.25 MEASURED 2026-12-13 (= the STEP pilots); back 10.70: three readings 10.69-10.75 on the cage (the STEP said 10.625). Calipers or a photo survey before the poles are cut
     mcage_spacer_od=1.25,         # measured: seven short tubes between the two rings
     mcage_spacer_angles=(30, 60, 120, 150, 240, 270, 300),   # seven, read off the top-ring screws in the straight-down photo of 2026-12-13 (+/-4 deg; were 20 and 160 from an oblique photo): three across the back (270 side), two per side
-    stub_proud=1.0,               # stub tubes stand this far above the top ring; sockets plug into them
-    socket_node_above_stub=1.0,   # cone apex (truss node) above the stub top: room for the drawbolt thumbwheel pocket (2026-10-31)
+    stub_proud=0.0,   # no stubs since 2026-12-17: the corner blocks stand on the box's top ring
+    socket_node_above_stub=0.75,   # pole node (cone apex) above the top ring: the node is where it always was, 9.0 above the mirror face
     # Masses for balance (ASSUMED)
 # BALANCE INPUTS, re-set 2026-12-13 from the solids (balance.py weighs every tube solid; run it after this script and
     # keep these lumps in step with its groups). The old list left out the focuser (3 lb), socket blocks, gib clamps,
     # collars, baffle, hub, cable and shroud and had the cell at 4.9 lb: the tube is ~93 lb, not 74, and was 137 in-lb top heavy.
     cell_lb=7.3, cell_cg_below_face=3.64,            # frame + bars + triangles + posts + hardware + fan
-    mcage_lb_per_in=1.32, mcage_cg_below_mid=1.24,   # box 16.9 lb: 13.2 MEASURED 2026-12-13 (ply, 7 spacers, baffle, feet) + three stubs 2.0 + two back wings 1.9 - hooks 0.2; was 14.6 unweighed. CG ASSUMED
+    mcage_lb_per_in=1.715, mcage_cg_below_mid=1.9,   # new birch box 24.1 lb from the solids incl. 1.5 for latches, screws, glue, finish (ASSUMED): weigh it
     bearings_lb=15.0, bearings_cg=-4.95,              # two SPOKED Ds (7.4 lb each since 2026-12-13) + track strips, CG from the axis (they move with the axis)
-    sockets_lb=7.6, sockets_above_top=1.26,          # socket blocks + spigots + gib clamps + collars + board pins
-    poles_lb=7.5, poles_cg_frac=0.577,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage
-    upper_cage_lb=10.8, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, baffle (finder and hub moved to the box 2026-12-13)
+    sockets_lb=4.5, sockets_above_top=1.2,           # corner blocks, clamp plates, studs, levers, screws
+    poles_lb=8.1, poles_cg_frac=0.53,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage
+    upper_cage_lb=11.3, upper_cage_cg=0.26,          # rings, posts, diagonals, board, rails, spider, secondary + holder, baffle (finder and hub moved to the box 2026-12-13)
     finder_box_lb=2.2, finder_box_above_mid=0.9,     # Waypoint + cradle + USB hub on the belly side of the mirror box (upper_cage.FINDER_ON = "box")
     focuser_lb=2.15,                                 # Feather Touch + BA20FL base + screws: 974 g MEASURED 2026-12-13 (was 3.0)
     eyepiece_lb=3.3,                                 # HEAVIEST eyepiece + ES corrector (1.0)
@@ -155,11 +155,12 @@ mc_r = P["mcage_ring_od"] / 2
 
 # swing radius of the lower tube and the altitude axis height that clears it
 mcage_corner_r = math.hypot(P["mcage_ring_od"] / 2, P["mcage_flat_back_z"])          # back corners, 12.56"
-swing = math.hypot(-y_mcage_bot, max(P["mcage_point_radius"], mcage_corner_r))
+import mirror_box
+swing = max(21.18, mirror_box.swing(y_mirror))        # 21.18 = the rocker as designed before the box changed: kept, the new box needs less
 panel_x = P["mcage_flat_half_width"]              # side strip inner face, on the ring's flat
 import rocker
 G = rocker.derive(P, R, swing, panel_x)           # rocker, ground board and bearing numbers (rocker.py)
-G["bearing_holes"] = rocker.bearing_holes(y_mcage_top - P["ply"])   # top holes follow the box side panel, not the axis
+G["bearing_holes"] = rocker.bearing_holes()          # on the rim: the side panel reaches all of it (export_rocker.py checks)
 G["bearing_hole_span_in"] = round(max(h[0] for h in G["bearing_holes"]) - min(h[0] for h in G["bearing_holes"]), 2)
 ground_top, rocker_floor_top, z_alt = G["ground_top"], G["floor_top"], G["z_alt"]
 bearing_x = G["bearing_x"]                        # bearing mid-plane (two 18 mm layers on the strip's outer face)
@@ -298,53 +299,14 @@ for _k, _col in (("frame", ALU), ("triangles", ALU), ("edge_posts", ALU), ("guar
                  ("bushings", cq.Color(0.75, 0.55, 0.3)), ("push_inserts", cq.Color(0.8, 0.7, 0.3))):
     tube.add(_cp[_k].translate(v(0, y_mirror, 0)), name="cell_" + _k, color=_col)
 
-# mirror cage as DobStuff built it (measured 2026-10-18): an 18 mm shield-shaped top ring and mirror board,
-# seven 1.25" spacer tubes between them, a narrow 18 mm strip on each side that the bearings bolt to (no
-# side panels, strips flush with the ring flats), and three 45 mm holes at the STEP pilot positions for the strut tubes. For the truss, short stubs
-# of those tubes stay in place and the socket blocks plug into their tops.
-mc = shield_y(y_mcage_bot, P["ply"], P["mboard_opening"] / 2)                            # mirror board (was drawn with the top
-                                                                                         # ring's 18" hole: the cell had nothing to bolt to)
-for _a in _cell.C["tri_angles"]:                                                         # holes for the bolt bushings and push-screw inserts
-    for _r, _d in ((_cell.C["r_bolt"], 0.5), (_cell.C["push_r"], 0.375)):
-        _x, _z = polar(_r, _a)
-        mc = mc.cut(cyl_y(y_mcage_bot - 0.1, P["ply"] + 0.2, _d / 2, _x, _z))
-mc = mc.union(shield_y(y_mcage_top - P["ply"], P["ply"], P["mcage_ring_id"] / 2))         # top ring
+# mirror box (mirror_box.py, 2026-12-17): a closed birch box; the corner blocks of the truss stand on its top ring
 import upper_cage
-upper_cage.FCB.update(yh=(P["mcage_height"] - 2 * P["ply"]) / 2, T=P["ply"])
-if upper_cage.FINDER_ON == "box":                                                        # finder cradle blocks: 2 x #10 FHCS through each board
-    for _r in upper_cage.FCB["ring_screw_r"]:
-        _x, _z = polar(_r, upper_cage.FCB["angle"])
-        mc = mc.cut(cyl_y(y_mcage_bot - 0.1, P["mcage_height"] + 0.2, 0.201 / 2, _x, _z))
-for sx in (-1, 1):                                                                       # side struts: 1/4-20 up through the top ring
-    mc = mc.cut(cyl_y(y_mcage_top - P["ply"] - 0.1, P["ply"] + 0.2, rocker.STRUT["hole"] / 2, sx * rocker.STRUT["ring_x"], rocker.STRUT["ring_z"]))
-for sx in (-1, 1):                                                                       # bearing side strips
-    mc = mc.union(box(sx * (panel_x + P["ply"] / 2), (y_mcage_top + y_mcage_bot) / 2, 0,
-                      P["ply"], y_mcage_top - y_mcage_bot, 3.0))
-    # new back wing between the boards (2026-10-31, bearing_fe.py): widens the box side the D bolts to
-    wz0, wz1 = G["wing_z"]; nz0, nz1, nd_ = G["wing_notch"]
-    yb_, yt_ = y_mcage_bot + P["ply"], y_mcage_top - P["ply"]
-    wing = box(sx * (panel_x + P["ply"] / 2), (yb_ + yt_) / 2, (wz0 + wz1) / 2, P["ply"], yt_ - yb_, wz1 - wz0)
-    wing = wing.cut(box(sx * (panel_x + P["ply"] / 2), yt_ - nd_ / 2 + 0.05, (nz0 + nz1) / 2 - 0.05, P["ply"] + 0.1, nd_ + 0.1, nz1 - nz0 + 0.1))
-    mc = mc.union(wing)
-tubes = None
-for a in P["mcage_spacer_angles"]:                                                       # seven short tubes
-    x, z = polar(mc_r - 0.8, a)
-    t_ = cyl_y(y_mcage_bot + P["ply"], y_mcage_top - y_mcage_bot - 2 * P["ply"], P["mcage_spacer_od"] / 2, x, z)
-    tubes = t_ if tubes is None else tubes.union(t_)
-for a in P["mcage_tube_angles"]:                                                         # three stub tubes
-    x, z = base_xz(a)
-    t_ = cyl_y(y_mcage_bot, y_mcage_top - y_mcage_bot + P["stub_proud"], P["mcage_tube_od"] / 2, x, z)
-    tubes = t_ if tubes is None else tubes.union(t_)
-tube.add(tubes, name="mirror_cage_tubes", color=cq.Color(0.72, 0.73, 0.75))
-tube.add(mc, name="mirror_cage", color=BIRCH)
-# light baffle: the kit's rolled plastic sheet (about 55 x 11.4 in). Its groove in the mirror board is 17.5 in across and
-# 1/4 in wide, the lift-out cell is 17.5 in across: so since 2026-12-13 (Nick) the sheet stands at the groove's OUTER edge
-# and is tacked round the inside of the top ring's 18 in hole (outer face r 9.0), 0.21 in clear of the cell. At 18 in it is
-# ~1.5 in short of closing: a cover strip over the seam (not drawn). Thickness ASSUMED.
-_lt = _cell.C["liner_t"]
-_lin = cyl_y(y_mcage_bot + P["ply"], y_mcage_top - y_mcage_bot - P["ply"], P["mcage_ring_id"] / 2 - 0.01).cut(
-    cyl_y(y_mcage_bot, y_mcage_top - y_mcage_bot + 1, P["mcage_ring_id"] / 2 - _lt))
-tube.add(_lin, name="mirror_cage_liner", color=BLACK)
+_mb = mirror_box.parts(y_mirror, {a: base_xz(a) for a in P["mcage_tube_angles"]}, G["bearing_holes"], _cell.C,
+                       strut=(rocker.STRUT["ring_x"], rocker.STRUT["ring_z"], rocker.STRUT["hole"]))
+for _k, _s in _mb.items():
+    tube.add(_s, name=_k, color=BLACK if "feet" in _k else BIRCH)
+_pads = mirror_box.finder_pads_y(y_mirror)
+upper_cage.FCB.update(bar_screw_y=((_pads[0] - _pads[1]) / 2,))
 
 # trusses are separate assemblies so the viewer can swap them
 def truss_assy(name, poles_list, bottom_angles, blk_w):
@@ -411,7 +373,7 @@ for k, part in cage_parts.items():
 if upper_cage.FINDER_ON == "box":                  # Waypoint cradle between the box's boards, under the tube (2026-12-13)
     _fc = upper_cage.finder_parts(upper_cage.finder_cradle("box"))
     for k, col in (("finder_cradle", ALU), ("finder_adjuster", ALU), ("finder_screws", BLACK), ("waypoint_finder", cq.Color(0.55, 0.12, 0.12))):
-        tube.add(_fc[k].translate(v(0, (y_mcage_top + y_mcage_bot) / 2, 0)), name="box" + k.replace("waypoint_finder", "finder_waypoint"), color=col)
+        tube.add(_fc[k].translate(v(mirror_box.M["finder_x"], mirror_box.levels(y_mirror)["mid"], 0)), name="box" + k.replace("waypoint_finder", "finder_waypoint"), color=col)
 
 # (light baffle: upper_cage.baffle() since 2026-12-12, with its clips and vane slots)
 

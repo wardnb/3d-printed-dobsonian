@@ -71,9 +71,10 @@ FC = dict(ring_screw_r=(9.15, 9.85),  # #10 FHCS through each ring into its angl
 # the altitude axis moves ~0.9 in toward the mirror, and its weight under the tube gives the nose-down bias at the zenith
 # that balance_study.py found missing. "cage" restores the old position (ring holes, parts and all).
 FINDER_ON = "box"
-FCB = dict(FC, angle=255, yh=5.691, T=0.709,          # half the gap between the boards, board thickness (dob_model.py overwrites both)
-           ring_screw_r=(9.5, 10.2), blk_x0=9.1, blk_x1=11.4, blk_leg_x0=10.95,   # boards are r 9.0-10.86 at 255 deg; spacer tubes at 240 and 270 (+/-10 deg, from a photo: ASSUMED)
-           bar_screw_y=(4.6, 5.9),
+# 2026-12-17: on the new box the bar stands on two 1/2 x 1 x 1.5 in 6061 spacer blocks on the BACK WALL (mirror_box.M["finder_x"]
+# off the centreline), each held by two #10-32 x 1-1/4 from inside through an 18 mm pad and the wall.
+FCB = dict(FC, angle=270, blk_x0=9.668, blk_x1=10.168, blk_h=1.5, blk_w=1.0, blk_screw_dy=0.5,
+           bar_screw_y=(5.57,),                       # = the middle of the two pads (dob_model.py sets it)
            finder_y=2.0)                              # finder slid 2 in toward the sky in its shoe: camera end clear of the rocker
 FOCUSER = 180
 RAIL_Z = 2.6                         # focuser board rails at z = +/-2.6
@@ -583,6 +584,13 @@ def finder_cradle(where=None):
     blk_flat = blk_flat.edges("|Z").edges(">X").fillet(0.06 * IN)
     blocks = None
     for sgn in (1, -1):
+        if where == "box":
+            yc = sgn * c["bar_screw_y"][0]
+            b = cq.Workplane("XY").box((x1 - x0) * IN, c["blk_h"] * IN, bw * IN).translate(((x0 + x1) / 2 * IN, yc * IN, 0))
+            for y, d0, x_ in ((yc, -1, x1), (yc - c["blk_screw_dy"], 1, x0), (yc + c["blk_screw_dy"], 1, x0)):
+                b = b.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.159 / 2 * IN, 0.4 * IN, cq.Vector(x_ * IN, y * IN, 0), cq.Vector(d0, 0, 0))))
+            blocks = b if blocks is None else blocks.union(b)
+            continue
         b = _local(blk_flat, (0, yh, -bw / 2), (1, 0, 0), (0, 0, 1))
         if sgn < 0:
             b = b.mirror("XZ")
@@ -596,7 +604,7 @@ def finder_cradle(where=None):
         blocks = b if blocks is None else blocks.union(b)
 
     # bar: flat in (y, z), thickness along x
-    L = 2 * (yh + T)
+    L = 2 * (c["bar_screw_y"][0] + c["blk_h"] / 2) if where == "box" else 2 * (yh + T)
     bar_flat = cq.Workplane("XY").rect(L * IN, c["bar_w"] * IN).extrude(c["bar_t"] * IN)
     bar_flat = bar_flat.edges("|Z").fillet(0.12 * IN)
     holes = [(sy * y, 0, 0.201, "#10 FHCS to angle block, csk outer face") for y in c["bar_screw_y"] for sy in (1, -1)]

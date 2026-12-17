@@ -100,7 +100,7 @@ ul.meas li > span:first-child { min-width: 0; }
 <div class="wrap">
   <header>
     <h1>16-inch Dob Rebuild</h1>
-    <p class="sub">Model v8, 13 Dec: spoked D bearings, mirror and mirror cage weighed (23.0 and 13.2 lb), finder and USB hub on the mirror box, focuser measured (taller than drawn: focus provisionally 13.2″ from the secondary until a corrector is bought and measured), focuser board bolted solid, 1 lb ballast for light eyepieces · Hubble Optics 16″ f/3.9 · SiTech + Nexus GoTo · <b>poles, Ds and rocker walls not to be cut yet: corrector and tube weight first</b></p>
+    <p class="sub">Model v9, 17 Dec: new flat-panel mirror box that doubles as the mirror’s carrying case, one lever per pole corner, spoked D bearings, finder on the back of the box · Hubble Optics 16″ f/3.9 · SiTech GoTo · <b>do not cut poles, corner blocks, box, Ds or rocker walls yet: corrector (sets the pole length) and tube weight first</b></p>
   </header>
 
   <div class="grid">
@@ -128,8 +128,7 @@ ul.meas li > span:first-child { min-width: 0; }
         <div class="scale"><span>0° horizon</span><span>90° zenith</span></div>
         <div class="seg" role="radiogroup" aria-label="Truss layout">
           <span class="seg-l">Truss</span>
-          <label><input type="radio" name="truss" value="zigzag" checked> Wide pairs</label>
-          <label><input type="radio" name="truss" value="pairs"> Narrow pairs</label>
+          <label><input type="radio" name="truss" value="zigzag" checked> Three pairs</label>
         </div>
         <p class="note" id="trussNote"></p>
         <div class="seg" role="radiogroup" aria-label="Spider">
@@ -210,47 +209,35 @@ document.getElementById("sVal").textContent = C.mirror_face_below_axis_in.toFixe
 document.getElementById("epVal").textContent = Math.round(C.eyepiece_height_zenith_in) + "″";
 const rows = [
   ["Eyepiece height at zenith", C.eyepiece_height_zenith_in.toFixed(1) + "″", "Ground to eyepiece, standing"],
-  ["Transport height, nested", C.nested_transport_height_in.toFixed(1) + "″", "Mirror cage in rocker, bearings off · EV6 liftgate about 25″"],
-  ["Altitude axis height", C.z_alt_axis_in.toFixed(1) + "″", "Set by the lower tube's swing radius"],
+  ["Transport height, nested", C.nested_transport_height_in.toFixed(1) + "″", "Mirror box in rocker, bearings off · EV6 liftgate about 25″"],
+  ["Altitude axis height", C.z_alt_axis_in.toFixed(1) + "″", "Set by the swing of the box"],
   ["Rocker height", C.rocker_overall_height_in.toFixed(1) + "″", "Ground to the horn tips · walls " + C.rocker_wall_height_at_pads_in.toFixed(1) + "″ at the roller stations · EV6 limit about 23″"],
   ["Rocker inside", C.rocker_inside_width_in.toFixed(1) + " × " + P.rocker_inside_depth + "″", C.rocker_box_clearance_in.toFixed(2) + "″ each side of the box · walls centred under the roller tracks"],
   ["Lowest altitude", C.min_altitude_deg + "°", "Rollers at ±" + P.alt_pad_angle + "°; the D's straight edge sits " + C.bearing_chord_offset_in.toFixed(1) + "″ past the axis so the front roller stays under the arc"],
-  ["Bearings", "2 × " + C.bearing_lb_each.toFixed(1) + " lb", "Rim + bar + web on the box's side strips, two 18 mm layers, 2 dowels + 6 bolts each; 1/16″ 6061 roller track on the rim (R10 ball-bearing wheels, no laminate)"],
+  ["Bearings", "2 × " + C.bearing_lb_each.toFixed(1) + " lb", "Spoked, bolted straight to the box's side panels, two 18 mm layers, 2 dowels + 6 bolts each; 1/16″ 6061 roller track on the rim (R10 ball-bearing wheels, no laminate)"],
   ["Truss poles", "<span id='poleLen'>6 × " + C.truss_pole_length_in.toFixed(1) + "″</span>", "<span id='poleNote'>1″ OD, three pairs</span>"],
   ["Tube weight", "≈ " + Math.round(C.tube_weight_lb) + " lb", "Everything that tilts"],
   ["Altitude drive", Math.round(C.alt_external_ratio) + ":1", "GT2 belt glued on the " + F.R + "″ bearing rim, 20T pinion, 2:1 stage, GM9413"],
   ["Azimuth drive", Math.round(C.az_external_ratio) + ":1", "GT2 belt on the 30″ ground ring, 20T pinion, 2:1 stage, GM9213 on the rocker; four R10 rollers on a 1/8″ 6061 track ring"],
-  ["Focus from the secondary", P.L_secondary_to_focus + "″", "PROVISIONAL until a corrector is bought and measured · full aperture needs 13.65″ or less with the 3.5″ secondary"],
+  ["Focus from the secondary", P.L_secondary_to_focus + "″", "PROVISIONAL until the ordered corrector is measured · full aperture needs 13.65″ or less with the 3.5″ secondary"],
   ["Balance", "+" + Math.round(P.balance_bias_in_lb) + " in-lb nose-heavy", "With the lightest load (" + P.eyepiece_light_lb + " lb incl. a 1 lb ballast) · all weights but the focuser are assumed: weigh the tube before cutting the Ds"],
   ["Secondary", P.secondary_minor + "″ minor axis", "Centre " + (P.aperture * P.focal_ratio - P.L_secondary_to_focus).toFixed(1) + "″ above the mirror"],
 ];
 document.getElementById("checks").innerHTML = rows.map(([a, b, c]) =>
   `<tr><td>${a}<small>${c}</small></td><td class="n">${b}</td></tr>`).join("");
 const measured = [
-  ["Box rings", P.mcage_ring_id + "″ ID, 21.5″ across the flats, point at 12.125″; 45 mm strut holes at 10.625″ (back) and 10.25″ (point), from the upper-ring and printed-cage STEPs"],
-  ["Struts (DobStuff)", "45 × 2.5 mm aluminium, 50.5″"],
-  ["Box inside height", "11 3/8″, seven 1 1/4″ spacers"],
-  ["Mirror face below the top ring", P.mcage_top_above_mirror + "″"],
-  ["Existing bearing", "12 3/16″ running radius, 18 mm ply + lip"],
-  ["Existing rocker", "22 1/4 × 23″ inside, pads 15 3/8″ apart"],
-  ["Ground board", "10″ foot radius, 3/8″ pivot"],
+  ["Mirror", "23.0 lb, off its old triangle"],
   ["Azimuth encoder", "Astro Devices HD ring on the pivot, 311,296 steps; none on altitude"],
   ["Focuser", "Feather Touch on a BA20FL base: drawtube top 2.75″ above the base racked in, 4.75″ out; four #8-32 on a 2.75″ square; 974 g"],
 ];
 document.getElementById("measured").innerHTML = measured.map(([a, b]) =>
   `<li><span>${a}<span class="chip ok">measured</span></span><span class="val">${b}</span></li>`).join("");
 const meas = [
-  ["Back hole to point hole", "18.0″ centre to centre per the STEPs; tape it"],
-  ["Box ring back outline", "drawn as the upper ring (corners at 12.56″); tape tip to back edge and tip to a corner"],
-  ["Mirror weight", P.mirror_lb + " lb (Hubble spec)"],
-  ["Box with mirror, bearing, strut", "bathroom scale"],
-  ["Carbon tube bore", "1.126″ until measured"],
+  ["Finished tube", "weigh and balance it before cutting the Ds and rocker walls"],
+  ["Carbon tube bores", "first tube 1.10–1.12″; measure the other ends"],
   ["Puck map", "after debonding the mirror: the cell pads go under the sandwich's pucks"],
-  ["Baffle liner", "must clear the cell's edge posts at r 8.0–10.8″"],
   ["Mirror ROC", "from the Hubble test report"],
-  ["Mirror board opening", "about 10″ from a photo; the new cell's bolts sit at r 6.5″ on the board"],
-  ["Drawtube below the base", "racked fully in: how far it sticks out under the base plate"],
-  ["Coma corrector", "buy, then measure barrel shoulder to focal plane: fixes the pole length"],
+  ["Coma corrector", "ES HR ordered; on arrival measure barrel shoulder to focal plane: fixes the pole length"],
 ];
 document.getElementById("meas").innerHTML = meas.map(([a, b]) =>
   `<li><span>${a}<span class="chip">open</span></span><span class="val">${b}</span></li>`).join("");
@@ -323,14 +310,14 @@ const tags = [
   { t: "Upper cage · 6061 rings", p: cad(0, F.y_ring_hi, 10.4), g: pivot },
   { t: "Feather Touch 2″", p: cad(F.focuser_x - 0.5, F.y_sec, 1.6), g: pivot },
   { t: "6-pole truss", p: cad(6.0, 20, 6.5), g: pivot },
-  { t: "Socket · gib-clamped cones", p: cad(9.2, F.y_mcage_top + 2.4, -5.3), g: pivot },
+  { t: "Corner clamp · one lever, two poles", p: cad(9.2, F.y_mcage_top + 2.4, -5.3), g: pivot },
   { t: "Drive bearing · roller track + belt", p: cad(F.bearing_x + 0.6, -F.R * 0.7, -F.R * 0.7), g: pivot },
-  { t: "Mirror cage", p: cad(-10.9, -6, 5), g: pivot },
+  { t: "Mirror box", p: cad(-10.9, -6, 5), g: pivot },
   { t: "9-point flotation cell", p: cad(0, F.y_mirror - 4.5, -9.5), g: pivot },
   { t: "Alt pinion + GM9413", p: cad(F.bearing_x + 3.5, 0, F.z_alt - F.R - 3.2), g: scene },
   { t: "Az pinion + GM9213 (on the rocker)", p: cad(14.5, 8.5, 4.5), g: scene },
   { t: "Electronics panel", p: cad(-13.4, 7, 6.5), g: scene },
-  { t: "Waypoint finder · on the mirror box", p: cad(14.0 * Math.cos(255 * Math.PI / 180), F.y_mcage_top - 3.5, 14.0 * Math.sin(255 * Math.PI / 180)), g: pivot },
+  { t: "Waypoint finder · on the mirror box", p: cad(-3.7, F.y_mcage_top - 3.5, -12.8), g: pivot },
 ];
 const labelHost = document.getElementById("labels");
 for (const tg of tags) {
@@ -386,9 +373,9 @@ const FIN = {
 const FIN_RULES = [
   [/mirror$/, null],                                               // glass stays as drawn
   [/^cable|battery$|^elec_(?!tronics)/, "cloth"],
-  [/knob|lever|handle|cam(?!_bracket)|collar|bushing|insert|_clips|park_pin|pulley|pinion|enc_ring|lateral_tabs|cell_pads|feet$|boxfinder_adjuster|secondary_balls/, "brass"],
+  [/knob|lever|fork|handle|cam(?!_bracket)|collar|bushing|insert|_clips|park_pin|pulley|pinion|enc_ring|lateral_tabs|cell_pads|feet$|boxfinder_adjuster|secondary_balls/, "brass"],
   [/screw|bolt|stud|spring|shaft|axle|rollers$|guide_rod|_pin|_nut|standoff|spacer|bearing_[AB]$|vanes|wires|stack/, "blued"],
-  [/ground_|rocker_|mirror_cage$|alt_bearing|battery_shelf|electronics_lids/, "walnut"],
+  [/ground_|rocker_|mirror_cage|alt_bearing|battery_shelf|electronics_lids/, "walnut"],
   [/poles|belt|motor|fan|baffle|liner|feather_touch|eyepiece|switch|brake_pad|waypoint|cover|secondary_body|quad_hub|wire_hub|diagonal_tubes/, "black"],
   [/./, "satin"],
 ];
@@ -417,8 +404,8 @@ document.querySelectorAll('input[name="finish"]').forEach(r => r.addEventListene
 if (new URLSearchParams(location.search).get("finish") === "drawn" || location.hash === "#drawn")
   document.querySelector('input[name="finish"][value="drawn"]').checked = true;
 const trussInfo = {
-  zigzag: { len: C.truss_zigzag_pole_length_in, note: "1.24″ × 0.058″ carbon (Rock West 45562), three pre-joined pairs on a ±60° base, cone sockets on the 45 mm stubs",
-    text: "Chosen after the truss review. Each pre-joined pair meets at one block under the lower ring and spreads 120° to two cone sockets on the mirror cage; neighbouring pairs share a socket block, so the six poles form a fully triangulated octahedron. Twice as stiff as the narrow layout (0.04 vs 0.09 mm of focal-point drift with ideal joints at the measured 38.5″); the joints, not the poles, decide the rest. Each cone is pulled into its cup by a gib clamp (a knob on the socket's outside face drives a wedge under a cap screw in the plug nose), because two poles go into tension (up to 27 lb) near the horizon; collars on the stubs at the top ring and a cross pin at the mirror board take the 46 lb uplift. Three units to carry; six gib knobs and three knobs at setup." },
+  zigzag: { len: C.truss_zigzag_pole_length_in, note: "1.24″ × 0.058″ carbon (Rock West 45562), three pre-joined pairs on a ±60° base, cone ends in three corner blocks on the mirror box",
+    text: "Chosen after the truss review. Each pre-joined pair meets at one block under the lower ring and spreads 120° to two cone cups on the mirror box; neighbouring pairs share a corner block, and one lever per block clamps both poles, so the six poles form a fully triangulated octahedron. Twice as stiff as the narrow layout (0.04 vs 0.09 mm of focal-point drift with ideal joints at the measured 38.5″); the joints, not the poles, decide the rest. One lever per corner presses a plate down on a lip on both pole ends, which pulls the two cones into their cups; near the horizon two poles go into tension (up to 27 lb), so the cones have to be preloaded. Three pole pairs to carry; three levers and three knobs at setup." },
   pairs: { len: C.truss_pole_length_in, note: "1″ OD, pre-joined pairs on a ±30° base",
     text: "The earlier layout, kept for comparison: slimmer triangles to carry, but a 10″ base gives half the twist stiffness, and six separate sockets." },
 };
