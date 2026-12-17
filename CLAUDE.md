@@ -96,6 +96,8 @@ The local session on beast owns everything now, model code and `out/` included. 
 
 Nick reopened "keep the DobStuff box" ("we redesigned the entire thing already"; wants simpler connections and the mirror protected in transport and storage). `box_concept.py` (solids, weight, swing, balance → `out/box_concept/`), `box_shell_fe.py` on the new panel FE `shell_fe.py` (checked against closed forms), `box_bearing_fe.py`, `box_render.py`. `dob_model.py` still draws the old box. Closed birch box (18 mm sides, mirror board, top ring; 6 mm front/back walls) with a skirt to stand on, lid and bottom cover; pole joints at the same points and angles, so poles and wedge fixtures keep their geometry; one forked clamp plate + ratchet lever per corner replaces two gib clamps, stubs, collars and board pins. **Correction found on the way: the DobStuff box costs ~0.2 mm of drift, not 0.012** (`mcage_fe.py` ties the cell to the stubs and so misses the mirror board bending). Needs 3" rocker gussets and a bevelled belly edge; side struts stay (yaw 10.8 Hz without, 16.6 with, at 15°).
 
+**Simplest alternative, now recommended (2026-12-17; Nick: "simple to manufacture, but not sure about this box"):** keep the DobStuff box and glue one more 18 mm birch layer under the mirror board: drift 0.23-0.25 → 0.05-0.06 mm, +6 lb (`box_old_fixes_fe.py`; glue RIGID, outline ASSUMED). The corner clamp can replace the gib clamps on the existing stubs. Cell bolts and knobs get 0.7" longer and swing clearance must be re-checked. Waiting for Nick's choice.
+
 ## Error budget (focal-plane drift horizon→zenith, 0.5 mm tolerance)
 
 **The mirror-box term below (0.012 mm) is WRONG: see the correction in the section above; the straight sum on the old box is ~0.55 mm.**

@@ -1,0 +1,117 @@
+{
+ "as it is": [
+  {
+   "drift_mm": 0.2534,
+   "after45_mm": 0.1551,
+   "cage_side_lbin": 7606,
+   "cage_updown_lbin": 1083,
+   "board_lb": 5.9
+  },
+  {
+   "drift_mm": 0.2405,
+   "after45_mm": 0.1451,
+   "cage_side_lbin": 7957,
+   "cage_updown_lbin": 1142,
+   "board_lb": 5.9
+  },
+  {
+   "drift_mm": 0.2267,
+   "after45_mm": 0.1365,
+   "cage_side_lbin": 8100,
+   "cage_updown_lbin": 1164,
+   "board_lb": 5.9
+  }
+ ],
+ "board + 12 mm birch layer": [
+  {
+   "drift_mm": 0.0993,
+   "after45_mm": 0.057,
+   "cage_side_lbin": 7829,
+   "cage_updown_lbin": 1557,
+   "board_lb": 9.8
+  },
+  {
+   "drift_mm": 0.0932,
+   "after45_mm": 0.0523,
+   "cage_side_lbin": 8133,
+   "cage_updown_lbin": 1613,
+   "board_lb": 9.9
+  },
+  {
+   "drift_mm": 0.0852,
+   "after45_mm": 0.0475,
+   "cage_side_lbin": 8254,
+   "cage_updown_lbin": 1657,
+   "board_lb": 9.8
+  }
+ ],
+ "board + 18 mm birch layer": [
+  {
+   "drift_mm": 0.0603,
+   "after45_mm": 0.0327,
+   "cage_side_lbin": 7890,
+   "cage_updown_lbin": 1804,
+   "board_lb": 11.8
+  },
+  {
+   "drift_mm": 0.0559,
+   "after45_mm": 0.0293,
+   "cage_side_lbin": 8183,
+   "cage_updown_lbin": 1862,
+   "board_lb": 11.8
+  },
+  {
+   "drift_mm": 0.0501,
+   "after45_mm": 0.0258,
+   "cage_side_lbin": 8298,
+   "cage_updown_lbin": 1916,
+   "board_lb": 11.8
+  }
+ ],
+ "board + 1/4 aluminium plate": [
+  {
+   "drift_mm": 0.0881,
+   "after45_mm": 0.05,
+   "cage_side_lbin": 7846,
+   "cage_updown_lbin": 1617,
+   "board_lb": 10.3
+  },
+  {
+   "drift_mm": 0.0825,
+   "after45_mm": 0.0457,
+   "cage_side_lbin": 8147,
+   "cage_updown_lbin": 1673,
+   "board_lb": 10.3
+  },
+  {
+   "drift_mm": 0.0752,
+   "after45_mm": 0.0413,
+   "cage_side_lbin": 8266,
+   "cage_updown_lbin": 1720,
+   "board_lb": 10.3
+  }
+ ],
+ "18 mm layer on the board AND the top ring": [
+  {
+   "drift_mm": 0.0413,
+   "after45_mm": 0.0212,
+   "cage_side_lbin": 8702,
+   "cage_updown_lbin": 2192,
+   "board_lb": 11.8
+  },
+  {
+   "drift_mm": 0.0419,
+   "after45_mm": 0.021,
+   "cage_side_lbin": 8871,
+   "cage_updown_lbin": 2234,
+   "board_lb": 11.8
+  },
+  {
+   "drift_mm": 0.0364,
+   "after45_mm": 0.0188,
+   "cage_side_lbin": 8947,
+   "cage_updown_lbin": 2301,
+   "board_lb": 11.8
+  }
+ ]
+}
