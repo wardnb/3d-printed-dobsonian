@@ -36,7 +36,7 @@ BARS = [
     # cell stiffening bars (2026-12-12, cell_frame_fe.py): not yet ordered
     dict(id="fl12x34", stock="6061 flat bar 1/2\" × 3/4\"", order="36\"", cuts="3 × 6.20\" + 2 × 2.75\" (mitre to fit)", parts="Cell frame stiffening bars, on edge on top of the 1/2\" frame: one per arm, two braces to the load posts; epoxy + #10-32 FHCS from below"),
     dict(id="rd78", stock="6061 round bar 7/8\"", order="12\"", cuts="4 × 2.6\"", parts="Side strut ends (2026-12-15): turned shank 0.8\" long to fit the 5/8 tube bore, head mitred to the wood face, tapped 1/4-20 square to the mitre. Not yet ordered"),
-    dict(id="tube58", stock="6061-T6 drawn round tube 5/8\" OD × 0.058\" wall", order="72\"", cuts="6 × 9.27\" + 2 × 6.46\"", parts="Upper cage diagonals; the last 13\" makes the two side struts (D tip to box) (OnlineMetals has 0.058\"; Midwest only 0.065\")"),
+    dict(id="tube58", stock="6061-T6 drawn round tube 5/8\" OD × 0.058\" wall", order="72\"", cuts="6 × 9.27\" + 2 × 6.66\"", parts="Upper cage diagonals; the last 13-1/2\" makes the two side struts (D tip to box) (OnlineMetals has 0.058\"; Midwest only 0.065\")"),
     dict(id="rd3", stock="6061 round bar 3\"", order="6\"", cuts="1 × 5\"", parts="Secondary holder body (45° face milled)"),
     dict(id="sq214", stock="6061 square bar 2 1/4\" × 2 1/4\"", order="12\"", cuts="3 × 3.70\"", parts="Truss socket blocks (faced to 3.6 × 2.0 × 2.1)"),
     dict(id="sq134", stock="6061 square bar 1 3/4\" × 1 3/4\"", order="20\"", cuts="3 × 3.70\" + 3 × 2.40\"", parts="Truss pair blocks (faced to 1.6 × 1.6) and socket spigots (milled upright, 0.75\" grip)"),

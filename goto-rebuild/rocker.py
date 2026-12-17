@@ -209,7 +209,9 @@ D_SPOKES = dict(angles=(38,), w=1.0, hub_r=2.2, fillet=0.35)        # angles fro
 # and hangs ~8 in past the box with nothing to hold it sideways. One 5/8 x 0.058 6061 tube per side triangulates it to the
 # box's top ring. Each tube end has a bonded, turned 7/8 plug whose head is mitred flat to the wood and tapped 1/4-20 square to the
 # mitre: one screw through the D (head in a counterbore), one up through the ring. bearing_lateral_fe.py "strut".
-STRUT = dict(y=3.02, z=-12.15, ring_x=5.6, ring_z=-10.25, od=0.625, wall=0.058, head_d=0.875, head_l=1.35, shank_l=0.8, hole=0.266)
+# Foot moved 2026-12-16 (Nick saw it "disconnected"): it was at (5.6, -10.25), 0.54 in OUTSIDE the ring's back arc, screw in air.
+# The ring's wood at x 6.1 runs z -6.6..-9.51; the 300 deg spacer tube is 1.1 in away.
+STRUT = dict(y=3.02, z=-12.15, ring_x=6.1, ring_z=-8.65, od=0.625, wall=0.058, head_d=0.875, head_l=1.35, shank_l=0.8, hole=0.266)
 
 
 def strut_parts(G, y_ring_top, ply):

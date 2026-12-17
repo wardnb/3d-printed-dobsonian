@@ -9,8 +9,8 @@
   90
  ],
  "drawn_screws": 56,
- "hole_lines": 219,
- "lines_with_a_drawn_part": 60,
+ "hole_lines": 221,
+ "lines_with_a_drawn_part": 62,
  "empty_lines": 159,
  "controls": 15,
  "unstaged_parts": [],
@@ -2781,6 +2781,6 @@
    "h": 3.4544
   }
  ],
- "seconds": 270,
+ "seconds": 271,
  "ok": true
 }

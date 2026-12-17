@@ -105,6 +105,28 @@ def gap(a, b):
     return d.Value() if d.IsDone() else 1e9
 
 
+SCREW = re.compile(r"screw|bolt|stud")
+HALF_HELD = {     # drawn screws that may touch fewer than two other solids, with the reason
+}
+
+
+def lone_screws(items, bb):
+    """A screw that touches fewer than two other solids joins nothing, even if it is "connected" (2026-12-16: the side
+    struts' foot screws stood in air beside the box ring while the strut's foot grazed the ring's edge, and the audit passed)."""
+    out = []
+    for i, (name, k, s) in enumerate(items):
+        if not SCREW.search(name) or name in HALF_HELD:
+            continue
+        got = []
+        for j in range(len(items)):
+            if j != i and near(bb[i], bb[j]) and gap(s, items[j][2]) <= TOL:
+                got.append(items[j][0])
+        if len(got) < 2:
+            c = s.Center()
+            out.append(dict(part=name, n=k, touches=got, at_in=[round(q / IN, 2) for q in (c.x, c.y, c.z)]))
+    return out
+
+
 def main():
     pairs_mode = "--pairs" in sys.argv
     t0 = time.time()
@@ -169,6 +191,8 @@ def main():
     bad = [f for f in floating if not f["allowed"]]
     out = dict(step=os.path.basename(STEP), solids=len(items), tol_in=TOL / IN, distance_checks=n,
                seconds=round(time.time() - t0), connected_to_ground=len(ground[0]), floating=floating, ok=not bad)
+    out["lone_screws"] = lone_screws(items, bb)
+    out["ok"] = out["ok"] and not out["lone_screws"]
     if pairs_mode:
         out["touching_pairs"] = [dict(a=a, b=b, gap_in=d, shared_in3=overlap.get((a, b), 0)) for (a, b), d in sorted(touching.items())]
         out["shared_volume"] = [dict(a=a, b=b, in3=v_, kind=explain(a, b)[0], why=explain(a, b)[1])
@@ -195,8 +219,11 @@ def main():
         for o in out["clashes"] + out["open"]:
             print(f"  {o['kind'].upper():6s} {o['in3']:8.4f} in3  {o['a']} / {o['b']}" + (f"\n         {o['why']}" if o["why"] else ""))
         bad = bad + out["clashes"]
+    for o in out["lone_screws"]:
+        print(f"  SCREW JOINS NOTHING  {o['part']} #{o['n']} at {o['at_in']}: touches only {o['touches']}")
+    bad = bad + out["lone_screws"]
     print("OK: everything is attached" + (", no unexplained clash" if pairs_mode else "") if not bad
-          else "FAIL: %d floating group(s) or unexplained clash(es)" % len(bad))
+          else "FAIL: %d floating group(s), lone screw(s) or unexplained clash(es)" % len(bad))
     return 0 if not bad else 1
 
 

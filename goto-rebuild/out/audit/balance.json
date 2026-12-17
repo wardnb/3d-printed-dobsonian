@@ -1,7 +1,7 @@
 {
  "tube_lb": 96.4,
  "moment_along_in_lb": 43.0,
- "moment_across_in_lb": 58.1,
+ "moment_across_in_lb": 57.6,
  "moment_light_eyepiece_in_lb": 12.6,
  "bias_wanted_in_lb": 15.0,
  "mirror_face_below_axis_now_in": 11.25,
@@ -171,7 +171,7 @@
    "part": "mirror_cage",
    "lb": 13.0,
    "along_in": -12.38,
-   "across_in": 0.97,
+   "across_in": 0.96,
    "note": "MEASURED 2026-12-13: cage with baffle, feet, bolts and 7 spacers 13.2 lb by subtraction (38.4 - mirror 23.0 - triangle 2.2); here minus the spacers (1.9, in mirror_cage_tubes) and hooks (0.2), plus the two new back wings (1.9, ASSUMED density)"
   },
   {
@@ -199,21 +199,21 @@
    "part": "d_strut_tubes",
    "lb": 0.15,
    "along_in": -0.61,
-   "across_in": 11.2,
+   "across_in": 10.4,
    "note": "two 5/8 x 0.058 tubes, drawn solid"
   },
   {
    "part": "d_strut_ends",
    "lb": 0.32,
    "along_in": -0.58,
-   "across_in": 11.2,
+   "across_in": 10.41,
    "note": ""
   },
   {
    "part": "d_strut_screws",
    "lb": 0.04,
    "along_in": -0.42,
-   "across_in": 11.3,
+   "across_in": 10.58,
    "note": ""
   },
   {

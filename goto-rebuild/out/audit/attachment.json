@@ -2,11 +2,12 @@
  "step": "dob16_alt45.step",
  "solids": 371,
  "tol_in": 0.02,
- "distance_checks": 1509,
- "seconds": 301,
+ "distance_checks": 1522,
+ "seconds": 316,
  "connected_to_ground": 371,
  "floating": [],
  "ok": true,
+ "lone_screws": [],
  "touching_pairs": [
   {
    "a": "alt_arm_plate_A",
@@ -1547,7 +1548,13 @@
   {
    "a": "d_strut_ends",
    "b": "mirror_cage",
-   "gap_in": 0.0146,
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "d_strut_screws",
+   "b": "mirror_cage",
+   "gap_in": 0.0,
    "shared_in3": 0
   },
   {
