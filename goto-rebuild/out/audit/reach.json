@@ -9,9 +9,9 @@
   90
  ],
  "drawn_screws": 96,
- "hole_lines": 299,
+ "hole_lines": 303,
  "lines_with_a_drawn_part": 119,
- "empty_lines": 180,
+ "empty_lines": 184,
  "controls": 15,
  "unstaged_parts": [],
  "skipped": "pressed or hand-fitted, no driver: pivot post, dowels and pins, the parking plunger, foot studs (turned by the foot); collimation bolts are snugged once by their heads under the mirror board with the box on its side",
@@ -510,6 +510,13 @@
    "kind": "hole",
    "part": "cage_ring_upper + cage_struts",
    "dia_in": 0.201,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "cage_struts",
+   "dia_in": 0.159,
    "result": "driver",
    "count": 4
   },
@@ -3209,6 +3216,70 @@
    "h": 5.1054
   },
   {
+   "name": "head:cage_struts",
+   "tube": true,
+   "at": [
+    163.88967420951,
+    576.4902469344332,
+    1461.3119469344306
+   ],
+   "dir": [
+    -0.7071067811865475,
+    0.5,
+    -0.5
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_struts",
+   "tube": true,
+   "at": [
+    -163.88967420943487,
+    576.4902469344228,
+    1461.311946934441
+   ],
+   "dir": [
+    0.7071067811865475,
+    0.5,
+    -0.5
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_struts",
+   "tube": true,
+   "at": [
+    -163.88967420945,
+    808.265246934388,
+    1229.5369469344755
+   ],
+   "dir": [
+    0.7071067811865475,
+    -0.5,
+    0.5
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
+   "name": "head:cage_struts",
+   "tube": true,
+   "at": [
+    163.88967420952497,
+    808.2652469343773,
+    1229.5369469344862
+   ],
+   "dir": [
+    -0.7071067811865475,
+    -0.5,
+    0.5
+   ],
+   "r": 3.23088,
+   "h": 4.0386
+  },
+  {
    "name": "head:cage_focuser_board",
    "tube": true,
    "at": [
@@ -3305,6 +3376,6 @@
    "h": 4.0386
   }
  ],
- "seconds": 243,
+ "seconds": 240,
  "ok": true
 }

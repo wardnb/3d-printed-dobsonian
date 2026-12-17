@@ -1,7 +1,7 @@
 {
- "hanging_lb": 1.866,
+ "hanging_lb": 1.864,
  "cg_below_ball_plane_in": 1.64,
- "cg_off_axis_in": 0.489,
+ "cg_off_axis_in": 0.49,
  "r_push_in": 1.05,
  "sensitivity_mm_per_16th_turn": 0.9,
  "k_screw_lbin_assumed": 50000.0,
@@ -18,8 +18,8 @@
    "range_pm_mm": 6.3,
    "snug_back_off_turns": 0.61,
    "knob_inlb": 0.6,
-   "tilt_mm": 0.0348,
-   "tilt_mm_k_screw_2e5": 0.0164
+   "tilt_mm": 0.0347,
+   "tilt_mm_k_screw_2e5": 0.0163
   },
   {
    "contact": "1/4 ball on flat flanks",
@@ -33,8 +33,8 @@
    "range_pm_mm": 8.4,
    "snug_back_off_turns": 0.81,
    "knob_inlb": 0.6,
-   "tilt_mm": 0.0348,
-   "tilt_mm_k_screw_2e5": 0.0164
+   "tilt_mm": 0.0347,
+   "tilt_mm_k_screw_2e5": 0.0163
   },
   {
    "contact": "5/16 ball on flat flanks",
@@ -48,8 +48,8 @@
    "range_pm_mm": 17.6,
    "snug_back_off_turns": 0.42,
    "knob_inlb": 0.8,
-   "tilt_mm": 0.0332,
-   "tilt_mm_k_screw_2e5": 0.0148
+   "tilt_mm": 0.0331,
+   "tilt_mm_k_screw_2e5": 0.0147
   },
   {
    "contact": "5/16 ball on flat flanks",
@@ -63,8 +63,8 @@
    "range_pm_mm": 23.4,
    "snug_back_off_turns": 0.56,
    "knob_inlb": 0.8,
-   "tilt_mm": 0.0332,
-   "tilt_mm_k_screw_2e5": 0.0148
+   "tilt_mm": 0.0331,
+   "tilt_mm_k_screw_2e5": 0.0147
   }
  ],
  "preload_floor_lb": 27.0,

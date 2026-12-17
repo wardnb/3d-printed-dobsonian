@@ -40,6 +40,9 @@ rep["clashes_in3"] = [(a, b, round(pa.intersect(pb).val().Volume() / IN ** 3, 5)
 rep["knob_r_max_in"] = round(sh.J["r_push"] + sh.J["knob_d"] / 2, 3)
 rep["shadow_r_min_in"] = round(sh.P["minor"] / 2 - sh.OFFSET, 3)      # the 3.5" shadow circle is offset by OFFSET
 rep["knobs_in_shadow"] = rep["knob_r_max_in"] <= rep["shadow_r_min_in"]
+rep["height_range"] = sh.height_range()                               # all three push screws turned equally
+if min(rep["height_range"]["up_in"], rep["height_range"]["down_in"]) < 0.08:
+    raise SystemExit(f"secondary height range under 0.08 in: {rep['height_range']}")
 json.dump(rep, open(os.path.join(OUT, "holder_report.json"), "w"), indent=1)
 
 # holder on the scope

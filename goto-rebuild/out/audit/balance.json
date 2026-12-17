@@ -2,7 +2,7 @@
  "tube_lb": 100.7,
  "moment_along_in_lb": 48.6,
  "moment_across_in_lb": 32.4,
- "moment_light_eyepiece_in_lb": 17.8,
+ "moment_light_eyepiece_in_lb": 17.7,
  "bias_wanted_in_lb": 15.0,
  "mirror_face_below_axis_now_in": 10.65,
  "axis_shift_still_needed_in": 0.03,
@@ -31,7 +31,7 @@
   "cage, spider, secondary, finder, hub": {
    "lb": 11.4,
    "cg_along_in": 37.3,
-   "moment_in_lb": 424
+   "moment_in_lb": 425
   },
   "finder + hub on the box": {
    "lb": 2.2,
@@ -449,8 +449,8 @@
   },
   {
    "part": "secondary_push_screws",
-   "lb": 0.14,
-   "along_in": 42.16,
+   "lb": 0.15,
+   "along_in": 42.23,
    "across_in": -0.0,
    "note": ""
   },
@@ -464,7 +464,7 @@
   {
    "part": "secondary_centre_bolt",
    "lb": 0.03,
-   "along_in": 41.29,
+   "along_in": 41.35,
    "across_in": 0.0,
    "note": ""
   },

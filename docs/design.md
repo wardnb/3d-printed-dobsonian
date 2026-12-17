@@ -260,16 +260,18 @@ Everything on the upper cage plugs into a cage hub, so only one trunk of two cab
 
 The CNC-cut rings, rails and board put the focuser on the designed axis; a removable alignment bar lets you prove it once and square the board.
 
-- **Alignment bar (tool):** 1/2" square 6061, about 14.3" long, ends cut at 45° to sit on the 45° and 315° posts at secondary height, one #10-32 screw each. A 1/16" target hole on the designed focuser axis faces the focuser. It sits in the light path: remove it before observing.
-- **Hub centring gauge (tool):** two 1/2" plywood bars across the upper ring (along 30–210° and 90–270°, clear of towers, finder bracket, extension blocks and wires), four 1/4" spigot feet that locate on the 17.5" ring ID, and a 2.45" centre bore. Tension opposite studs until its 1.95" plug drops freely into the quad hub's 2.0" bore, which centres it to ±0.025".
+- **Alignment bar (tool):** 1/2" square 6061, 13.4" long, ends cut at 45° to sit on the 45° and 315° posts at secondary height, one #10-32 × 5/8 screw each (drawing sheet 10). A 1/16" target hole on the designed focuser axis faces the focuser. It sits in the light path: remove it before observing.
+- **Hub centring gauge (tool):** two 1/2" plywood bars across the upper ring (over the posts, 45–225° and 135–315°, with pockets round the three push-screw knobs), four 1/4" spigot feet that locate on the 17.5" ring ID, and a 2.45" centre bore. Tension opposite studs until its 1.45" plug drops freely into the quad hub's 1.5" bore, which centres it to ±0.025".
 
-1. Secondary out, bar in. Put the laser in the focuser and adjust the board's three push-pull screws until the beam goes through the bar's target hole. Remove the bar.
-2. Centre the hub with the gauge (wire spider) or the spider's own adjustment (Destiny).
-3. Fit the secondary. Through a sight tube it should look round and centred.
-4. Laser back in: rotate and tilt the secondary until the beam hits the primary's centre spot.
-5. Tilt the primary until the beam returns on itself; confirm with a barlowed laser or Cheshire.
+1. **Check the laser.** Turn it in the focuser. If the spot draws a circle, fix the laser first.
+2. **Square the focuser.** Secondary out, baffle off, alignment bar in. Turn the focuser base’s own levelling screws until the beam goes through the bar's target hole. Remove the bar.
+3. **Centre the hub.** Adjust opposite vane nuts until the gauge’s plug drops freely into the hub.
+4. **Set the secondary’s height.** Fit the secondary and look through a sight tube. To move it along the tube, loosen the centre bolt and turn all three push screws equally (0.036" per turn). Range: 0.08" toward the sky, 0.12" toward the primary. Then snug the bolt again: flat, back off 5/8 turn.
+5. **Set the rotation.** Loosen the three #8-32 clamp screws through the hub’s bottom plate, turn the holder until the secondary looks round and centred, and tighten them. Range: 4° each way. Refit the baffle.
+6. **Tilt the secondary.** Use the three push-screw knobs to put the laser on the primary's centre spot.
+7. **Tilt the primary** until the beam returns on itself; confirm with a barlowed laser or Cheshire.
 
-Steps 1–3 are one-time; nightly collimation is steps 4–5. File: `alignment_tools.step`.
+Steps 1–5 are one-time; nightly collimation is steps 6–7. File: `alignment_tools.step`.
 
 ## Secondary holder and gluing jig
 

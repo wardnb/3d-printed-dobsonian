@@ -3,7 +3,7 @@
  "solids": 417,
  "tol_in": 0.02,
  "distance_checks": 1556,
- "seconds": 365,
+ "seconds": 358,
  "connected_to_ground": 417,
  "floating": [],
  "ok": true,
@@ -1972,12 +1972,6 @@
    "shared_in3": 0
   },
   {
-   "a": "quad_vanes",
-   "b": "secondary_push_screws",
-   "gap_in": 0.02,
-   "shared_in3": 0
-  },
-  {
    "a": "rocker_ends",
    "b": "rocker_floor",
    "gap_in": 0.0,
@@ -2065,7 +2059,7 @@
    "a": "secondary_body",
    "b": "secondary_centre_bolt",
    "gap_in": 0.0,
-   "shared_in3": 0.0095
+   "shared_in3": 0.0071
   },
   {
    "a": "secondary_body",
@@ -2391,13 +2385,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "secondary_body",
-   "b": "secondary_centre_bolt",
-   "in3": 0.0095,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "alt_base_plate",
    "b": "alt_pivot_bolt",
    "in3": 0.0084,
@@ -2415,6 +2402,13 @@
    "a": "cage_ballast_stud",
    "b": "cage_board_rails",
    "in3": 0.0078,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_centre_bolt",
+   "in3": 0.0071,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

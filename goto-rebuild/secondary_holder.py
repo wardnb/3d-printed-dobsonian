@@ -63,7 +63,9 @@ J = dict(
     vee_depth=0.11, vee_r=(0.78, 1.32),   # 90-degree vee, radial, flat flanks
     ball_d=0.25,          # hardened chrome-steel ball bonded in a cone seat in the screw tip
     r_push=1.05, push_ang=(0, 120, 240),  # 1/4-28 push screws; 90/210/330 would put a vee off the body top
-    knob_d=0.75, knob_h=0.25,             # stays inside the secondary's shadow (r 1.43 < 1.526) and under the centring gauge bars
+    knob_d=0.75, knob_h=0.25,             # stays inside the secondary's shadow (r 1.43 < 1.526); the centring gauge has pockets over the knobs
+    knob_gap=0.12,        # knob underside above the hub top at nominal height: the travel toward the primary (was 0.02: no room to set the height)
+    bolt_len=1.50,        # centre bolt under the head: 1/4-20 x 1-1/2 (the 1-3/4 on the buy list bottomed in the tap before it clamped)
     clock_deg=4, clamp_r=0.45, clamp_ang=(60, 180, 300),   # 3x #8-32 SHCS through arc slots into the body
     tap_depth=0.60,       # 1/4-20 centre tap (the 45-degree face is 0.86" below the top on the axis)
     spring=(0.551, 0.106), sph_washer=(0.56, 0.25),        # 3x DIN 2093 14 x 7.2 x 0.5 (OD, stack h); spherical pair: sizes ASSUMED
@@ -186,6 +188,20 @@ def ball_y():
     return P["body_top"] + J["plate_t"] - J["vee_depth"] + J["ball_d"] / 2 * math.sqrt(2)
 
 
+def height_range():
+    """How far (in) the holder can be moved along the tube from nominal by turning all three push screws equally:
+    up = toward the sky. Each limit by what stops it; the bolt keeps at least one diameter of thread going down."""
+    r = J["ball_d"] / 2
+    head = J["hub_y0"] + J["hub_plate"] + J["sph_washer"][1] + J["spring"][1]
+    engaged = P["body_top"] - (head - J["bolt_len"])
+    up = dict(ball_meets_tapped_hole=J["hub_y0"] - ball_y() - math.sqrt(r ** 2 - (0.213 / 2) ** 2),
+              plate_screw_heads_meet_hub_if_clocked=J["gap"] - 0.164,
+              bolt_bottoms_in_tap=J["tap_depth"] - engaged)
+    down = dict(knob_meets_hub=J["knob_gap"], bolt_below_one_diameter_of_thread=engaged - 0.25)
+    return dict(up_in=round(min(up.values()), 3), down_in=round(min(down.values()), 3), bolt_engaged_in=round(engaged, 3),
+                up={k: round(v, 3) for k, v in up.items()}, down={k: round(v, 3) for k, v in down.items()})
+
+
 def build():
     t = P["thick"]
     parts = {}
@@ -234,8 +250,8 @@ def build():
         b = cq.Workplane("XY").sphere(J["ball_d"] / 2 * IN).translate((x * IN, yb * IN, z * IN))
         balls = b if balls is None else balls.union(b)
         y_tip = yb + 0.088                                # screw end face (ball seated in a 118-degree cone)
-        sc = _ycyl(x, z, y_tip, J["hub_top"] + 0.02 - y_tip, 0.125).union(
-            _ycyl(x, z, J["hub_top"] + 0.02, J["knob_h"], J["knob_d"] / 2))
+        sc = _ycyl(x, z, y_tip, J["hub_top"] + J["knob_gap"] - y_tip, 0.125).union(
+            _ycyl(x, z, J["hub_top"] + J["knob_gap"], J["knob_h"], J["knob_d"] / 2))
         screws = sc if screws is None else screws.union(sc)
     for a in J["clamp_ang"]:
         x, z = _pol(J["clamp_r"], a)
@@ -245,7 +261,7 @@ def build():
     y_hp = J["hub_y0"] + J["hub_plate"]                   # top of the hub's bottom plate
     sw_d, sw_h = J["sph_washer"]
     sp_d, sp_h = J["spring"]
-    bolt = (_ycyl(0, 0, top - J["tap_depth"] + 0.05, y_hp + sw_h + sp_h - (top - J["tap_depth"] + 0.05), 0.125)
+    bolt = (_ycyl(0, 0, y_hp + sw_h + sp_h - J["bolt_len"], J["bolt_len"], 0.125)
             .union(_ycyl(0, 0, y_hp + sw_h + sp_h, 0.25, 0.1875)))
     parts["centre_bolt"] = bolt
     parts["bolt_stack"] = (cq.Workplane("XZ").circle(sw_d / 2 * IN).circle(0.135 * IN).extrude(-sw_h * IN)

@@ -85,7 +85,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Finder cable | From the axis post down the outer face of the plain D's web (two adhesive clips), through the lightening window, a hole in the side panel and one in the back wall (three clips), to the cradle bar to the hub; 40" | Drawn; clips not |
 | Vanes to posts | #10-32 stud through each post, nut outside | Drawn |
 | Vanes to hub | Saw slot in the hub wall + two 3/32 × 3/8 roll pins each, in blind holes from the side away from the nearest push screw (2026-12-17; sheet 12) | Drawn |
-| Secondary holder to hub | 1/4-20 centre bolt on three disc springs; three push screws with balls in vees | Drawn |
+| Secondary holder to hub | 1/4-20 x 1-1/2 centre bolt on three disc springs; three push screws with balls in vees. Height set by turning all three equally: 0.08 up, 0.12 down | Drawn |
+| Alignment bar to cage posts (bench tool) | One #10-32 x 5/8 SHCS at each end into the 45 and 315 deg posts; baffle off | Holes drawn |
 | Vee plate to body | Three #8-32 through arc slots; reached with a 9/64 key down the hub bore through three 5/16" access holes in the hub's bottom plate (added 2026-12-13) | Drawn |
 | Carrier to body | Two 1/8 × 1/2 dowels at ±1.10" on the minor axis + three #8-32 × 1/2 SHCS driven from the BODY's round side into the tapped carrier (2026-12-17: the screws used to sit under the bonded mirror, and one dowel missed the body) | Drawn |
 | Mirror to carrier | RTV on three pads, in the gluing jig | Drawn as touching parts |

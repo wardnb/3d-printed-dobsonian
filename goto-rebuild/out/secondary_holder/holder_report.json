@@ -36,9 +36,9 @@
    "cg_y": 2.477
   },
   "push_screws": {
-   "lb": 0.142,
+   "lb": 0.146,
    "cg_x": -0.0,
-   "cg_y": 3.607
+   "cg_y": 3.675
   },
   "plate_screws": {
    "lb": 0.016,
@@ -46,9 +46,9 @@
    "cg_y": 2.343
   },
   "centre_bolt": {
-   "lb": 0.031,
-   "cg_x": 0.0,
-   "cg_y": 2.736
+   "lb": 0.029,
+   "cg_x": -0.0,
+   "cg_y": 2.805
   },
   "bolt_stack": {
    "lb": 0.019,
@@ -56,9 +56,9 @@
    "cg_y": 3.135
   }
  },
- "hanging_lb": 1.866,
- "hanging_cg_x": 0.489,
- "hanging_cg_y": 0.836,
+ "hanging_lb": 1.864,
+ "hanging_cg_x": 0.49,
+ "hanging_cg_y": 0.835,
  "extra_lb_assumed": 0.04,
  "ball_plane_y": 2.4768,
  "r_push": 1.05,
@@ -72,5 +72,19 @@
  "clashes_in3": [],
  "knob_r_max_in": 1.425,
  "shadow_r_min_in": 1.526,
- "knobs_in_shadow": true
+ "knobs_in_shadow": true,
+ "height_range": {
+  "up_in": 0.086,
+  "down_in": 0.12,
+  "bolt_engaged_in": 0.407,
+  "up": {
+   "ball_meets_tapped_hole": 0.118,
+   "plate_screw_heads_meet_hub_if_clocked": 0.086,
+   "bolt_bottoms_in_tap": 0.193
+  },
+  "down": {
+   "knob_meets_hub": 0.12,
+   "bolt_below_one_diameter_of_thread": 0.157
+  }
+ }
 }

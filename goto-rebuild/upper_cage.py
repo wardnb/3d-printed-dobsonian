@@ -477,13 +477,15 @@ def quad_spider(hub_y0=2.66):
         vane_len_in=round(L, 2), vane_centre_y=round(y_c, 3), hub_top_y=round(y_top, 3), vane_angles=STRUTS)
 
 
-ALIGN_BAR_X = 6.0          # alignment bar centre plane (in), on the side opposite the focuser
+ALIGN_BAR_X = (R_BOLT - STRUT_SQ / 2) * math.cos(math.radians(45))   # centre plane (in), opposite the focuser: the bar's cut ends land on the middle
+#                            of the posts' inner faces (2026-12-17: at 6.0 they caught a 0.09 in sliver of each post, and nothing had a screw hole)
+ALIGN_TAP = dict(d=0.159, deep=0.55, seat=0.20)   # #10-32 x 5/8 SHCS at y = 0, radial: tap in every post (all four alike), head seat 0.20 off the post face
 
 
 def alignment_bar():
     """Removable tool for squaring the focuser: a 1/2" square 6061 bar at secondary height
     (y = 0) spanning the 45 and 315 degree posts, ends cut at 45 degrees to sit flat on the
-    posts' inner faces, one #10-32 screw into each post. A 1/16" target hole on the X axis
+    posts' inner faces, one #10-32 x 5/8 screw into each post. Bench tool: used before the baffle goes on. A 1/16" target hole on the X axis
     (the designed focuser axis) faces the focuser. Remove before observing: it sits in the beam."""
     r_face = R_BOLT - STRUT_SQ / 2
     z_end = (r_face - ALIGN_BAR_X * math.cos(math.radians(45))) / math.sin(math.radians(45))
@@ -495,6 +497,10 @@ def alignment_bar():
                   .rotate((0, 0, 0), (0, 1, 0), -a))
         bar = bar.cut(cutter)
     target = cq.Workplane("YZ").circle(0.03125 * IN).extrude(0.5 * IN).translate(((ALIGN_BAR_X - 0.25) * IN, 0, 0))
+    for a in (45, 315):
+        d = cq.Vector(*(c for c in (math.cos(math.radians(a)), 0, math.sin(math.radians(a)))))
+        for rad, r0, r1 in ((CLR_10 / 2, r_face - 1, r_face + 0.1), (0.17, r_face - 1, r_face - ALIGN_TAP["seat"])):
+            bar = bar.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(rad * IN, (r1 - r0) * IN, d * (r0 * IN), d)))
     return bar.cut(target)
 
 
@@ -526,6 +532,10 @@ def centering_gauge():
     plug = (cq.Workplane("XZ").circle(GAUGE_PLUG / 2 * IN).extrude(0.9 * IN)
             .translate((0, y0 * IN, 0)))                  # hangs 0.9" below the bar bottom, 0.6" into the hub bore
     g = g.union(plug)
+    for a in _sh.J["push_ang"]:                               # pockets in bars and plug round the secondary's push-screw knobs, at any height setting
+        x, z = pol(_sh.J["r_push"], a)
+        g = g.cut(cq.Workplane("XZ").center(x * IN, z * IN).circle((_sh.J["knob_d"] / 2 + 0.1) * IN).extrude(-0.65 * IN)
+                  .translate((0, (y0 - 0.40) * IN, 0)))
     g = g.cut(cq.Workplane("XZ").circle(0.45 * IN).extrude(1.6 * IN).translate((0, (y0 + 0.5) * IN, 0)))   # over the centre bolt head and springs
     return g, None
 
@@ -737,6 +747,8 @@ def build():
             s = s.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(TAP_14 / 2 * IN, POST_TAP * IN, cq.Vector(x * IN, ye * IN, z * IN), cq.Vector(0, dy, 0))))
         ux, uz = pol(1.0, a)
         s = s.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(CLR_10 / 2 * IN, 2 * IN, cq.Vector(x * IN, VANE_Y * IN, z * IN) - cq.Vector(ux, 0, uz) * IN, cq.Vector(ux, 0, uz))))
+        s = s.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(ALIGN_TAP["d"] / 2 * IN, (ALIGN_TAP["deep"] + 0.1) * IN,
+                  cq.Vector(ux, 0, uz) * ((R_BOLT - STRUT_SQ / 2 - 0.1) * IN), cq.Vector(ux, 0, uz))))       # alignment bar screw
         struts = s if struts is None else struts.union(s)
     parts["struts"] = struts
     dg, _ = diagonals()

@@ -273,7 +273,9 @@ def cage_sheets(pdf):
     # ---------------------------------------------------------------- 10 cage bars
     fig, done = page(pdf, "10", "Upper cage: posts, focuser rails, baffle clip", al, "4 posts · 1 + 1 rails · 8 clips", "sheet10_cage_bars.png")
     p = near(parts["struts"], *[uc.R_BOLT * c for c in rad(45)])
-    view(fig, [0.02, 0.12, 0.20, 0.76], p, rad(45), Y, "POST x 4, outer face (lower ring at the bottom)", {0.201: "#10 through: vane stud"})
+    view(fig, [0.02, 0.12, 0.20, 0.76], p, neg(rad(45)), Y, "POST x 4, inner face (lower ring at the bottom)", {0.201: "#10 through: vane stud", 0.159: f"#21 x {uc.ALIGN_TAP['deep']:.2f}, tap 10-32 x 0.45: alignment bar"})
+    bar = uc.alignment_bar()
+    view(fig, [0.61, 0.12, 0.17, 0.76], bar, Y, (0, 0, 1), "ALIGNMENT BAR (tool), edge view", {}, steps=True)
     view(fig, [0.24, 0.50, 0.15, 0.30], p, Y, rad(45), "POST, either end", {0.201: "#7 drill x 0.60, tap 1/4-20 x 0.5, both ends"})
     rx = uc.RAIL_X
     r1, r2 = near(parts["board_rails"], rx, 0, uc.RAIL_Z), near(parts["board_rails"], rx, 0, -uc.RAIL_Z)
@@ -283,7 +285,9 @@ def cage_sheets(pdf):
     c = near(parts["baffle_clips"], *[8.8 * k for k in rad(18)][:1], uc.y_lo_in, 8.8 * math.sin(math.radians(18)))
     view(fig, [0.80, 0.18, 0.18, 0.28], c, Y, rad(18), "BAFFLE CLIP x 8 (ASA print or 6061)", {0.144: "through, #6 clearance"})
     text(fig, 0.23, 0.42, ["Both rails are 3/4 x 1/2 bar, 7.50 long.", "The second rail is the same without", "the ballast tap.", "Post and rail lengths: all six equal",
-                           "within 0.003 (they set the rings", "parallel)."])
+                           "within 0.003 (they set the rings", "parallel).", "",
+                           "ALIGNMENT BAR: 1/2 square bar, ends at", "45 deg. 1/16 target hole through the", "middle, square to the long face.",
+                           "Each end: 0.201 through, square to the", "cut, centred on it; 0.34 counterbore", "leaving 0.20 under the head.", "Screws: #10-32 x 5/8 SHCS."])
     done()
 
     # ---------------------------------------------------------------- 11 diagonals
