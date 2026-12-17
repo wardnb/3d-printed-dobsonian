@@ -1,0 +1,123 @@
+{
+ "weight_lb": {
+  "panels": 21.61,
+  "corner_blocks": 3.25,
+  "forks_studs_levers": 1.0,
+  "plugs": 2.05,
+  "lid_and_cover": 5.62
+ },
+ "clashes": [
+  [
+   "mirror_board",
+   "cell_bushings",
+   0.002
+  ],
+  [
+   "mirror_board",
+   "cell_bushings",
+   0.002
+  ],
+  [
+   "mirror_board",
+   "cell_bushings",
+   0.002
+  ],
+  [
+   "corner_90_plug_a",
+   "corner_90_fork",
+   0.002
+  ],
+  [
+   "corner_90_plug_b",
+   "corner_90_fork",
+   0.002
+  ],
+  [
+   "corner_210_plug_a",
+   "corner_210_fork",
+   0.002
+  ],
+  [
+   "corner_210_plug_b",
+   "corner_210_fork",
+   0.002
+  ],
+  [
+   "corner_330_plug_a",
+   "corner_330_fork",
+   0.002
+  ],
+  [
+   "corner_330_plug_b",
+   "corner_330_fork",
+   0.002
+  ]
+ ],
+ "height_with_Ds": 21.8,
+ "swing_belly": 20.61,
+ "swing_old": 21.18,
+ "closest": [
+  [
+   0.07,
+   "side_plain",
+   "cable_rocker_lead",
+   90
+  ],
+  [
+   0.12,
+   "side_drive",
+   "alt_jackshaft_8mm",
+   48
+  ],
+  [
+   0.135,
+   "side_drive",
+   "alt_roller_blocks",
+   90
+  ],
+  [
+   0.135,
+   "side_plain",
+   "alt_roller_blocks",
+   90
+  ],
+  [
+   0.14,
+   "side_drive",
+   "alt_pinion_20T",
+   90
+  ],
+  [
+   0.23,
+   "side_drive",
+   "cable_alt_motor",
+   84
+  ],
+  [
+   0.23,
+   "side_drive",
+   "cable_az_motor",
+   78
+  ],
+  [
+   0.31,
+   "side_drive",
+   "cable_home_switch",
+   84
+  ]
+ ],
+ "balance": {
+  "swapped_out_lb": 26.0,
+  "old": {
+   "lb": 96.4,
+   "along_inlb": 44,
+   "across_inlb": -58
+  },
+  "new": {
+   "lb": 99.8,
+   "along_inlb": 5,
+   "across_inlb": -30
+  },
+  "axis_moves_toward_mirror_in": 0.39
+ }
+}

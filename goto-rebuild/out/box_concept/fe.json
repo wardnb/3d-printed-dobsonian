@@ -1,0 +1,116 @@
+{
+ "OLD box, stubs pinned at both boards (mcage_fe)": {
+  "drift_mm": 0.0375,
+  "after45_mm": 0.0254,
+  "cage_side_lbin": 2050,
+  "cage_updown_lbin": 365
+ },
+ "rigid box (mcage_fe)": {
+  "drift_mm": 0.0439,
+  "after45_mm": 0.0309,
+  "cage_side_lbin": 12638,
+  "cage_updown_lbin": 11939
+ },
+ "OLD OLD box with wings, panel model": {
+  "drift_mm": 0.2534,
+  "after45_mm": 0.1551,
+  "cage_side_lbin": 7606,
+  "cage_updown_lbin": 1083
+ },
+ "OLD   mesh check, finer": {
+  "drift_mm": 0.2267,
+  "after45_mm": 0.1365,
+  "cage_side_lbin": 8100,
+  "cage_updown_lbin": 1164
+ },
+ "NEW: 18 mm sides/board/ring, 12 mm walls": {
+  "drift_mm": 0.0372,
+  "after45_mm": 0.0298,
+  "cage_side_lbin": 8334,
+  "cage_updown_lbin": 5226,
+  "panel_lb": {
+   "sides": 10.0,
+   "walls": 7.0,
+   "board": 5.8,
+   "ring": 3.2,
+   "total": 26.0
+  }
+ },
+ "  mesh check, finer": {
+  "drift_mm": 0.0511,
+  "after45_mm": 0.0305,
+  "cage_side_lbin": 8686,
+  "cage_updown_lbin": 5424,
+  "panel_lb": {
+   "sides": 10.0,
+   "walls": 7.0,
+   "board": 5.7,
+   "ring": 3.1,
+   "total": 25.9
+  }
+ },
+ "  6 mm walls": {
+  "drift_mm": 0.0485,
+  "after45_mm": 0.0355,
+  "cage_side_lbin": 8141,
+  "cage_updown_lbin": 4207,
+  "panel_lb": {
+   "sides": 10.0,
+   "walls": 3.5,
+   "board": 5.8,
+   "ring": 3.2,
+   "total": 22.5
+  }
+ },
+ "  no front/back walls (open)": {
+  "drift_mm": 0.9381,
+  "after45_mm": 0.6831,
+  "cage_side_lbin": 7413,
+  "cage_updown_lbin": 410,
+  "panel_lb": {
+   "sides": 10.0,
+   "board": 5.8,
+   "ring": 3.2,
+   "total": 18.9
+  }
+ },
+ "  12 mm sides, 6 mm walls": {
+  "drift_mm": 0.0871,
+  "after45_mm": 0.055,
+  "cage_side_lbin": 6308,
+  "cage_updown_lbin": 3621,
+  "panel_lb": {
+   "sides": 6.7,
+   "walls": 3.6,
+   "board": 5.8,
+   "ring": 3.2,
+   "total": 19.2
+  }
+ },
+ "  6 mm walls, 1/4 aluminium ring": {
+  "drift_mm": 0.0478,
+  "after45_mm": 0.0347,
+  "cage_side_lbin": 7745,
+  "cage_updown_lbin": 4145,
+  "panel_lb": {
+   "sides": 10.0,
+   "walls": 3.5,
+   "board": 5.8,
+   "ring": 4.5,
+   "total": 23.8
+  }
+ },
+ "  6 mm walls, 12 mm board": {
+  "drift_mm": 0.2866,
+  "after45_mm": 0.1996,
+  "cage_side_lbin": 8118,
+  "cage_updown_lbin": 4162,
+  "panel_lb": {
+   "sides": 10.0,
+   "walls": 3.5,
+   "board": 3.8,
+   "ring": 3.2,
+   "total": 20.5
+  }
+ }
+}
