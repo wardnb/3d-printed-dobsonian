@@ -32,6 +32,8 @@
       1.41
     ]
   },
+  "floor_hole_to_cutout_in": 1.73,
+  "floor_holes_clear_of_cutouts": true,
   "parts": [
     {
       "part": "rocker_floor",
@@ -64,6 +66,50 @@
       ],
       "stock": "18 mm Baltic birch",
       "dxf": "rocker_wall_plain_18mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "battery_shelf",
+      "qty": 1,
+      "size_in": [
+        3.5,
+        8.2
+      ],
+      "stock": "1/2 in birch",
+      "dxf": "battery_shelf_12mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "battery_shelf_cheek",
+      "qty": 2,
+      "size_in": [
+        3.0,
+        2.0
+      ],
+      "stock": "1/2 in birch",
+      "dxf": "battery_shelf_cheek_12mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "electronics_lid_rear",
+      "qty": 1,
+      "size_in": [
+        5.35,
+        7.6
+      ],
+      "stock": "1/4 in birch ply",
+      "dxf": "electronics_lid_rear_6mm-birch.dxf",
+      "fits_altmill": true
+    },
+    {
+      "part": "electronics_lid_front",
+      "qty": 1,
+      "size_in": [
+        8.8,
+        4.6
+      ],
+      "stock": "1/4 in birch ply",
+      "dxf": "electronics_lid_front_6mm-birch.dxf",
       "fits_altmill": true
     },
     {
@@ -163,7 +209,7 @@
         6.59
       ],
       [
-        -0.75,
+        -0.45,
         5.49
       ],
       [
@@ -184,11 +230,11 @@
       ],
       [
         2.32,
-        1.53
+        2.08
       ],
       [
         2.32,
-        2.28
+        2.78
       ],
       [
         6.88,
@@ -246,20 +292,38 @@
       "ok": true
     },
     "detail_plates": {
-      "drive_arm_plate_A": {
-        "qty": 2,
+      "drive_arm_plate_A_alt": {
+        "qty": 1,
         "size_in": [
           6.22,
-          2.64
+          2.8
         ],
         "stock": "quarter-inch-6061",
         "note": ""
       },
-      "drive_arm_plate_B": {
-        "qty": 2,
+      "drive_arm_plate_A_az": {
+        "qty": 1,
         "size_in": [
           6.22,
-          2.64
+          2.8
+        ],
+        "stock": "quarter-inch-6061",
+        "note": ""
+      },
+      "drive_arm_plate_B_alt": {
+        "qty": 1,
+        "size_in": [
+          6.22,
+          2.8
+        ],
+        "stock": "quarter-inch-6061",
+        "note": ""
+      },
+      "drive_arm_plate_B_az": {
+        "qty": 1,
+        "size_in": [
+          6.22,
+          2.8
         ],
         "stock": "quarter-inch-6061",
         "note": ""
@@ -289,7 +353,7 @@
           2.65
         ],
         "stock": "quarter-inch-6061",
-        "note": "four 1/4 wall bolts; 3/8 arm pivot; 10-24 tapped for the brake rocker's shoulder screw; two #10 for the spring block"
+        "note": "four 1/4-20 flat heads to the wall; 3/8-16 tap for the arm pivot stud; 10-24 tap for the brake rocker's shoulder screw; two #10 flat heads from the BACK into the spring block"
       },
       "alt_cam_cheek": {
         "qty": 2,
@@ -298,7 +362,7 @@
           2.92
         ],
         "stock": "eighth-inch-6061",
-        "note": "1/4 cross-pin hole 0.13 off the cam centre; #10 for the grip spacer"
+        "note": "1/8 cross-pin hole 0.13 off the cam centre; #10 for the grip screw"
       },
       "az_cam_disc": {
         "qty": 1,
@@ -317,6 +381,51 @@
         ],
         "stock": "quarter-inch-6061",
         "note": "3/8 shaft hole; clamp slot or set screw"
+      },
+      "az_base_bracket": {
+        "qty": 1,
+        "size_in": [
+          4.1,
+          0.9
+        ],
+        "stock": "quarter-inch-6061",
+        "note": ""
+      },
+      "az_brake_bracket": {
+        "qty": 1,
+        "size_in": [
+          2.65,
+          0.9
+        ],
+        "stock": "three-sixteenths-6061",
+        "note": ""
+      },
+      "brake_shoe_alt": {
+        "qty": 1,
+        "size_in": [
+          1.46,
+          0.82
+        ],
+        "stock": "6061-bar",
+        "note": ""
+      },
+      "brake_shoe_az": {
+        "qty": 1,
+        "size_in": [
+          1.55,
+          0.85
+        ],
+        "stock": "6061-bar",
+        "note": ""
+      },
+      "az_cam_bracket": {
+        "qty": 1,
+        "size_in": [
+          1.43,
+          1.64
+        ],
+        "stock": "three-quarter-6061",
+        "note": ""
       }
     },
     "brake": {
@@ -362,10 +471,10 @@
       "ok": true,
       "note": "1/4 ID x 1/2 OD drill bushing, outer face of the drive-side D only; drill with the tube locked plumb"
     },
-    "arm_plates_lb_per_axis": 0.52,
+    "arm_plates_lb_per_axis": 0.54,
     "arm_plate_size_in": [
       6.22,
-      2.64
+      2.8
     ],
     "holes_A": [
       [
@@ -387,8 +496,8 @@
         "1/4 guide rod"
       ],
       [
-        -0.55,
-        0.55,
+        -0.75,
+        0.1,
         0.201,
         "#10 standoff"
       ],
@@ -425,8 +534,8 @@
         "1/4 guide rod"
       ],
       [
-        -0.55,
-        0.55,
+        -0.75,
+        0.1,
         0.201,
         "#10 standoff"
       ],
@@ -571,9 +680,13 @@
   ],
   "blank_overlaps": [],
   "blank_parts_unplaced": {
-    "rocker_floor": 1
+    "rocker_floor": 1,
+    "battery_shelf": 1,
+    "battery_shelf_cheek": 2,
+    "electronics_lid_rear": 1,
+    "electronics_lid_front": 1
   },
-  "floor_note": "rocker_floor: rip the 24.4 strip to 24.06 and crosscut to 27.42 on the table saw; the AltMill (or a hand drill from the DXF) does the pivot and pilot holes",
+  "floor_note": "rocker_floor: rip the 24.4 strip to 24.06 and crosscut to 27.42 on the table saw; the AltMill does the pivot, the four roller cutouts and the screw holes, underside up",
   "sheets_5x5": "3: each ripped into two 24.4 x 60 strips; sheet 3 strip B = floor (27.4) + ring thirds blank (32.3)",
   "layout_ok": true,
   "az_track_nest_12x48_ok": true,

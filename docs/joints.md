@@ -19,7 +19,7 @@ How to use it:
 | --- | --- |
 | Focuser to board | FTF2015 base bolt circle not measured. The placeholder focuser's knobs run into a board rail (the one overlap `assembly_audit.py` still lists): measure the knob shaft's height above the base, its offset from the drawtube axis, the knob diameters and the tip-to-tip length |
 | Sizes of bought parts drawn as boxes | Servo II, boost converter, Pocket Powerbox, USB-C PD adapter, battery, microswitch, spring plunger: ASSUMED until in hand |
-| Small parts with no drawing yet | Brake shoe block, az striker, az cam bracket, parking-lock block, electronics lids, battery shelf: they are solids in the STEP but have no DXF or dimensioned sheet |
+| Parts with a STEP solid but no dimensioned sheet | Cage posts, node and clevis blocks, focuser rails, spider hub and studs, secondary holder body, cell guard posts, pivot posts, trunk posts, baffle clips. Cut sizes are in the cut plan; hole positions only in the STEP. (Sheets 5-9 of `out/drawings/all_sheets.pdf`, 2026-12-16, cover the drive, strut and base blocks) |
 
 **Pole pair into its cups (found OPEN and fixed 2026-12-13; `pole_insertion.py`).** A pair is rigid, so it enters its
 two cups along the bisector of its pole axes, 12.1–12.4° off each cup's axis. The cones allow that; the screw and
@@ -114,18 +114,21 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Rocker walls, ends, floor | Glue + screws | Not drawn |
 | Az roller blocks to floor | Hung through floor cutouts under 1/8" flange plates, four #10-32 into the block cheeks | Plates drawn, screws not |
 | Rocker on the ground ring | Gravity on four az rollers; centred by the pivot bolt in an FR6 bearing | Drawn |
-| Pivot housing on the floor | Screws | Not drawn |
+| Pivot housing on the floor | Three #6 × 3/4 flat-head wood screws, flush | Holes only (sheet 8) |
 | Az track on the ground ring | #8 FHCS, flush | Holes only |
 | Ground ring layers and arms | Glue; upper thirds screwed to the arms through four pilots each | Pilots only |
 | Hub and arms | Glue + screws | Not drawn |
 | Az belt on the ring rim | Glued teeth-out | Drawn |
 | Az encoder | Ring disc pressed on the pivot bolt; plate on the disc boss; #8 shoulder screw in the floor | Drawn (sizes partly ASSUMED) |
-| Alt drive base plate to the wall | 1/4" bolts (`drive.wall_holes`) | Holes only |
-| Drive arm on its pivot | 3/8" shoulder bolt, spacers, nyloc | Drawn |
+| Alt drive base plate to the wall | Four 1/4-20 FLAT HEADS, flush (arm plate A runs 0.1" over them); the spring block is screwed on from behind first (two #10-32 flat heads) | Holes only |
+| Drive arm on its pivot | Alt: 3/8" stud threaded into the base plate, nyloc outside. Az: 3/8" bolt through the strip. Spacers both sides and between the plates | Drawn |
 | Arm plates A and B | Three #10 standoffs; their six screws are FLAT HEADS countersunk flush in the plates' outer faces (plate A runs 0.1" off the base plate, and the motor flange lies over the +3.10 standoff on plate B). In before the motor | Standoffs drawn, screws as holes |
 | Motor on plate B | Four #6-32 through the flange | Drawn |
 | Pulleys and pinion | Set screws on the shafts | Not drawn |
-| Az bracket to the wall | Angle + screws | Not drawn |
+| Az bracket to the wall | Strip under a 2 × 2 × 1/4 angle (two #10-32), angle to the wall with two 1/4-20 from inside the rocker | Holes only |
+| Az extension spring | One hook round the tail spacer, the other in a 3/4 angle on the wall (two #10 flat-head wood screws, put on BEFORE the arm) | Anchor drawn, screws as holes |
+| Az arm tail | One 1/4-20 × 1-3/4 SHCS up through striker, plate A, spacer, plate B into the cam follower block | Drawn |
+| Lateral tabs (four) on the alt roller blocks | Two #8-32 × 3/8 each into the block's outboard cheek, round the shoulder bolt's head | Holes only |
 | Pivot post in the ground hub | 3/8" precision shaft in a reamed 3" × 1/2" 6061 plate under the hub: retaining compound + cross set screw; plate held by four #10 × 1" up into the ply. Nothing on top: the rocker lifts off | Drawn |
 | Feet | Three levelling feet, 3/8-16 stud into a threaded insert in the arm, jam nut | Drawn |
 | Alt clutch lever | Forked cam on a 1/4" cross pin through the guide rod, which is fixed in the spring block. Grip = a 1/2" bar through both cheeks standing 1.3" outboard of them (as a spacer between the cheeks it sat 0.8" from the D's web at the zenith) | Drawn |
@@ -135,9 +138,9 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Parking lock block | Two 1/4-20 through the drive wall | Holes in the wall DXF; plunger drawn retracted |
 | Home switch | Screwed to the lock block | Drawn as a box |
 | Servo II, boost (rear end), mini PC, Powerbox, PD adapter (front end) → rocker floor | Lying on the floor inside the rocker: Servo II on four #8 wood screws through the 3/16" holes in its plate (99 × 148 mm pattern) into the floor, the rest on screws or hook-and-loop | Boxes drawn touching the floor; screws not |
-| Electronics lids (two) → floor | 1/4" ply lid on four 1/4" standoffs, screws up through the floor | Lids and standoffs drawn, screws not |
+| Electronics lids (two) → floor | 1/4" ply lid on four #6-32 standoffs (1-1/8" rear, 1-1/4" front), screws up through the floor | Lids and standoffs drawn, screws as holes |
 | Cable holes | Ø0.75 × 2 in the drive wall (y 4.12 and 5.17, 2.97" above the floor), Ø0.6 behind the battery and Ø0.9 under the front horn post in the plain wall, Ø0.5 in the floor at (5.9, −5.3); rubber grommets | Holes drawn and in the DXFs; grommets not |
-| Battery | Stands on a 1/2" shelf on two cleats on the plain wall's outer face; strap | Shelf drawn; strap and shelf screws not |
+| Battery | On a 1/2" shelf with two cheeks; four #8 × 1-1/2 from INSIDE the rocker through the plain wall into the cheeks' edges, shelf glued and screwed up into the cheeks; strap | Shelf, cheeks and holes drawn; strap not |
 
 ## Cables (solids since 2026-12-13, `cables.py`)
 

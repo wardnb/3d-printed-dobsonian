@@ -66,14 +66,23 @@ rep["lift_out_ok"] = (rep["lift_out_clearance_to_top_ring_in"] >= 0.2 and rep["l
 rep["bolt_circle_r_in"] = c["r_bolt"]
 
 # --- cut files
-def dxf(flat, t, name):
-    sec = flat.section(t * IN / 2)
-    cq.exporters.export(sec, os.path.join(OUT, name + ".dxf"))
-    return sec
+import dxf_ops as X
+
+
+def dxf(flat, t, name, ops=(), notes=()):
+    return X.write(flat, t / 2, os.path.join(OUT, name + ".dxf"), ops=ops, notes=notes)
+
+
+fr_ops = []                                                   # the frame's outline is drawn looking at its UNDERSIDE
+for x_, z_, d_, n_ in cell.frame_holes():
+    if "countersink on the UNDERSIDE" in n_:
+        fr_ops.append(X.csk(x_, z_, "#10" if n_.startswith("#10") else "1/4", why="stiffening bars" if n_.startswith("#10") else "pivot posts"))
+    elif "counterbore" in n_:
+        fr_ops.append(X.cbore(x_, z_, c["pad_cbore_d"], c["pad_h"], why="rest buttons, face flush"))
 
 
 secs = dict(
-    frame=dxf(cell.frame_flat(), c["frame_t"], "cell_frame_half-inch-6061-or-MIC6"),
+    frame=dxf(cell.frame_flat(), c["frame_t"], "cell_frame_half-inch-6061-or-MIC6", ops=fr_ops, notes=["UNDERSIDE (away from the mirror) UP"] + X.hole_notes(cell.frame_holes())),
     triangle=dxf(cell.tri_flat(cell.pads()[0]), c["tri_t"], "cell_triangle_x3_quarter-inch-6061"),
     gusset=dxf(cell.gusset_flat(), c["gusset_t"], "cell_edge_gusset_x2_half-inch-6061"),
 )

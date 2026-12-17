@@ -104,9 +104,9 @@ def notes(fig, lines, x=0.04, y=0.17, fs=7.5):
     fig.text(x, y, "\n".join(lines), fontsize=fs, va="top", family="monospace", color=INK)
 
 
-def title_block(fig, name, material, qty, sheet):
+def title_block(fig, name, material, qty, sheet, date="2026-12-16"):
     fig.text(0.04, 0.955, f"16\" GoTo Dob rebuild  —  {name}", fontsize=14, fontweight="bold", color=INK)
-    fig.text(0.04, 0.925, f"{material}  ·  qty {qty}  ·  inches  ·  from the CadQuery model, 2026-11-08  ·  {sheet}", fontsize=8.5, color="#3b4654")
+    fig.text(0.04, 0.925, f"{material}  ·  qty {qty}  ·  inches  ·  from the CadQuery model, {date}  ·  {sheet}", fontsize=8.5, color="#3b4654")
 
 
 # ------------------------------------------------------------------ parts in their own frames
@@ -150,7 +150,7 @@ def plug_local():
     """Cone plug with its axis along +y, cup apex (geometric) at the origin, nose face at S_NOSE."""
     plug = T.cone(T.NOSE_D / 2, T.POLE_OD / 2, T.S_SHOULDER - T.S_NOSE, (0, T.S_NOSE, 0), (0, 1, 0))
     plug = plug.union(T.cyl(T.POLE_OD / 2, T.SHOULDER_L, (0, T.S_SHOULDER, 0), (0, 1, 0)))
-    plug = plug.union(T.cyl(T.BORE / 2 - 0.003, T.SHANK_L, (0, T.S_SHOULDER + T.SHOULDER_L, 0), (0, 1, 0)))
+    plug = plug.union(T.cyl(T.SHANK_D / 2, T.SHANK_L, (0, T.S_SHOULDER + T.SHOULDER_L, 0), (0, 1, 0)))
     plug = plug.cut(T.cyl(0.1005, 0.55, (0, T.S_NOSE, 0), (0, 1, 0)))                  # 1/4-20 tap drill
     screw = T.cyl(0.125, T.HEAD_SHANK, (0, T.S_NOSE, 0), (0, -1, 0))
     screw = screw.union(T.cyl(T.HEAD_D / 2, T.HEAD_H, (0, T.S_NOSE - T.HEAD_SHANK, 0), (0, -1, 0)))
@@ -163,7 +163,7 @@ def sheet_socket(pdf):
     blk = P["block"]
     Tt, Rr, Hh = T.BLOCK_T, T.BLOCK_R, T.BLOCK_H
     fig = plt.figure(figsize=(17, 11))
-    title_block(fig, "Socket block (truss cone sockets, gib clamps)", "6061-T6 from 2-1/4 sq bar, faced 3.60 t × 2.00 r × 2.10 u", "3 (point + 2 back; 210 = 330)", "sheet 1/4")
+    title_block(fig, "Socket block (truss cone sockets, gib clamps)", "6061-T6 from 2-1/4 sq bar, faced 3.60 t × 2.00 r × 2.10 u", "3 (point + 2 back; 210 = 330)", "sheet 1")
     # top view: look down -y, page up = -z (inside face at the top of the page? keep outside face at the top)
     ax = fig.add_axes([0.04, 0.50, 0.44, 0.40])
     draw_view(ax, blk, (0, 1, 0), (0, 0, 1), "TOP (cup face). Outside face at the top of the view; x = tangential")
@@ -229,7 +229,7 @@ def sheet_socket(pdf):
 def sheet_gib(pdf):
     g = gib_local(); pl = plate_local()
     fig = plt.figure(figsize=(17, 11))
-    title_block(fig, "Gib pin and retainer plate (gib clamp)", "gib: O1 drill rod 5/8; plate: 1/8 steel", "6 + 6", "sheet 2/4")
+    title_block(fig, "Gib pin and retainer plate (gib clamp)", "gib: O1 drill rod 5/8; plate: 1/8 steel", "6 + 6", "sheet 2")
     ax = fig.add_axes([0.04, 0.52, 0.55, 0.38])
     draw_view(ax, g, (0, 0, 1), (0, 1, 0), "GIB, side view (tip at the right; wedge flat on the underside; slot through, vertical)")
     ax.set_xlim(-0.6, 2.0); ax.set_ylim(-0.9, 0.9)
@@ -254,9 +254,10 @@ def sheet_gib(pdf):
     diam(ax, (0, 0), 0.13, "Ø0.26: press a 1/4-20 PEM nut (or tap + Loctite insert)", ang=-60, L=0.5)
     diam(ax, (-T.RET_DT, T.RET_DY), 0.085, "Ø0.17 ×2: #8-32 × 1/2 into the block face", ang=150, L=0.4)
     notes(fig, [
-        "Gib: cut 1.20 from 5/8 drill rod; mill the 0.34 slot 0.60 deep from the tip and the 8° flat along the whole underside with the rod in a V-block on the",
+        f"Gib: cut {T.GIB_L:.2f} from 5/8 drill rod; mill the 0.34 slot 0.60 deep from the tip and the 8° flat along the whole underside with the rod in a V-block on the",
         "AltMill (flat 0.105 below the axis at the tip, 0.154 at 0.35 from the tip = the contact when engaged, 0.27 at the rear). The round top and sides guide it in the bore.",
-        "Released: tip 0.80 in from the face (head passes). Engaged: tip ~1.15 in. Travel 0.35 = ~7 turns of the 1/4-20 knob.",
+        f"Released: tip {T.GIB_TIP_ENGAGED - T.GIB_TRAVEL:.2f} in from the face (head passes). Engaged: tip ~{T.GIB_TIP_ENGAGED:.2f} in. Travel {T.GIB_TRAVEL:.2f} = ~{T.GIB_TRAVEL * 20:.1f} turns of the 1/4-20 knob.",
+        "The plate stands on a 1/2 spacer block (gib_retainer_spacer DXF, D0.64 hole); the gib backs out into it.",
         "If a tightened joint will not release with a tap after the knob is backed off, recut the wedge at 10° (20% less pull, still > 150 lb).",
     ], y=0.07)
     pdf.savefig(fig); fig.savefig(os.path.join(OUT, "sheet2_gib_and_plate.png"), dpi=110); plt.close(fig)
@@ -265,13 +266,13 @@ def sheet_gib(pdf):
 def sheet_plug(pdf):
     plug, screw = plug_local()
     fig = plt.figure(figsize=(17, 11))
-    title_block(fig, "Cone plug (bonded into each carbon pole's base end)", "6061 from 1-3/8 round bar (Vortex rotary, continuous spiral)", "6 (+ 6 pair-end plugs are plain spigots)", "sheet 3/4")
+    title_block(fig, "Cone plug (bonded into each carbon pole's base end)", "6061 from 1-3/8 round bar (Vortex rotary, continuous spiral)", "6 (+ 6 pair-end plugs are plain spigots)", "sheet 3")
     ax = fig.add_axes([0.04, 0.12, 0.60, 0.78])
     draw_view(ax, plug.union(screw), (0, 0, 1), (0, 1, 0), "SIDE VIEW, pole axis vertical; cup apex at y = 0; head screw fitted")
     ax.set_xlim(-2.2, 2.4); ax.set_ylim(-0.8, 3.6)
     y_sh = T.S_SHOULDER
     dim(ax, (-T.POLE_OD / 2, y_sh + T.SHOULDER_L), (T.POLE_OD / 2, y_sh + T.SHOULDER_L), 0.25, f"Ø{T.POLE_OD:.3f} shoulder (= tube OD)")
-    dim(ax, (-(T.BORE / 2 - 0.003), 3.4), ((T.BORE / 2 - 0.003), 3.4), 0.0, f"Ø{T.BORE - 0.006:.3f} shank (tube ID − 0.006; re-cut to the measured tube)")
+    dim(ax, (-T.SHANK_D / 2, 3.4), (T.SHANK_D / 2, 3.4), 0.0, f"Ø{T.SHANK_D:.3f} shank (the SMALLEST bore measured; measure all six tube ends)")
     dim(ax, (-T.NOSE_D / 2, T.S_NOSE), (T.NOSE_D / 2, T.S_NOSE), -0.45, f"Ø{T.NOSE_D:.2f} nose")
     dim(ax, (1.0, T.S_NOSE), (1.0, y_sh), 0.0, f"{y_sh - T.S_NOSE:.3f} cone (60° incl.)", vertical=True)
     dim(ax, (1.0, y_sh), (1.0, y_sh + T.SHOULDER_L), 0.0, f"{T.SHOULDER_L:.2f}", vertical=True)
@@ -285,7 +286,7 @@ def sheet_plug(pdf):
     notes(fig, [
         "Turn as one continuous spiral on the Vortex (A one way, X/Z following nose → cone → shoulder → shank); rough in depth passes, one finish pass.",
         "Bond 1.75 shank into the tube with structural epoxy (DP420); the shoulder stops against the tube end. Cone seats in the 60° cup from r 0.35 to 0.62.",
-        "The geometric apex (y = 0) is the truss node; the nose face sits 0.346 above it. Pole node-to-node 37.30 / 37.35 sets the tube cut length (35.87 / 35.92).",
+        "The geometric apex (y = 0) is the truss node; the nose face sits 0.346 above it. The pole cut length follows from L (secondary to focus), still PROVISIONAL: do not cut poles from this sheet.",
     ], y=0.10)
     pdf.savefig(fig); fig.savefig(os.path.join(OUT, "sheet3_cone_plug.png"), dpi=110); plt.close(fig)
 
@@ -293,7 +294,7 @@ def sheet_plug(pdf):
 def sheet_rollers(pdf):
     G = json.load(open("out/params.json"))["rocker"]
     fig = plt.figure(figsize=(17, 11))
-    title_block(fig, "Roller blocks (alt: saddle on the wall; az: hung through the floor)", "6061 from 1-1/2 × 2 bar, faced 1.40 wide", "4 alt + 4 az", "sheet 4/4")
+    title_block(fig, "Roller blocks (alt: saddle on the wall; az: hung through the floor)", "6061 from 1-1/2 × 2 bar, faced 1.40 wide", "4 alt + 4 az", "sheet 4")
     for col, (h, saddle, name) in enumerate(((G["blk_h_alt"], True, "ALT block"), (G["blk_h_az"], False, "AZ block"))):
         b, r, a = rocker.roller_block(G, h, saddle)
         x0 = 0.04 + col * 0.48
@@ -322,6 +323,7 @@ def sheet_rollers(pdf):
         "Frame: X = roller axis (block width 1.40), Y = tangential along the track (2.00), Z = toward the track. Roller R10 5/8 × 1-3/8 × 11/32 on a 5/8 × 1 shoulder bolt,",
         "bolt head outboard (alt) / radially outboard (az, the floor cutout is 0.5 wider on that side). Roller protrudes 0.24 past the block top.",
         "Alt: block saddles the wall top in its notch (wall top at R + 2.0), two 1/4-20 × 2 cross bolts; 1/8 Al + 1/16 PTFE tab on the outer face as the lateral stop.",
+        "Alt, outboard cheek: two #8-32 x 0.35 taps at ±0.72, 1.10 below the block top, for the lateral tab (sheet 8). Cross bolts: tap 1/4-20 in the INBOARD cheek, clearance outboard.",
         "Az: roller side DOWN; block hangs through a 1.94 × 2.04 floor cutout, 0.79 below the floor, under a 1/8 flange plate (2.4 × 3.0) on 4× #10-32.",
     ], y=0.06)
     pdf.savefig(fig); fig.savefig(os.path.join(OUT, "sheet4_roller_blocks.png"), dpi=110); plt.close(fig)
@@ -333,4 +335,6 @@ if __name__ == "__main__":
         sheet_gib(pdf)
         sheet_plug(pdf)
         sheet_rollers(pdf)
+        import drawings_small
+        drawings_small.sheets(pdf)
     print("wrote", OUT)

@@ -132,7 +132,7 @@ def derive(P, R, swing, panel_x):
     # electronics on the floor (x0, x1, y0, y1, height), lids (x0, x1, y0, y1, underside), cable holes: see build()
     G["elec"] = dict(sitech=(0.6, 5.128, -12.0, -5.7, 0.83), boost=(-2.7, 0.2, -12.8, -9.9, 1.3),
                      minipc=(0.6, 5.76, 9.41, 12.6, 0.72), powerbox=(-2.2, 0.4, 8.7, 12.6, 1.0), pd_adapter=(6.25, 7.15, 10.4, 12.8, 0.8),
-                     lids=[(0.2, 5.55, -13.0, -5.4, 1.13), (-2.7, 6.1, 8.4, 13.0, 1.3)])
+                     lids=[(0.2, 5.55, -13.0, -5.4, 1.125), (-2.7, 6.1, 8.4, 13.0, 1.25)])      # undersides = stock standoff lengths
     G["enc_hole"] = (5.9, -6.3, 0.25)                                               # az encoder lead up through the floor
     _slope = (G["h_horn"] - G["end_h"]) / (G["L"] / 2 - G["y_horn"])
     G["lead_hole"] = (G["y_horn"] + 0.4 - 0.1875 - 0.20 - 0.01, G["h_horn"] - _slope * 0.4 - 0.6 - 0.9, 0.45)   # under the horn post (cables.py)
@@ -214,20 +214,42 @@ D_SPOKES = dict(angles=(38,), w=1.0, hub_r=2.2, fillet=0.35)        # angles fro
 STRUT = dict(y=3.02, z=-12.15, ring_x=6.1, ring_z=-8.65, od=0.625, wall=0.058, head_d=0.875, head_l=1.35, shank_l=0.8, hole=0.266)
 
 
+STRUT_TAP = 0.42
+STRUT_CROSS = (0.15, 0.20)      # the strut's axis crosses each screw's line this deep inside the plug (D end, ring end)
+
+
+def strut_axis(G, y_ring_top, sx):
+    """Strut axis ends (on the wood faces) and direction. The plugs are mitred 60 and 39 deg, so a screw square to the mitre wanders
+    sideways through the plug: with the axis starting AT the screw (until 2026-12-16) the D end's thread broke out of the plug's
+    side. The axis is moved so that it crosses the screw's line part-way down the thread."""
+    S = STRUT
+    qa, qb = v(sx * G["bearing_x_in"], S["y"], S["z"]), v(sx * S["ring_x"], y_ring_top, S["ring_z"])
+    na, nb = cq.Vector(-sx, 0, 0), cq.Vector(0, 1, 0)
+    ca, cb = (q + n * (t * IN) for q, n, t in ((qa, na, STRUT_CROSS[0]), (qb, nb, STRUT_CROSS[1])))
+    d = (cb - ca).normalized()
+    a = ca - d * (STRUT_CROSS[0] * IN / d.dot(na))
+    b = cb + d * (STRUT_CROSS[1] * IN / -d.dot(nb))
+    for q, n, p in ((qa, na, a), (qb, nb, b)):                  # wall left beside the tap drill, at the mouth and at the bottom
+        for t in (0.0, STRUT_TAP):
+            w = S["head_d"] / 2 - 0.1005 - ((q + n * (t * IN) - p).cross(d)).Length / IN
+            assert w > 0.08, f"strut plug: {w:.2f} in of wall beside the thread at depth {t}"
+    return a, b, d
+
+
 def strut_parts(G, y_ring_top, ply):
     """-> {name: Workplane} in the tube frame, both sides. Axis from the D's inner face to the ring's top face."""
     S = STRUT
     tubes, ends, screws = [], [], []
     for sx in (1, -1):
-        a = v(sx * G["bearing_x_in"], S["y"], S["z"])
-        b = v(sx * S["ring_x"], y_ring_top, S["ring_z"])
-        d = (b - a).normalized()
+        a, b, d = strut_axis(G, y_ring_top, sx)
         L = (b - a).Length
         hl = S["head_l"] * IN
-        for p, u, n in ((a, d, v(-sx, 0, 0)), (b, d * -1, v(0, 1, 0))):       # n = wood face normal, toward the strut
+        for p, u, n, q in ((a, d, v(-sx, 0, 0), v(sx * G["bearing_x_in"], S["y"], S["z"])),      # n = wood face normal, toward the strut; q = screw
+                           (b, d * -1, v(0, 1, 0), v(sx * S["ring_x"], y_ring_top, S["ring_z"]))):
             head = cq.Solid.makeCylinder(S["head_d"] / 2 * IN, hl + 2 * IN, p - u * (2 * IN), u)
             keep = cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.normalized().toTuple())).rect(8 * IN, 8 * IN).extrude(4 * IN)
-            ends.append(cq.Workplane("XY").add(head).intersect(keep).val())
+            tap = cq.Solid.makeCylinder(0.1005 * IN, STRUT_TAP * IN, q, n)
+            ends.append(cq.Workplane("XY").add(head).intersect(keep).cut(cq.Workplane("XY").add(tap)).val())
         tubes.append(cq.Solid.makeCylinder(S["od"] / 2 * IN, L - 2 * hl, a + d * hl, d))
         shaft = cq.Solid.makeCylinder(0.125 * IN, 1.5 * IN, v(sx * (G["bearing_x_out"] - D_CBORE[1]), S["y"], S["z"]), cq.Vector(-sx, 0, 0))
         hd = cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, v(sx * (G["bearing_x_out"] - D_CBORE[1]), S["y"], S["z"]), cq.Vector(sx, 0, 0))
@@ -307,6 +329,65 @@ def _rot_x(solid, deg, z0):
     return solid.rotate(v(0, 0, z0), v(1, 0, z0), deg)
 
 
+def drive_mod():
+    import drive
+    return drive
+
+
+# Battery shelf (redrawn 2026-12-16): two cheeks standing on the shelf, one at each end of the battery, screwed from inside the rocker
+# through the plain wall. The cleats drawn before hung BELOW the floor, where there is no wall to screw to.
+SHELF_UP = (0.8, 2.4)
+SHELF = dict(y=-7.0, len_y=8.2, depth=3.5, t=0.5, drop=0.6, cheek_y=3.835, cheek_d=3.0, cheek_h=2.0, screw_h=(0.45, 1.45), slot=(1.1, 0.2, 0.3))
+
+
+def shelf_screws():
+    return [(SHELF["y"] + s * SHELF["cheek_y"], h) for s in (1, -1) for h in SHELF["screw_h"]]
+
+
+def cheek_flat(thick=0.1):
+    """XY solid: x = out from the wall, y = height above the shelf's top face."""
+    k = SHELF
+    return (cq.Workplane("XY").polyline([(a * IN, b * IN) for a, b in [(0, 0), (k["cheek_d"], 0), (k["cheek_d"], 0.6), (1.0, k["cheek_h"]), (0, k["cheek_h"])]])
+            .close().extrude(thick * IN))
+
+
+def shelf_flat(thick=0.1):
+    """XY solid: x = out from the wall (0 = wall edge), y along the wall, centred. Strap slot by the wall."""
+    k = SHELF
+    f = cq.Workplane("XY").center(k["depth"] / 2 * IN, 0).rect(k["depth"] * IN, k["len_y"] * IN).extrude(thick * IN)
+    L, w_, x_ = k["slot"]
+    f = f.cut(cq.Workplane("XY").center(x_ * IN, 0).slot2D(L * IN, w_ * IN, 90).extrude(thick * IN))
+    for s in (1, -1):
+        for x in SHELF_UP:
+            f = f.cut(cq.Workplane("XY").center(x * IN, s * k["cheek_y"] * IN).circle(0.075 * IN).extrude(thick * IN))
+    return f
+
+
+def floor_fixings(G):
+    """Electronics fixings through the floor: [(x, y, dia, note)]. Lid standoffs: #6-32 x 1 flat heads up from the underside; Servo II
+    plate: pilots on its MEASURED 99 x 148 mm hole pattern, centred on its place in the layout."""
+    out = []
+    for x0, x1, y0, y1, _ in G["elec"]["lids"]:
+        out += [(x, y, 0.150, "lid") for x in (x0 + 0.18, x1 - 0.18) for y in (y0 + 0.18, y1 - 0.18)]
+    x0, x1, y0, y1, _ = G["elec"]["sitech"]
+    out += [((x0 + x1) / 2 + a * 49.5 / 25.4, (y0 + y1) / 2 + b * 74 / 25.4, 0.11, "sitech") for a in (1, -1) for b in (1, -1)]
+    return out
+
+
+TAB = dict(hole=1.0, shoulder=0.30, bottom=-1.35, screw=(0.72, -1.10))    # lateral tab on the alt roller block (2026-12-16)
+
+
+def tab_flat(G, thick=0.1):
+    """1/8 6061 lateral tab, XY solid: x along the track, y = height above the block's top. Clears the axle's shoulder-bolt head."""
+    k, h = TAB, G["r_blk_top"] - (G["R"] - 0.5)
+    f = (cq.Workplane("XY").polyline([(a * IN, b * IN) for a, b in [(-1, k["bottom"]), (1, k["bottom"]), (1, k["shoulder"]), (0.5, k["shoulder"] + 0.2), (0.5, h), (-0.5, h), (-0.5, k["shoulder"] + 0.2), (-1, k["shoulder"])]])
+         .close().extrude(thick * IN))
+    f = f.cut(cq.Workplane("XY").center(0, -G["axle_from_top"] * IN).circle(k["hole"] / 2 * IN).extrude(thick * IN))
+    for s in (1, -1):
+        f = f.cut(cq.Workplane("XY").center(s * k["screw"][0] * IN, k["screw"][1] * IN).circle(0.0885 * IN).extrude(thick * IN))
+    return f
+
+
 def wall_flat(G, drive, thick):
     """Rocker wall profile as an XY solid: local X = y (front +), local Y = h above the floor top."""
     L, ha = G["L"], G["h_alt"]
@@ -355,6 +436,12 @@ def wall_flat(G, drive, thick):
         holes += [(y_, z_ - G["floor_top"]) for y_, z_ in drive.wall_holes(G)]       # alt base plate + az bracket leg
     for y, h in holes:
         w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(0.13 * IN).extrude(thick * IN))
+    if drive:                                                                        # pilots for the az spring anchor's #10 wood screws
+        for y, z in drive_mod().spring_anchor(G)[2]:
+            w = w.cut(cq.Workplane("XY").center(y * IN, (z - G["floor_top"]) * IN).circle(0.055 * IN).extrude(thick * IN))
+    else:                                                                            # #8 x 1-1/2 from inside into the battery shelf's cheeks
+        for y, h in shelf_screws():
+            w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(0.085 * IN).extrude(thick * IN))
     for y, h, r_ in G["grommets"]["drive" if drive else "plain"]:                    # cable holes (2026-12-13: wiring inside the rocker)
         w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(r_ * IN).extrude(thick * IN))
     return w, holes
@@ -391,6 +478,8 @@ def roller_block(G, h, saddle):
         b = b.cut(box(0, 0, -h + G["saddle_d"] / 2, G["ply"] + 0.02, G["blk_l"] + 0.1, G["saddle_d"]))
         for dy in (-0.6, 0.6):
             b = b.cut(cyl_x(-1, 2 + G["blk_w"], 0.13, dy, -h + G["saddle_d"] - 0.30))
+        for s in (1, -1):                                          # #8-32 taps in the outboard cheek for the lateral tab
+            b = b.cut(cyl_x(G["blk_w"] / 2 - 0.35, 0.4, 0.068, s * TAB["screw"][0], TAB["screw"][1]))
     else:
         # az: the block hangs roller-side DOWN; four #10-32 tapped 0.6 into the cheeks' upper face (-h) for the flange plate
         for dx in (-0.46, 0.46):
@@ -419,12 +508,13 @@ def roller_parts(G):
                     p = p.mirror("YZ")
                 p = p.translate(v(sx * G["pad_x"], 0, za - G["r_blk_top"]))
                 return _rot_x(p, ang, za)
-            # lateral tab: 1/8 Al on the block's outer face + 1/16 PTFE, face tab_clear off the D's outer face
-            xo = G["bearing_x_out"]
-            x_tab_in = xo + G["tab_clear"]
-            t_tab = G["tab_t"] + 0.0625
-            h_tab = G["r_blk_top"] - (R - 0.5)                             # from the block top up alongside the rim
-            tab = box(x_tab_in + t_tab / 2 - G["pad_x"], 0, h_tab / 2, t_tab, 1.0, h_tab)      # +X = outboard; place() mirrors
+            # lateral tab: 1/8 6061 screwed flat on the block's outer face (two #8-32, round the shoulder bolt's head) with a 1/16 PTFE
+            # strip bonded to the part that stands up beside the rim, face tab_clear off the D's outer face. Until 2026-12-16 it was
+            # drawn standing on the block's top edge with nothing to hold it
+            xf, h_tab = G["blk_w"] / 2, G["r_blk_top"] - (R - 0.5)
+            tab = tab_flat(G, G["tab_t"]).rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 90).translate(v(xf, 0, 0))
+            x_in = G["bearing_x_out"] + G["tab_clear"] - G["pad_x"]
+            tab = tab.union(box((x_in + xf) / 2, 0, (h_tab + 0.04) / 2, xf - x_in, 1.0, h_tab - 0.04))
             tab_w = place(tab)
             bw, rw, aw = place(b), place(r), place(a)
             blocks = bw if blocks is None else blocks.union(bw)
@@ -450,7 +540,7 @@ def roller_parts(G):
             p = p.rotate((0, 0, 0), (1, 0, 0), 180).translate(v(0, 0, -G["blk_h_az"]))
             return p.rotate((0, 0, 0), (0, 0, 1), a).translate(v(x, y, z_top))
         bw, rw, aw = place(b), place(r), place(ax)
-        pl = (box(0, 0, 0.125, G["blk_w"] + 1.0, G["blk_l"] + 1.0, 0.25)                        # flange plate on the floor top
+        pl = (box(0, 0, 0.0625, G["blk_w"] + 1.0, G["blk_l"] + 1.0, 0.125)                       # flange plate on the floor top
               .rotate((0, 0, 0), (0, 0, 1), a).translate(v(x, y, z_top)))
         blocks = bw if blocks is None else blocks.union(bw)
         rollers = rw if rollers is None else rollers.union(rw)
@@ -461,6 +551,15 @@ def roller_parts(G):
     S["az_axles"] = (axles, "STEEL")
     S["az_flange_plates"] = (plates, "ALU")
     return S
+
+
+def pivot_housing(G):
+    """6061 disc on the floor for the FR6 flanged bearing: three #6 flat-head wood screws, flush (the box passes 0.2 over it)."""
+    z = G["floor_z0"] + G["ply"]
+    h = cyl_z(z, 0.3, 0.75).cut(cyl_z(0, 9, 0.4375))
+    for a in (30, 150, 270):
+        h = h.cut(cyl_z(0, 9, 0.072, *polar(0.60, a)))
+    return h
 
 
 def build(G):
@@ -503,7 +602,7 @@ def build(G):
         ra = G["az_pad_r"]
         S["az_track"] = (cyl_z(G["ground_top"], G["az_track_t"], ra + 0.5).cut(cyl_z(G["ground_top"], G["az_track_t"], ra - 0.5)), "ALU")
         # pivot: 3/8 shoulder bolt in a flanged FR6 bearing housed in a 6061 disc on the floor top (zero play)
-        S["pivot_housing"] = (cyl_z(G["floor_z0"] + ply, 0.3, 0.75).cut(cyl_z(0, 9, 0.44)), "ALU")   # FR6 is 9/32 wide; box passes 0.2 over
+        S["pivot_housing"] = (pivot_housing(G), "ALU")   # FR6 is 9/32 wide; box passes 0.2 over
     else:
         pads = None
         for a in G["ground_angles"]:
@@ -538,6 +637,8 @@ def build(G):
                    .rotate((0, 0, 0), (0, 0, 1), a).translate(v(x, y, G["floor_z0"] + ply / 2)))
             floor = floor.cut(cut)
     floor = floor.cut(cyl_z(0, 5, G["enc_hole"][2]).translate(v(G["enc_hole"][0], G["enc_hole"][1], 0)))
+    for x, y, d_, _ in floor_fixings(G):
+        floor = floor.cut(cyl_z(0, 5, d_ / 2, x, y))
     S["rocker_floor"] = (floor, "BIRCH")
     wd, holes_d = wall(G, +1, True)
     wp, holes_p = wall(G, -1, False)
@@ -644,10 +745,15 @@ def build(G):
     bd = 0.6                                                               # shelf dropped 0.6 (2026-12-13): with the measured cage weight the axis and the
     #                                                                        rear roller block came down 0.33 onto the battery top and its cross bolts sat behind it
     S["battery"] = (box(bx_, -7.0, ft - bd + 0.5 + 6.7 / 2, 3.03, 7.13, 6.7), "ELEC")
-    # cleats 0.9 tall (were 1.5): their underside is 0.36 above the ground ring and 0.23 above the az track
-    S["battery_shelf"] = (box(xw - 1.75, -7.0, ft - bd + 0.25, 3.5, 7.6, 0.5)
-                          .union(box(xw - 1.5, -7.0 - 3.3, ft - bd - 0.45, 3.0, 0.5, 0.9))
-                          .union(box(xw - 1.5, -7.0 + 3.3, ft - bd - 0.45, 3.0, 0.5, 0.9)), "BIRCH")
+    k = SHELF
+    z_sh = ft - k["drop"]                                                  # shelf underside; its inner edge bears on the floor's edge
+    sh = shelf_flat(k["t"]).mirror("YZ").translate(v(xw, k["y"], z_sh))
+    for s_ in (1, -1):
+        ck = cheek_flat(k["t"]).translate(v(0, 0, -k["t"] / 2)).rotate((0, 0, 0), (1, 0, 0), 90).mirror("YZ").translate(v(xw, k["y"] + s_ * k["cheek_y"], z_sh + k["t"]))
+        for h_ in k["screw_h"]:                                            # pilots in the cheek's edge
+            ck = ck.cut(cyl_x(xw - 0.8, 0.8, 0.05, k["y"] + s_ * k["cheek_y"], ft + h_))
+        sh = sh.union(ck)
+    S["battery_shelf"] = (sh, "BIRCH")
 
     # ---- 2D flats for the DXFs (XY plane, inches -> mm, thickness 0.1 to section)
     F = {}
@@ -660,7 +766,15 @@ def build(G):
     for n_ in ("rocker_wall_drive", "rocker_wall_plain"):                              # pilots for the gusset screws (from outside)
         for sy in (1, -1):
             for h_ in GUSSET["wall_pilots"]:
-                F[n_]["solid"] = F[n_]["solid"].cut(cq.Workplane("XY").center(sy * GUSSET["y"] * IN, h_ * IN).circle(0.07 * IN).extrude(0.1 * IN))
+                F[n_]["solid"] = F[n_]["solid"].cut(cq.Workplane("XY").center(sy * GUSSET["y"] * IN, h_ * IN).circle(WOOD_CLR / 2 * IN).extrude(0.1 * IN))
+    F["battery_shelf"] = dict(solid=shelf_flat(), stock="1/2 in birch", qty=1, size=(SHELF["depth"], SHELF["len_y"]), thick="12mm")
+    F["battery_shelf_cheek"] = dict(solid=cheek_flat(), stock="1/2 in birch", qty=2, size=(SHELF["cheek_d"], SHELF["cheek_h"]), thick="12mm")
+    for n_, (x0, x1, y0, y1, _z) in zip(("rear", "front"), G["elec"]["lids"]):
+        l_ = cq.Workplane("XY").rect((x1 - x0) * IN, (y1 - y0) * IN).extrude(0.1 * IN)
+        for sx in (1, -1):
+            for sy in (1, -1):
+                l_ = l_.cut(cq.Workplane("XY").center(sx * ((x1 - x0) / 2 - 0.18) * IN, sy * ((y1 - y0) / 2 - 0.18) * IN).circle(0.075 * IN).extrude(0.1 * IN))
+        F["electronics_lid_" + n_] = dict(solid=l_, stock="1/4 in birch ply", qty=1, size=(x1 - x0, y1 - y0), thick="6mm")
     F["rocker_gusset"] = dict(solid=gusset_flat(G), stock="18 mm Baltic birch", qty=4, size=(GUSSET["leg"], GUSSET["leg"]))
     F["rocker_end"] = dict(solid=cq.Workplane("XY").rect(2 * G["wall_in"] * IN, G["end_h"] * IN).extrude(0.1 * IN),
                            stock="18 mm Baltic birch", qty=2, size=(2 * G["wall_in"], G["end_h"]))
@@ -683,7 +797,7 @@ def build(G):
         for r_, da in ((12.3, 4.0), (14.2, 3.5)):          # pilots 0.86" either side of the arm centreline, on the arm
             a = math.radians(da)
             third = third.cut(cq.Workplane("XY").center(sgn * r_ * math.sin(a) * IN, r_ * math.cos(a) * IN)
-                              .circle(0.07 * IN).extrude(0.1 * IN))
+                              .circle(WOOD_CLR / 2 * IN).extrude(0.1 * IN))
     F["ground_ring_third"] = dict(solid=third, stock="18 mm Baltic birch", qty=3, size=(2 * ro * s60, ro - ri * c60))
     # lower layer: the same sector with a half arm width (1.75") taken off each end, parallel to the arm's side
     low = (cq.Workplane("XY").moveTo(-ro * s60 * IN, ro * c60 * IN).threePointArc((0, ro * IN), (ro * s60 * IN, ro * c60 * IN))
@@ -718,15 +832,81 @@ def wing_flat(G, thick=0.1):
             .translate((-(z0 + z1) / 2 * IN, -h / 2 * IN, 0)))
 
 
-def _flat_floor(G):
+def floor_screws(G):
+    """#8 clearance holes in the floor, screwed from below: walls, end boards, gussets."""
     ply = G["ply"]
-    f = cq.Workplane("XY").rect(G["floor_w"] * IN, G["floor_l"] * IN).extrude(0.1 * IN)
-    f = f.cut(cq.Workplane("XY").circle((G["pivot_d"] / 2 + 0.02) * IN).extrude(0.1 * IN))
-    # screw pilots up into the walls and end boards (countersink from below)
     pts = [(sx * (G["wall_in"] + ply / 2), y) for sx in (1, -1) for y in (-12, -6, 0, 6, 12)]
     pts += [(x, sy * (G["depth"] / 2 + ply / 2)) for sy in (1, -1) for x in (-7, 0, 7)]
     pts += [(sx * (G["wall_in"] - d_), sy * GUSSET["y"]) for sx in (1, -1) for sy in (1, -1) for d_ in GUSSET["floor_pilots"]]
-    for x, y in pts:
-        f = f.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(0.07 * IN).extrude(0.1 * IN))
+    return pts
+
+
+WOOD_CLR = 0.177                # #8 wood screw clearance in the first part (pilot 0.11 in the second); was drawn 0.14 in both
+
+
+def _flat_floor(G):
+    f = cq.Workplane("XY").rect(G["floor_w"] * IN, G["floor_l"] * IN).extrude(0.1 * IN)
+    f = f.cut(cq.Workplane("XY").circle((G["pivot_d"] / 2 + 0.02) * IN).extrude(0.1 * IN))
+    for x, y in floor_screws(G):
+        f = f.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(WOOD_CLR / 2 * IN).extrude(0.1 * IN))
+    for x, y, d_, _ in floor_fixings(G):
+        f = f.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(d_ / 2 * IN).extrude(0.1 * IN))
     f = f.cut(cq.Workplane("XY").center(G["enc_hole"][0] * IN, G["enc_hole"][1] * IN).circle(G["enc_hole"][2] * IN).extrude(0.1 * IN))
+    for p in az_cutouts(G):                                    # 2026-12-16: these were in the 3D floor but never in this outline
+        f = f.cut(cq.Workplane("XY").polyline([(a * IN, b * IN) for a, b in list(p.exterior.coords)[:-1]]).close().extrude(0.1 * IN))
     return f
+
+
+def dxf_extras(G):
+    """Countersinks, counterbores and pockets per flat: name -> dict(ops, notes, mirror) for dxf_ops.write (2026-12-16)."""
+    import dxf_ops as X
+    E = {}
+    ops = [X.csk(x, y, "#8", why="wood screws up into walls, ends and gussets") for x, y in floor_screws(G)]
+    ops += [X.csk(x, y, "#6", why="lid standoffs") for x, y, d, k in floor_fixings(G) if k == "lid"]
+    ops.append(X.pocket(0, 24 / 25.4 + 0.45, 1.0, 0.9, round(G["az_enc_floor_pocket"], 2), why="az encoder reader; depth from an ASSUMED 11 mm disc, measure it first"))
+    E["rocker_floor"] = dict(ops=ops, mirror=True, notes=["UNDERSIDE UP. 4 x D0.110 pilots: Servo II plate, #8 x 5/8 from the top face (99 x 148 mm MEASURED)"])
+    gus = [(sy * GUSSET["y"], h) for sy in (1, -1) for h in GUSSET["wall_pilots"]]
+    E["rocker_wall_drive"] = dict(ops=[X.csk(y, h, "#8", why="into the corner gussets, from outside") for y, h in gus],
+                                  notes=["OUTER FACE UP. 2 x D0.110 pilots: az spring anchor, #10 x 3/4 from outside", "D0.260: 1/4-20 bolts for the drive brackets and roller blocks"])
+    E["rocker_wall_plain"] = dict(ops=[X.csk(y, h, "#8", side="BOTTOM", why="into the corner gussets, from outside") for y, h in gus]
+                                  + [X.csk(y, h, "#8", why="into the battery shelf cheeks, from inside") for y, h in shelf_screws()], notes=["INNER FACE UP"])
+    E["ground_ring_third"] = dict(ops=[X.csk(sg * r * math.sin(math.radians(da)), r * math.cos(math.radians(da)), "#8", why="into the arm; flush, two lie under the az track")
+                                       for sg in (-1, 1) for r, da in ((12.3, 4.0), (14.2, 3.5))])
+    E["battery_shelf"] = dict(ops=[X.csk(x, s * SHELF["cheek_y"], "#6", why="#6 x 1-1/4 up into the cheeks, with glue") for s in (1, -1) for x in SHELF_UP],
+                              notes=["UNDERSIDE UP. Slot: battery strap"])
+    E["battery_shelf_cheek"] = dict(notes=["back edge (left) against the wall: two 0.10 pilots, 1 deep, %.2f and %.2f above the shelf's top" % tuple(h + SHELF["drop"] - SHELF["t"] for h in SHELF["screw_h"])])
+    for n in ("rear", "front"):
+        E["electronics_lid_" + n] = dict(notes=["4 x D0.150: #6-32 into the standoffs"])
+    E["bearing_layer"] = dict(notes=["INNER layer of each D (next to the box): cut 2. Outer layers: bearing_outer_drive, bearing_outer_plain",
+                                     "D0.375: dowels pressed here; D0.260/0.266: 1/4-20 to the box and the strut"])
+    return E
+
+
+def bearing_outer(G, side):
+    """Outer D layer for side 'drive' or 'plain': same outline as bearing_layer + counterbores (and the parking bushing, drive side).
+    -> dict(solid, ops, notes, mirror); OUTER face up."""
+    import dxf_ops as X
+    import drive
+    bl = cq.Workplane("XY").add(bearing_outline(G, 0.1).rotate((0, 0, 0), (0, 1, 0), 90).translate((0, 0, 0.1 * IN)).val())     # (X, Y) = (z, y)
+    hs = [(z, y) for y, z, d, k in G.get("bearing_holes", BEARING_HOLES) if k == "bolt"]
+    ops = [X.cbore(x, y, *D_CBORE, why="1/4-20 to the box") for x, y in hs] + [X.cbore(STRUT["z"], STRUT["y"], *D_CBORE, why="1/4-20 x 1-1/2 to the side strut")]
+    notes = ["OUTER FACE UP, %s side, cut 1" % side]
+    if side == "drive":
+        pk = drive.park_numbers(G)
+        (yb, zb), (yh, zh) = pk["bushing_yz_in"], pk["home_dimple_yz_in"]
+        ops += [X.blind(zb, yb, 0.5, 0.50, why="parking bushing 1/4 ID x 1/2 OD x 1/2: better drilled on the finished scope, tube plumb"),
+                X.blind(zh, yh, 0.25, 0.06, why="home switch dimple: same")]
+    # in this outline x = 0 is the face that is up: the OUTER face on the plain side, the inner one on the drive side (so mirror that)
+    return dict(solid=bl, ops=ops, notes=notes, mirror=(side == "drive"))
+
+
+def az_cutouts(G):
+    """Shapely polygons of the four az roller cutouts in the floor (world x, y), as cut in build()."""
+    from shapely.geometry import box as sbox
+    from shapely import affinity
+    w, l = G["blk_w"] + 0.54, G["blk_l"] + 0.04
+    out = []
+    for a in G["az_roller_angles"]:
+        p = affinity.rotate(sbox(0.25 - w / 2, -l / 2, 0.25 + w / 2, l / 2), a, origin=(0, 0))
+        out.append(affinity.translate(p, *polar(G["az_pad_r"], a)))
+    return out

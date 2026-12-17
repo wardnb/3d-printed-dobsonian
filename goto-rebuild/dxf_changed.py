@@ -8,7 +8,10 @@ def sig(t):
     r=lambda v:round(v,2)+0.0
     for e in d.modelspace():
         k=e.dxftype()
-        if k=="CIRCLE": s.append((k,r(e.dxf.center.x),r(e.dxf.center.y),r(e.dxf.radius)))
+        if k=="TEXT": s.append((k,e.dxf.text))
+        elif k=="LWPOLYLINE": s.append((k,e.dxf.layer,tuple((r(p[0]),r(p[1])) for p in e.get_points())))
+        elif k=="CIRCLE" and e.dxf.layer!="0": s.append((k,e.dxf.layer,r(e.dxf.center.x),r(e.dxf.center.y),r(e.dxf.radius)))
+        elif k=="CIRCLE": s.append((k,r(e.dxf.center.x),r(e.dxf.center.y),r(e.dxf.radius)))
         elif k=="LINE": s.append((k,)+tuple(sorted([(r(e.dxf.start.x),r(e.dxf.start.y)),(r(e.dxf.end.x),r(e.dxf.end.y))])))
         elif k=="ARC": s.append((k,r(e.dxf.center.x),r(e.dxf.center.y),r(e.dxf.radius),r(e.dxf.start_angle),r(e.dxf.end_angle)))
         elif k=="SPLINE": s.append((k,tuple((r(p[0]),r(p[1])) for p in e.control_points)))

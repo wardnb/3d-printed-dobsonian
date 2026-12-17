@@ -481,7 +481,7 @@ def main():
         "pair block (x3: 30, 150 mirror, 270), stock 1-3/4 square bar cut 3.70 (faced to 3.6 t x 1.6 r x 1.6 u)": [
             "Op1 vise, top (ring) face up: 0.281 stud hole through at r -0.45, 1 x 1/4 dowel hole reamed 0.50 deep at r +0.35 (1/4 x 3/4 dowel; stud + dowel locate it, rotation slop ±0.6° moves a node 0.008 in), 2 x 1/4 bond vents down to the bore floors (pair_<t> DXF)",
             f"Op2/Op3 printed fixture, block upside down, station L then R: {BORE_D:.3f} blind bore (tube OD + 0.004; re-run after measuring the tubes) to the tube-end floor (.nc files)",
-            "Bond the tubes to the floor with a length jig (node-to-node 37.30 / 37.35)"],
+            "Bond the tubes to the floor with a length jig (length follows from L, PROVISIONAL: see out/params.json)"],
     }
     json.dump(rep, open(os.path.join(OUT, "report.json"), "w"), indent=1)
     for s in rep["stations"]:

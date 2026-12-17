@@ -8,9 +8,9 @@
  "alt_step_deg": 3,
  "az_step_deg": 5,
  "tube_solids": 201,
- "base_solids": 170,
- "seconds": 750,
- "undrawn_heads": 141,
+ "base_solids": 172,
+ "seconds": 790,
+ "undrawn_heads": 179,
  "heads_older_than_step": false,
  "cable_free_span": {
   "span_in": 15.4,

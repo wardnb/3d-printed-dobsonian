@@ -54,18 +54,29 @@ report["diagonal_lengths_in"] = uc.diagonals()[1]
 report["cage_metal_lb"] = round(sum(v for k, v in wt.items() if k != "spider_blocks"), 2)   # Destiny towers only for the curved option
 
 # ---- cut files
-def flat_dxf(plate, name, t=uc.T):
-    sec = plate.section(t * IN / 2)
-    cq.exporters.export(sec, os.path.join(OUT, name + ".dxf"))
-    return sec
+import dxf_ops as X
+
+
+def flat_dxf(plate, name, t=uc.T, ops=(), notes=()):
+    return X.write(plate, t / 2, os.path.join(OUT, name + ".dxf"), ops=ops, notes=notes)
+
+
+# the lower ring's outline is drawn looking at its UNDERSIDE (sketch +z = toward the mirror)
+_lo = [h for h in info["lower_holes"]]
+_node = [h for h in _lo if h[3] == "diagonal node 1/4-20" and abs(uc.ang_of(h[0], h[1]) - 270) < 8]
+assert len(_node) == 2, _node
+lo_ops = [X.csk(h[0], h[1], "1/4", why="270 deg node block: the pair block seats over these heads") for h in _node]
+_c = uc.FCB if uc.FINDER_ON == "box" else uc.FC
+bar_ops = [X.csk(s_ * y, 0, "#10", why="into the angle blocks") for y in _c["bar_screw_y"] for s_ in (1, -1)]
+bar_ops.append(X.csk(sum(_c["yoke_y"]) / 2, 0, "#10", why="into the yaw yoke"))
 
 
 secs = {
-    "ring_lower": flat_dxf(flats["lower"], "ring_lower_quarter-inch-6061"),
-    "ring_upper": flat_dxf(flats["upper"], "ring_upper_quarter-inch-6061"),
-    "focuser_board": flat_dxf(flats["board"], "focuser_board_quarter-inch-6061", uc.TB),
+    "ring_lower": flat_dxf(flats["lower"], "ring_lower_quarter-inch-6061", ops=lo_ops, notes=["UNDERSIDE (mirror side) UP"] + X.hole_notes(_lo)),
+    "ring_upper": flat_dxf(flats["upper"], "ring_upper_quarter-inch-6061", notes=X.hole_notes(info["upper_holes"])),
+    "focuser_board": flat_dxf(flats["board"], "focuser_board_quarter-inch-6061", uc.TB, notes=["4 x D0.136: #8-32 tap, focuser base", "4 x D0.201: 1/4-20 tap, from the rails"]),
     "finder_block": flat_dxf(flats["finder_block"], "finder_cradle_angle-block_x2_half-inch-6061", uc.FC["blk_w"]),
-    "finder_bar": flat_dxf(flats["finder_bar"], "finder_cradle_bar_quarter-inch-6061", uc.FC["bar_t"]),
+    "finder_bar": flat_dxf(flats["finder_bar"], "finder_cradle_bar_quarter-inch-6061", uc.FC["bar_t"], ops=bar_ops, notes=["OUTER FACE UP. D0.159: #10-32 tap"]),
     "finder_plate": flat_dxf(flats["finder_plate"], "finder_tilt_plate_quarter-inch-6061", uc.FC["plate_t"]),
     "finder_yoke": flat_dxf(flats["finder_yoke"], "finder_yaw_yoke_half-inch-6061", uc.FC["yoke_y"][1] - uc.FC["yoke_y"][0]),
 }
@@ -185,11 +196,11 @@ def draw(ax, sec, title, dims):
 
 fig, axs = plt.subplots(1, 3, figsize=(16, 7.4), gridspec_kw=dict(width_ratios=[1, 1, 0.55]))
 draw(axs[0], secs["ring_lower"], "Lower ring (truss end)",
-     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut + 2 rail + 6 pair-block + 4 diagonal-node holes, 0.257\" (1/4-20 clr)\n2 finder-cradle #10 csk at 150°, 0.201\"")
+     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut + 2 rail + 6 pair-block + 4 diagonal-node holes, 0.257\" (1/4-20 clr)\nlayers TOP_/BOTTOM_CSK = countersinks (seen looking at the UNDERSIDE)")
 draw(axs[1], secs["ring_upper"], "Upper ring (sky end)",
-     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut/extension + 2 rail + 12 spider-seat holes, 0.257\" · 2 finder-cradle #10 csk, 0.201\"\nSpider seats: curved 0/120/240°, quad 0/90/180/270° · finder 150°")
+     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut/extension + 2 rail + 12 spider-seat holes, 0.257\"\nhole sizes and countersinks: see the layers and notes in the DXF")
 draw(axs[2], secs["focuser_board"], "Focuser board",
-     "1/4\" 6061 · 7.30\" × 6.40\" · R0.25\" corners\n2.50\" drawtube hole · 4× #8-32 on 3.00\" BC (INPUT)\n3× #10-32 pull holes (tap 0.159\")")
+     "1/4\" 6061 · 7.30\" × 6.40\" · R0.25\" corners\n2.75\" drawtube hole · 4× #8-32 on a 2.75\" square\n4× 1/4-20 clearance: bolted solid to the rails")
 for ax in axs:
     ax.set_xlabel("inches", fontsize=7)
 fig.suptitle("16\" Dob upper cage v3 — flat parts (assumed inputs marked)", fontsize=13, x=0.01, ha="left")

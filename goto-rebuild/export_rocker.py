@@ -84,12 +84,22 @@ report["pad_inside_running_band"] = eb[0] <= pad[0] and pad[1] <= eb[1]
 report["bearing_kind"] = G["kind"]
 report["rim_bands_from_inner_face_in"] = G["bands"]
 
-# ---- parts, DXFs and sizes
+# ---- parts, DXFs and sizes (countersinks, counterbores, pockets on their own layers: dxf_ops.py)
+import dxf_ops
+EXTRA = rocker.dxf_extras(G)
+for side in ("drive", "plain"):
+    o_ = rocker.bearing_outer(G, side)
+    dxf_ops.write(o_["solid"], 0.05, os.path.join(OUT, f"bearing_outer_{side}_18mm-birch.dxf"), ops=o_["ops"], notes=o_["notes"], mirror=o_["mirror"])
+from shapely.geometry import Point as _Pt
+_cut = rocker.az_cutouts(G)
+_fx = [(x, y, rocker.WOOD_CLR) for x, y in rocker.floor_screws(G)] + [(x, y, d) for x, y, d, _ in rocker.floor_fixings(G)]
+report["floor_hole_to_cutout_in"] = round(min(p.distance(_Pt(x, y)) - d / 2 for p in _cut for x, y, d in _fx), 2)
+report["floor_holes_clear_of_cutouts"] = report["floor_hole_to_cutout_in"] > 0.25
 parts = []
 for name, fl in flats.items():
-    fn = f"{name}_18mm-birch.dxf"
-    sec = fl["solid"].section(0.05 * IN)
-    cq.exporters.export(sec, os.path.join(OUT, fn))
+    fn = f"{name}_{fl.get('thick', '18mm')}-birch.dxf"
+    ex = EXTRA.get(name, {})
+    dxf_ops.write(fl["solid"], 0.05, os.path.join(OUT, fn), ops=ex.get("ops", ()), notes=ex.get("notes", ()), mirror=ex.get("mirror", False))
     w, h = fl["size"]
     parts.append(dict(part=name, qty=fl["qty"], size_in=(round(w, 2), round(h, 2)), stock=fl["stock"], dxf=fn,
                       fits_altmill=min(w, h) <= ALTMILL[1] and max(w, h) <= ALTMILL[0]))
@@ -108,7 +118,7 @@ DOUT = os.path.join("out", "drive")
 os.makedirs(DOUT, exist_ok=True)
 dflats = drive.flats(G)
 for name, fl in dflats.items():
-    cq.exporters.export(fl["solid"].section(0.05 * IN), os.path.join(DOUT, f"{name}_x{fl['qty']}_{fl['stock']}.dxf"))
+    dxf_ops.write(fl["solid"], 0.05, os.path.join(DOUT, f"{name}_x{fl['qty']}_{fl['stock']}.dxf"), ops=fl.get("ops", ()), notes=fl.get("notes", ()), mirror=fl.get("mirror", False))
 drep = drive.numbers()
 drep["detail_plates"] = {k: dict(qty=f["qty"], size_in=f["size"], stock=f["stock"], note=f.get("note", "")) for k, f in dflats.items()}
 drep["brake"] = dict(alt=drive.brake_numbers(G["R"], G["z_alt"] - G["R"] - drive.frames(G)["alt"]["O"][2]),
@@ -179,7 +189,7 @@ LAYOUT = {
     "ring thirds": ((32.3, 24.4), [("ground_ring_third", 0.5, 0.5, 0), ("ground_ring_third", 0.5, 6.7, 0), ("ground_ring_third", 0.5, 12.9, 0)]),
 }
 FLOOR_NOTE = ("rocker_floor: rip the 24.4 strip to %.2f and crosscut to %.2f on the table saw; "
-              "the AltMill (or a hand drill from the DXF) does the pivot and pilot holes" % (G["floor_w"], G["floor_l"]))
+              "the AltMill does the pivot, the four roller cutouts and the screw holes, underside up" % (G["floor_w"], G["floor_l"]))
 
 blank_report, overlaps, polys_by_blank = [], [], {}
 for bname, (size, items) in LAYOUT.items():
@@ -194,6 +204,7 @@ for bname, (size, items) in LAYOUT.items():
                 overlaps.append((bname, ps[i][0], ps[j][0], round(d, 3)))
     blank_report.append(dict(blank=bname, size_in=size, parts=[n for n, _ in ps], inside_margin=inside,
                              fits_altmill=size[0] <= ALTMILL[0] and size[1] <= ALTMILL[1]))
+THIN = [n for n, f in flats.items() if f.get("thick")]                     # 1/4 and 1/2 in ply: cut from offcuts, not on these blanks
 placed_counts = {}
 for _, (_, items) in LAYOUT.items():
     for n, *_ in items:
@@ -204,7 +215,7 @@ report["blank_overlaps"] = overlaps
 report["blank_parts_unplaced"] = missing            # rocker_floor is table-sawn (see floor_note)
 report["floor_note"] = FLOOR_NOTE
 report["sheets_5x5"] = "3: each ripped into two 24.4 x 60 strips; sheet 3 strip B = floor (27.4) + ring thirds blank (32.3)"
-report["layout_ok"] = all(b["inside_margin"] and b["fits_altmill"] for b in blank_report) and not overlaps and missing == {"rocker_floor": 1}
+report["layout_ok"] = all(b["inside_margin"] and b["fits_altmill"] for b in blank_report) and not overlaps and set(missing) == {"rocker_floor", *THIN}
 
 fig, axes = plt.subplots(2, 4, figsize=(22, 11.5))
 axes = axes.ravel()
@@ -249,7 +260,10 @@ if G["kind"] == "rollers":
     for da in (-36, -18, 0, 18, 36):                        # #8 FHCS countersunk flush every 18 deg (rollers roll over them)
         a = math.radians(da)
         quarter = quarter.cut(cq.Workplane("XY").center(ra * math.sin(a) * IN, ra * math.cos(a) * IN).circle(0.085 * IN).extrude(0.05 * IN))
-    cq.exporters.export(quarter.section(0.025 * IN), os.path.join(OUT, "az_track_quarter_x4_eighth-inch-6061.dxf"))
+    dxf_ops.write(quarter, 0.025, os.path.join(OUT, "az_track_quarter_x4_eighth-inch-6061.dxf"),
+                  ops=[dxf_ops.csk(ra * math.sin(math.radians(da)), ra * math.cos(math.radians(da)), "#8", why="wood screws, flush or just below: the rollers run over them") for da in (-36, -18, 0, 18, 36)])
+    dxf_ops.write(rocker.tab_flat(G), 0.05, os.path.join(OUT, "alt_lateral_tab_x4_eighth-inch-6061.dxf"),
+                  notes=["2 x D0.177: #8-32 x 3/8 into the roller block. Bond 1/16 PTFE 1.0 wide on the standing part, on the side toward the D"])
     plate = cq.Workplane("XY").rect((G["blk_w"] + 1.0) * IN, (G["blk_l"] + 1.0) * IN).extrude(0.05 * IN)
     for dx in (-0.46, 0.46):                                  # #10-32 into the block's cheeks (roller hangs below)
         for dy in (-0.6, 0.6):
@@ -273,6 +287,10 @@ if G["kind"] == "rollers":
     for i in range(4):
         x0_, y0_ = px0 + (i // 2) * (pl_w + 0.4), 0.5 + (i % 2) * (pl_h + 0.4)
         placed_.append(_Poly([(x0_, y0_), (x0_ + pl_w, y0_), (x0_ + pl_w, y0_ + pl_h), (x0_, y0_ + pl_h)]))
+    tb = rocker.TAB
+    for i in range(4):                                        # the lateral tabs go above the flange plates
+        x0_, y0_ = px0 + (i // 2) * 2.4, 2 * (pl_h + 0.4) + 0.5 + (i % 2) * 2.5
+        placed_.append(_Poly([(x0_, y0_), (x0_ + 2.0, y0_), (x0_ + 2.0, y0_ + 2.15), (x0_, y0_ + 2.15)]))
     okn = all(p.bounds[2] <= 48 and p.bounds[3] <= 12 for p in placed_)
     okn = okn and all(placed_[i].distance(placed_[j]) >= 0.3 for i in range(len(placed_)) for j in range(i + 1, len(placed_)))
     report["az_track_nest_12x48_ok"] = bool(okn)

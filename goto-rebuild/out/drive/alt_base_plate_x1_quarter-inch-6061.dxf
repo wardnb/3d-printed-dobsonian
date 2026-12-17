@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461388.8615046297
+2461391.918078704
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461388.8615046297
+2461391.918078704
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-43
+53
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{DE85A5AF-3DF1-4EBF-8FEE-D928E0B28262}
+{EF03360F-AA4C-4854-A5F2-0BCE72A189BD}
   9
 $VERSIONGUID
   2
-{20A35704-E582-45BC-9064-A688F7C4FC4E}
+{2486C037-893E-4F53-9419-F9D44258FE56}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1573,7 +1573,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-2
+5
   0
 LAYER
   5
@@ -1618,6 +1618,78 @@ Defpoints
 Continuous
 290
 0
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+43
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+TOP_CSK82_D0.507
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+48
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+BOTTOM_CSK82_D0.385
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+4B
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOTES
+ 70
+0
+ 62
+8
+  6
+Continuous
 370
 -3
 390
@@ -2291,7 +2363,7 @@ AcDbEntity
 100
 AcDbCircle
  10
--19.049999999999997
+-11.43
  20
 -46.99
  30
@@ -2397,7 +2469,295 @@ AcDbCircle
  30
 1.27
  40
-4.762499999999999
+3.96875
+  0
+CIRCLE
+  5
+44
+330
+17
+100
+AcDbEntity
+  8
+TOP_CSK82_D0.507
+100
+AcDbCircle
+ 10
+-19.049999999999997
+ 20
+-19.049999999999997
+ 30
+0.0
+ 40
+6.438899999999999
+  0
+CIRCLE
+  5
+45
+330
+17
+100
+AcDbEntity
+  8
+TOP_CSK82_D0.507
+100
+AcDbCircle
+ 10
+-11.43
+ 20
+-46.99
+ 30
+0.0
+ 40
+6.438899999999999
+  0
+CIRCLE
+  5
+46
+330
+17
+100
+AcDbEntity
+  8
+TOP_CSK82_D0.507
+100
+AcDbCircle
+ 10
+87.63
+ 20
+-19.049999999999997
+ 30
+0.0
+ 40
+6.438899999999999
+  0
+CIRCLE
+  5
+47
+330
+17
+100
+AcDbEntity
+  8
+TOP_CSK82_D0.507
+100
+AcDbCircle
+ 10
+87.63
+ 20
+-46.99
+ 30
+0.0
+ 40
+6.438899999999999
+  0
+CIRCLE
+  5
+49
+330
+17
+100
+AcDbEntity
+  8
+BOTTOM_CSK82_D0.385
+100
+AcDbCircle
+ 10
+-39.37
+ 20
+-46.99
+ 30
+0.0
+ 40
+4.8895
+  0
+CIRCLE
+  5
+4A
+330
+17
+100
+AcDbEntity
+  8
+BOTTOM_CSK82_D0.385
+100
+AcDbCircle
+ 10
+-26.669999999999998
+ 20
+-46.99
+ 30
+0.0
+ 40
+4.8895
+  0
+TEXT
+  5
+4C
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-66.1431192130623
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+4 x TOP_CSK82_D0.507  1/4 flat head: bolts to the wall, nuts inside the rocker
+100
+AcDbText
+  0
+TEXT
+  5
+4D
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-71.27467881959346
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+2 x BOTTOM_CSK82_D0.385  #10 flat head: into the spring block, from the wall side
+100
+AcDbText
+  0
+TEXT
+  5
+4E
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-76.40623842612462
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+1 x D0.149  10-24 tap: brake pivot shoulder screw
+100
+AcDbText
+  0
+TEXT
+  5
+4F
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-81.53779803265576
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+2 x D0.201  #10-32 FHCS into the spring block, csk BACK (wall side)
+100
+AcDbText
+  0
+TEXT
+  5
+50
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-86.66935763918691
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+4 x D0.260  1/4-20 FHCS to the wall, csk FRONT
+100
+AcDbText
+  0
+TEXT
+  5
+51
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-91.80091724571807
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+1 x D0.312  3/8-16 tap: arm pivot stud
+100
+AcDbText
+  0
+TEXT
+  5
+52
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-70.51348524491812
+ 20
+-96.93247685224921
+ 30
+0.0
+ 40
+3.2072247540819685
+  1
+BOTTOM layers: turn the part over, circles are drawn as seen through it from this side
+100
+AcDbText
   0
 ENDSEC
   0
@@ -3401,7 +3761,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T03:40:34.010466+00:00
+1.4.5 @ 2026-12-17T05:02:02.396730+00:00
   0
 DICTIONARYVAR
   5
@@ -3413,7 +3773,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T03:40:34.011722+00:00
+1.4.5 @ 2026-12-17T05:02:02.402319+00:00
   0
 ENDSEC
   0

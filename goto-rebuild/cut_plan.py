@@ -21,7 +21,7 @@ os.makedirs(OUT, exist_ok=True)
 
 def dxf_poly(path):
     """Closed DXF profile -> shapely polygon (largest wire = outline, the rest = holes), in inches, at the origin."""
-    w = cq.importers.importDXF(path)
+    w = cq.importers.importDXF(path, include=["0"])            # layer 0 = the outline; countersinks and notes are on their own layers (dxf_ops.py)
     wires = []
     for wire in w.wires().vals():
         pts = []
@@ -48,8 +48,11 @@ PARTS = [
     ("Cell flotation triangle", "out/cell/cell_triangle_x3_quarter-inch-6061.dxf", 0.25, 3, "", False),
     ("Finder cradle bar", "out/upper_cage/finder_cradle_bar_quarter-inch-6061.dxf", 0.25, 1, "", False),
     ("Finder tilt plate", "out/upper_cage/finder_tilt_plate_quarter-inch-6061.dxf", 0.25, 1, "", False),
-    ("Drive arm plate A", "out/drive/drive_arm_plate_A_x2_quarter-inch-6061.dxf", 0.25, 2, "", False),
-    ("Drive arm plate B", "out/drive/drive_arm_plate_B_x2_quarter-inch-6061.dxf", 0.25, 2, "", False),
+    ("Drive arm plate A (alt)", "out/drive/drive_arm_plate_A_alt_x1_quarter-inch-6061.dxf", 0.25, 1, "countersunk side up", False),
+    ("Drive arm plate A (az)", "out/drive/drive_arm_plate_A_az_x1_quarter-inch-6061.dxf", 0.25, 1, "countersunk side up", False),
+    ("Drive arm plate B (alt)", "out/drive/drive_arm_plate_B_alt_x1_quarter-inch-6061.dxf", 0.25, 1, "countersunk side up", False),
+    ("Drive arm plate B (az)", "out/drive/drive_arm_plate_B_az_x1_quarter-inch-6061.dxf", 0.25, 1, "countersunk side up", False),
+    ("Az bracket strip", "out/drive/az_base_bracket_x1_quarter-inch-6061.dxf", 0.25, 1, "", False),
     ("Brake rocker (alt)", "out/drive/brake_rocker_alt_x1_quarter-inch-6061.dxf", 0.25, 1, "", False),
     ("Brake rocker (az)", "out/drive/brake_rocker_az_x1_quarter-inch-6061.dxf", 0.25, 1, "", False),
     ("Alt drive base plate", "out/drive/alt_base_plate_x1_quarter-inch-6061.dxf", 0.25, 1, "", False),

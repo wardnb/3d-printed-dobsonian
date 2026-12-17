@@ -103,9 +103,9 @@ def routes(D, tj=None):
                                 (18.6, 2.05, 10.6 + dz), (18.6, 2.05, 12.35 + dz), (18.32 + r + GAP, 2.05, 12.35 + dz)], r)
     r = R_LEAD
     y2 = y1 + R_MOTOR + r + 0.03
-    xb, ys = 12.75, 5.2 - r - GAP                                 # on the parking-lock block's side face, below the switch
+    xb, ys = 12.75, 5.2 - r - GAP                                 # beside the parking-lock block, below the switch
     base["cable_home_switch"] = ([(xs + r + GAP, y2, fz(r)), (xwi(r), y2, fz(r)), (xwi(r), y2, z2), (xwi(r), 5.35, z2), (xwi(r), 5.35, zh), (xl, 5.35, zh),
-                                  (xl, 5.35, 10.4 + dz), (xb, ys, 12.3 + dz), (xb, ys, 14.45 + dz), (12.54 + r + GAP, 5.0, 14.45 + dz)], r)
+                                  (xl, 5.35, 10.4 + dz), (xb, ys, 12.1 + dz), (12.48, 5.0, G["cap_z"] + 1.7 - r - 0.15), (12.48, 5.0, G["cap_z"] + 1.7 - r)], r)      # up into the switch's lower end (its ear is behind it since 2026-12-16)
     r = R_MOTOR                                                    # 12 V pair + USB from the Servo II / boost end to the PC end
     y3 = y2 + R_LEAD + r + 0.03
     pd = E["pd_adapter"]

@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461390.996597222
+2461391.9180439813
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461390.996597222
+2461391.9180439813
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-5E
+61
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{9769C32A-9046-46D1-A172-06299BF0B67B}
+{EBF00B74-8373-4CB2-95FF-A47318D30B4B}
   9
 $VERSIONGUID
   2
-{D80317FC-DF07-40B1-92C8-48328DAC5F47}
+{2D8D9A33-EDA7-4607-9034-AFDFC3C6FCC7}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1573,7 +1573,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-2
+3
   0
 LAYER
   5
@@ -1618,6 +1618,30 @@ Defpoints
 Continuous
 290
 0
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+5E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOTES
+ 70
+0
+ 62
+8
+  6
+Continuous
 370
 -3
 390
@@ -3089,6 +3113,54 @@ AcDbLine
  31
 1.27
   0
+TEXT
+  5
+5F
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-355.60000000000014
+ 20
+-371.6
+ 30
+0.0
+ 40
+5.0
+  1
+INNER layer of each D (next to the box): cut 2. Outer layers: bearing_outer_drive, bearing_outer_plain
+100
+AcDbText
+  0
+TEXT
+  5
+60
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-355.60000000000014
+ 20
+-379.6
+ 30
+0.0
+ 40
+5.0
+  1
+D0.375: dowels pressed here; D0.260/0.266: 1/4-20 to the box and the strut
+100
+AcDbText
+  0
 ENDSEC
   0
 SECTION
@@ -4091,7 +4163,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-16T06:55:06.032297+00:00
+1.4.5 @ 2026-12-17T05:01:59.071621+00:00
   0
 DICTIONARYVAR
   5
@@ -4103,7 +4175,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-16T06:55:06.034408+00:00
+1.4.5 @ 2026-12-17T05:01:59.079114+00:00
   0
 ENDSEC
   0
