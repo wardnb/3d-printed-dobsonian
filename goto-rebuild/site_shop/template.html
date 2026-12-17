@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dob shop guide</title>
+<meta name="claude:search" content="Shop guide for building a 16-inch GoTo Dobsonian telescope. Lists the build jobs in order, shows which can start now, and opens each part with its drawing, hole sizes, numbered steps and printed drill guides. The builder ticks off parts and jobs and enters measurements. A phone-first workshop checklist, job cards or build tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one phone column of job rows; a part opens as its own full screen with the drawing first and one big button at the bottom. */
+:root {
+  --bg: #eef1f0; --panel: #ffffff; --ink: #17211f; --muted: #56645f; --rule: #cdd6d2;
+  --accent: #0b6b5d; --on-accent: #ffffff; --wait: #8a5200; --wait-bg: #fbeed6; --ok: #1f7a3f; --ok-bg: #dcf0e2;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111715; --panel: #1a2220; --ink: #e6edea; --muted: #9aaaa4; --rule: #303c38;
+  --accent: #4cc2ad; --on-accent: #06231e; --wait: #f0b65a; --wait-bg: #33270f; --ok: #77cf94; --ok-bg: #173022; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111715; --panel: #1a2220; --ink: #e6edea; --muted: #9aaaa4; --rule: #303c38;
+  --accent: #4cc2ad; --on-accent: #06231e; --wait: #f0b65a; --wait-bg: #33270f; --ok: #77cf94; --ok-bg: #173022; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr);
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: 34px; } h2 { font-size: 25px; } h3 { font-size: 20px; }
+p { margin: 0; } .muted { color: var(--muted); } .small { font-size: 15px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.stack { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.bar { height: 10px; background: var(--rule); border-radius: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.job { background: var(--panel); border: 1px solid var(--rule); border-left: 6px solid var(--rule); border-radius: 6px; }
+.job.ready { border-left-color: var(--accent); } .job.done { border-left-color: var(--ok); }
+.job > button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; align-items: center; width: 100%; min-height: 60px; padding: 10px 12px; }
+.job > button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.job .id { font: 700 22px var(--display); color: var(--muted); }
+.pill { justify-self: start; grid-column: 2; font-size: 14px; font-weight: 600; padding: 2px 9px; border-radius: 11px; white-space: nowrap; background: var(--bg); color: var(--muted); }
+.pill.ready { background: var(--accent); color: var(--on-accent); } .pill.wait { background: var(--wait-bg); color: var(--wait); } .pill.done { background: var(--ok-bg); color: var(--ok); }
+.inner { padding: 4px 12px 14px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.parts { display: grid; gap: 0; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.parts li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: stretch; border-bottom: 1px solid var(--rule); }
+.tick { width: 48px; min-height: 52px; background: none; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.tick i { width: 26px; height: 26px; border: 2px solid var(--muted); border-radius: 5px; display: grid; place-items: center; font: 700 18px/1 var(--body); color: transparent; }
+.tick[aria-checked="true"] i { background: var(--ok); border-color: var(--ok); color: var(--panel); }
+.parts .open { text-align: left; background: none; border: 0; padding: 9px 4px; cursor: pointer; display: grid; gap: 2px; align-content: center; }
+.parts .open b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.note { background: var(--wait-bg); color: var(--wait); border-radius: 6px; padding: 10px 12px; font-weight: 500; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; } .facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 500; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); font-size: 18px; } ol.steps li::before { content: counter(s); font: 700 24px/1.1 var(--display); color: var(--accent); }
+figure { margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; } figure button { all: unset; cursor: zoom-in; display: block; width: 100%; } figure button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+figure img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .two p { margin-top: 4px; }
+.holes { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; } .holes li { display: grid; grid-template-columns: 16px 44px 58px minmax(0, 1fr); gap: 8px; align-items: baseline; } .holes i { width: 14px; height: 14px; border-radius: 50%; align-self: center; }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 5px; overflow-wrap: anywhere; }
+.big { width: 100%; min-height: 54px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 18px; cursor: pointer; } .big.undo { background: var(--ok-bg); color: var(--ok); } .big.quiet { background: none; border: 2px solid var(--accent); color: var(--accent); }
+.field { display: grid; gap: 6px; } .field input { width: 100%; min-height: 48px; font-size: 17px; padding: 8px 12px; border: 2px solid var(--muted); border-radius: 6px; background: var(--panel); }
+nav { position: fixed; inset: auto 0 0 0; background: var(--panel); border-top: 1px solid var(--rule); padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+nav div { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+nav a { display: grid; place-items: center; min-height: 48px; border-radius: 6px; color: var(--muted); text-decoration: none; font-weight: 600; } nav a[aria-current="page"] { background: var(--bg); color: var(--ink); }
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; } dialog .pan { width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; } dialog img { display: block; width: 260vw; max-width: none; height: auto; } @media (min-width: 900px) { dialog img { width: 130vw; } }
+dialog button { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); min-height: 50px; padding: 0 22px; border: 0; border-radius: 6px; background: #17211f; color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+<main id="app"><h1>Dob shop guide</h1><p class="muted">Loading the job list.</p></main>
+<nav aria-label="Sections"><div><a href="#now">Now</a><a href="#jobs">All jobs</a><a href="#prints">Prints</a><a href="#feeds">Feeds</a></div></nav>
+<dialog id="zoom" aria-label="Drawing, enlarged"><div class="pan"><img alt=""></div><button type="button">Close</button></dialog>
+<script type="module">
+const app = document.getElementById("app"), zoom = document.getElementById("zoom");
+const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (v === false || v == null) continue; else if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
+const KEY = "dob-shop-v1", MEAS = { M1: "Thickness of each 18 mm sheet, in or mm", M2: "Focal length, in", M3: "Focal plane above the 2 in shoulder, mm", T5: "Balance point and weight" };
+const KIND = { saw: "Saw sleeve", drill: "Drill block", end: "End cap", side: "Side drilling trough", wedge: "45 degree wedge" };
+let PICS = {}, DATA, st = { done: {}, measure: {}, q: {} }, db = null, note = "", open = new Set(), from = "now";
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const isDone = id => !!st.done[id];
+// Every change waits in st.q until the server has taken it, so a tick made in a shop with no signal is sent later.
+let sending = false;
+async function flush() {
+  if (!db || sending) return; sending = true;
+  try { for (const path of Object.keys(st.q)) { const v = st.q[path]; v === null ? await db.doc(path).delete() : await db.doc(path).set(v); if (st.q[path] === v) delete st.q[path]; keep(); } note = ""; }
+  catch { note = "Some changes are saved on this device only. They will be sent when you have a signal."; }
+  sending = false; if (!busy()) draw();
+}
+const put = (path, v) => { st.q[path] = v; keep(); flush(); };
+const busy = () => document.activeElement?.tagName === "INPUT";
+function mark(id, on) { if (on) st.done[id] = 1; else delete st.done[id]; put("done/" + id, on ? { at: new Date().toISOString() } : null); draw(); }
+const job = id => DATA.jobs.find(j => j.id === id), waits = j => j.needs.filter(n => !isDone(n));
+const state = j => isDone(j.id) ? "done" : waits(j).length ? "wait" : "ready";
+const pill = j => { const s = state(j); return h("span", { class: "pill " + s }, s === "done" ? "Done" : s === "ready" ? "Ready" : "After " + waits(j).join(", ")); };
+const show = (src, alt) => { const i = zoom.querySelector("img"); i.src = PICS[src] || ""; i.alt = alt; zoom.showModal(); };
+zoom.querySelector("button").onclick = () => zoom.close();
+const pic = (src, alt) => h("figure", {}, h("button", { type: "button", "aria-label": "Enlarge: " + alt, onclick: () => show(src, alt) }, PICS[src] ? h("img", { src: PICS[src], alt }) : h("span", { class: "small", style: "display:block;padding:24px 12px;color:#56645f" }, "Drawing is loading.")));
+
+function jobCard(j) {
+  const o = open.has(j.id), n = j.parts.filter(p => isDone(p.id)).length;
+  const c = h("section", { class: "job " + state(j) }, h("button", { type: "button", "aria-expanded": String(o), onclick: () => { o ? open.delete(j.id) : open.add(j.id); draw(); } },
+    h("span", { class: "id" }, j.id), h("span", {}, h("b", {}, j.title), j.parts.length ? h("span", { class: "muted small", style: "display:block" }, `${n} of ${j.parts.length} part types made`) : null), pill(j)));
+  if (o) c.append(h("div", { class: "inner" },
+    j.how ? h("p", {}, j.how) : null,
+    j.cure ? h("p", { class: "muted" }, `Glue time: ${j.cure} night${j.cure > 1 ? "s" : ""}.`) : null,
+    j.parts.length ? h("ul", { class: "parts" }, j.parts.map(p => h("li", {}, tick(p), h("button", { type: "button", class: "open", onclick: () => { location.hash = "part-" + p.id; } }, h("b", {}, p.name), h("span", { class: "muted small" }, `${p.qty} from ${p.stock}`), p.hold ? h("span", { class: "small", style: "color:var(--wait)" }, "Hold: " + p.hold) : null)))) : null,
+    j.check ? h("p", {}, h("b", {}, "Check: "), j.check) : null,
+    MEAS[j.id] ? measure(j) : null,
+    h("button", { type: "button", class: "big " + (isDone(j.id) ? "undo" : "quiet"), onclick: () => mark(j.id, !isDone(j.id)) }, isDone(j.id) ? `${j.id} is done. Undo` : `Mark ${j.id} done`)));
+  return c;
+}
+const tick = p => h("button", { type: "button", class: "tick", id: "t-" + p.id, role: "checkbox", "aria-checked": String(isDone(p.id)), "aria-label": p.name + " made", onclick: () => mark(p.id, !isDone(p.id)) }, h("i", {}, "✓"));
+function measure(j) {
+  const i = h("input", { id: "m-" + j.id, type: "text", autocomplete: "off", value: st.draft?.[j.id] ?? st.measure[j.id] ?? "" }), msg = h("p", { class: "small muted", "aria-live": "polite" }, st.measure[j.id] ? "Saved: " + st.measure[j.id] : "Claude reads this and updates the model from it.");
+  i.oninput = () => { (st.draft ??= {})[j.id] = i.value; keep(); };
+  const save = () => { st.measure[j.id] = i.value.trim(); delete st.draft?.[j.id]; put("measure/" + j.id, { value: st.measure[j.id], at: new Date().toISOString() }); msg.textContent = db ? "Saved: " + st.measure[j.id] : "Saved on this device. It is sent when the page connects."; };
+  return h("div", { class: "field" }, h("label", { for: "m-" + j.id }, MEAS[j.id]), i, h("button", { type: "button", class: "big quiet", onclick: save }, "Save measurement"), msg);
+}
+function guide(g) {
+  return h("section", { class: "stack" }, h("h3", {}, KIND[g.id.split("_")[0]] + ": " + g.use.split(":")[0].split("; ")[0].toLowerCase()), g.wait ? h("p", { class: "note" }, "Do not print yet. Waits for " + g.wait + ".") : null,
+    h("div", { class: "two" }, h("div", {}, pic(g.id + ".png", "In use: " + g.id), h("p", { class: "small muted" }, "In use")), g.flip ? h("div", {}, pic(g.id + "_print.png", "As it prints: " + g.id), h("p", { class: "small muted" }, g.id.startsWith("wedge") ? "From below" : "As it prints")) : null),
+    h("dl", { class: "facts" }, h("dt", {}, "File"), h("dd", { style: "overflow-wrap:anywhere" }, g.id + ".stl"), h("dt", {}, "Print"), h("dd", {}, `${g.hours} h, ${g.grams} g, ${g.size.join(" x ")} mm`), g.bolts ? [h("dt", {}, "Needs"), h("dd", {}, g.bolts)] : null, g.stop ? [h("dt", {}, "Drill collar"), h("dd", {}, (typeof g.stop === "number" ? g.stop.toFixed(2) + " in" : g.stop) + " from the drill's tip")] : null, g.vise ? [h("dt", {}, "Vise"), h("dd", {}, g.vise.toFixed(2) + " in across")] : null));
+}
+function partView(id) {
+  const j = DATA.jobs.find(j => j.parts.some(p => p.id === id)), p = j?.parts.find(p => p.id === id);
+  if (!p) return [h("h1", {}, "No such part"), h("p", {}, "It may have been renamed. Open All jobs to find it.")];
+  const w = waits(j);
+  return [h("a", { href: "#" + from, style: "color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center" }, "Back to the jobs"), h("h1", {}, p.name),
+    p.hold ? h("p", { class: "note" }, p.hold + ".") : null, w.length ? h("p", { class: "note" }, `Part of ${j.id}, which waits for ${w.join(", ")}: ${w.map(x => job(x).title.split(":")[0].split(",")[0]).join("; ")}.`) : null,
+    h("dl", { class: "facts" }, h("dt", {}, "Make"), h("dd", {}, String(p.qty)), h("dt", {}, "From"), h("dd", {}, p.stock), h("dt", {}, "On"), h("dd", {}, p.mach.join(", ")), h("dt", {}, "Held by"), h("dd", {}, p.held)),
+    p.watch ? h("p", {}, h("b", {}, "Watch: "), p.watch + ".") : null,
+    h("section", { class: "stack" }, h("h2", {}, "Steps"), h("ol", { class: "steps" }, p.steps.map(s => h("li", {}, h("span", {}, s))))),
+    p.guides.length ? h("section", { class: "stack", style: "gap:20px" }, h("h2", {}, "Printed guides"), p.guides.map(g => guide(DATA.guides.find(x => x.id === g)))) : null,
+    p.sheets.length ? h("section", { class: "stack" }, h("h2", {}, "Drawings"), p.sheets.map(s => pic(`sheet${s}.png`, "Drawing sheet " + s)), h("p", { class: "small muted" }, "Tap a drawing to enlarge it.")) : null,
+    p.dxf.length ? h("section", { class: "stack", style: "gap:22px" }, h("h2", {}, "Cut files"), p.dxf.map(d => h("div", { class: "stack" }, h("h3", {}, d.title + (d.qty > 1 ? `, cut ${d.qty}` : "")), pic(d.svg, d.title), h("p", { class: "small muted", style: "overflow-wrap:anywhere" }, `${d.size}. File ${d.file}`),
+      d.holes.length ? h("ul", { class: "holes" }, d.holes.map(([c, n, dia, t]) => h("li", {}, h("i", { style: "background:" + c }), h("span", {}, n + " x"), h("b", {}, dia), h("span", {}, t)))) : null, d.notes.length ? h("ul", { class: "plain small" }, d.notes.map(n => h("li", {}, n))) : null))) : null,
+    h("button", { type: "button", class: "big" + (isDone(p.id) ? " undo" : ""), onclick: () => mark(p.id, !isDone(p.id)) }, isDone(p.id) ? "Made. Undo" : p.qty > 1 ? `All ${p.qty} made` : "Made")];
+}
+function nowView() {
+  const ps = DATA.jobs.flatMap(j => j.parts), n = ps.filter(p => isDone(p.id)).length, r = DATA.jobs.filter(j => state(j) === "ready");
+  const me = r.filter(j => MEAS[j.id]), work = r.filter(j => !MEAS[j.id]);
+  return [h("header", { class: "stack" }, h("h1", {}, "Dob shop guide"), h("p", {}, `${n} of ${ps.length} part types made, ${DATA.jobs.filter(j => isDone(j.id)).length} of ${DATA.jobs.length} jobs done.`), h("div", { class: "bar", role: "img", "aria-label": `${Math.round(100 * n / ps.length)} percent of part types made` }, h("i", { style: `width:${100 * n / ps.length}%` })), note ? h("p", { class: "note" }, note) : null),
+    work.length ? h("section", { class: "stack" }, h("h2", {}, "You can work on these now"), work.map(jobCard)) : null,
+    me.length ? h("section", { class: "stack" }, h("h2", {}, "Measurements that unlock the rest"), me.map(jobCard)) : null,
+    h("p", { class: "small muted" }, "Steps and times are a plan worked out on the computer. Nothing here has been cut yet, so try each setup on scrap.")];
+}
+const V = {
+  now: nowView,
+  jobs: () => [h("h1", {}, "All jobs, in order"), h("div", { class: "stack" }, DATA.jobs.map(jobCard))],
+  prints: () => { const a = DATA.guides.filter(g => !g.wait), b = DATA.guides.filter(g => g.wait), sum = l => Math.round(l.reduce((t, g) => t + g.hours, 0));
+    return [h("h1", {}, "Printed guides"), h("p", {}, "ASA, 0.2 mm layers, 4 walls, 30 % cubic, no supports, shrinkage 99.5 %. Print them the way the files lie. Run each drill through its guide by hand once before you use it."), h("p", {}, "Start with the small ones. If a part will not push in, sand the pocket; if it rattles, wrap the part in tape."),
+      h("h2", {}, `Print now: ${sum(a)} h`), a.map(guide), h("h2", {}, `Later: ${sum(b)} h`), b.map(guide), h("p", { class: "muted" }, "The eight wedge fixtures for the corner and pair blocks are separate. They also wait for the pole length.")]; },
+  feeds: () => [h("h1", {}, "Starting feeds"), h("p", { class: "note" }, "Starting points only. None has been tried on your machine, so cut scrap first."),
+    ["Aluminium, 1/4 single flute|10,000 rpm, 20 in/min, 0.04 in deep|Plate outlines and slots", "Aluminium, 1/4 two flute|10,000 rpm, 40 in/min, 0.04 in deep|Blocks and deep slots", "Aluminium, 1/8 two flute|18,000 rpm, 35 in/min, 0.02 in deep|Small holes and narrow slots", "Birch, 1/4 two flute|16,000 rpm, 100 in/min, 0.25 in deep|Compression bit for clean edges on both faces"].map(t => { const [a, b, c] = t.split("|"); return h("section", { class: "stack", style: "gap:3px" }, h("h3", {}, a), h("p", {}, b), h("p", { class: "muted small" }, c)); }),
+    h("section", { class: "stack" }, h("h2", {}, "Every time"), h("ul", { class: "plain" }, ["Mist or oil on aluminium, always. If chips stick to the bit, stop.", "Clamp the part in the drill press vise. Never hold it by hand.", "Tap by hand: half a turn in, a quarter back, with cutting fluid.", "Break every sharp edge before you try a fit.", "Gloves and a P100 mask for carbon. Glasses for everything."].map(t => h("li", {}, t)))),
+    h("section", { class: "stack" }, h("h2", {}, "Drill sizes"), h("dl", { class: "facts" }, [["6-32", "#36, 0.107"], ["8-32", "#29, 0.136"], ["10-24", "#25, 0.150"], ["10-32", "#21, 0.159"], ["1/4-20", "#7, 0.201"], ["1/4-28", "#3, 0.213"], ["1/4-20 thread insert", "17/64, 0.266"], ["5/16-24", "I, 0.272"], ["3/8-16", "5/16, 0.313"], ["1/2-13", "27/64, 0.422"]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))],
+};
+let last = "";
+function draw() {
+  if (!DATA) return; const r = location.hash.slice(1) || "now", a = document.activeElement?.id, part = r.startsWith("part-"), v = part ? partView(r.slice(5)) : (V[r] || V.now)();
+  if (!part) from = V[r] ? r : "now"; app.replaceChildren(...v.flat(9).filter(Boolean));
+  document.querySelectorAll("nav a").forEach(x => x.hash === "#" + (part ? from : V[r] ? r : "now") ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
+  if (r !== last) { scrollTo(0, part || !draw.pos?.[r] ? 0 : draw.pos[r]); last = r; } if (a) document.getElementById(a)?.focus();
+}
+addEventListener("scroll", () => { (draw.pos ??= {})[last] = scrollY; }, { passive: true });
+addEventListener("hashchange", draw);
+try { DATA = await (await fetch("data.json")).json(); const first = DATA.jobs.find(j => state(j) === "ready" && j.parts.length); if (first) open.add(first.id); draw(); }
+catch { app.replaceChildren(h("h1", {}, "Dob shop guide"), h("p", { class: "note" }, "The job list did not load. Check your signal and reload the page.")); }
+fetch("pics.json").then(r => r.json()).then(p => { PICS = p; draw(); }).catch(() => { note = "The drawings did not load. Reload the page when you have a signal."; draw(); });
+try {
+  db = await window.claude?.use("db") ?? null;
+  if (db) for (const c of ["done", "measure"]) db.collection(c).onSnapshot(s => {
+    if (s.metadata?.fromCache && !s.docs.length) return;
+    st[c] = Object.fromEntries(s.docs.map(d => [d.id, c === "done" ? 1 : String(d.data().value ?? "")]));
+    for (const [p, v] of Object.entries(st.q)) { const [k, id] = p.split("/"); if (k !== c) continue; if (v === null) delete st[c][id]; else st[c][id] = c === "done" ? 1 : v.value; }
+    keep(); if (!busy()) draw();
+  }, () => { note = "Ticks from your other devices could not be loaded."; draw(); });
+  if (db) { flush(); addEventListener("online", flush); setInterval(() => Object.keys(st.q).length && flush(), 30000); }
+  else if (DATA) { note = "Ticks are saved on this device only."; draw(); }
+} catch { note = "Ticks are saved on this device only."; draw(); }
+</script>
+</body>
+</html>

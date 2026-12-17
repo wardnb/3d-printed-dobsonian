@@ -1,0 +1,224 @@
+{
+ "guides": {
+  "saw_cage_diagonal": {
+   "size_mm": [
+    272,
+    38,
+    41
+   ],
+   "in3": 20.4,
+   "use": "Cage diagonals: saw both ends without loosening the rod",
+   "wait": "",
+   "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
+   "leave": 0.02
+  },
+  "drill_cage_diagonal": {
+   "size_mm": [
+    53,
+    29,
+    50
+   ],
+   "in3": 4.3,
+   "use": "Cage diagonals: #21 drill, both ends",
+   "wait": "",
+   "drill": 0.159,
+   "stop_collar": 1.18,
+   "vise_width": 1.15
+  },
+  "saw_side_strut_right": {
+   "size_mm": [
+    283,
+    44,
+    48
+   ],
+   "in3": 23.3,
+   "use": "Right side strut: both cuts, 48 deg apart about the rod",
+   "wait": "the weighed tube and the birch thickness",
+   "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
+   "leave": 0.02
+  },
+  "drill_strut_D_end": {
+   "size_mm": [
+    87,
+    36,
+    50
+   ],
+   "in3": 8.4,
+   "use": "Side struts, D end: #7 drill",
+   "wait": "the weighed tube and the birch thickness",
+   "drill": 0.201,
+   "stop_collar": 1.22,
+   "vise_width": 1.4
+  },
+  "drill_strut_ring_end": {
+   "size_mm": [
+    73,
+    36,
+    50
+   ],
+   "in3": 7.1,
+   "use": "Side struts, ring end: #7 drill",
+   "wait": "the weighed tube and the birch thickness",
+   "drill": 0.201,
+   "stop_collar": 1.38,
+   "vise_width": 1.4
+  },
+  "saw_side_strut_left": {
+   "size_mm": [
+    283,
+    44,
+    48
+   ],
+   "in3": 23.3,
+   "use": "Left side strut: both cuts, 48 deg apart about the rod",
+   "wait": "the weighed tube and the birch thickness",
+   "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
+   "leave": 0.02
+  },
+  "saw_carbon_pole": {
+   "size_mm": [
+    81,
+    57,
+    60
+   ],
+   "in3": 12.3,
+   "use": "Carbon poles: square cut, blade along the end face",
+   "wait": "the OD of your tubes (1.240 ASSUMED)",
+   "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
+   "leave": 0.0
+  },
+  "end_cage_post": {
+   "size_mm": [
+    36,
+    36,
+    48
+   ],
+   "in3": 3.1,
+   "use": "Cage posts, both ends: #7 x 0.60 deep",
+   "wait": "",
+   "drill": 0.201,
+   "stop_collar": 1.4,
+   "vise_width": 1.4
+  },
+  "end_focuser_rail": {
+   "size_mm": [
+    36,
+    29,
+    48
+   ],
+   "in3": 2.6,
+   "use": "Focuser rails, both ends: #7 x 0.60 deep",
+   "wait": "",
+   "drill": 0.201,
+   "stop_collar": 1.4,
+   "vise_width": 1.15
+  },
+  "end_round_rods": {
+   "size_mm": [
+    132,
+    31,
+    41
+   ],
+   "in3": 8.7,
+   "use": "Round rods, hole on centre: 3/8 rod, #21: arm standoffs; 3/8 rod, #7: trunk posts; 1/2 rod, #7: cell pivot posts; 1/2 rod, #21: alt grip; 1/2 rod, 1/4: brake pivot spacer; 5/8 rod, 3/8: arm pivot spacers; 3/4 rod, 3/8: pivot spacers",
+   "wait": "",
+   "drill": "five sizes",
+   "stop_collar": "0.80 + the hole's depth",
+   "vise_width": 1.24
+  },
+  "side_cage_post": {
+   "size_mm": [
+    202,
+    34,
+    28
+   ],
+   "in3": 8.6,
+   "use": "Cage posts: the two holes in the inner face",
+   "wait": "",
+   "holes": [
+    [
+     3.75,
+     0.0,
+     0.159
+    ],
+    [
+     6.7,
+     0.0,
+     0.201
+    ]
+   ],
+   "length": 7.5,
+   "stop_collar": 1.15
+  },
+  "side_focuser_rail": {
+   "size_mm": [
+    202,
+    34,
+    28
+   ],
+   "in3": 8.6,
+   "use": "Focuser rails: two 1/4 clearance holes, and the ballast tap on ONE rail",
+   "wait": "",
+   "holes": [
+    [
+     0.75,
+     0.0,
+     0.257
+    ],
+    [
+     5.5,
+     0.1,
+     0.201
+    ],
+    [
+     6.75,
+     0.0,
+     0.257
+    ]
+   ],
+   "length": 7.5,
+   "stop_collar": ""
+  },
+  "wedge_secondary_body": {
+   "size_mm": [
+    117,
+    117,
+    46
+   ],
+   "in3": 27.6,
+   "use": "Secondary holder body: mill the 45 deg face and drill the carrier holes in one clamping",
+   "wait": "",
+   "face_height": 2.17,
+   "holes_from_left_front_corner": [
+    [
+     3.797,
+     1.65,
+     0.177
+    ],
+    [
+     3.797,
+     2.95,
+     0.177
+    ],
+    [
+     4.172,
+     1.2,
+     0.125
+    ],
+    [
+     4.172,
+     3.4,
+     0.125
+    ],
+    [
+     4.922,
+     2.3,
+     0.177
+    ]
+   ],
+   "screws": "1/4-20 x 1-1/8 and #8-32 x 3/4, from the back, before the wedge goes on the table",
+   "cut": "everything above 2.170 in from the table"
+  }
+ },
+ "faults": []
+}

@@ -3,3 +3,5 @@ dist/
 *.log
 .venv/
 dist_joints/
+dist_shop/
+out/shop_guides/*.step

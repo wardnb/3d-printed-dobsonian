@@ -4,7 +4,7 @@ Written by `goto-rebuild/machining_review.py` (2026-12-17); edit the routes ther
 tolerances, then a shop guide. **A setup is one clamping.** The counts are a judgement, not a simulation: no feed, clamp or tool length was tested,
 and only the corner and pair blocks have G-code.
 
-**202 made parts, about 341 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
+**203 made parts, about 344 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
 
 ## Birch
 
@@ -46,29 +46,29 @@ and only the corner and pair blocks have G-code.
 | Pair blocks | 3 | 1-3/4 square (bought) | AltMill | 4 | vise, then two printed fixtures | Waits for L |
 | Altitude roller blocks | 4 | 1-1/2 x 2 bar | AltMill, drill press | 4 | vise | Slot 1.19 deep: 1/4 x 1-1/2 bit. Near cheek 0.625, far cheek 27/64 tapped 1/2-13. The arched top is looks only |
 | Azimuth roller blocks | 4 | 1-1/2 x 2 bar | AltMill, drill press | 3 | vise | As above, no saddle |
-| Cage posts | 4 | 3/4 square (bought) | saw, drill press | 3 | stop block | All six posts and rails the same length within 0.003: gang them and face the ends together. End taps: printed drill guide |
-| Focuser rails | 2 | 3/4 x 1-1/4 (bought) | saw, AltMill, drill press | 4 | vise | Rip to 1/2 |
+| Cage posts | 4 | 3/4 square (bought) | saw, drill press | 3 | printed end caps and side trough, in the drill press vise | All six posts and rails the same length within 0.003: gang them and face the ends together. End taps: printed drill guide |
+| Focuser rails | 2 | 3/4 x 1-1/4 (bought) | saw, AltMill, drill press | 4 | vise for the mill; printed end cap and side trough to drill | Rip to 1/2 |
 | Cell load posts | 2 | 5/8 x 2 bar: NOT BOUGHT | saw, AltMill, drill press | 3 | vise | Were nested as 1/2 plate parts by mistake |
 | Cell guard posts | 3 | 3/4 square (bought) | AltMill, drill press | 2 | vise |  |
 | Cell stiffening bars | 5 | 1/2 x 3/4 bar | saw, drill press | 2 | vise | Drill through the frame as a template |
 | Spring, tail, park, striker, follower blocks, cam bracket, brake shoes and bracket | 9 | offcuts on hand | AltMill, drill press | 2 | vise |  |
 | Wall angle, spring anchor | 2 | bought angle | saw, drill press | 2 | vise |  |
 | Vee plate | 1 | 3/16 O1 | AltMill | 2 | vise | Steel: light cuts. Harden after milling |
-| Secondary body | 1 | 3 round (bought) | saw, AltMill, drill press | 3 | V-block at 45 deg | The hardest single part: saw the 45 first, then both faces from it |
+| Secondary body | 1 | 3 round (bought) | saw, AltMill, drill press | 3 | vise with V jaws for the top, then the printed wedge, bolted through the body's own threads | Drill and tap the top first: those threads hold it on the wedge for the 45 deg face |
 
 ## Round parts
 
 | Part | Qty | From | Machine | Setups each | Held by | Watch |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pole plugs | 6 | 1-3/8 round (bought) | rotary axis | 1 | chuck + centre | The clamp lip and 60 deg cone in one setup |
-| Cage diagonals | 6 | 1/2 round: NOT BOUGHT | saw, drill press | 3 | saw fence; printed 38.5 deg block on the drill press | Saw both ends without turning the rod: the flats must be parallel. Holes 0.38 deep at most |
-| Side struts | 2 | 3/4 round: NOT BOUGHT | saw, drill press | 4 | printed angle blocks | Cut the ring end to fit on the scope: its flat is turned 49 deg from the other |
+| Cage diagonals | 6 | 1/2 round: NOT BOUGHT | saw, drill press | 3 | printed saw sleeve, then the printed drill block | Saw both ends without turning the rod: the flats must be parallel. Holes 0.38 deep at most |
+| Side struts | 2 | 3/4 round: NOT BOUGHT | saw, drill press | 4 | printed saw sleeve (left and right), then two printed drill blocks | Cut the ring end to fit on the scope: its flat is turned 49 deg from the other |
 | Spider hub | 1 | 3 round (bought) | AltMill, drill press, hand | 3 | vise with V-jaws | Bore and outline can be milled, no lathe. Vane slots: hacksaw up to 0.035 wide is fine, epoxy fills it and the pins locate |
 | Pivot plate, bearing housing | 2 | slices of stock on hand | AltMill | 1 | vise | Bores can be milled |
-| Pivot posts of the cell | 3 | 1/2 rod (bought) | saw, drill press | 2 | collet block | Square ends; ball seat on centre |
-| Spacers, studs, shafts (sheet 9) | 16 | rod | saw, drill press | 2 | printed V-block on the drill press | No turning: leave the rod at its bought diameter (3/4 for 0.70, 5/8 for 0.60), drill the bore on centre, face the ends square and gang parts that must match in length. Threads on the pivot stud: 3/8-16 die |
+| Pivot posts of the cell | 3 | 1/2 rod (bought) | saw, drill press | 2 | printed rod block | Square ends; ball seat on centre |
+| Spacers, studs, shafts (sheet 9) | 16 | rod | saw, drill press | 2 | printed rod block on the drill press | No turning: leave the rod at its bought diameter (3/4 for 0.70, 5/8 for 0.60), drill the bore on centre, face the ends square and gang parts that must match in length. Threads on the pivot stud: 3/8-16 die |
 | Ballast, trunk posts, pointer | 4 | brass, 3/8 rod | saw, drill press | 2 | vise |  |
-| Carbon poles | 6 | Rock West 45562 (bought) | saw | 1 | printed V-block | Abrasive or diamond blade, wet, mask. Waits for L |
+| Carbon poles | 6 | Rock West 45562 (bought) | saw | 1 | printed saw sleeve | Abrasive or diamond blade, wet, mask. Waits for L |
 
 ## Other
 
@@ -77,6 +77,7 @@ and only the corner and pair blocks have G-code.
 | Spider vanes | 4 | 0.020 stainless strip | hand | 1 | between two bars | Shear and file |
 | Roller strips | 2 | 1/16 x 5/8 bar | hand | 1 | strap clamp on the rim | Bond after the final rim pass |
 | Cell pads, brake pads | 11 | Delrin, cork | saw, drill press | 1 | hand |  |
+| Alignment bar (a tool) | 1 | 1/2 square (to buy) | saw, drill press | 3 | vise | Never left on the scope |
 | Baffle and clips | 9 | Kydex, ASA | hand, 3D printer | 1 | hand |  |
 
 ## Saw list: box cleats and pads (18 mm offcuts)

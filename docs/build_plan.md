@@ -40,11 +40,11 @@ After: nothing · 1 night(s) of glue
 
 After: nothing · 1 night(s) of glue
 
-- Makes: Cage rings; Focuser board; Cage posts; Focuser rails; Cage diagonals; Spider hub; Spider vanes; Secondary carrier, gluing jig; Secondary body; Vee plate; Baffle and clips; Ballast, trunk posts, pointer
+- Makes: Cage rings; Focuser board; Cage posts; Focuser rails; Cage diagonals; Spider hub; Spider vanes; Secondary carrier, gluing jig; Secondary body; Vee plate; Alignment bar (a tool); Baffle and clips; Ballast, trunk posts, pointer
 - Posts and rails first, rings squared on them, then the diagonals. RTV on the secondary overnight. Rings can be cut today; the board's focuser holes too.
 - **Check:** Rings parallel within 0.005 at all six bars
 
-## M4  Re-run the model with M1-M3; set L_FINAL; print the angle blocks and fixtures
+## M4  Claude re-runs the model with M1 to M3; then print the block fixtures
 
 After: M1, M2, M3 · waits for M1, M2, M3
 

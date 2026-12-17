@@ -674,7 +674,7 @@ def flats(G=None):
     opposite faces of the same outline), clutch, brake and bracket plates. ops/mirror/notes: see dxf_ops.write."""
     import dxf_ops as X
     out = {}
-    nts = ["outline D0.875 bores: F608 bearings, flange on the inner face; D0.500: 3/8 ID bronze bushing",
+    nts = ["outline D0.866 (22 mm) bores: F608 bearings, flange on the inner face; D0.500: 3/8 ID bronze bushing",
            "long slots on plate B: motor shaft and four #6-32 (belt tension)"]
     for pl_ in "AB":
         for ax in ("alt", "az"):
