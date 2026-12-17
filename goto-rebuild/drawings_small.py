@@ -172,34 +172,32 @@ def sheets(pdf):
     done()
 
     # ---------------------------------------------------------------- 7 cam bracket + strut ends
-    fig, done = page(pdf, "7", "Azimuth cam bracket; side-strut end plugs", "bracket 3/4 plate 6061 (profile: az_cam_bracket DXF) · plugs 7/8 rod 6061", "1 bracket, 2 + 2 plugs", "sheet7_cam_bracket_strut_ends.png")
+    fig, done = page(pdf, "7", "Azimuth cam bracket; side struts", "bracket 3/4 plate 6061 (profile: az_cam_bracket DXF) · struts 3/4 solid rod 6061", "1 bracket, 2 struts (one left, one right: mirror images)", "sheet7_cam_bracket_strut_ends.png")
     view(fig, [0.03, 0.50, 0.28, 0.38], S["az_cam_bracket"], up, (0, 1, 0), "CAM BRACKET, from above (wall at the left)", {0.377: "ream for the 3/8 shaft"}, steps=True)
     view(fig, [0.35, 0.50, 0.24, 0.38], S["az_cam_bracket"], (-1, 0, 0), up, "CAM BRACKET, wall face", {0.201: "#7 drill x 0.50, tap 1/4-20"})
     Y = P["frame"]["y_mcage_top"]
-    ends, L = rocker.strut_parts(G, Y, G["ply"])
+    st, L = rocker.strut_parts(G, Y, G["ply"])
     a, b, d = rocker.strut_axis(G, Y, 1)
     T = rocker.STRUT
-    sols = [s for s in ends["d_strut_ends"].val().Solids() if s.Center().x > 0]
-    sols.sort(key=lambda s: -s.Center().y)                        # D end first (higher y)
-    info = []
-    for s, p, n, u, rect, nm in ((sols[0], a, V((-1, 0, 0)), d, [0.64, 0.50, 0.32, 0.38], "D END"), (sols[1], b, V((0, 1, 0)), d * -1, [0.64, 0.10, 0.32, 0.34], "RING END")):
+    rod = [s for s in st["d_strut_rods"].val().Solids() if s.Center().x > 0][0]
+    info, flats = [], []
+    for p, n, u, rect, nm, e, q in ((a, V((-1, 0, 0)), d, [0.64, 0.50, 0.32, 0.38], "D END", rocker.STRUT_END[0], V((G["bearing_x_in"], T["y"], T["z"])) * IN),
+                                    (b, V((0, 1, 0)), d * -1, [0.64, 0.10, 0.32, 0.34], "RING END", rocker.STRUT_END[1], V((T["ring_x"], Y, T["ring_z"])) * IN)):
         ang = math.degrees(math.acos(n.dot(u)))
-        sh = cq.Solid.makeCylinder((T["od"] / 2 - T["wall"] - 0.002) * IN, T["shank_l"] * IN, p + u * (T["head_l"] * IN), u)
-        part = cq.Workplane("XY").add(s).union(cq.Workplane("XY").add(sh))
-        side = u.cross(n).normalized()
-        view(fig, rect, part, side.toTuple(), u.toTuple(), f"STRUT PLUG, {nm} (shank up the page)")
-        q = V((G["bearing_x_in"], T["y"], T["z"])) * IN if nm == "D END" else V((T["ring_x"], Y, T["ring_z"])) * IN
-        off = (q - p)
-        info.append(f"{nm}: cut the end {90 - ang:.1f} deg off the rod's axis ({ang:.1f} deg from square). Tap 1/4-20 x {rocker.STRUT_TAP:.2f} deep SQUARE TO THE CUT FACE, centred {off.Length / IN:.2f} from where the rod's axis meets it, "
-                    + ("toward the long tip" if off.dot(u) < 0 else "toward the short side") + ".")
+        near_end = cq.Workplane("XY").add(rod).intersect(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.5 * IN, 2.6 * IN, p - u * (0.9 * IN), u)))
+        view(fig, rect, near_end, u.cross(n).normalized().toTuple(), u.toTuple(), f"RIGHT STRUT, {nm} (rod up the page)")
+        off = q - p
+        flats.append((n - u * n.dot(u)).normalized())
+        info.append(f"{nm}: flat {ang:.1f} deg off square. Drill 0.201 x {e['drill']:.2f}, tap 1/4-20 x {e['tap']:.2f}, SQUARE TO THE FLAT, {off.Length / IN:.2f} from where the rod's centreline meets it, "
+                    + ("toward the long tip" if off.dot(u) < 0 else "toward the short side") + ". No deeper: the drill comes out of the side.")
+    clock = math.degrees(math.acos(max(-1, min(1, flats[0].dot(flats[1])))))
     text(fig, 0.04, 0.42, ["CAM BRACKET", "Plate 0.75 thick lying flat; the two 1/4-20 go into its edge (wall face).", "Bolts 1/4-20 x 1-1/4 from inside the rocker.", "",
-                           "STRUT PLUGS (make 2 of each; left and right are the same part)",
-                           f"Head D{T['head_d']:.3f}; {T['head_l']:.2f} along the axis from the mitre to the shank.",
-                           f"Shank D{T['od'] - 2 * T['wall'] - 0.004:.3f} x {T['shank_l']:.2f}: fit to the tube's MEASURED bore, 0.002-0.005 loose, epoxy.",
-                           f"Tube 5/8 x 0.058: cut {L - 2 * T['head_l']:.2f} (2 off). Axis length face to face {L:.2f}."])
+                           "SIDE STRUTS: plain 3/4 solid rod, no turning",
+                           f"Length on the centreline, flat to flat: {L:.2f}. The two flats are NOT",
+                           f"parallel: turned {clock:.0f} deg from each other about the rod (other way on the left)."])
     import textwrap
     text(fig, 0.04, 0.27, sum((textwrap.wrap(s, 92) + [""] for s in info), []) + textwrap.wrap(
-        "Bond the second plug with both ends screwed down on the scope, so the two mitres clock themselves. D end: 1/4-20 x 1-1/2 SHCS from the D's counterbore; ring end: 1/4-20 x 1-1/4 up through the box's top ring.", 92))
+        "Cut and tap the D end first and screw it to the D; mark the ring end's cut on the rod against the box ring, then cut it. D end: 1/4-20 x 1-1/2 SHCS from the D's counterbore; ring end: 1/4-20 x 1-1/4 up through the box's top ring; a 1/16 washer under both heads, or the screws bottom.", 92))
     done()
 
     # ---------------------------------------------------------------- 8 base parts
@@ -291,32 +289,32 @@ def cage_sheets(pdf):
     done()
 
     # ---------------------------------------------------------------- 11 diagonals
-    fig, done = page(pdf, "11", "Upper cage: diagonal tube ends; ballast; altitude pointer", "plugs 3/4 rod 6061 · tube 5/8 x 0.058 6061", "12 plugs, 6 tubes", "sheet11_diagonals.png")
+    fig, done = page(pdf, "11", "Upper cage: diagonals; ballast; altitude pointer", "diagonals 1/2 solid rod 6061", "6 diagonals, all the same", "sheet11_diagonals.png")
     a_lo, a_hi, m = uc.diag_holes()[0]
     p0, p1, d = uc.diag_axis(a_lo, a_hi)
-    e = near(parts["diagonal_ends"], *[q / IN for q in (p0 + d * (0.5 * IN)).toTuple()])
+    e = near(parts["diagonal_rods"], *[q / IN for q in ((p0 + p1) * 0.5).toTuple()])
     side = cq.Vector(0, 1, 0).cross(d).normalized().toTuple()
-    view(fig, [0.03, 0.40, 0.28, 0.46], e, side, Y, "PLUG HEAD in place (ring face at the bottom)", {}, steps=True)
-    view(fig, [0.33, 0.40, 0.26, 0.46], e, (0, -1, 0), (d - cq.Vector(0, d.y, 0)).normalized().toTuple(), "FOOT, seen from the ring", {0.201: "#7 drill x 0.45, tap 1/4-20 x 0.40"})
+    view(fig, [0.03, 0.40, 0.28, 0.46], e, side, Y, "DIAGONAL in place (lower ring at the bottom)", {}, steps=True)
+    view(fig, [0.33, 0.40, 0.26, 0.46], e, (0, -1, 0), (d - cq.Vector(0, d.y, 0)).normalized().toTuple(), "FOOT, seen from the ring", {0.159: f"#21 drill x {uc.DIAG['drill']:.2f}, tap 10-32 x {uc.DIAG['tap']:.2f}"})
     D_ = uc.DIAG
     lean = math.degrees(math.acos(d.y))
     L = uc.diagonals()[1][0]
     bl = uc.BALLAST
     text(fig, 0.64, 0.84, [
-        "PLUG (12, all the same)",
-        f"  head  D{D_['head_d']:.2f}, {D_['head_l']:.2f} long on the axis from the cut foot",
-        f"        to the shoulder",
-        f"  shank D{D_['shank_d']:.3f} x {D_['shank_l']:.2f}: bonded in the tube (bore 0.509:",
-        "        measure the tube, keep 0.002-0.004 of glue all round)",
-        f"  foot  cut at {90 - lean:.1f} deg to the axis = {lean:.1f} deg off square",
-        f"  tap   square to the foot; its centre is {D_['cross'] * math.tan(math.radians(lean)):.3f} from where the",
-        "        plug's axis meets the foot, toward the plug's SHORT side",
+        "DIAGONAL (6, all the same, no turning)",
+        f"  length on the centreline, flat to flat  {L:.3f}",
+        f"  length between the flats, square to them {(uc.y_hi_in - uc.y_lo_in):.3f}",
+        f"  both flats {lean:.1f} deg off square and PARALLEL: saw both",
+        "        ends without turning the rod over or round",
+        f"  holes #21 x {D_['drill']:.2f}, tap 10-32 x {D_['tap']:.2f}, square to the flat;",
+        f"        centre {D_['cross'] * math.tan(math.radians(lean)):.3f} from where the centreline meets the flat,",
+        "        toward the rod's SHORT side. No deeper: it would",
+        "        come out of the side. Bottoming tap to finish.",
         "",
-        f"TUBE (6): cut {L:.3f} between the shoulders, ends square.",
-        "  Glue up in the cage: rings on their posts, plugs screwed down,",
-        "  so the tubes are not forced when the glue sets.",
-        "SCREWS: 1/4-20 x 5/8 SHCS. The two at 270 deg in the lower ring are",
-        "  FLAT heads, flush: the pair block sits over them.",
+        "  Fit with the rings bolted to their posts. A rod may be up to",
+        "  0.01 short (shim or epoxy the gap), never long.",
+        "SCREWS: #10-32 x 1/2 SHCS, no washer. The two at 270 deg in the",
+        "  lower ring are FLAT heads, flush: the pair block sits over them.",
         "",
         f"BALLAST: brass rod D{bl['d']:.2f} x {bl['l']:.2f}; 1/4-20 tapped through on the axis;",
         "  knurl or tape the rim. Screws on a 1/4-20 stud in the rail. 1.0 lb.",

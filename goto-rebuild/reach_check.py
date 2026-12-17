@@ -28,6 +28,7 @@ import sys
 import time
 
 import cadquery as cq
+import rocker
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 from OCP.GeomAbs import GeomAbs_Cylinder
@@ -347,7 +348,8 @@ def main():
                 if h:
                     by[f"{label} {'+' if sgn > 0 else '-'}"] = h
                     continue
-                hr, hl = 1.6 * r, 2 * r
+                rs = 0.125 * IN if abs(2 * r / IN - rocker.D_BOLT_HOLE) < 1e-3 else r      # the D's 0.281 holes are oversize on purpose: the screw is 1/4
+                hr, hl = 1.6 * rs, 2 * rs
                 head = cq.Solid.makeCylinder(hr, hl, base + d * (sgn * 0.01 * IN), d * sgn)
                 foul = hits(head, items, bbs, everything - own - clamped)
                 if foul:

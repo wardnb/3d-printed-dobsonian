@@ -10,9 +10,8 @@
     "ring_lower": 1.66,
     "ring_upper": 1.72,
     "struts": 1.62,
-    "diagonal_tubes": 0.45,
-    "diagonal_ends": 0.53,
-    "diagonal_screws": 0.06,
+    "diagonal_rods": 1.09,
+    "diagonal_screws": 0.03,
     "ballast_stud": 0.01,
     "ballast_weight": 0.32,
     "board_rails": 0.53,
@@ -25,14 +24,14 @@
     "pair_connectors_concept": 0.94
   },
   "diagonal_lengths_in": [
-    7.5,
-    7.5,
-    7.5,
-    7.5,
-    7.5,
-    7.5
+    9.579,
+    9.579,
+    9.579,
+    9.579,
+    9.579,
+    9.579
   ],
-  "cage_metal_lb": 9.53,
+  "cage_metal_lb": 9.61,
   "finder_cradle": {
     "where": "box",
     "angle": 270,

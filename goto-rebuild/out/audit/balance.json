@@ -1,11 +1,11 @@
 {
- "tube_lb": 100.7,
- "moment_along_in_lb": 48.6,
- "moment_across_in_lb": 32.4,
- "moment_light_eyepiece_in_lb": 17.7,
+ "tube_lb": 101.0,
+ "moment_along_in_lb": 49.6,
+ "moment_across_in_lb": 35.2,
+ "moment_light_eyepiece_in_lb": 18.8,
  "bias_wanted_in_lb": 15.0,
  "mirror_face_below_axis_now_in": 10.65,
- "axis_shift_still_needed_in": 0.03,
+ "axis_shift_still_needed_in": 0.04,
  "in_lb_per_lb_at_eyepiece": 38.55,
  "groups": {
   "mirror": {
@@ -29,9 +29,9 @@
    "moment_in_lb": -73
   },
   "cage, spider, secondary, finder, hub": {
-   "lb": 11.4,
-   "cg_along_in": 37.3,
-   "moment_in_lb": 425
+   "lb": 11.7,
+   "cg_along_in": 36.5,
+   "moment_in_lb": 426
   },
   "finder + hub on the box": {
    "lb": 2.2,
@@ -217,24 +217,17 @@
    "note": ""
   },
   {
-   "part": "d_strut_tubes",
-   "lb": 0.15,
-   "along_in": 0.4,
-   "across_in": 10.39,
-   "note": "two 5/8 x 0.058 tubes, drawn solid"
-  },
-  {
-   "part": "d_strut_ends",
-   "lb": 0.31,
-   "along_in": 0.43,
-   "across_in": 10.39,
+   "part": "d_strut_rods",
+   "lb": 0.72,
+   "along_in": 0.42,
+   "across_in": 10.37,
    "note": ""
   },
   {
    "part": "d_strut_screws",
    "lb": 0.04,
-   "along_in": 0.41,
-   "across_in": 10.58,
+   "along_in": 0.27,
+   "across_in": 10.5,
    "note": ""
   },
   {
@@ -261,14 +254,14 @@
   {
    "part": "cage_ring_lower",
    "lb": 1.66,
-   "along_in": 34.68,
+   "along_in": 34.67,
    "across_in": -0.24,
    "note": ""
   },
   {
    "part": "cage_ring_upper",
    "lb": 1.72,
-   "along_in": 42.42,
+   "along_in": 42.43,
    "across_in": -0.0,
    "note": ""
   },
@@ -280,24 +273,17 @@
    "note": ""
   },
   {
-   "part": "cage_diagonal_tubes",
-   "lb": 0.45,
+   "part": "cage_diagonal_rods",
+   "lb": 1.09,
    "along_in": 38.55,
    "across_in": -0.0,
    "note": ""
   },
   {
-   "part": "cage_diagonal_ends",
-   "lb": 0.53,
-   "along_in": 38.55,
-   "across_in": 0.0,
-   "note": ""
-  },
-  {
    "part": "cage_diagonal_screws",
-   "lb": 0.18,
-   "along_in": 38.9,
-   "across_in": -0.81,
+   "lb": 0.09,
+   "along_in": 38.93,
+   "across_in": -0.87,
    "note": ""
   },
   {

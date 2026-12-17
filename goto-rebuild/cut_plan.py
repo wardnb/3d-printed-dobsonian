@@ -24,10 +24,16 @@ def dxf_poly(path):
     w = cq.importers.importDXF(path, include=["0"])            # layer 0 = the outline; countersinks and notes are on their own layers (dxf_ops.py)
     wires = []
     for wire in w.wires().vals():
-        pts = []
+        segs = []                                                # chained end to end: an arc may run against the wire (2026-12-17: such arcs were read backwards)
         for e in wire.Edges():
-            n = max(4, int(e.Length() / IN * 8))
-            pts += [(p.x / IN, p.y / IN) for p in (e.positionAt(t / n) for t in range(n))]
+            n = 1 if e.geomType() == "LINE" else max(16, int(e.Length() / IN * 16))
+            segs.append([(p.x / IN, p.y / IN) for p in (e.positionAt(t / n) for t in range(n + 1))])
+        pts = segs.pop(0)
+        while segs:
+            x, y = pts[-1]
+            i, rev = min(((i, r) for i in range(len(segs)) for r in (False, True)), key=lambda k: math.dist(segs[k[0]][-1 if k[1] else 0], (x, y)))
+            sg = segs.pop(i)
+            pts += (sg[::-1] if rev else sg)[1:]
         if len(pts) >= 3:
             wires.append(Polygon(pts).buffer(0))
     wires.sort(key=lambda p: -p.area)
@@ -61,7 +67,6 @@ PARTS = [
     ("Secondary carrier", "out/secondary_holder/carrier_quarter-inch-6061.dxf", 0.25, 1, "", False),
     ("Gluing jig bridge", "out/secondary_holder/jig_bridge_quarter-inch.dxf", 0.25, 1, "jig: any material", True),
     ("Cell frame", "out/cell/cell_frame_half-inch-6061-or-MIC6.dxf", 0.5, 1, "cast plate ideal; steel inserts for the 5/16-24 bolts", False),
-    ("Cell edge gusset", "out/cell/cell_edge_gusset_x2_half-inch-6061.dxf", 0.5, 2, "", False),
     ("Finder spacer block", "out/upper_cage/finder_spacer_block_x2_half-inch-6061.dxf", 0.5, 2, "", False),
     ("Finder yaw yoke", "out/upper_cage/finder_yaw_yoke_half-inch-6061.dxf", 0.5, 1, "", False),
     ("Gluing jig base", "out/secondary_holder/jig_base_half-inch.dxf", 0.5, 1, "jig: any material", True),

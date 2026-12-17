@@ -31,7 +31,6 @@ RULES = [
     (r"mirror_cage", PLY, None, "new birch box (mirror_box.py): weigh it"),
     (r"corner_(levers|studs|block_screws)", STEEL, None, "levers drawn solid: zinc body, steel handle"),
     (r"alt_bearing", PLY, None, ""),
-    (r"d_strut_tubes", None, 0.15, "two 5/8 x 0.058 tubes, drawn solid"),
     (r"alt_belt", 0.045, None, ""),
     (r"(cage_waypoint_finder|boxfinder_waypoint)", None, 1.14, "515 g measured"),
     (r"cage_baffle$", 0.049, None, "Kydex"),

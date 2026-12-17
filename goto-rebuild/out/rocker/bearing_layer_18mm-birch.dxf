@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461392.010925926
+2461392.3304861113
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461392.010925926
+2461392.3304861113
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-61
+62
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{2DCD2B8F-A398-4F9B-B341-8FF8514E5C1D}
+{0061457F-4D81-4B13-8C73-DF7A194D3FA5}
   9
 $VERSIONGUID
   2
-{FFA267D5-9CED-4364-8897-06EB713A41F5}
+{4D68804B-FF3E-43D3-894D-96B8B90F90A8}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -2139,7 +2139,7 @@ AcDbCircle
  30
 1.27
  40
-3.302
+3.5687
   0
 CIRCLE
   5
@@ -2159,7 +2159,7 @@ AcDbCircle
  30
 1.27
  40
-3.302
+3.5687
   0
 CIRCLE
   5
@@ -2351,7 +2351,7 @@ AcDbCircle
  30
 1.27
  40
-3.302
+3.5687
   0
 CIRCLE
   5
@@ -2371,7 +2371,7 @@ AcDbCircle
  30
 1.27
  40
-3.302
+3.5687
   0
 CIRCLE
   5
@@ -2411,7 +2411,7 @@ AcDbCircle
  30
 1.27
  40
-3.302
+3.5687
   0
 CIRCLE
   5
@@ -2431,7 +2431,7 @@ AcDbCircle
  30
 1.27
  40
-3.302
+3.5687
   0
 ARC
   5
@@ -3157,7 +3157,31 @@ AcDbText
  40
 5.0
   1
-D0.375: dowels pressed here; D0.260/0.266: 1/4-20 to the box and the strut
+D0.375: dowels pressed here; D0.281/0.266: 1/4-20 to the box and the strut
+100
+AcDbText
+  0
+TEXT
+  5
+61
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-355.60000000000014
+ 20
+-387.6
+ 30
+0.0
+ 40
+5.0
+  1
+RIM: cut 0.03 oversize, glue the two layers on the 3/8 dowels, then take the rim to size through both layers in one pass
 100
 AcDbText
   0
@@ -4163,7 +4187,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-17T07:15:44.337469+00:00
+1.4.5 @ 2026-12-17T14:55:54.849874+00:00
   0
 DICTIONARYVAR
   5
@@ -4175,7 +4199,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-17T07:15:44.344767+00:00
+1.4.5 @ 2026-12-17T14:55:54.857279+00:00
   0
 ENDSEC
   0

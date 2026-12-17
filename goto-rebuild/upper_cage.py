@@ -43,7 +43,7 @@ TAP_10 = 0.159                       # #10-32 tap drill
 # angular layout (degrees from +X toward +Z, looking from the sky end)
 TOPS = [0, 120, 240]                 # Destiny spider tower seats (upper ring)
 DIAG_LO = [0, 90, 270]               # v3 diagonals: lower-ring nodes (mid-bay); each runs up to the two posts beside it
-DIAG_OD, DIAG_WALL = 0.625, 0.058    # 5/8" x 0.058" 6061 tube
+DIAG_OD = 0.50                       # solid 1/2" 6061 rod
 APEX = [30, 150, 270]                # truss pair blocks (lower ring): bases at +/-60 land on the mirror cage's stub tubes at 90/210/330
 STRUTS = [45, 135, 225, 315]         # 3/4" square posts between the rings; also the wire-spider anchors
 CLOCK_DEG = 4                        # secondary clocking range (+/- deg): wire-spider hub's pull-screw slots (the quad hub clocks at the holder's vee plate)
@@ -120,8 +120,8 @@ def ring_holes(kind):
         x, z = pol(R_BOLT, a)
         h.append((x, z, CLR_14, "strut 1/4-20"))
     if kind == "lower":
-        for a_lo, _hi, _m in diag_holes():   # diagonal end plugs, one 1/4-20 each
-            h.append((*pol(R_BOLT, a_lo), CLR_14, "diagonal 1/4-20"))
+        for a_lo, _hi, _m in diag_holes():   # diagonal rods, one #10-32 each
+            h.append((*pol(R_BOLT, a_lo), CLR_10, "diagonal #10-32"))
         for a in APEX:                       # truss pair block (truss_joints.pair_block): centre stud + two reamed dowels
             x, z = pol(R_PAIR - 0.45, a)
             # 2026-12-12: the stud is captive in the pair block (knob underneath) and screws UP into the ring. The ring is
@@ -132,7 +132,7 @@ def ring_holes(kind):
             h.append((x, z, 0.250, "pair block 1/4 dowel, ream"))
     else:
         for _lo, a_hi, _m in diag_holes():
-            h.append((*pol(R_BOLT, a_hi), CLR_14, "diagonal 1/4-20"))
+            h.append((*pol(R_BOLT, a_hi), CLR_10, "diagonal #10-32"))
         for a in sorted(set(TOPS) | set(QUAD)):   # spider block seats: curved (0/120/240) + quad (0/90/180/270)
             for d in (-0.3, 0.3):
                 x, z = pol(SPIDER_SEAT_R, a + math.degrees(d / SPIDER_SEAT_R))
@@ -540,11 +540,11 @@ def centering_gauge():
     return g, None
 
 
-# DIAGONAL ENDS (2026-12-17). The node and clevis blocks drawn until now had no fasteners at all, and a 0.6 in block cannot take a 5/8 tube.
-# Now every tube end is a bonded turned plug (as on the side struts) whose head is cut flat to the ring, held by ONE 1/4-20 through the ring.
-# All six tubes and all twelve plugs are identical; the nine blocks are gone. "hole" = screw line from the node centre (lower) / post centre
-# (upper), along the ring; the tube's axis crosses the screw line `cross` inside the plug so that the thread stays in the middle of it.
-DIAG = dict(hole_lo=0.68, hole_hi=1.02, cross=0.20, head_d=0.75, head_l=1.05, shank_l=0.80, shank_d=0.505, tap=0.45, screw_l=0.625)
+# DIAGONALS (solid rods since 2026-12-17, Nick: no lathe). Six plain 1/2 in 6061 rods, both ends sawn flat to the rings (the two cuts are
+# parallel: never turn the rod between them) and tapped #10-32 SQUARE TO THE CUT, one screw through the ring at each end. Before that: 5/8
+# tubes with twelve turned, bonded plugs. "hole" = screw line from the node centre (lower) / post centre (upper), along the ring. The rod's
+# axis crosses the screw line `cross` inside the rod, so the leaning hole stays in the middle of it; a deeper hole would break out.
+DIAG = dict(hole_lo=0.68, hole_hi=1.02, cross=0.18, tap=0.30, drill=0.38, screw_l=0.50)
 
 
 def diag_holes():
@@ -566,31 +566,31 @@ def diag_axis(a_lo, a_hi):
 
 
 def diagonals():
-    """v3 triangulation (iOptron RC-style): six 5/8" x 0.058" 6061 tubes in inverted Vs from the lower ring at 0/90/270 deg up to the upper
-    ring beside the neighbouring posts. The focuser bay (135-225) stays open. Returns dict(tubes, ends, screws) and the tube lengths (cut)."""
-    D_, tubes, ends, screws, lens = DIAG, [], [], [], []
+    """v3 triangulation (iOptron RC-style): six solid 1/2 in 6061 rods in inverted Vs from the lower ring at 0/90/270 deg up to the upper
+    ring beside the neighbouring posts. The focuser bay (135-225) stays open. Returns dict(rods, screws) and the lengths along the axis."""
+    D_, rods, screws, lens = DIAG, [], [], []
     Y = cq.Vector(0, 1, 0)
     for a_lo, a_hi, m in diag_holes():
         p0, p1, d = diag_axis(a_lo, a_hi)
-        L, hl = (p1 - p0).Length, D_["head_l"] * IN
-        for p, u, n, ang, yf in ((p0, d, Y, a_lo, y_lo_in), (p1, d * -1, Y * -1, a_hi, y_hi_in)):
+        rod = cq.Workplane("XY").add(cq.Solid.makeCylinder(DIAG_OD / 2 * IN, (p1 - p0).Length + 4 * IN, p0 - d * (2 * IN), d))
+        slab = cq.Workplane("XZ", origin=(0, p0.y, 0)).rect(60 * IN, 60 * IN).extrude(-(p1.y - p0.y))
+        rod = rod.intersect(slab)
+        for p, n, ang, yf in ((p0, Y, a_lo, y_lo_in), (p1, Y * -1, a_hi, y_hi_in)):
             x, z = pol(R_BOLT, ang)
             q = cq.Vector(x * IN, yf * IN, z * IN)
-            head = cq.Solid.makeCylinder(D_["head_d"] / 2 * IN, hl + 2 * IN, p - u * (2 * IN), u)
-            keep = cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.toTuple())).rect(8 * IN, 8 * IN).extrude(4 * IN)
-            tap = cq.Solid.makeCylinder(TAP_14 / 2 * IN, D_["tap"] * IN, q, n)
-            ends.append(cq.Workplane("XY").add(head).intersect(keep).cut(cq.Workplane("XY").add(tap)).val())
+            for t in (0.0, D_["drill"]):                                        # wall beside the hole at its mouth and its bottom
+                w = DIAG_OD / 2 - TAP_10 / 2 - ((q + n * (t * IN) - p).cross(d)).Length / IN
+                assert w > 0.04, f"cage diagonal: {w:.3f} in of wall beside the thread at depth {t}"
+            rod = rod.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(TAP_10 / 2 * IN, D_["drill"] * IN, q, n)))
             flush = m == 270 and n.y > 0                                        # flat head: the 270 deg pair block seats over it
-            s_ = cq.Solid.makeCylinder(0.125 * IN, D_["screw_l"] * IN, q - n * (T * IN), n)
+            s_ = cq.Solid.makeCylinder(0.095 * IN, D_["screw_l"] * IN, q - n * (T * IN), n)
             if not flush:
-                s_ = s_.fuse(cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, q - n * (T * IN), n * -1))
+                s_ = s_.fuse(cq.Solid.makeCylinder(0.156 * IN, 0.19 * IN, q - n * (T * IN), n * -1))
             screws.append(s_)
-        t_ = cq.Solid.makeCylinder(DIAG_OD / 2 * IN, L - 2 * hl, p0 + d * hl, d).cut(
-            cq.Solid.makeCylinder((DIAG_OD / 2 - DIAG_WALL) * IN, L - 2 * hl, p0 + d * hl, d))
-        tubes.append(t_)
-        lens.append(round((L - 2 * hl) / IN, 3))
+        rods.append(rod.val())
+        lens.append(round((p1 - p0).Length / IN, 3))
     wp = lambda l: cq.Workplane("XY").add(cq.Compound.makeCompound(l))
-    return dict(tubes=wp(tubes), ends=wp(ends), screws=wp(screws)), lens
+    return dict(rods=wp(rods), screws=wp(screws)), lens
 
 
 def _local(flat, origin, xdir, normal):
@@ -752,8 +752,7 @@ def build():
         struts = s if struts is None else struts.union(s)
     parts["struts"] = struts
     dg, _ = diagonals()
-    parts["diagonal_tubes"] = dg["tubes"]
-    parts["diagonal_ends"], parts["diagonal_screws"] = dg["ends"], dg["screws"]
+    parts["diagonal_rods"], parts["diagonal_screws"] = dg["rods"], dg["screws"]
 
     # board rails: 0.5 (x) x 0.75 (z) 6061 bar between the rings
     rails = None

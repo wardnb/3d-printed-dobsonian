@@ -43,7 +43,8 @@ W_ROLLER = TUBE / 4 / math.cos(math.radians(G["pad_angle"]))
 E_TRACK = G["pad_x"] - G["bearing_x"]            # track centre outboard of the D's mid-plane
 BOLTS = [(y, z) for y, z, _d, k in G["bearing_holes"] if k == "bolt"]
 PHI = (G["pad_angle"], -G["pad_angle"])
-STRUT, K_STRUT = rocker.STRUT, 1.55e4            # sideways stiffness of the strut with its end joints (ASSUMED; the bare tube is ~2.9e4; was 2.0e4 of 4e4 with the foot at its old, wrong place)
+STRUT, K_STRUT = rocker.STRUT, 2.6e4 # solid 3/4 rod (2026-12-17): the rod itself ~1.2e5 in series with the same end joints as before (3.3e4, ASSUMED). The tube was 1.55e4
+#            # sideways stiffness of the strut with its end joints (ASSUMED; the bare tube is ~2.9e4; was 2.0e4 of 4e4 with the foot at its old, wrong place)
 
 
 class Joint:

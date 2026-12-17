@@ -95,44 +95,44 @@
    ]
   }
  ],
- "as drawn, sideways, strut 15500": [
+ "as drawn, sideways, strut 26000": [
   {
    "alt": 15,
-   "k_front": 12122,
-   "k_back": 9488,
-   "k_sway": 9419,
-   "k_yaw": 12238,
-   "sway_hz": 31.6,
-   "yaw_hz": 15.6,
-   "yaw_arcsec_per_inlb": 0.275,
+   "k_front": 18548,
+   "k_back": 9562,
+   "k_sway": 11544,
+   "k_yaw": 13915,
+   "sway_hz": 32.4,
+   "yaw_hz": 15.9,
+   "yaw_arcsec_per_inlb": 0.265,
    "gravity_rim_mil": [
-    0.07,
-    0.35
+    0.06,
+    0.34
    ]
   },
   {
    "alt": 30,
-   "k_front": 8941,
-   "k_back": 16451,
-   "k_sway": 8713,
-   "k_yaw": 17281,
-   "sway_hz": 31.2,
-   "yaw_hz": 16.3,
-   "yaw_arcsec_per_inlb": 0.25,
+   "k_front": 10788,
+   "k_back": 16482,
+   "k_sway": 9645,
+   "k_yaw": 20125,
+   "sway_hz": 31.7,
+   "yaw_hz": 16.6,
+   "yaw_arcsec_per_inlb": 0.241,
    "gravity_rim_mil": [
-    0.17,
-    0.31
+    0.16,
+    0.3
    ]
   },
   {
    "alt": 45,
-   "k_front": 6386,
-   "k_back": 30964,
-   "k_sway": 8674,
-   "k_yaw": 13587,
-   "sway_hz": 31.2,
-   "yaw_hz": 15.8,
-   "yaw_arcsec_per_inlb": 0.266,
+   "k_front": 6812,
+   "k_back": 30968,
+   "k_sway": 9076,
+   "k_yaw": 14512,
+   "sway_hz": 31.4,
+   "yaw_hz": 16.0,
+   "yaw_arcsec_per_inlb": 0.261,
    "gravity_rim_mil": [
     0.22,
     0.19
@@ -140,13 +140,13 @@
   },
   {
    "alt": 60,
-   "k_front": 6665,
-   "k_back": 36292,
-   "k_sway": 10170,
-   "k_yaw": 12614,
-   "sway_hz": 31.9,
-   "yaw_hz": 15.6,
-   "yaw_arcsec_per_inlb": 0.272,
+   "k_front": 6826,
+   "k_back": 36297,
+   "k_sway": 10344,
+   "k_yaw": 12925,
+   "sway_hz": 32.0,
+   "yaw_hz": 15.7,
+   "yaw_arcsec_per_inlb": 0.27,
    "gravity_rim_mil": [
     0.22,
     0.1
@@ -154,13 +154,13 @@
   },
   {
    "alt": 75,
-   "k_front": 9488,
-   "k_back": 27329,
-   "k_sway": 13750,
-   "k_yaw": 14439,
+   "k_front": 9562,
+   "k_back": 27345,
+   "k_sway": 13803,
+   "k_yaw": 14556,
    "sway_hz": 33.0,
    "yaw_hz": 16.0,
-   "yaw_arcsec_per_inlb": 0.262,
+   "yaw_arcsec_per_inlb": 0.261,
    "gravity_rim_mil": [
     0.18,
     0.06
@@ -168,12 +168,12 @@
   },
   {
    "alt": 90,
-   "k_front": 16451,
-   "k_back": 14484,
-   "k_sway": 15753,
-   "k_yaw": 15072,
+   "k_front": 16482,
+   "k_back": 14495,
+   "k_sway": 15755,
+   "k_yaw": 15108,
    "sway_hz": 33.5,
-   "yaw_hz": 16.0,
+   "yaw_hz": 16.1,
    "yaw_arcsec_per_inlb": 0.259,
    "gravity_rim_mil": [
     0.12,

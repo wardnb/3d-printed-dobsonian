@@ -18,7 +18,7 @@ report = {}
 # ---- interference: any two parts sharing volume (touching faces are fine)
 clashes = []
 for (a, pa), (b, pb) in itertools.combinations(parts.items(), 2):
-    if "diagonal_screws" in (a, b) and {a, b} & {"diagonal_ends", "ring_lower", "ring_upper"}:
+    if "diagonal_screws" in (a, b) and {a, b} & {"diagonal_rods", "ring_lower", "ring_upper"}:
         continue        # screws in their threads
     if {a, b} == {"ballast_stud", "ballast_weight"} or {a, b} == {"ballast_stud", "board_rails"}:
         continue
@@ -65,9 +65,9 @@ def flat_dxf(plate, name, t=uc.T, ops=(), notes=()):
 
 # the lower ring's outline is drawn looking at its UNDERSIDE (sketch +z = toward the mirror)
 _lo = [h for h in info["lower_holes"]]
-_node = [h for h in _lo if h[3] == "diagonal 1/4-20" and abs(uc.ang_of(h[0], h[1]) - 270) < 8]
+_node = [h for h in _lo if h[3] == "diagonal #10-32" and abs(uc.ang_of(h[0], h[1]) - 270) < 8]
 assert len(_node) == 2, _node
-lo_ops = [X.csk(h[0], h[1], "1/4", why="270 deg diagonals: the pair block seats over these heads") for h in _node]
+lo_ops = [X.csk(h[0], h[1], "#10", why="270 deg diagonals: the pair block seats over these heads") for h in _node]
 _c = uc.FCB if uc.FINDER_ON == "box" else uc.FC
 bar_ops = [X.csk(s_ * y, 0, "#10", why="into the angle blocks") for y in _c["bar_screw_y"] for s_ in (1, -1)]
 bar_ops.append(X.csk(sum(_c["yoke_y"]) / 2, 0, "#10", why="into the yaw yoke"))
@@ -100,7 +100,7 @@ colors = dict(ring_lower=(0.74, 0.76, 0.79), ring_upper=(0.74, 0.76, 0.79), stru
               board_rails=(0.6, 0.62, 0.65), focuser_board=(0.74, 0.76, 0.79),
               spider_blocks=(0.12, 0.12, 0.13), pair_connectors_concept=(0.85, 0.55, 0.25),
               finder_cradle=(0.74, 0.76, 0.79), finder_adjuster=(0.6, 0.62, 0.65), finder_screws=(0.15, 0.15, 0.15), board_screws=(0.15, 0.15, 0.15), baffle=(0.08, 0.08, 0.08), baffle_clips=(0.15, 0.15, 0.15), baffle_screws=(0.15, 0.15, 0.15), waypoint_finder=(0.55, 0.12, 0.12),
-              diagonal_tubes=(0.6, 0.62, 0.65), diagonal_ends=(0.74, 0.76, 0.79), diagonal_screws=(0.3, 0.3, 0.32), ballast_weight=(0.8, 0.62, 0.25), ballast_stud=(0.3, 0.3, 0.32))
+              diagonal_rods=(0.6, 0.62, 0.65), diagonal_screws=(0.3, 0.3, 0.32), ballast_weight=(0.8, 0.62, 0.25), ballast_stud=(0.3, 0.3, 0.32))
 for k, p in parts.items():
     asm.add(p, name=k, color=cq.Color(*colors[k]))
 asm.save(os.path.join(OUT, "upper_cage_v3.step"))
@@ -209,9 +209,9 @@ def draw(ax, sec, title, dims):
 
 fig, axs = plt.subplots(1, 3, figsize=(16, 7.4), gridspec_kw=dict(width_ratios=[1, 1, 0.55]))
 draw(axs[0], secs["ring_lower"], "Lower ring (truss end)",
-     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut + 2 rail + 6 pair-block + 6 diagonal holes, 0.257\" (1/4-20 clr)\nlayers TOP_/BOTTOM_CSK = countersinks (seen looking at the UNDERSIDE)")
+     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut + 2 rail holes 0.257\" · 6 pair-block · 6 diagonal 0.201\" (#10)\nlayers TOP_/BOTTOM_CSK = countersinks (seen looking at the UNDERSIDE)")
 draw(axs[1], secs["ring_upper"], "Upper ring (sky end)",
-     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut/extension + 2 rail + 12 spider-seat holes, 0.257\"\nhole sizes and countersinks: see the layers and notes in the DXF")
+     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut/extension + 2 rail + 12 spider-seat holes, 0.257\" · 6 diagonal 0.201\" (#10)\nhole sizes and countersinks: see the layers and notes in the DXF")
 draw(axs[2], secs["focuser_board"], "Focuser board",
      "1/4\" 6061 · 7.30\" × 6.40\" · R0.25\" corners\n2.75\" drawtube hole · 4× #8-32 on a 2.75\" square\n4× 1/4-20 clearance: bolted solid to the rails")
 for ax in axs:

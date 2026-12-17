@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 417,
+ "solids": 401,
  "tol_in": 0.02,
- "distance_checks": 1556,
- "seconds": 358,
- "connected_to_ground": 417,
+ "distance_checks": 1526,
+ "seconds": 354,
+ "connected_to_ground": 401,
  "floating": [],
  "ok": true,
  "lone_screws": [],
@@ -173,7 +173,7 @@
   },
   {
    "a": "alt_bearing_drive",
-   "b": "d_strut_ends",
+   "b": "d_strut_rods",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -221,7 +221,7 @@
   },
   {
    "a": "alt_bearing_plain",
-   "b": "d_strut_ends",
+   "b": "d_strut_rods",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1438,25 +1438,19 @@
    "shared_in3": 0.0172
   },
   {
-   "a": "cage_diagonal_ends",
+   "a": "cage_diagonal_rods",
    "b": "cage_diagonal_screws",
    "gap_in": 0.0,
-   "shared_in3": 0.078
+   "shared_in3": 0.0252
   },
   {
-   "a": "cage_diagonal_ends",
-   "b": "cage_diagonal_tubes",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "cage_diagonal_ends",
+   "a": "cage_diagonal_rods",
    "b": "cage_ring_lower",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "cage_diagonal_ends",
+   "a": "cage_diagonal_rods",
    "b": "cage_ring_upper",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -1696,19 +1690,13 @@
    "shared_in3": 0
   },
   {
-   "a": "d_strut_ends",
+   "a": "d_strut_rods",
    "b": "d_strut_screws",
    "gap_in": 0.0,
-   "shared_in3": 0.0276
+   "shared_in3": 0.0278
   },
   {
-   "a": "d_strut_ends",
-   "b": "d_strut_tubes",
-   "gap_in": 0.0,
-   "shared_in3": 0
-  },
-  {
-   "a": "d_strut_ends",
+   "a": "d_strut_rods",
    "b": "mirror_cage_ring",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -2161,13 +2149,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_diagonal_ends",
-   "b": "cage_diagonal_screws",
-   "in3": 0.078,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "pivot_plate",
    "b": "pivot_plate_screws",
    "in3": 0.0568,
@@ -2245,6 +2226,13 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
+   "a": "d_strut_rods",
+   "b": "d_strut_screws",
+   "in3": 0.0278,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
    "a": "az_cam",
    "b": "az_cam_shaft",
    "in3": 0.0276,
@@ -2259,9 +2247,9 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "d_strut_ends",
-   "b": "d_strut_screws",
-   "in3": 0.0276,
+   "a": "cage_diagonal_rods",
+   "b": "cage_diagonal_screws",
+   "in3": 0.0252,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

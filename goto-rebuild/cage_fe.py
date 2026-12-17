@@ -217,9 +217,9 @@ def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
             masses.append((nd, 1.65 / 4 / len(inner)))
 
     if diagonals:
-        # 5/8" x 0.058" 6061 tube diagonals between the ring centroid nodes (iOptron-style triangulated cage).
+        # solid 1/2" 6061 rod diagonals (2026-12-17; 5/8 x 0.058 tubes before) between the ring centroid nodes (iOptron-style triangulated cage).
         # Focuser bay (135-225) is split by the board rails at ~164/196: only its outer sub-bays get diagonals.
-        od, wall = 0.625, 0.058
+        od, wall = 0.50, 0.25
         idd = od - 2 * wall
         Ad = math.pi / 4 * (od ** 2 - idd ** 2); Id = math.pi / 64 * (od ** 4 - idd ** 4)
         diag = dict(E=E_AL, G=G_AL, A=Ad, Iy=Id, Iz=Id, J=2 * Id)

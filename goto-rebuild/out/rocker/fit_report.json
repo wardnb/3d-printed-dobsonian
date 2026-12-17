@@ -822,7 +822,7 @@
     "r_axle": 14.75,
     "r_block_top": 14.3,
     "r_notch_wall_top": 16.0,
-    "cross_bolt_r": 16.3,
+    "cross_bolt_r": 16.25,
     "floor_over_ground_ring_in": 1.154,
     "lateral_tab_clearance_in": 0.05
   }

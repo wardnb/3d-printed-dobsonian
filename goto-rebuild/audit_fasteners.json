@@ -272,7 +272,7 @@
 "cage_focuser_board"
 ],
 [
-"cage_diagonal_ends",
+"cage_diagonal_rods",
 "cage_diagonal_screws"
 ],
 [
@@ -284,7 +284,7 @@
 "cell_frame"
 ],
 [
-"d_strut_ends",
+"d_strut_rods",
 "d_strut_screws"
 ],
 [

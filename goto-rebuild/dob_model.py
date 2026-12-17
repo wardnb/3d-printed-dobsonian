@@ -363,7 +363,7 @@ cage_parts, _, _ = upper_cage.build()
 cage_colors = dict(ring_lower=ALU, ring_upper=ALU, struts=ALU, board_rails=ALU, focuser_board=ALU,
                    ballast_weight=cq.Color(0.80, 0.62, 0.25), ballast_stud=BLACK, spider_blocks=BLACK, pair_connectors_concept=cq.Color(0.85, 0.55, 0.25),
                    finder_cradle=ALU, finder_adjuster=ALU, finder_screws=BLACK, board_screws=BLACK, baffle=BLACK, baffle_clips=BLACK, baffle_screws=BLACK, waypoint_finder=cq.Color(0.55, 0.12, 0.12),
-                   diagonal_tubes=cq.Color(0.6, 0.62, 0.65), diagonal_ends=ALU, diagonal_screws=BLACK)
+                   diagonal_rods=cq.Color(0.6, 0.62, 0.65), diagonal_screws=BLACK)
 for k, part in cage_parts.items():
     if k in ("spider_blocks", "pair_connectors_concept"):
         continue                                   # spider towers live in the spider assemblies; pair blocks in the truss (truss_joints.py)

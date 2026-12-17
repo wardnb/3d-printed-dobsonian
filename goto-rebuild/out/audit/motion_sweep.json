@@ -7,9 +7,9 @@
  ],
  "alt_step_deg": 3,
  "az_step_deg": 5,
- "tube_solids": 242,
+ "tube_solids": 226,
  "base_solids": 175,
- "seconds": 631,
+ "seconds": 639,
  "undrawn_heads": 166,
  "heads_older_than_step": false,
  "cable_free_span": {
@@ -511,7 +511,7 @@
   {
    "moving": "head:alt_bearing_drive",
    "fixed": "alt_home_switch",
-   "min_gap_in": 0.077,
+   "min_gap_in": 0.089,
    "at": 72,
    "sweep": "altitude, undrawn heads",
    "from_to": [

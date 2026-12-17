@@ -51,7 +51,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Lid and bottom cover (transport only) | Two draw latches; four turn buttons. The foam ring in the lid rests on the guard-post tabs and stops the mirror lifting | NOT drawn; bought parts, sizes ASSUMED |
 | Rubber feet | One screw each into the skirt | Feet drawn |
 | D bearings to box | Two 3/8" dowels in drill bushings + six 1/4-20 into threaded inserts (`rocker.BEARING_HOLES`). Bolt heads sit in 5/8" × 0.30" counterbores in the D's OUTER face (`rocker.D_CBORE`, 2026-12-13): the lateral tabs, parking block, home switch and arm plate run 0.05–0.16" off that face, and a proud head came within 0.06" of a tab in the sweep | Holes and counterbores drawn |
-| Side struts (two, 2026-12-15): D tip to the box's top ring | 5/8 × 0.058 6061 tube, ends bonded on turned 7/8 plugs mitred to the wood; 1/4-20 × 1-1/2 SHCS through the D from outside (head in a counterbore), 1/4-20 × 1-1/4 SHCS up through the top ring. Ring screw at x ±6.10, z −8.65 from the tube axis, 0.86" in from the ring's modelled back edge along z (the edge comes from the old upper ring: check on the box before drilling). Foot moved 2026-12-16: it was 0.54" outside the ring. Fit AFTER the D is bolted and doweled, tighten the ring end last so the strut does not pull the D over | Drawn (bonded shanks and washers not drawn) |
+| Side struts (two, 2026-12-15): D tip to the box's top ring | Solid 3/4 6061 rod since 2026-12-17, ends sawn flat to the wood and tapped (sheet 7), 1/16 washer under both heads; 1/4-20 × 1-1/2 SHCS through the D from outside (head in a counterbore), 1/4-20 × 1-1/4 SHCS up through the top ring. Ring screw at x ±6.10, z −8.65 from the tube axis, 0.86" in from the ring's modelled back edge along z (the edge comes from the old upper ring: check on the box before drilling). Foot moved 2026-12-16: it was 0.54" outside the ring. Fit AFTER the D is bolted and doweled, tighten the ring end last so the strut does not pull the D over | Drawn (bonded shanks and washers not drawn) |
 | D bearing layers | Glue | Not drawn |
 | Roller track strips on the D rims | Epoxy, no screws | Drawn |
 | Alt belt on the rim | Glued teeth-out | Drawn |
@@ -71,8 +71,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Joint | Held by | In the model |
 | --- | --- | --- |
 | Rings to the four posts | 1/4-20 into each post end, 8 screws | Holes only |
-| Diagonal tubes to the rings (2026-12-17) | Each tube end is a bonded turned plug with a flat foot on the ring and ONE 1/4-20 × 5/8 through the ring (sheet 11). The two at 270° in the lower ring are FLAT HEADS, flush: the pair block seats over them. Replaces nine node and clevis blocks that never had a fastener | Drawn |
-| Plug to diagonal tube | Structural epoxy on 0.80" of shank, glued with the cage bolted up so nothing is forced | Drawn |
+| Cage diagonals to the rings (2026-12-17) | Six solid 1/2 rods, ends sawn flat to the rings, ONE #10-32 × 1/2 through the ring into each end (thread 0.30 deep, sheet 11). The two at 270° in the lower ring are FLAT HEADS, flush: the pair block seats over them | Drawn |
 | Board rails to rings | 1/4-20 into the rail ends, 4 screws | Holes only |
 | Focuser board to rails | Four 1/4-20 screws from the rails' outer faces into the board (tapped), board flat on the rails; squaring is done at the focuser base's levelling screws (2026-12-13; was three push-pull pairs) | Drawn |
 | Focuser to board | Four #8-32 on a 2.75" square (measured 2026-12-13) into the board | Holes only |
@@ -104,7 +103,7 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Az roller blocks to floor | Hung through floor cutouts under 1/8" flange plates, four #10-32 into the block cheeks | Plates drawn, screws not |
 | Rocker on the ground ring | Gravity on four az rollers; centred by the pivot bolt in an FR6 bearing | Drawn |
 | Pivot housing on the floor | Three #6 × 3/4 flat-head wood screws, flush | Holes only (sheet 8) |
-| Az track on the ground ring | #8 FHCS, flush | Holes only |
+| Az track on the ground ring | #6 × 3/4 flat-head wood screws, flush, beside the roller path (2026-12-17; the rollers used to run over five #8 heads per segment) | Holes only |
 | Ground ring layers and arms | Glue; upper thirds screwed to the arms through four pilots each | Pilots only |
 | Hub and arms | Glue + screws | Not drawn |
 | Az belt on the ring rim | Glued teeth-out | Drawn |

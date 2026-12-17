@@ -264,11 +264,13 @@ if G["kind"] == "rollers":
     quarter = (cq.Workplane("XY").moveTo(-ro * s45 * IN, ro * s45 * IN).threePointArc((0, ro * IN), (ro * s45 * IN, ro * s45 * IN))
                .lineTo(ri * s45 * IN, ri * s45 * IN).threePointArc((0, ri * IN), (-ri * s45 * IN, ri * s45 * IN)).close()
                .extrude(0.05 * IN))
-    for da in (-36, -18, 0, 18, 36):                        # #8 FHCS countersunk flush every 18 deg (rollers roll over them)
+    TS = [(da, ra + s_ * 0.34) for da, s_ in zip((-40, -24, -8, 8, 24, 40), (1, -1) * 3)]      # #6 flat heads, inside and outside by turns: clear of the roller's path (it ran over five #8 heads until 2026-12-17)
+    assert 0.34 - 0.279 / 2 > G["roller_w"] / 2 + 0.02, "track screw heads under the roller"
+    for da, r_ in TS:
         a = math.radians(da)
-        quarter = quarter.cut(cq.Workplane("XY").center(ra * math.sin(a) * IN, ra * math.cos(a) * IN).circle(0.085 * IN).extrude(0.05 * IN))
+        quarter = quarter.cut(cq.Workplane("XY").center(r_ * math.sin(a) * IN, r_ * math.cos(a) * IN).circle(0.075 * IN).extrude(0.05 * IN))
     dxf_ops.write(quarter, 0.025, os.path.join(OUT, "az_track_quarter_x4_eighth-inch-6061.dxf"),
-                  ops=[dxf_ops.csk(ra * math.sin(math.radians(da)), ra * math.cos(math.radians(da)), "#8", why="wood screws, flush or just below: the rollers run over them") for da in (-36, -18, 0, 18, 36)])
+                  ops=[dxf_ops.csk(r_ * math.sin(math.radians(da)), r_ * math.cos(math.radians(da)), "#6", why="#6 x 3/4 wood screws, flush or just below; the roller runs between them") for da, r_ in TS])
     dxf_ops.write(rocker.tab_flat(G), 0.05, os.path.join(OUT, "alt_lateral_tab_x4_eighth-inch-6061.dxf"),
                   notes=["2 x D0.177: #8-32 x 3/8 into the roller block. Bond 1/16 PTFE 1.0 wide on the standing part, on the side toward the D"])
     plate = cq.Workplane("XY").rect((G["blk_w"] + 1.0) * IN, (G["blk_l"] + 1.0) * IN).extrude(0.05 * IN)

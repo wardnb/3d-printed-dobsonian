@@ -77,7 +77,6 @@ for x_, z_, d_, n_ in cell.frame_holes():
 secs = dict(
     frame=dxf(cell.frame_flat(), c["frame_t"], "cell_frame_half-inch-6061-or-MIC6", ops=fr_ops, notes=["UNDERSIDE (away from the mirror) UP"] + X.hole_notes(cell.frame_holes())),
     triangle=dxf(cell.tri_flat(cell.pads()[0]), c["tri_t"], "cell_triangle_x3_quarter-inch-6061"),
-    gusset=dxf(cell.gusset_flat(), c["gusset_t"], "cell_edge_gusset_x2_half-inch-6061"),
 )
 if c.get("ribs"):      # plan view of the five bars with their screw holes (drilling template; the bars are sawn from 1/2 x 3/4 bar)
     secs["ribs"] = dxf(cell.ribs_flat(), c["rib_h"] * 1.7, "cell_stiffening_bars_plan_half-by-three-quarter-6061")
@@ -121,10 +120,9 @@ draw(axs[1], secs["triangle"], "Flotation triangle (3 off)",
      "1/4\" 6061 · 3× #10-32 tap: pad screws from below\n"
      "centre: 1/4\" hole, 90° countersink on the underside\nfor the 3/8\" steel ball (pivot)\n"
      f"pads: r1 {c['r1'] * R:.2f}\", r2 {c['r2'] * R:.2f}\" at ±{c['beta']}°\nmove pads under the pucks before drilling")
-draw(axs[2], secs["gusset"], "Edge gusset (2 off)",
-     "1/2\" 6061, stands on edge\n2× 1/4-20 tap 0.6\" deep in the bottom edge\n"
-     "1/8\" Delrin face on the inner edge,\n1.4\" tall, centred on the mirror's mid-thickness")
-fig.suptitle("16\" mirror cell — 9-point flotation, edge gussets at ±45° from down, push screws on rest buttons, sprung bolts in bushings", fontsize=13, x=0.01, ha="left")
+axs[2].axis("off")
+axs[2].text(0.05, 0.6, "Load posts (2), guard posts (3), pivot posts (3):\ndrawing sheet 13", fontsize=11)
+fig.suptitle("16\" mirror cell — 9-point flotation, load posts at ±45° from down, push screws on rest buttons, sprung bolts in bushings", fontsize=13, x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.08, 1, 0.95), w_pad=3)
 fig.savefig(os.path.join(OUT, "cut_sheet_cell.png"), dpi=150)
 

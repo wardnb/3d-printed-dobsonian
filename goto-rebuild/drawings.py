@@ -238,12 +238,12 @@ def sheet_rollers(pdf):
         draw_view(ax, b, (1, 0, 0), (0, 0, 1), f"{name}: side view (Y = along the track)")
         ax.set_xlim(-1.5, 1.5); ax.set_ylim(-h - 0.9, 0.9)
         dim(ax, (-G["blk_l"] / 2, -h), (G["blk_l"] / 2, -h), -0.3, f"{G['blk_l']:.2f}")
-        diam(ax, (0, -G["axle_from_top"]), G["axle_d"] / 2, f"Ø{G['axle_d']:.3f} through (5/8 × 1 shoulder bolt;\nfar cheek tapped 1/2-13)", ang=-35, L=0.4)
+        diam(ax, (0, -G["axle_from_top"]), G["axle_d"] / 2, "axle hole:\nsee notes", ang=-35, L=0.4)
         if saddle:
-            dim(ax, (-0.6, -h + G["saddle_d"] - 0.30), (0.6, -h + G["saddle_d"] - 0.30), -0.9, "1.20: Ø0.26 ×2 cross holes (1/4-20 × 2 through the wall)")
+            dim(ax, (-0.6, -h + G["saddle_d"] - G["blk_bolt_in"]), (0.6, -h + G["saddle_d"] - G["blk_bolt_in"]), -0.9, "1.20: Ø0.26 ×2 cross holes (1/4-20 × 2 through the wall)")
         else:
             dim(ax, (-0.6, -h), (0.6, -h), -0.75, "1.20 × 0.92: 4× #10-32 tapped 0.6 into the cheeks' upper face (flange plate)")
-        ax = fig.add_axes([x0, 0.08, 0.46, 0.40])
+        ax = fig.add_axes([x0, 0.105, 0.46, 0.375])
         draw_view(ax, b, (0, 0, 1), (0, 1, 0), f"{name}: top (slot and roller)")
         ax.set_xlim(-1.4, 1.4); ax.set_ylim(-1.0, 1.0)
     notes(fig, [
@@ -251,8 +251,9 @@ def sheet_rollers(pdf):
         "bolt head outboard (alt) / radially outboard (az, the floor cutout is 0.5 wider on that side). Roller protrudes 0.24 past the block top.",
         "Alt: block saddles the wall top in its notch (wall top at R + 2.0), two 1/4-20 × 2 cross bolts; 1/8 Al + 1/16 PTFE tab on the outer face as the lateral stop.",
         "Alt, outboard cheek: two #8-32 x 0.35 taps at ±0.72, 1.10 below the block top, for the lateral tab (sheet 8). Cross bolts: tap 1/4-20 in the INBOARD cheek, clearance outboard.",
+        "AXLE HOLE (both): Ø0.625 through the cheek under the bolt head, across the slot and 0.08 into the far cheek; then 27/64 drill and tap 1/2-13 through the far cheek.",
         "Az: roller side DOWN; block hangs through a 1.94 × 2.04 floor cutout, 0.79 below the floor, under a 1/8 flange plate (2.4 × 3.0) on 4× #10-32.",
-    ], y=0.06)
+    ], y=0.085)
     pdf.savefig(fig); fig.savefig(os.path.join(OUT, "sheet4_roller_blocks.png"), dpi=110); plt.close(fig)
 
 

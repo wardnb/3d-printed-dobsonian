@@ -100,6 +100,7 @@ def derive(P, R, swing, panel_x):
     G["slot_w"] = 0.45
     G["slot_d"] = round(G["axle_from_top"] + G["roller_od"] / 2 + 0.05, 2)   # 1.19: the roller + 0.05 clearance
     G["blk_h_alt"], G["blk_h_az"] = 2.2, 1.5                       # az: 0.31 bridge over the slot (was 1.1: the slot cut it in two)
+    G["blk_bolt_in"] = 0.25                                        # cross bolts mid-way down the saddle (was 0.30: 0.07 in of metal left to the cheek's edge)
     G["saddle_d"] = 0.5                                            # alt block straddles the wall top this deep
     G["tab_t"], G["tab_clear"] = 0.125, 0.05                       # 1/8 Al lateral tab + 1/16 PTFE, 0.05 off the D's face
     G["az_blk_below_floor"] = G["blk_h_az"] - ply                  # the az block hangs through a floor cutout, 0.39 below
@@ -119,7 +120,7 @@ def derive(P, R, swing, panel_x):
     G["r_blk_top"] = G["r_axle"] - G["axle_from_top"]              # R + 0.30: 0.2 under the belt teeth
     G["r_blk_bot"] = G["r_blk_top"] + G["blk_h_alt"]
     G["r_notch"] = G["r_blk_bot"] - G["saddle_d"]                  # wall top inside the notch, R + 2.0
-    G["blk_bolt_r"] = G["r_notch"] + 0.30                          # two 1/4-20 cross bolts through block cheeks + wall
+    G["blk_bolt_r"] = G["r_notch"] + G["blk_bolt_in"]                          # two 1/4-20 cross bolts through block cheeks + wall
     G["horn_angle"] = P["rocker_horn_angle"]
     G["depth"] = P["rocker_inside_depth"]
     G["L"] = G["depth"] + 2 * ply                                  # walls run the full floor length
@@ -179,11 +180,13 @@ def _rim_y(z, r=12.7):
 PANEL_EDGE = 0.75           # top holes at least this far below the side panel's top edge (the top ring's underside)
 
 
+D_BOLT_HOLE = 0.281      # 1/4-20 clearance in the Ds (was 0.26): glued-in wood inserts wander ~0.015; the two 3/8 dowels locate, the bolts only clamp
+
 def bearing_holes():
     """D-to-box holes in the tube frame (y, z, dia, kind), since the new box (2026-12-17) has full side panels: two dowels and four
     bolts on the rim, two bolts on the web. box_bearing_fe.py: windup 0.017 in/in-lb at 15 deg, 3 g bolt 116 lb."""
-    return ([(_rim_y(5.8), z, 0.375, "dowel") for z in (5.8, -5.8)] + [(_rim_y(q), s * q, 0.26, "bolt") for q in (8.0, 3.2) for s in (1, -1)]
-            + [(-6.2, 0.9, 0.26, "bolt"), (-6.2, -0.9, 0.26, "bolt")])
+    return ([(_rim_y(5.8), z, 0.375, "dowel") for z in (5.8, -5.8)] + [(_rim_y(q), s * q, D_BOLT_HOLE, "bolt") for q in (8.0, 3.2) for s in (1, -1)]
+            + [(-6.2, 0.9, D_BOLT_HOLE, "bolt"), (-6.2, -0.9, D_BOLT_HOLE, "bolt")])
 
 
 BEARING_HOLES = bearing_holes()
@@ -202,59 +205,53 @@ D_SPOKES = dict(angles=(38,), w=1.0, hub_r=2.2, fillet=0.35)        # angles fro
 
 
 # Side struts (2026-12-15, Nick: "What can we do to stiffen"): the D's belly-side tip carries the front roller at low altitude
-# and hangs ~8 in past the box with nothing to hold it sideways. One 5/8 x 0.058 6061 tube per side triangulates it to the
-# box's top ring. Each tube end has a bonded, turned 7/8 plug whose head is mitred flat to the wood and tapped 1/4-20 square to the
-# mitre: one screw through the D (head in a counterbore), one up through the ring. bearing_lateral_fe.py "strut".
+# and hangs ~8 in past the box with nothing to hold it sideways. One solid 3/4 in 6061 rod per side (2026-12-17, no lathe; a 5/8 tube with
+# turned, bonded plugs before) triangulates it to the box's top ring. Each end is sawn flat to the wood and tapped 1/4-20 square to the
+# cut: one screw through the D (head in a counterbore), one up through the ring. bearing_lateral_fe.py "strut".
 # Foot moved 2026-12-16 (Nick saw it "disconnected"): it was at (5.6, -10.25), 0.54 in OUTSIDE the ring's back arc, screw in air.
 # The ring's wood at x 6.1 runs z -6.6..-9.51; the 300 deg spacer tube is 1.1 in away.
-STRUT = dict(y=3.02, z=-12.15, ring_x=6.1, ring_z=-8.65, od=0.625, wall=0.058, head_d=0.875, head_l=1.35, shank_l=0.8, hole=0.266)
-
-
-STRUT_TAP = 0.42
-STRUT_CROSS = (0.15, 0.20)      # the strut's axis crosses each screw's line this deep inside the plug (D end, ring end)
+STRUT = dict(y=3.02, z=-12.15, ring_x=6.1, ring_z=-8.65, od=0.75, hole=0.266)
+# per end (D, ring): the rod's axis crosses the screw's line `cross` inside the rod; thread and tap-drill depth; screw length
+STRUT_END = (dict(cross=0.17, tap=0.35, drill=0.42, screw=1.50), dict(cross=0.29, tap=0.50, drill=0.58, screw=1.25))
+STRUT_WASHER = 0.06
 
 
 def strut_axis(G, y_ring_top, sx):
-    """Strut axis ends (on the wood faces) and direction. The plugs are mitred 60 and 39 deg, so a screw square to the mitre wanders
-    sideways through the plug: with the axis starting AT the screw (until 2026-12-16) the D end's thread broke out of the plug's
-    side. The axis is moved so that it crosses the screw's line part-way down the thread."""
+    """Strut axis ends (on the wood faces) and direction. The ends are cut well off square, so a screw square to the cut wanders
+    sideways through the rod: the axis crosses the screw's line part-way down the hole, not at its mouth."""
     S = STRUT
     qa, qb = v(sx * G["bearing_x_in"], S["y"], S["z"]), v(sx * S["ring_x"], y_ring_top, S["ring_z"])
     na, nb = cq.Vector(-sx, 0, 0), cq.Vector(0, 1, 0)
-    ca, cb = (q + n * (t * IN) for q, n, t in ((qa, na, STRUT_CROSS[0]), (qb, nb, STRUT_CROSS[1])))
+    ca, cb = (q + n * (e["cross"] * IN) for q, n, e in ((qa, na, STRUT_END[0]), (qb, nb, STRUT_END[1])))
     d = (cb - ca).normalized()
-    a = ca - d * (STRUT_CROSS[0] * IN / d.dot(na))
-    b = cb + d * (STRUT_CROSS[1] * IN / -d.dot(nb))
-    for q, n, p in ((qa, na, a), (qb, nb, b)):                  # wall left beside the tap drill, at the mouth and at the bottom
-        for t in (0.0, STRUT_TAP):
-            w = S["head_d"] / 2 - 0.1005 - ((q + n * (t * IN) - p).cross(d)).Length / IN
-            assert w > 0.08, f"strut plug: {w:.2f} in of wall beside the thread at depth {t}"
+    a = ca - d * (STRUT_END[0]["cross"] * IN / d.dot(na))
+    b = cb + d * (STRUT_END[1]["cross"] * IN / -d.dot(nb))
+    for q, n, p, e in ((qa, na, a, STRUT_END[0]), (qb, nb, b, STRUT_END[1])):       # wall left beside the tap drill, at the mouth and at the bottom
+        for t in (0.0, e["drill"]):
+            w = S["od"] / 2 - 0.1005 - ((q + n * (t * IN) - p).cross(d)).Length / IN
+            assert w > 0.05, f"strut: {w:.3f} in of wall beside the thread at depth {t}"
     return a, b, d
 
 
 def strut_parts(G, y_ring_top, ply):
     """-> {name: Workplane} in the tube frame, both sides. Axis from the D's inner face to the ring's top face."""
     S = STRUT
-    tubes, ends, screws = [], [], []
+    rods, screws = [], []
     for sx in (1, -1):
         a, b, d = strut_axis(G, y_ring_top, sx)
         L = (b - a).Length
-        hl = S["head_l"] * IN
-        for p, u, n, q in ((a, d, v(-sx, 0, 0), v(sx * G["bearing_x_in"], S["y"], S["z"])),      # n = wood face normal, toward the strut; q = screw
-                           (b, d * -1, v(0, 1, 0), v(sx * S["ring_x"], y_ring_top, S["ring_z"]))):
-            head = cq.Solid.makeCylinder(S["head_d"] / 2 * IN, hl + 2 * IN, p - u * (2 * IN), u)
-            keep = cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.normalized().toTuple())).rect(8 * IN, 8 * IN).extrude(4 * IN)
-            tap = cq.Solid.makeCylinder(0.1005 * IN, STRUT_TAP * IN, q, n)
-            ends.append(cq.Workplane("XY").add(head).intersect(keep).cut(cq.Workplane("XY").add(tap)).val())
-        tubes.append(cq.Solid.makeCylinder(S["od"] / 2 * IN, L - 2 * hl, a + d * hl, d))
-        shaft = cq.Solid.makeCylinder(0.125 * IN, 1.5 * IN, v(sx * (G["bearing_x_out"] - D_CBORE[1]), S["y"], S["z"]), cq.Vector(-sx, 0, 0))
-        hd = cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, v(sx * (G["bearing_x_out"] - D_CBORE[1]), S["y"], S["z"]), cq.Vector(sx, 0, 0))
-        yb = y_ring_top - ply
-        s2 = cq.Solid.makeCylinder(0.125 * IN, 1.125 * IN, v(sx * S["ring_x"], yb, S["ring_z"]), cq.Vector(0, 1, 0))
-        h2 = cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, v(sx * S["ring_x"], yb, S["ring_z"]), cq.Vector(0, -1, 0))
-        screws += [shaft.fuse(hd), s2.fuse(h2)]
+        rod = cq.Workplane("XY").add(cq.Solid.makeCylinder(S["od"] / 2 * IN, L + 6 * IN, a - d * (3 * IN), d))
+        for p, n, q, e in ((a, v(-sx, 0, 0), v(sx * G["bearing_x_in"], S["y"], S["z"]), STRUT_END[0]),      # n = wood face normal, toward the strut; q = screw
+                           (b, v(0, 1, 0), v(sx * S["ring_x"], y_ring_top, S["ring_z"]), STRUT_END[1])):
+            rod = rod.intersect(cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.normalized().toTuple())).rect(40 * IN, 40 * IN).extrude(20 * IN))
+            rod = rod.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.1005 * IN, e["drill"] * IN, q, n)))
+        rods.append(rod.val())
+        for p, n, ln in ((v(sx * (G["bearing_x_out"] - D_CBORE[1] + STRUT_WASHER), S["y"], S["z"]), cq.Vector(-sx, 0, 0), STRUT_END[0]["screw"]),
+                         (v(sx * S["ring_x"], y_ring_top - ply - STRUT_WASHER, S["ring_z"]), cq.Vector(0, 1, 0), STRUT_END[1]["screw"])):
+            s_ = cq.Solid.makeCylinder(0.125 * IN, ln * IN, p, n).fuse(cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, p, n * -1))
+            screws.append(s_.fuse(cq.Solid.makeCylinder(0.28 * IN, STRUT_WASHER * IN, p, n)))
     wp = lambda lst: cq.Workplane("XY").add(cq.Compound.makeCompound(lst))
-    return dict(d_strut_tubes=wp(tubes), d_strut_ends=wp(ends), d_strut_screws=wp(screws)), round(L / IN, 2)
+    return dict(d_strut_rods=wp(rods), d_strut_screws=wp(screws)), round(L / IN, 2)
 
 
 # Corner gussets (2026-12-15, rocker_base_fe.py): two per wall, inside, standing across the wall/floor corner. They beat cleats
@@ -470,6 +467,11 @@ def wall_flat(G, drive, thick):
             notch = (cq.Workplane("XY").center(0, (ha - r_mid) * IN).rect((G["blk_l"] + 0.04) * IN, (G["r_notch"] - r_hi) * IN)
                      .extrude(thick * IN).rotate((0, ha * IN, 0), (0, ha * IN, 1), ang))
             w = w.cut(notch)
+            # 2026-12-17: the block's square ends land on the notch floor, and a 1/4 bit leaves R 0.125 there: it would stand 0.06 high
+            for s_ in (1, -1):
+                q = CORNER_R / math.sqrt(2)
+                w = w.cut(cq.Workplane("XY").center(s_ * (G["blk_l"] / 2 + 0.02 - q) * IN, (ha - G["r_notch"] + q) * IN).circle(CORNER_R * IN)
+                          .extrude(thick * IN).rotate((0, ha * IN, 0), (0, ha * IN, 1), ang))
             for dy in (-0.6, 0.6):
                 h_ = (cq.Workplane("XY").center(dy * IN, (ha - G["blk_bolt_r"]) * IN).circle(0.13 * IN)
                       .extrude(thick * IN).rotate((0, ha * IN, 0), (0, ha * IN, 1), ang))
@@ -541,7 +543,7 @@ def roller_block(G, h, saddle):
     if saddle:
         b = b.cut(box(0, 0, -h + G["saddle_d"] / 2, G["ply"] + 0.02, G["blk_l"] + 0.1, G["saddle_d"]))
         for dy in (-0.6, 0.6):
-            b = b.cut(cyl_x(-1, 2 + G["blk_w"], 0.13, dy, -h + G["saddle_d"] - 0.30))
+            b = b.cut(cyl_x(-1, 2 + G["blk_w"], 0.13, dy, -h + G["saddle_d"] - G["blk_bolt_in"]))
         for s in (1, -1):                                          # #8-32 taps in the outboard cheek for the lateral tab
             b = b.cut(cyl_x(G["blk_w"] / 2 - 0.35, 0.4, 0.068, s * TAB["screw"][0], TAB["screw"][1]))
     else:
@@ -891,6 +893,7 @@ def floor_screws(G):
     return pts
 
 
+CORNER_R = 0.135                # relief circle through a square inside corner: one 1/4 bit can cut it
 WOOD_CLR = 0.177                # #8 wood screw clearance in the first part (pilot 0.11 in the second); was drawn 0.14 in both
 
 
@@ -904,6 +907,8 @@ def _flat_floor(G):
     f = f.cut(cq.Workplane("XY").center(G["enc_hole"][0] * IN, G["enc_hole"][1] * IN).circle(G["enc_hole"][2] * IN).extrude(0.1 * IN))
     for p in az_cutouts(G):                                    # 2026-12-16: these were in the 3D floor but never in this outline
         f = f.cut(cq.Workplane("XY").polyline([(a * IN, b * IN) for a, b in list(p.exterior.coords)[:-1]]).close().extrude(0.1 * IN))
+    for x, y in az_cutout_reliefs(G):
+        f = f.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(CORNER_R * IN).extrude(0.1 * IN))
     return f
 
 
@@ -928,7 +933,8 @@ def dxf_extras(G):
     for n in ("rear", "front"):
         E["electronics_lid_" + n] = dict(notes=["4 x D0.150: #6-32 into the standoffs"])
     E["bearing_layer"] = dict(notes=["INNER layer of each D (next to the box): cut 2. Outer layers: bearing_outer_drive, bearing_outer_plain",
-                                     "D0.375: dowels pressed here; D0.260/0.266: 1/4-20 to the box and the strut"])
+                                     "D0.375: dowels pressed here; D0.281/0.266: 1/4-20 to the box and the strut",
+                                     "RIM: cut 0.03 oversize, glue the two layers on the 3/8 dowels, then take the rim to size through both layers in one pass"])
     return E
 
 
@@ -953,6 +959,22 @@ def bearing_outer(G, side):
                 X.blind(zh, yh, 0.25, 0.06, why="home switch dimple: same")]
     # in this outline x = 0 is the face that is up: the OUTER face on the plain side, the inner one on the drive side (so mirror that)
     return dict(solid=bl, ops=ops, notes=notes, mirror=(side == "drive"), engrave=engrave)
+
+
+def az_cutout_reliefs(G):
+    """Corner reliefs (dog bones) of the az cutouts: the square block has 0.02 in of room and a 1/4 bit leaves R 0.125 in each corner."""
+    out = []
+    for p in az_cutouts(G):
+        c = p.centroid
+        for x, y in list(p.exterior.coords)[:-1]:
+            # unit vectors along the two edges meeting here = diagonal of a unit square toward the inside
+            pts = list(p.exterior.coords)[:-1]
+            i = pts.index((x, y))
+            (xa, ya), (xb, yb) = pts[i - 1], pts[(i + 1) % 4]
+            la, lb = math.hypot(xa - x, ya - y), math.hypot(xb - x, yb - y)
+            q = CORNER_R / math.sqrt(2)
+            out.append((x + q * ((xa - x) / la + (xb - x) / lb), y + q * ((ya - y) / la + (yb - y) / lb)))
+    return out
 
 
 def az_cutouts(G):
