@@ -92,15 +92,15 @@
   }
  },
  "holes that must line up, % of builds where every screw goes in": {
-  "cage rings to posts and rails, ring 0.257, end taps to a mark": 0.0,
-  "  as drawn now: ring 0.281, end taps through a printed guide": 99.9,
-  "cage diagonals, ring 0.201, taps to a mark": 69.1,
-  "  as drawn now: ring 0.221, taps through a printed guide": 100.0,
-  "cell's three bolts in bronze bushings pressed into CNC holes": 0.9,
-  "D on its two dowels, box bushings pressed into CNC holes": 26.4,
+  "  REJECTED: cage rings to posts and rails, ring 0.257, end taps to a mark": 0.0,
+  "cage rings to posts and rails, ring 0.281, end taps through a printed guide": 99.9,
+  "  REJECTED: cage diagonals, ring 0.201, taps to a mark": 69.1,
+  "cage diagonals, ring 0.221, taps through a printed guide": 100.0,
+  "  REJECTED: cell's three bolts in bushings pressed into CNC holes (they are epoxied round the bolts instead)": 0.9,
+  "  REJECTED: D on its two dowels, bushings pressed into CNC holes (they are epoxied on the dowels instead)": 26.4,
   "D bolts 0.281, inserts drilled through the D": 100.0,
-  "corner block to the box ring (0.266)": 96.0,
-  "az flange plate to its block (0.201)": 97.9,
+  "corner block to the box ring (0.281)": 100.0,
+  "az flange plate to its block (0.213)": 100.0,
   "drive arm standoffs (0.201)": 99.3
  },
  "four azimuth rollers": {

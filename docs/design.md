@@ -396,7 +396,7 @@ What passed: the 17.5" ring ID clears a 1.5° true field without vignetting; the
 
 *Chart: Focal-point drift from horizon to zenith: v2 spider on 3/8" rings holds 0.12 mm (cage\_fe.py, 2026-10-18 · 7 configurations, each swept 0–90° altitude)*
 
-The number is how far the primary's focus moves across the eyepiece between the horizon and the zenith, with the truss and mirror box taken as rigid. Collimating at 45° halves what you see at either end. The spider change does most of the work; the ring change matters because the hub's position depends on eight anchor points spread round the cage, so any out-of-plane flexure of the rings tilts the secondary. Diagonal braces were tried and made it worse: they stiffened some anchors and not others. Thicker rings help evenly.
+The number is how far the primary's focus moves across the eyepiece between the horizon and the zenith, with the truss and mirror box taken as rigid. Collimating at 45° takes off about 30 % (2026-12-17). The spider change does most of the work; the ring change matters because the hub's position depends on eight anchor points spread round the cage, so any out-of-plane flexure of the rings tilts the secondary. Diagonal braces were tried and made it worse: they stiffened some anchors and not others. Thicker rings help evenly.
 
 ## Back focus: Feather Touch and Paracorr
 
@@ -422,7 +422,7 @@ The cage and spider now use about a quarter of the 0.5 mm coma budget over the f
 | Thermal, 20°C drop | \~0 | wire tension falls 2.6 lb; geometry unchanged |
 | Truss pole pairs and apex connectors | not yet modelled; target ≤ 0.2 | needs the connector design and pole clamps |
 | Mirror cell and primary tilt | not yet modelled; target ≤ 0.1 | 18-point cell, DobStuff or new |
-| Total | ≤ 0.45 target | collimate at 45° and the visible error halves |
+| Total | ≤ 0.45 target | collimate at 45° and the visible error drops about 30 % |
 
 Two measures keep the budget honest once the parts exist: a laser or Barlowed laser check at 0°, 45° and 90° after assembly, written down in mm at the focal plane, and a repeat after the cage has been off and on the truss three times.
 
@@ -484,7 +484,7 @@ Near the horizon two poles pull up to 27 lb in tension. A side knob on a brass p
 
 **Stubs.** Two 45 mm two-piece shaft clamp collars, one each side of the box's top ring, take the 46 lb uplift.
 
-With the cones preloaded the joints are far stiffer than 50,000 lb/in, and above that `mcage_fe.py` shows them costing 0.03 mm or less. The earlier 20,000 lb/in case (0.17 mm) was a clamp-block guess.
+Corrected 2026-12-17 (`joint_stiffness.py`): the corner joints come out near 238,000 lb/in by hand and cost about 0.03 mm; at 50,000 they would cost 0.13 mm. Bench test A measures them. The earlier 20,000 lb/in case (0.17 mm) was a clamp-block guess.
 
 **Pair blocks.** They see at most 8 lb of pull and 12 lb of side load, so one knob's clamp friction holds them and the two reamed dowels only locate.
 

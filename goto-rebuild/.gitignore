@@ -5,3 +5,4 @@ dist/
 dist_joints/
 dist_shop/
 out/shop_guides/*.step
+out/check/logs/

@@ -110,7 +110,7 @@ def main():
                 job_of.setdefault(g, []).append(n)
             ps.append(dict(id=sid, name=n, qty=q["qty"], stock=q["stock"].replace(": NOT BOUGHT", " (still to buy)"), mach=q["mach"], held=q["held"], watch=q["watch"], steps=[s.replace("{wedge_h}", f'{G["guides"]["wedge_secondary_body"]["face_height"]:.2f}') for s in v["s"]],
                            guides=v["g"], sheets=v["d"], hold=v["hold"], dxf=dx))
-        jobs.append(dict(id=x["id"], title=re.sub(r"^(MEASURE|CONFIRM)", lambda m: m[0].capitalize(), x["title"]), needs=x["needs"], cure=x["cure"], how=x["how"], check=x["check"], parts=ps))
+        jobs.append(dict(id=x["id"], title=re.sub(r"^(MEASURE|CONFIRM)", lambda m: m[0].capitalize(), x["title"]), needs=x["needs"], cure=x["cure"], how=x["how"], check=x["check"], parts=ps, sheets={"X1": ["15"], "X2": ["16"]}.get(x["id"], [])))
     ids = [q["id"] for j in jobs for q in j["parts"]]
     bad += ["two parts share an id"] if len(set(ids)) != len(ids) else []
     if bad:

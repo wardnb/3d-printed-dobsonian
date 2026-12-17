@@ -7,6 +7,7 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 ## 2026-12-12 — open items
 
+- 2026-12-17: **whole check loop** (Nick: "loop through the testing simulations and evaluations until you're getting perfect results"): `check_all.py` + `check_limits.py` -> `docs/check_report.md`. Fixed on the way: missing relief hole in two corner blocks, a NaN in the cage-on-truss study, box drift that changed with the mesh, tight holes (corner block 0.281, az flange 0.213), joint stiffness overstated, "halves at 45 deg" wrong. Two bench tests (X1, X2) are in the shop guide. **Waiting on Nick: height of the rotary chuck's centre above the table, so the pole plug program can be written; test A needs two plugs.**
 - 2026-12-17: **machining review done** (`docs/machining.md`; step 1 of 3 of simulating the whole build). Solid-rod cage diagonals and side
   struts drawn the same day (Nick: "Sure"; no lathe, has a drill press and the rotary). To buy: 6061 1/2 round 72", 3/4 round 24",
   5/8 x 2 flat 12". Step 2 done the same day: `docs/build_plan.md` (order of work, `build_plan.py`) and `docs/tolerances.md` (`tolerance_study.py`). Waiting on Nick: mirror focal length to 0.1 in (model now f/3.95 = 63.2 in, "or so"), birch thickness, corrector focal plane. Step 3 done the same day: phone shop guide (link in CLAUDE.md) and 13 printed guides (`goto-rebuild/out/shop_guides/`), none printed or tried yet

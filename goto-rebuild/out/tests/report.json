@@ -1,0 +1,62 @@
+{
+ "block_in": [
+  3.2,
+  1.75,
+  1.7
+ ],
+ "cup_at_in": 0.966,
+ "cup_wall_at_the_end_in": 0.085,
+ "metal_between_cups_in": 0.836,
+ "plate_on_plugs": {
+  "overlap_in3": [
+   0.0,
+   0.0
+  ],
+  "gap_in": [
+   0.0,
+   0.0
+  ]
+ },
+ "block_on_plugs": {
+  "overlap_in3": [
+   0.0,
+   0.0
+  ]
+ },
+ "plate_above_block_in": 0.5471,
+ "screw_to_cup_in": 0.494,
+ "gcode": {
+  "corner_test_cup_left.nc": {
+   "points": 15001,
+   "faults": 0
+  },
+  "corner_test_cup_right.nc": {
+   "points": 15001,
+   "faults": 0
+  }
+ },
+ "limits": {
+  "A": {
+   "pull_lb": 150,
+   "good_in": 0.0005,
+   "pass_in": 0.0015,
+   "pass_k": 100000,
+   "drift_at_pass_mm": 0.1378,
+   "drift_stiff_mm": 0.0783,
+   "expected_in": 0.0006
+  },
+  "B": {
+   "weight_lb": 80.0,
+   "pass_in": 0.001,
+   "pass_k": 40000,
+   "good_in": 0.0005,
+   "tilt_mm": {
+    "30000": 0.054,
+    "50000": 0.034,
+    "100000": 0.018
+   },
+   "expected_in": 0.0004
+  }
+ },
+ "faults": []
+}

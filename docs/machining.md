@@ -4,7 +4,7 @@ Written by `goto-rebuild/machining_review.py` (2026-12-17); edit the routes ther
 tolerances, then a shop guide. **A setup is one clamping.** The counts are a judgement, not a simulation: no feed, clamp or tool length was tested,
 and only the corner and pair blocks have G-code.
 
-**203 made parts, about 344 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
+**206 made parts, about 348 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
 
 ## Birch
 
@@ -55,6 +55,8 @@ and only the corner and pair blocks have G-code.
 | Wall angle, spring anchor | 2 | bought angle | saw, drill press | 2 | vise |  |
 | Vee plate | 1 | 3/16 O1 | AltMill | 2 | vise | Steel: light cuts. Harden after milling |
 | Secondary body | 1 | 3 round (bought) | saw, AltMill, drill press | 3 | vise with V jaws for the top, then the printed wedge, bolted through the body's own threads | Drill and tap the top first: those threads hold it on the wedge for the 45 deg face |
+| Corner clamp test block | 1 | 1-3/4 square (bought), the last 3.4 in | AltMill, drill press | 2 | vise | Straight cups: no tilted fixture and no final pole length. First run of the cup G-code |
+| Collimation test pieces | 2 | 18 mm birch scrap, 1/2 plate offcut | AltMill, drill press | 1 | tape + CA on the spoilboard |  |
 
 ## Round parts
 
@@ -95,7 +97,7 @@ and only the corner and pair blocks have G-code.
 
 | Bar | Length bought | Needed, with saw cuts |
 | --- | --- | --- |
-| 1-3/4 square | 20 in | 16.5 in |
+| 1-3/4 square | 20 in | 19.9 in |
 | 3/4 x 1-1/4 | 36 in | 21.0 in |
 | 3 round | 6 in | 4.6 in |
 | 2-1/4 square | 12 in | 11.5 in |

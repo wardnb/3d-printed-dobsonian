@@ -70,6 +70,9 @@ r(g, "Spring, tail, park, striker, follower blocks, cam bracket, brake shoes and
 r(g, "Wall angle, spring anchor", "az_bracket_leg|az_spring_post", "", 2, "bought angle", [SAW, DRILL], 2, VISE)
 r(g, "Vee plate", "secondary_vee_plate", "secondary_holder/vee_plate", 1, "3/16 O1", [MILL], 2, VISE, "Steel: light cuts. Harden after milling")
 r(g, "Secondary body", "secondary_body", "", 1, "3 round (bought)", [SAW, MILL, DRILL], 3, "vise with V jaws for the top, then the printed wedge, bolted through the body's own threads", "Drill and tap the top first: those threads hold it on the wedge for the 45 deg face")
+g = "Blocks"
+r(g, "Corner clamp test block", "", "", 1, "1-3/4 square (bought), the last 3.4 in", [MILL, DRILL], 2, VISE, "Straight cups: no tilted fixture and no final pole length. First run of the cup G-code")
+r(g, "Collimation test pieces", "", "tests/test_b_", 2, "18 mm birch scrap, 1/2 plate offcut", [MILL, DRILL], 1, TAPE, "")
 g = "Round parts"
 r(g, "Pole plugs", "pole_plugs", "", 6, "1-3/8 round (bought)", [TURN], 1, "chuck + centre", "The clamp lip and 60 deg cone in one setup")
 r(g, "Cage diagonals", "cage_diagonal_rods", "", 6, "1/2 round: NOT BOUGHT", [SAW, DRILL], 3, "printed saw sleeve, then the printed drill block", "Saw both ends without turning the rod: the flats must be parallel. Holes 0.38 deep at most")
@@ -90,7 +93,7 @@ r(g, "Baffle and clips", "cage_baffle(_clips)?$", "", 9, "Kydex, ASA", [HAND, PR
 BOUGHT = r"feet$|foot_studs|.*_screws?(_\d)?$|.*_bolts?$|.*_nut$|.*_head$|.*_belt_on_rim|.*_rollers$|.*_axles$|.*pinion.*|.*pulley.*|.*jack.*|.*_motor.*|.*spring.*|.*_pin$|.*_pins$|.*knobs?$|.*switch$|az_enc_.*|elec_.*|battery$|cable_.*|primary_mirror|secondary_mirror|secondary_balls|secondary_bolt_stack|.*dowels$|cell_(fan|push_pads|bushings|push_inserts)|mirror_cage_feet|cage_ballast_stud|boxfinder_waypoint|feather_touch|eyepiece|box_usb_hub|corner_(studs|levers)|quad_studs"
 
 # bars: stock length, [(cut, n)], kerf 0.12 in
-BARS = {"1-3/4 square": (20, [(3.70, 3), (2.4, 1), (0.95, 1), (0.85, 1), (0.4, 1)]), "3/4 x 1-1/4": (36, [(7.6, 2), (1.5, 1), (0.7, 2), (0.5, 1), (1.6, 1)]),
+BARS = {"1-3/4 square": (20, [(3.70, 3), (2.4, 1), (0.95, 1), (0.85, 1), (0.4, 1), (3.25, 1)]), "3/4 x 1-1/4": (36, [(7.6, 2), (1.5, 1), (0.7, 2), (0.5, 1), (1.6, 1)]),
         "3 round": (6, [(2.5, 1), (1.15, 1), (0.6, 1)]), "2-1/4 square": (12, [(3.70, 3)]), "3/4 square": (48, [(7.6, 4), (4.15, 3)]), "1-1/2 x 2": (18, [(2.3, 4), (1.6, 4)]),
         "1-3/8 round": (48, [(4.1, 6)]), "1/2 round, 12 in": (12, [(1.0, 3)]), "1/2 round, 72 in": (72, [(10.0, 6)]), "3/4 round": (24, [(9.6, 2)]), "5/8 x 2": (12, [(3.95, 2)])}
 

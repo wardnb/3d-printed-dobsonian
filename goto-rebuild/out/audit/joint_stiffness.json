@@ -1,0 +1,123 @@
+{
+ "sweep": {
+  "corners 5000000 lb/in": [
+   0.0731,
+   0.0513
+  ],
+  "corners 1000000 lb/in": [
+   0.0783,
+   0.055
+  ],
+  "corners 300000 lb/in": [
+   0.0935,
+   0.0657
+  ],
+  "corners 100000 lb/in": [
+   0.1378,
+   0.0968
+  ],
+  "corners 50000 lb/in": [
+   0.2048,
+   0.1439
+  ],
+  "corners 20000 lb/in": [
+   0.4072,
+   0.2861
+  ],
+  "pair blocks 1000000 lb/in, 1000000 in-lb/rad": [
+   0.0719,
+   0.0505
+  ],
+  "pair blocks 300000 lb/in, 300000 in-lb/rad": [
+   0.0723,
+   0.0509
+  ],
+  "pair blocks 100000 lb/in, 100000 in-lb/rad": [
+   0.0738,
+   0.0518
+  ],
+  "pair blocks 100000 lb/in, 30000 in-lb/rad": [
+   0.0728,
+   0.0518
+  ],
+  "pair blocks 50000 lb/in, 10000 in-lb/rad": [
+   0.0745,
+   0.0535
+  ]
+ },
+ "rigid_mm": [
+  0.0717,
+  0.0504
+ ],
+ "by_hand": {
+  "cone_band": 1468967,
+  "clamp_unevenness": 750000,
+  "birch_under_the_block": 913963,
+  "corner_lb_in": 237962,
+  "knob_pull_lb": 160,
+  "pair_lb_in": 320000,
+  "pair_in_lb_per_rad": 68267
+ },
+ "with_joints_mm": [
+  0.0993,
+  0.0703
+ ],
+ "joints_half_as_stiff_mm": [
+  0.1277,
+  0.0905
+ ],
+ "pair_resultant_off_centre_in": {
+  "radial": 0.46,
+  "radial_edge": 0.8,
+  "tangential": 0.02,
+  "tangential_edge": 1.8
+ },
+ "pair_worst": {
+  "pull": {
+   "alt": 0,
+   "block": 30,
+   "pull_lb": 2.3,
+   "side_lb": 7.6,
+   "tip_about_tangent": -0.5,
+   "tip_about_radius": 2.5,
+   "twist": -1.6
+  },
+  "side": {
+   "alt": 0,
+   "block": 150,
+   "pull_lb": 2.1,
+   "side_lb": 13.3,
+   "tip_about_tangent": -0.6,
+   "tip_about_radius": 1.1,
+   "twist": 2.6
+  },
+  "tip": {
+   "alt": 0,
+   "block": 270,
+   "pull_lb": -4.4,
+   "side_lb": 3.3,
+   "tip_about_tangent": 1.1,
+   "tip_about_radius": 0.6,
+   "twist": 0.6
+  },
+  "turn": {
+   "alt": 90,
+   "block": 150,
+   "pull_lb": -10.3,
+   "side_lb": 1.3,
+   "tip_about_tangent": -0.3,
+   "tip_about_radius": -3.2,
+   "twist": 0.6
+  },
+  "twist": {
+   "alt": 0,
+   "block": 150,
+   "pull_lb": 2.1,
+   "side_lb": 13.3,
+   "tip_about_tangent": -0.6,
+   "tip_about_radius": 1.1,
+   "twist": 2.6
+  }
+ },
+ "ok": true
+}

@@ -26,7 +26,7 @@ K_SCREW = 5.0e4                      # push screw in the 6061 hub (0.5" of threa
 E_STAR = 30e6 / (2 * (1 - 0.3 ** 2))  # steel on steel
 HERTZ_LIMIT = 350e3                  # psi, working limit for 58-62 HRC without brinelling (static limit ~580e3)
 E, NU = 206000.0, 0.3
-# DIN 2093 disc spring that passes a 1/4" bolt (bore 7.2 mm). De, Di, t, l0 mm, from memory of the DIN table: CHECK the sheet.
+# DIN 2093 disc spring that passes a 1/4" bolt (bore 7.2 mm). De, Di, t, l0 mm, confirmed in a catalogue table 2026-12-17: Schnorr 002 800 / D147205.
 WASHER = (14.0, 7.2, 0.5, 0.90)
 XS = [R_PUSH * math.cos(math.radians(t)) for t in ANG]
 ZS = [R_PUSH * math.sin(math.radians(t)) for t in ANG]

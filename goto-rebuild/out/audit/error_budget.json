@@ -1,0 +1,115 @@
+{
+ "terms": {
+  "cage, poles, corner clamps, pair blocks": {
+   "nominal_mm": 0.0993,
+   "low_mm": 0.0717,
+   "high_mm": 0.2048,
+   "bad_end_is": "corner joint 50,000 lb/in (test A settles it)"
+  },
+  "cell frame and load posts": {
+   "nominal_mm": 0.0939,
+   "low_mm": 0.0798,
+   "high_mm": 0.1174,
+   "bad_end_is": "bars slip a little on the plate"
+  },
+  "play of the collimation bolts in their bushings": {
+   "nominal_mm": 0.025,
+   "low_mm": 0.0,
+   "high_mm": 0.05,
+   "bad_end_is": "bushings set in epoxy round the bolts"
+  },
+  "secondary's three push screws": {
+   "nominal_mm": 0.0347,
+   "low_mm": 0.0163,
+   "high_mm": 0.059,
+   "bad_end_is": "screws 30,000 lb/in"
+  },
+  "mirror box": {
+   "nominal_mm": 0.025,
+   "low_mm": 0.0185,
+   "high_mm": 0.0491,
+   "bad_end_is": "birch 25 % softer"
+  },
+  "mirror on its two edge posts": {
+   "nominal_mm": 0.021,
+   "low_mm": 0.0168,
+   "high_mm": 0.0315,
+   "bad_end_is": "posts bedded on paint or dirt"
+  },
+  "primary's push screws in birch": {
+   "nominal_mm": 0.018,
+   "low_mm": 0.006,
+   "high_mm": 0.054,
+   "bad_end_is": "insert 30,000 lb/in (test B settles it)"
+  },
+  "focuser board": {
+   "nominal_mm": 0.0144,
+   "low_mm": 0.0115,
+   "high_mm": 0.0216,
+   "bad_end_is": "heavier eyepiece"
+  }
+ },
+ "nominal_straight_mm": 0.331,
+ "all_bad_straight_mm": 0.587,
+ "straight_mm": {
+  "p50": 0.378,
+  "p95": 0.44,
+  "worst": 0.517
+ },
+ "random_direction_mm": {
+  "p50": 0.157,
+  "p95": 0.283,
+  "worst": 0.399
+ },
+ "factor_after_45": 0.71,
+ "straight_after_45_mm": {
+  "p50": 0.268,
+  "p95": 0.312,
+  "worst": 0.366
+ },
+ "random_after_45_mm": {
+  "p50": 0.111,
+  "p95": 0.2,
+  "worst": 0.282
+ },
+ "share_over_limit_pct": {
+  "straight": 0.0,
+  "straight_after_45": 0.0,
+  "random": 0.0
+ },
+ "biggest_spread": [
+  [
+   "cage, poles, corner clamps, pair blocks",
+   0.133
+  ],
+  [
+   "play of the collimation bolts in their bushings",
+   0.05
+  ],
+  [
+   "primary's push screws in birch",
+   0.048
+  ],
+  [
+   "secondary's three push screws",
+   0.043
+  ],
+  [
+   "cell frame and load posts",
+   0.038
+  ],
+  [
+   "mirror box",
+   0.031
+  ],
+  [
+   "mirror on its two edge posts",
+   0.015
+  ],
+  [
+   "focuser board",
+   0.01
+  ]
+ ],
+ "all_bad_after_45_mm": 0.416
+}

@@ -25,7 +25,14 @@ D_PTS = [(y, z) for y, z, _d, _k in M.P["rocker"]["bearing_holes"]]
 CELL = [(6.5, a) for a in (90, 210, 330)]
 
 
-def build(h=0.9, walls=True, d_pts=D_PTS, old=False, **kw):
+def bolt_lines(b):
+    """grid lines through the cell bolts and the edges of both openings (without them the answer wandered 0.02-0.06 mm with the grid)"""
+    xy = [M.pol(r, a) for r, a in CELL]
+    o = [s * r for s in (1, -1) for r in (b["open_top"], b["open_board"])]
+    return [p[0] for p in xy] + o, [p[1] for p in xy] + o
+
+
+def build(h=0.28, walls=True, d_pts=D_PTS, old=False, **kw):
     b = dict(B, **kw)
     fr = Shell()
     m0 = []
@@ -49,7 +56,8 @@ def build(h=0.9, walls=True, d_pts=D_PTS, old=False, **kw):
     m0 += [(mir, M.PP["mirror_lb"]), (cell, M.PP["cell_lb"])]
     # panels
     X, ZF, ZB = b["x"], b["zf"], b["zb"]
-    gx, gz = lines(-X, X, h), lines(ZB, ZF, h, b["step_z"])
+    fx, fz = bolt_lines(b)
+    gx, gz = lines(-X, X, h, *fx), lines(ZB, ZF, h, b["step_z"], *fz)
     shield = lambda p, q: not old or math.hypot(p, q) < 12.4               # old boards: corners off (outline ASSUMED, as in dob_model)
     gy = lines(b["y_bot"], b["y_top"], h, b["y_board"])
     P_ = (E_PLY, G_PLY)
@@ -115,7 +123,7 @@ def metric(fr, masses, ids):
 if __name__ == "__main__":
     os.makedirs("out/mirror_box", exist_ok=True)
     out = {}
-    for name, kw in (("as drawn", {}), ("mesh 0.6", dict(h=0.6)), ("mesh 0.5", dict(h=0.5)), ("12 mm walls", dict(t_wall=0.472, h=0.6)), ("birch 25 % softer", dict(h=0.6, soft=0.75))):
+    for name, kw in (("as drawn", {}), ("mesh 0.35", dict(h=0.35)), ("mesh 0.22", dict(h=0.22)), ("12 mm walls", dict(t_wall=0.472)), ("birch 25 % softer", dict(soft=0.75))):
         k = kw.pop("soft", 1.0)
         E_PLY, G_PLY = 1.3e6 * k, 0.11e6 * k
         fr, ms, ids, lb = build(**kw)

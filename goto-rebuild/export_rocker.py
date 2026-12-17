@@ -276,10 +276,10 @@ if G["kind"] == "rollers":
     plate = cq.Workplane("XY").rect((G["blk_w"] + 1.0) * IN, (G["blk_l"] + 1.0) * IN).extrude(0.05 * IN)
     for dx in (-0.46, 0.46):                                  # #10-32 into the block's cheeks (roller hangs below)
         for dy in (-0.6, 0.6):
-            plate = plate.cut(cq.Workplane("XY").center(dx * IN, dy * IN).circle(0.1 * IN).extrude(0.05 * IN))
+            plate = plate.cut(cq.Workplane("XY").center(dx * IN, dy * IN).circle(0.1065 * IN).extrude(0.05 * IN))
     for dx in (-(G["blk_w"] / 2 + 0.3), G["blk_w"] / 2 + 0.3):   # #10 wood screws into the floor
         for dy in (-1.0, 1.0):
-            plate = plate.cut(cq.Workplane("XY").center(dx * IN, dy * IN).circle(0.1 * IN).extrude(0.05 * IN))
+            plate = plate.cut(cq.Workplane("XY").center(dx * IN, dy * IN).circle(0.1065 * IN).extrude(0.05 * IN))
     cq.exporters.export(plate.section(0.025 * IN), os.path.join(OUT, "az_flange_plate_x4_eighth-inch-6061.dxf"))
     # nest check on 12 x 48: quarters in two columns x two rows, plates in the leftover strip
     from shapely.geometry import Polygon as _Poly

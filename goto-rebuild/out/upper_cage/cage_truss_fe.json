@@ -15,9 +15,9 @@
   },
   {
    "name": "the same with 1 in solid rings (cage ~rigid, heavier)",
-   "drift_mm": NaN,
-   "after_45_mm": NaN,
-   "lateral_hz": NaN,
+   "drift_mm": 0.092,
+   "after_45_mm": 0.0654,
+   "lateral_hz": 49.6,
    "mass_lb": 34.0
   },
   {

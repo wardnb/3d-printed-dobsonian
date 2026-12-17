@@ -186,7 +186,7 @@ def main():
     floating.sort(key=lambda f: -f["volume_in3"])
     bad = [f for f in floating if not f["allowed"]]
     out = dict(step=os.path.basename(STEP), solids=len(items), tol_in=TOL / IN, distance_checks=n,
-               seconds=round(time.time() - t0), connected_to_ground=len(ground[0]), floating=floating, ok=not bad)
+               seconds=round(time.time() - t0), connected_to_ground=len(ground[0]), invalid_solids=sum(not q[2].isValid() for q in items), floating=floating, ok=not bad)
     out["lone_screws"] = lone_screws(items, bb)
     out["ok"] = out["ok"] and not out["lone_screws"]
     if pairs_mode:

@@ -3,9 +3,9 @@
 Written by `goto-rebuild/build_plan.py`; edit the jobs there. The script checks that every made part is in exactly one job and that nothing is
 needed before it exists. Whether a clamp fits or a glue-up can be done in one go is judgement, not simulation.
 
-**19 jobs. At least 9 nights of glue curing in a row** (T1 > T2 > T4 > T5 > T6 > T7 > B5 > B6 > F1 > F2); 14 altogether, many of them side by side.
+**21 jobs. At least 9 nights of glue curing in a row** (T1 > T2 > T4 > T5 > T6 > T7 > B5 > B6 > F1 > F2); 16 altogether, many of them side by side.
 
-**Can start before any measurement:** T1 mirror cell, T3 cage.
+**Can start before any measurement:** X1 bench test a, X2 bench test b, T1 mirror cell, T3 cage.
 
 ## M1  MEASURE the birch thickness, every sheet
 
@@ -27,6 +27,22 @@ After: nothing
 
 - When it arrives.
 - **Check:** To 1 mm; then L is fixed
+
+## X1  BENCH TEST A: does one corner clamp hold?
+
+After: nothing · 1 night(s) of glue
+
+- Makes: Corner clamp test block; Corner clamp plates; Pole plugs
+- Tap the END of one plug's shank 1/4-20, 0.6 deep, and fit a forged shoulder eye bolt. That hole does no harm later, inside the pole. Drop both plugs in the cups, slide the plate on, throw the lever as hard as you would in the dark. Stand the indicator on the BIRCH next to the block, tip on the plug with the eye bolt. Take up the slack with 5 lb, then zero it. Pull 30 lb on the scale at the end of the 2 x 4. That is 150 lb on the plug. Read the indicator, let go, see that it comes back. Do it three times. Go to 40 lb on the scale (200 lb on the plug). Keep your head and hands out from under the beam. Open and close the lever five times. Read where the plug comes back to each time. Take it apart and look at the lips and cups for dents.
+- **Check:** PASS: moves 0.0015 in or less at 150 lb (about 0.0006 expected); comes back to zero within 0.0005; no jump on the way to 200 lb; returns within 0.001 after every re-clamp; no dents you can feel. FAIL: stop, do not cut the corner blocks, and send Claude the readings. At the limit the poles' share of the drift is 0.14 mm instead of 0.08
+
+## X2  BENCH TEST B: do the collimation screws hold in birch?
+
+After: nothing · 1 night(s) of glue
+
+- Makes: Collimation test pieces
+- Rest the birch on two blocks, strip on top. Bolt up from below through two disc springs (hollow sides facing each other) and hardened washers. Set the strip level, 0.60 in above the birch, with the two push screws. Tighten the bolt until the springs are flat, then back off. Count the turns until it goes slack: about 0.95. Tighten to flat again and back off 3/8 turn. That is the working setting. Indicator foot on the birch beside a push screw, tip on the strip over the bolt. Zero it. Set 80 lb on the strip, read, take it off. Do it three times. You need an indicator that reads 0.0005 or finer. Pull the strip sideways with the luggage scale to 15 lb. Leave it a week. Then count the turns until the bolt goes slack.
+- **Check:** PASS: moves 0.0010 in or less (about 0.0004 expected); slack at 0.8 to 1.1 turns; no slip at 15 lb sideways; after a week it still takes 0.3 turn or more to go slack. FAIL: send Claude the readings. The fix is a steel or aluminium plate under the inserts, so do it before the mirror board is cut
 
 ## T1  Mirror cell
 
@@ -61,7 +77,7 @@ After: M1 · waits for M1 · 2 night(s) of glue
 
 ## T2  Mirror box: panels cut and glued
 
-After: M1, T1 · waits for M1 · 2 night(s) of glue
+After: M1, T1, X2 · waits for M1 · 2 night(s) of glue
 
 - Makes: Mirror box sides; Mirror board; Box top ring; Box walls, lid, bottom cover; Box cleats and pads; Finder cradle plates, spacers, yoke
 - Do NOT cut the D holes in the sides yet. Night 1: board in the dados, sides, walls, ring. Night 2: the three bushings in epoxy with the bolts through the cell frame as the jig (waxed bolts).
@@ -69,10 +85,10 @@ After: M1, T1 · waits for M1 · 2 night(s) of glue
 
 ## T4  Truss: one gluing session with everything standing
 
-After: M4, T2, T3 · waits for M1, M2, M3, M4 · 2 night(s) of glue
+After: M4, T2, T3, X1 · waits for M1, M2, M3, M4 · 2 night(s) of glue
 
-- Makes: Corner blocks; Corner clamp plates; Pair blocks; Pole plugs; Carbon poles
-- Make and test ONE corner first. Night 1: plugs into the poles. Night 2: box on the floor, corner blocks screwed on with wet epoxy, pair blocks knobbed to the cage, poles into wet pair blocks, three levers down. The scope is its own jig.
+- Makes: Corner blocks; Pair blocks; Carbon poles
+- Night 1: plugs into the poles. Night 2: box on the floor, corner blocks screwed on with wet epoxy, pair blocks knobbed to the cage, poles into wet pair blocks, three levers down. The scope is its own jig.
 - **Check:** Before the glue: levers close and the cage sits without rocking
 
 ## T5  WEIGH the finished tube and find its balance point; re-run

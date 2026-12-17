@@ -63,15 +63,26 @@ Try the carrier on the holder body before any glue.
 p("Corner clamp plates", """
 Tape the 3/8 x 2-1/2 bar down, underside up.
 Cut the plug slots and the centre slot, then chamfer both plug slots on this same face.
-Make ONE first and try it on a finished plug and corner block.
+Make ONE first, for test A. Make the other two after it passes.
 """, d="2")
 # ---------------------------------------------------------------- blocks
 p("Corner blocks", """
 Do not cut until the pole length is fixed: the fixtures and G-code stop themselves until then.
 Face to size in the vise. Drill and tap the underside and the stud hole.
 Bolt on the printed left fixture, touch off on its corner post and the block's top, cut the cup. Same again on the right fixture.
-Cut ONE, test it with two plugs and a clamp plate, then cut the other two.
+Cut ONE and try it with two plugs and a clamp plate, then cut the other two.
 """, d="1")
+p("Corner clamp test block", """
+Saw 3.25 in from the 1-3/4 square bar and face it to 3.20 x 1.75 x 1.70.
+Top up in the vise: drill the stud hole 17/64 and fit the 1/4-20 thread insert at the bottom of it.
+Zero on the MIDDLE of the top face, long side along X. Run corner_test_cup_left.nc, then corner_test_cup_right.nc (in out/tests). Try them in foam or birch first.
+Underside: drill the four #7 holes 0.42 deep and tap 1/4-20.
+Epoxy and screw it to a 10 x 10 in piece of scrap 18 mm birch, with four 1/4-20 x 1 screws from below. Leave it overnight.
+""", d="14")
+p("Collimation test pieces", """
+Cut the 10 x 7 in board from the SAME birch as the mirror board. Set the bronze bushing in epoxy. Fit the two brass inserts with their flanges on top.
+Cut the strip from 1/2 plate. Tap the middle hole 5/16-24. Mark 1.20 in each side of it and set a rest button or a hardened washer there for the ball tips.
+""", d="16")
 p("Pair blocks", """
 Do not cut until the pole length is fixed.
 Face to size, drill the top face (stud hole 17/64 for a thread insert, dowel hole reamed 1/4).
@@ -144,8 +155,8 @@ Counterbore the three screw holes from the round side on the drill press.
 p("Pole plugs", """
 Measure the bore of all six tube ends at least 1 in deep. The shank must be just under the smallest reading.
 Chuck the bar in the rotary with the far end on a centre. Rough it, then one fine spiral pass over cone, shoulder, lip and shank.
-Make one and try it: in the tube, in a cup and under a clamp plate. Then make the other five.
-""", d="3", hold="Five of the six tube ends are still unmeasured")
+Make TWO first, with the 1.100 shank, for test A and the tube end already measured. Make the other four after the test passes.
+""", d="3", hold="The rotary program is not written yet: measure the height of the chuck's centre above the table and tell Claude. Four of the plugs also wait for the five unmeasured tube ends")
 p("Cage diagonals", """
 Rough-cut six pieces at 10 in from the 1/2 in rod.
 Push a rod through the printed saw sleeve until it shows at both ends. Tighten both bolts. Do not touch them again until both ends are cut.

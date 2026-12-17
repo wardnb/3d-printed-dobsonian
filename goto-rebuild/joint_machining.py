@@ -640,6 +640,8 @@ def fixture_view(label="corner_back_L"):
 
 if __name__ == "__main__":
     if not os.environ.get("SHEET_ONLY"):
-        main()
+        done = main()[0]["ok"]
     fixture_view()
     sheet()
+    if not os.environ.get("SHEET_ONLY") and not done:
+        raise SystemExit("G-code check failed: see report.json")

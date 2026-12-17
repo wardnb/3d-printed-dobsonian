@@ -41,7 +41,7 @@ PLY_T = 0.71
 CHOSEN = "2 x 18x8.2x0.8"
 
 # DIN 2093 disc springs with an 8.2 mm bore (fits 5/16" = 7.94 mm). De, Di, t, l0 in mm.
-# Dimensions from memory of the DIN table: CHECK against the supplier's sheet before buying.
+# Size and loads confirmed in a catalogue table 2026-12-17: Schnorr 005 400 / Belleville D188208, carbon steel (stainless is ~18 % softer).
 WASHERS = {
     "16x8.2x0.6": (16.0, 8.2, 0.6, 1.05),
     "16x8.2x0.9": (16.0, 8.2, 0.9, 1.25),

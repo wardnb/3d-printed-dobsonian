@@ -26,8 +26,15 @@ import upper_cage as uc
 OD, WALL, E_CF, G_CF = 1.24, 0.058, 13.3e6, 0.6e6      # Rock West 45562, UD; shear modulus ASSUMED (0 deg plies)
 
 
-def build(poles="carbon", apex="rigid", **kw):
+def spring(k, kr, L):
+    """a stub of length L as a joint: k lb/in along and across, kr in-lb/rad in every direction"""
+    return dict(E=k * L, G=kr * L / 2, A=1.0, Iy=kr / k, Iz=kr / k, J=2.0)
+
+
+def build(poles="carbon", apex="rigid", pair_k=None, base_k=None, **kw):
+    """pair_k = (lb/in, in-lb/rad) of each pair block on the ring, base_k = lb/in of each corner joint on the box; None = rigid."""
     fr, masses, ids = cf.build(**kw)
+    bases, fr.pair = {}, []                               # per call: a module-level cache keyed by id(fr) handed a later model the nodes of a dead one (NaN, 2026-12-17)
     props, A = tf.tube_props(OD, WALL, E_CF, G_CF) if poles == "carbon" else tf.tube_props(1.25, 0.062)
     dens = 0.058 if poles == "carbon" else 0.0975
     for a in uc.APEX:
@@ -35,7 +42,12 @@ def build(poles="carbon", apex="rigid", **kw):
         del fr.fixed[ring_nd]
         tx, tz = tf.pol(tf.R_TOP, a)
         ap = fr.node(tx, tf.Y_APEX - tf.Y_SEC, tz)
-        if apex == "rigid":
+        if pair_k:
+            y0 = fr.nodes[ring_nd]
+            j = fr.node(y0[0], y0[1] - 0.1, y0[2])
+            fr.pair.append(len(fr.elems))
+            fr.beam(ring_nd, j, spring(*pair_k, 0.1)); fr.beam(j, ap, cf.RIGID)
+        elif apex == "rigid":
             fr.beam(ring_nd, ap, cf.RIGID)              # pair block: one knob + a dowel under the ring
         else:                                           # pinned: the block carries no moment into the ring
             fr.beam(ring_nd, ap, dict(E=1e9, G=1e9, A=1.0, Iy=1e-9, Iz=1e-9, J=1e-9))
@@ -44,11 +56,15 @@ def build(poles="carbon", apex="rigid", **kw):
             bx, bz = tf.base_xz(b % 360, "zigzag")
             p0, p1 = np.array([bx, tf.Y_BASE - tf.Y_SEC, bz]), np.array(fr.nodes[ap])
             key = tuple(np.round(p0, 4))
-            bn = build.bases.setdefault((id(fr), key), None)
+            bn = bases.get(key)
             if bn is None:
                 bn = fr.node(*p0)
-                fr.fix(bn, (0, 1, 2))
-                build.bases[(id(fr), key)] = bn
+                if base_k:
+                    an = fr.node(p0[0], p0[1] - 0.5, p0[2]); fr.fix(an, range(6))
+                    fr.beam(an, bn, dict(E=base_k * 0.5, G=base_k * 0.5, A=1.0, Iy=base_k * 0.5 ** 3 / 12 / (base_k * 0.5), Iz=base_k * 0.5 ** 3 / 12 / (base_k * 0.5), J=1e-3))
+                else:
+                    fr.fix(bn, (0, 1, 2))
+                bases[key] = bn
             prev = bn
             for s in np.linspace(0, 1, 5)[1:]:
                 nd = ap if s == 1 else fr.node(*(p0 + (p1 - p0) * s))
@@ -56,9 +72,6 @@ def build(poles="carbon", apex="rigid", **kw):
                 masses.append((nd, dens * A * np.linalg.norm(p1 - p0) / 4))
                 prev = nd
     return fr, masses, ids
-
-
-build.bases = {}
 
 
 def sweep(label, **kw):

@@ -118,15 +118,15 @@ import mirror_box as mb
 cb = mb.BLOCK_SCREWS[90]
 cage = ring(9.5, 45, 135, 225, 315) + [(-9.15, 2.5), (-9.15, -2.5)]
 out["holes that must line up, % of builds where every screw goes in"] = {
-    "cage rings to posts and rails, ring 0.257, end taps to a mark": pattern(cage, 0.0035, "hole", "hand"),
-    "  as drawn now: ring 0.281, end taps through a printed guide": pattern(cage, 0.0155, "hole", "guide"),
-    "cage diagonals, ring 0.201, taps to a mark": pattern([(0, 0), (6, 0)], 0.0055, "hole", "hand"),
-    "  as drawn now: ring 0.221, taps through a printed guide": pattern([(0, 0), (6, 0)], 0.0155, "hole", "guide"),
-    "cell's three bolts in bronze bushings pressed into CNC holes": pattern(ring(6.5, 90, 210, 330), 0.00075, "hole", "hole_ply"),
-    "D on its two dowels, box bushings pressed into CNC holes": pattern(dw, 0.001, "hole_ply", "hole_ply"),
+    "  REJECTED: cage rings to posts and rails, ring 0.257, end taps to a mark": pattern(cage, 0.0035, "hole", "hand"),
+    "cage rings to posts and rails, ring 0.281, end taps through a printed guide": pattern(cage, 0.0155, "hole", "guide"),
+    "  REJECTED: cage diagonals, ring 0.201, taps to a mark": pattern([(0, 0), (6, 0)], 0.0055, "hole", "hand"),
+    "cage diagonals, ring 0.221, taps through a printed guide": pattern([(0, 0), (6, 0)], 0.0155, "hole", "guide"),
+    "  REJECTED: cell's three bolts in bushings pressed into CNC holes (they are epoxied round the bolts instead)": pattern(ring(6.5, 90, 210, 330), 0.00075, "hole", "hole_ply"),
+    "  REJECTED: D on its two dowels, bushings pressed into CNC holes (they are epoxied on the dowels instead)": pattern(dw, 0.001, "hole_ply", "hole_ply"),
     "D bolts 0.281, inserts drilled through the D": pattern(bh, 0.0155, "guide"),
-    "corner block to the box ring (0.266)": pattern(cb, 0.008, "hole_ply", "hole"),
-    "az flange plate to its block (0.201)": pattern([(-.6, -.46), (.6, -.46), (.6, .46), (-.6, .46)], 0.0055, "hole", "hole"),
+    "corner block to the box ring (0.281)": pattern(cb, 0.0155, "hole_ply", "hole"),
+    "az flange plate to its block (0.213)": pattern([(-.6, -.46), (.6, -.46), (.6, .46), (-.6, .46)], 0.0115, "hole", "hole"),
     "drive arm standoffs (0.201)": pattern([(0, 0), (3, 0), (3, 1)], 0.0055, "hole", "hole"),
 }
 

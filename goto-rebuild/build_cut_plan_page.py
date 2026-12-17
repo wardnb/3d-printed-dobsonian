@@ -92,7 +92,7 @@ BUY = [
         B("sec", "3.5\" minor axis secondary", 1, "1/10 wave or better, enhanced coating; its thickness sets the holder (0.70\" ASSUMED)", "now", "Antares / Protostar / Hubble"),
         B("escc", "Explore Scientific HR coma corrector 2\" (HRCC02-01)", 1, "Always in the train", "now", ""),
         B("ext1", "2\" extension tube, 1\"", 1, "Only for the Paracorr or no-corrector use", "later", ""),
-        B("ds14", "Disc spring DIN 2093 14 × 7.2 × 0.5 (l0 0.90 mm) + 1/4\" spherical washer pair + 1/4-20 × 1-1/2 SHCS (not longer: it would bottom)", 6, "Secondary centre bolt: 3 springs in series (+ spares), the only pull; snug = flat, back off 5/8 turn. Dimensions from memory: check the sheet", "now", "McMaster"),
+        B("ds14", "Disc spring DIN 2093 14 × 7.2 × 0.5 (l0 0.90 mm) + 1/4\" spherical washer pair + 1/4-20 × 1-1/2 SHCS (not longer: it would bottom)", 6, "Secondary centre bolt (Schnorr 002 800 or Belleville D147205): 3 springs in series (+ spares), the only pull; snug = flat, back off 5/8 turn", "now", "McMaster"),
         B("alignbar", "1/2\" square 6061 bar, 14\" + 2 × #10-32 × 5/8 SHCS", 1, "Alignment bar for squaring the focuser (sheet 10); a tool, not left on the scope", "now", ""),
         B("push28", "1/4-28 × 1-1/2\" screws + 3/4\" knurled knobs + 1/4\" G25 chrome-steel balls", 3, "Secondary push screws: drill a 118° seat in each tip and bond the ball (retaining compound) AFTER the screw is through the hub, the ball does not pass the thread; knobs must stay ≤ 3/4\" (shadow)", "now", "McMaster"),
         B("o1", "O1 ground flat stock 3/16 × 3 × ~6\"", 1, "Secondary vee plate: three radial 90° vees, harden 58–60 HRC (out/secondary_holder/vee_plate_3-16-O1.dxf). Make a test vee first and load it to 45 lb", "now", "McMaster"),
@@ -102,7 +102,7 @@ BUY = [
     dict(group="Mirror cell", items=[
         B("ball38", "3/8\" chrome-steel ball", 6, "Triangle pivots (3 + spare)", "now", "McMaster"),
         B("bolt516", "5/16-24 hex bolt, ~2-1/4\" (measure the board first)", 3, "Collimation pull bolts: snugged once on the disc springs (flat, back off 3/8 turn), no knob; 1/2\" socket", "now", ""),
-        B("ds18", "Disc spring DIN 2093 18 × 8.2 × 0.8 (l0 1.30 mm) + hardened 5/16 washers", 10, "Two in series under each bolt head (6 + spares); dimensions from memory: check the sheet before ordering (cell_joint_study.py)", "now", "McMaster / Century Spring"),
+        B("ds18", "Disc spring DIN 2093 18 × 8.2 × 0.8 (l0 1.30 mm) + hardened 5/16 washers", 10, "Two in series under each bolt head (6 + spares); order by part number: Schnorr 005 400 or Belleville D188208, carbon steel. The standard 18 mm spring has a 9.2 bore and is the wrong one (cell_joint_study.py)", "now", "McMaster / Century Spring"),
         B("bush516", "Flanged SAE 841 bronze bushing, 5/16\" ID", 3, "In the mirror board around the collimation bolts", "measure", "McMaster"),
         B("ins516", "5/16-24 steel thread insert", 3, "In the cell frame if it is cast plate", "now", ""),
         B("ribscr", "#10-32 × 3/4\" FHCS (16) + 1/4-20 × 1-3/4\" FHCS (3) + structural epoxy (3M DP420 / JB Weld)", 1, "Cell stiffening bars: bonded AND screwed from below (countersunk flush in the frame underside); the 1/4-20s go up through frame and bar into the pivot posts", "now", "McMaster"),

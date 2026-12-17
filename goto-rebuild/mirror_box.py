@@ -24,7 +24,7 @@ M = dict(top=8.25, board_top=-5.09, skirt=-6.95, foot=0.375,       # from the mi
          cleat=0.709, pad=(3.0, 1.5), finder_x=-3.7, cable_hole=0.5, cable_yz=(-8.0, -7.2), cable_x=-9.4)
 # corner block screws, (tangential, radial) from the pole node; the outer back corner of each 210/330 block lies over the side panel
 BLOCK_SCREWS = {90: [(-1.4, -0.55), (1.4, -0.55), (-1.4, 0.65), (1.4, 0.65)], 330: [(-1.4, -0.6), (-1.4, 0.6), (1.4, -0.6)], 210: [(1.4, -0.6), (1.4, 0.6), (-1.4, -0.6)]}
-BLOCK_SCREW_D = 0.266
+BLOCK_SCREW_D = 0.281            # was 0.266: 4 % of simulated builds had a screw that would not start (2026-12-17)
 
 
 def v(*a):
@@ -192,7 +192,7 @@ def flats(ym, stubs, holes, cell, strut):
     for x, z in rs:
         s = hole(s, x, z, 0.177)
     add("box_top_ring", s, (2 * xo, tz - zb), ops=[X.csk(x, z, "#8", why="#8 x 1-1/2 down into the sides") for x, z in rs],
-        notes=["TOP FACE UP. D0.266: corner blocks (1/4-20 x 1 from below) and side struts"])
+        notes=["TOP FACE UP. D0.281: corner blocks (1/4-20 x 1 from below); D0.266: side struts"])
     for name, y0, ys in (("front", L["bot"], (-0.6, 2.4, 5.4, 8.4, 11.4)), ("back", L["board_bot"], (1.3, 4.3, 7.3, 10.3))):
         s = rect(-xo, xo, y0, L["ring_bot"])
         hs = [(sx * edge, L["board_top"] + q) for sx in (1, -1) for q in ys] + [(x, ybm) for x in (-8, -4, 0, 4, 8)]

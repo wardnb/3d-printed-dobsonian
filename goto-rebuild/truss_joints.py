@@ -192,6 +192,15 @@ def cage_ring_sector(t):
     return ring_sector(Y_RING_LO, PR["ring_thick"], PR["ring_id"] / 2, PR["ring_od"] / 2, t, 22)
 
 
+def cup_cutter(B, d):
+    """60 deg cup and its 0.44 relief hole as ONE turned shape. Cut one after the other, the hole silently failed on the 210 and 330 blocks (2026-12-17)."""
+    k = math.tan(HALF)
+    prof = cq.Workplane("XY").polyline([(x * IN, y * IN) for x, y in ((0, -0.10), (0.22, -0.10), (0.22, 0.22 / k), (3 * k, 3), (0, 3))]).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    d = cq.Vector(*d.toTuple()).normalized()
+    x = cq.Vector(1, 0, 0).cross(d).normalized()                                 # prof's axis is +Y: put it on d
+    return cq.Workplane("XY").add(prof.val().moved(cq.Plane(origin=v(*B), xDir=x, normal=x.cross(d)).location))
+
+
 def corner(b, released=False):
     """The pole joint at corner b: dict(block, fork, stud, lever, screws)."""
     import mirror_box as mb
@@ -206,8 +215,7 @@ def corner(b, released=False):
     for side in (-1, 1):
         A, B = node_points((b - 60 * side) % 360, side)
         d = cq.Vector(*[a - c for a, c in zip(A, B)]).normalized()
-        s0 = 0.02 / math.tan(HALF)
-        blk = blk.cut(cone(0.02, 3 * math.tan(HALF), 3 - s0, along(B, d, s0), d)).cut(cyl(0.22, 0.5, along(B, d, 0.40), d * -1))
+        blk = blk.cut(cup_cutter(B, d))
         q = along(B, d, LIP_SPHERE[0])
         yf = q[1] - Y_NODE + LIP_SPHERE[1] * math.sqrt(2) - FORK_SLOT_R - FORK_CHAMFER + C["fork_t"] / 2
         cen.append(((q[0] - bx) * td[0] + (q[2] - bz) * td[2], (q[0] - bx) * rd[0] + (q[2] - bz) * rd[2]))
@@ -265,12 +273,13 @@ def build_viewer():
 
 def corner_parts(b=90, released=False, pole=5.0):
     """[(name, solid, colour)] of one corner with short pole stubs and a piece of the box's top ring."""
+    import mirror_box as mb
     c = corner(b, released)
     bx, bz = base_xz(b)
     ring = ring_sector(Y_STUB_TOP - PR["ply"], PR["ply"], PR["mcage_ring_id"] / 2, 12.0, b, 16)
     for s in c["screws"].solids().vals():
         bb = s.BoundingBox()
-        ring = ring.cut(cyl(0.133, 3, (bb.center.x / IN, Y_STUB_TOP - 2, bb.center.z / IN), (0, 1, 0)))
+        ring = ring.cut(cyl(mb.BLOCK_SCREW_D / 2, 3, (bb.center.x / IN, Y_STUB_TOP - 2, bb.center.z / IN), (0, 1, 0)))
     out = [("box_ring", ring, BIRCH), ("corner_block", c["block"], ALU), ("clamp_plate", c["fork"], BRASS), ("stud", c["stud"], STUB),
            ("lever", c["lever"], KNOB), ("block_screws", c["screws"], STUB)]
     for side in (-1, 1):
