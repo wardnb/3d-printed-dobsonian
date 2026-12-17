@@ -3,7 +3,7 @@
  "solids": 401,
  "tol_in": 0.02,
  "distance_checks": 1526,
- "seconds": 354,
+ "seconds": 353,
  "connected_to_ground": 401,
  "floating": [],
  "ok": true,
@@ -1693,7 +1693,7 @@
    "a": "d_strut_rods",
    "b": "d_strut_screws",
    "gap_in": 0.0,
-   "shared_in3": 0.0278
+   "shared_in3": 0.0236
   },
   {
    "a": "d_strut_rods",
@@ -2226,13 +2226,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "d_strut_rods",
-   "b": "d_strut_screws",
-   "in3": 0.0278,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "az_cam",
    "b": "az_cam_shaft",
    "in3": 0.0276,
@@ -2271,6 +2264,13 @@
    "a": "az_pivot_bolt",
    "b": "az_pivot_nut",
    "in3": 0.0243,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "d_strut_rods",
+   "b": "d_strut_screws",
+   "in3": 0.0236,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

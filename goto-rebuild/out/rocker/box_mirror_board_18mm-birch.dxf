@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461392.010925926
+2461392.3758449075
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461392.010925926
+2461392.3758449075
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-40
+41
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{E042335A-F177-491F-9F3B-64F0EC74A0EB}
+{19460B90-1A89-4656-99A0-E8DBCE2E462A}
   9
 $VERSIONGUID
   2
-{171AD58C-7E6C-4D21-AE80-5BFAB31B9939}
+{88397FB8-4F57-44CE-BD5F-A4CEB7893EA9}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -2205,7 +2205,7 @@ AcDbCircle
  30
 1.27
  40
-6.35
+6.5405
   0
 CIRCLE
   5
@@ -2265,7 +2265,7 @@ AcDbCircle
  30
 1.27
  40
-6.35
+6.5405
   0
 CIRCLE
   5
@@ -2285,7 +2285,7 @@ AcDbCircle
  30
 1.27
  40
-6.35
+6.5405
   0
 CIRCLE
   5
@@ -2327,7 +2327,31 @@ AcDbText
  40
 5.0
   1
-3 x D0.500 flanged bushings (collimation bolts), 3 x D0.375 push-screw inserts
+3 x D0.515 for the 1/2 OD flanged bushings (collimation bolts): set them in epoxy with the three bolts through the cell frame, frame as the jig
+100
+AcDbText
+  0
+TEXT
+  5
+40
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-263.398
+ 20
+-263.31879999999995
+ 30
+0.0
+ 40
+5.0
+  1
+3 x D0.375 push-screw inserts
 100
 AcDbText
   0
@@ -3333,7 +3357,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-17T07:15:44.387517+00:00
+1.4.5 @ 2026-12-17T16:01:13.497492+00:00
   0
 DICTIONARYVAR
   5
@@ -3345,7 +3369,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-17T07:15:44.392671+00:00
+1.4.5 @ 2026-12-17T16:01:13.502552+00:00
   0
 ENDSEC
   0

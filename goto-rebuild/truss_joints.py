@@ -45,7 +45,7 @@ LIP, GROOVE, SH_END, LIP_D, GRV_D = (1.35, 1.487), (1.487, 2.15), 2.40, 1.375, 0
 LIP_SPHERE = (0.876, 0.92)      # centre along the axis, radius: tangent at 45 deg at r 0.65, so an ordinary 45 deg V-bit chamfer seats flat on it
 FORK_CHAMFER = 0.05             # on the underside of the plate's slots
 FORK_SLOT_R = 0.63
-CORNER = dict(t=3.6, r=2.0, top=0.95, fork_t=0.375, fork_slide=0.80, stud_r=0.125, stud_in=0.55, trim_x=10.75, screw_tap=0.50, screw_l=1.25)
+CORNER = dict(t=3.6, r=2.0, top=0.95, fork_t=0.375, fork_slide=0.80, stud_r=0.125, stud_in=0.55, trim_x=10.75, screw_tap=0.50, screw_l=1.0)
 SHOULDER_L = SH_END - S_SHOULDER
 # pair end (2026-10-31 detailing): the carbon tube runs 0.30" PAST the pair node into a blind bonded bore, so ~1.33" of
 # tube is bonded (it was 0.43": the tube stopped 0.6" short of the node); the bore floor locates the tube length

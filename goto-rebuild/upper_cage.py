@@ -34,6 +34,7 @@ T = I["plate"]
 R_IN, R_OUT = I["ring_id"] / 2, I["ring_od"] / 2
 R_BOLT = (R_IN + R_OUT) / 2          # 9.5"
 CLR_14 = 0.257                       # 1/4-20 clearance
+CLR_14_END, CLR_10_END = 0.281, 0.221   # ring holes over END-TAPPED bars and rods: their taps are drilled by hand (tolerance_study.py, 2026-12-17)
 R_PAIR = 9.6                         # truss pair blocks centred at the model's truss_top_radius
 PAIR_DOWEL_R = 0.35                  # truss_joints.PAIR_DOWEL_R (one dowel, radial offset)
 TAP_14 = 0.201                       # 1/4-20 tap drill
@@ -118,10 +119,10 @@ def ring_holes(kind):
     h = []
     for a in STRUTS:
         x, z = pol(R_BOLT, a)
-        h.append((x, z, CLR_14, "strut 1/4-20"))
+        h.append((x, z, CLR_14_END, "strut 1/4-20"))
     if kind == "lower":
         for a_lo, _hi, _m in diag_holes():   # diagonal rods, one #10-32 each
-            h.append((*pol(R_BOLT, a_lo), CLR_10, "diagonal #10-32"))
+            h.append((*pol(R_BOLT, a_lo), CLR_10_END, "diagonal #10-32"))
         for a in APEX:                       # truss pair block (truss_joints.pair_block): centre stud + two reamed dowels
             x, z = pol(R_PAIR - 0.45, a)
             # 2026-12-12: the stud is captive in the pair block (knob underneath) and screws UP into the ring. The ring is
@@ -132,7 +133,7 @@ def ring_holes(kind):
             h.append((x, z, 0.250, "pair block 1/4 dowel, ream"))
     else:
         for _lo, a_hi, _m in diag_holes():
-            h.append((*pol(R_BOLT, a_hi), CLR_10, "diagonal #10-32"))
+            h.append((*pol(R_BOLT, a_hi), CLR_10_END, "diagonal #10-32"))
         for a in sorted(set(TOPS) | set(QUAD)):   # spider block seats: curved (0/120/240) + quad (0/90/180/270)
             for d in (-0.3, 0.3):
                 x, z = pol(SPIDER_SEAT_R, a + math.degrees(d / SPIDER_SEAT_R))
@@ -142,7 +143,7 @@ def ring_holes(kind):
         h.append((x, z, CLR_10, "finder cradle #10 FHCS, csk outer face"))
     rail_x = RAIL_X                          # rail centre (rails are 0.5" deep in x)
     for z in (RAIL_Z, -RAIL_Z):
-        h.append((rail_x, z, CLR_14, "board rail 1/4-20"))
+        h.append((rail_x, z, CLR_14_END, "board rail 1/4-20"))
     return h
 
 

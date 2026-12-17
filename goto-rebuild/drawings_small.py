@@ -197,7 +197,7 @@ def sheets(pdf):
                            f"parallel: turned {clock:.0f} deg from each other about the rod (other way on the left)."])
     import textwrap
     text(fig, 0.04, 0.27, sum((textwrap.wrap(s, 92) + [""] for s in info), []) + textwrap.wrap(
-        "Cut and tap the D end first and screw it to the D; mark the ring end's cut on the rod against the box ring, then cut it. D end: 1/4-20 x 1-1/2 SHCS from the D's counterbore; ring end: 1/4-20 x 1-1/4 up through the box's top ring; a 1/16 washer under both heads, or the screws bottom.", 92))
+        "Cut and tap the D end first and screw it to the D; mark the ring end's cut on the rod against the box ring, then cut it. D end: 1/4-20 x 1-3/8 SHCS from the D's counterbore, no washer; ring end: 1/4-20 x 1-1/4 up through the box's top ring with TWO 1/16 washers, or it bottoms.", 92))
     done()
 
     # ---------------------------------------------------------------- 8 base parts

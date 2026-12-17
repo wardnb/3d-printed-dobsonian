@@ -212,8 +212,8 @@ D_SPOKES = dict(angles=(38,), w=1.0, hub_r=2.2, fillet=0.35)        # angles fro
 # The ring's wood at x 6.1 runs z -6.6..-9.51; the 300 deg spacer tube is 1.1 in away.
 STRUT = dict(y=3.02, z=-12.15, ring_x=6.1, ring_z=-8.65, od=0.75, hole=0.266)
 # per end (D, ring): the rod's axis crosses the screw's line `cross` inside the rod; thread and tap-drill depth; screw length
-STRUT_END = (dict(cross=0.17, tap=0.35, drill=0.42, screw=1.50), dict(cross=0.29, tap=0.50, drill=0.58, screw=1.25))
-STRUT_WASHER = 0.06
+STRUT_END = (dict(cross=0.17, tap=0.35, drill=0.42, screw=1.375, washer=0.0), dict(cross=0.29, tap=0.50, drill=0.58, screw=1.25, washer=0.12))     # 2026-12-17 (tolerance_study.py): with 1-1/2 and one washer
+#                          the screws bottomed in 17.5 mm birch and the D-end head stood 0.01 proud of its counterbore
 
 
 def strut_axis(G, y_ring_top, sx):
@@ -246,10 +246,10 @@ def strut_parts(G, y_ring_top, ply):
             rod = rod.intersect(cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.normalized().toTuple())).rect(40 * IN, 40 * IN).extrude(20 * IN))
             rod = rod.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.1005 * IN, e["drill"] * IN, q, n)))
         rods.append(rod.val())
-        for p, n, ln in ((v(sx * (G["bearing_x_out"] - D_CBORE[1] + STRUT_WASHER), S["y"], S["z"]), cq.Vector(-sx, 0, 0), STRUT_END[0]["screw"]),
-                         (v(sx * S["ring_x"], y_ring_top - ply - STRUT_WASHER, S["ring_z"]), cq.Vector(0, 1, 0), STRUT_END[1]["screw"])):
+        for p, n, ln, wa in ((v(sx * (G["bearing_x_out"] - D_CBORE[1] + STRUT_END[0]["washer"]), S["y"], S["z"]), cq.Vector(-sx, 0, 0), STRUT_END[0]["screw"], STRUT_END[0]["washer"]),
+                         (v(sx * S["ring_x"], y_ring_top - ply - STRUT_END[1]["washer"], S["ring_z"]), cq.Vector(0, 1, 0), STRUT_END[1]["screw"], STRUT_END[1]["washer"])):
             s_ = cq.Solid.makeCylinder(0.125 * IN, ln * IN, p, n).fuse(cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, p, n * -1))
-            screws.append(s_.fuse(cq.Solid.makeCylinder(0.28 * IN, STRUT_WASHER * IN, p, n)))
+            screws.append(s_.fuse(cq.Solid.makeCylinder(0.28 * IN, wa * IN, p, n)) if wa else s_)
     wp = lambda lst: cq.Workplane("XY").add(cq.Compound.makeCompound(lst))
     return dict(d_strut_rods=wp(rods), d_strut_screws=wp(screws)), round(L / IN, 2)
 
@@ -945,7 +945,7 @@ def bearing_outer(G, side):
     import drive
     bl = cq.Workplane("XY").add(bearing_outline(G, 0.1).rotate((0, 0, 0), (0, 1, 0), 90).translate((0, 0, 0.1 * IN)).val())     # (X, Y) = (z, y)
     hs = [(z, y) for y, z, d, k in G.get("bearing_holes", BEARING_HOLES) if k == "bolt"]
-    ops = [X.cbore(x, y, *D_CBORE, why="1/4-20 to the box") for x, y in hs] + [X.cbore(STRUT["z"], STRUT["y"], *D_CBORE, why="1/4-20 x 1-1/2 to the side strut")]
+    ops = [X.cbore(x, y, *D_CBORE, why="1/4-20 to the box") for x, y in hs] + [X.cbore(STRUT["z"], STRUT["y"], *D_CBORE, why="1/4-20 x 1-3/8 to the side strut, no washer")]
     notes = ["OUTER FACE UP, %s side, cut 1" % side]
     engrave = []
     if side == "plain":

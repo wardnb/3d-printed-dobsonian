@@ -1,0 +1,168 @@
+{
+ "tolerances": {
+  "cnc": 0.008,
+  "hole": 0.003,
+  "hole_ply": 0.006,
+  "guide": 0.008,
+  "ply_raw": 0.02,
+  "ply": 0.005,
+  "glue": 0.004,
+  "panel": 0.02,
+  "hand": 0.015,
+  "saw": 0.015,
+  "block": 0.005,
+  "bond": 0.01,
+  "fixture_deg": 0.3,
+  "flat": 0.02,
+  "fl_pct": 1.0
+ },
+ "tube between the side tabs": {
+  "ply not measured": {
+   "side_play_total_in": {
+    "nominal": 0.1,
+    "p5": 0.017,
+    "p95": 0.181
+   },
+   "tube_will_not_drop_in_pct": 3.8,
+   "roller_edge_to_strip_edge_in": {
+    "nominal": 0.143,
+    "p5": 0.014
+   },
+   "yaw_play_arcmin_p95": 44.5
+  },
+  "ply measured, files re-run": {
+   "side_play_total_in": {
+    "nominal": 0.1,
+    "p5": 0.06,
+    "p95": 0.14
+   },
+   "tube_will_not_drop_in_pct": 0.0,
+   "roller_edge_to_strip_edge_in": {
+    "nominal": 0.143,
+    "p5": 0.044
+   },
+   "yaw_play_arcmin_p95": 34.4
+  }
+ },
+ "truss": {
+  "cage_height_in": {
+   "p50": 0.002,
+   "p95": 0.0056,
+   "worst": 0.0115
+  },
+  "cage_off_centre_in": {
+   "p50": 0.0209,
+   "p95": 0.0432,
+   "worst": 0.0796
+  },
+  "cage_tilt_mrad": {
+   "p50": 0.5299,
+   "p95": 1.1066,
+   "worst": 2.026
+  },
+  "cage_turn_mrad": {
+   "p50": 0.871,
+   "p95": 2.5449,
+   "worst": 5.4726
+  },
+  "pole_end_misses_its_cup_by_in": 0.192,
+  "side_push_to_seat_it_lb": 6.2,
+  "mirror_re_aim_mrad": {
+   "p50": 0.4251,
+   "p95": 0.8784,
+   "worst": 1.6173
+  }
+ },
+ "focus": {
+  "shop_errors_mm": {
+   "p50": 0.2913,
+   "p95": 0.7839,
+   "worst": 1.6271
+  },
+  "with_unmeasured_focal_length_mm": {
+   "p50": 5.3438,
+   "p95": 15.8012,
+   "worst": 31.373
+  },
+  "mm_per_pct_of_focal_length": 15.8,
+  "es_spare_in_travel_mm": {
+   "es_H57": 10.1,
+   "es_H67": 0.1,
+   "es_H76": -8.9
+  }
+ },
+ "holes that must line up, % of builds where every screw goes in": {
+  "cage rings to posts and rails, ring 0.257, end taps to a mark": 0.0,
+  "  as drawn now: ring 0.281, end taps through a printed guide": 99.9,
+  "cage diagonals, ring 0.201, taps to a mark": 69.1,
+  "  as drawn now: ring 0.221, taps through a printed guide": 100.0,
+  "cell's three bolts in bronze bushings pressed into CNC holes": 0.9,
+  "D on its two dowels, box bushings pressed into CNC holes": 26.4,
+  "D bolts 0.281, inserts drilled through the D": 100.0,
+  "corner block to the box ring (0.266)": 96.0,
+  "az flange plate to its block (0.201)": 97.9,
+  "drive arm standoffs (0.201)": 99.3
+ },
+ "four azimuth rollers": {
+  "one_corner_off_by_in": {
+   "p50": 0.0193,
+   "p95": 0.0562,
+   "worst": 0.1235
+  },
+  "mean_roller_load_lb": 39,
+  "bare_floor_twist_in_per_lb": 0.0274,
+  "corner_force_p95_lb_if_rocker_10x_the_floor": 20.5
+ },
+ "altitude axis not level across the rocker, arcmin": {
+  "p50": 1.5503,
+  "p95": 4.5265,
+  "worst": 9.9045
+ },
+ "screws through birch into metal": {
+  "side strut, D end, birch 17.5 mm": {
+   "engaged_in": 0.297,
+   "room_in_the_thread_in": 0.053,
+   "ok": true
+  },
+  "side strut, D end, birch 18.0 mm": {
+   "engaged_in": 0.257,
+   "room_in_the_thread_in": 0.093,
+   "ok": true
+  },
+  "side strut, D end, birch 18.5 mm": {
+   "engaged_in": 0.218,
+   "room_in_the_thread_in": 0.132,
+   "ok": true
+  },
+  "side strut, box end, birch 17.5 mm": {
+   "engaged_in": 0.441,
+   "room_in_the_thread_in": 0.059,
+   "ok": true
+  },
+  "side strut, box end, birch 18.0 mm": {
+   "engaged_in": 0.421,
+   "room_in_the_thread_in": 0.079,
+   "ok": true
+  },
+  "side strut, box end, birch 18.5 mm": {
+   "engaged_in": 0.402,
+   "room_in_the_thread_in": 0.098,
+   "ok": true
+  },
+  "corner blocks, birch 17.5 mm": {
+   "engaged_in": 0.311,
+   "room_in_the_thread_in": 0.189,
+   "ok": true
+  },
+  "corner blocks, birch 18.0 mm": {
+   "engaged_in": 0.291,
+   "room_in_the_thread_in": 0.209,
+   "ok": true
+  },
+  "corner blocks, birch 18.5 mm": {
+   "engaged_in": 0.272,
+   "room_in_the_thread_in": 0.228,
+   "ok": true
+  }
+ }
+}

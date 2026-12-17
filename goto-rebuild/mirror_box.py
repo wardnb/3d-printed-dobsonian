@@ -170,17 +170,17 @@ def flats(ym, stubs, holes, cell, strut):
         for z in zs:
             s = hole(s, z, ybm, 0.177)
             ops.append(X.csk(z, ybm, "#8", side="BOTTOM", why="#8 x 1-1/2 into the mirror board's edge, from outside"))
-        ops += [X.blind(z, y, 0.5 if k == "dowel" else 0.375, 0.5, side="BOTTOM", why=("drill bushing 3/8 ID" if k == "dowel" else "1/4-20 insert") + " for the D, from outside: drill through the D as a template")
+        ops += [X.blind(z, y, 0.5 if k == "dowel" else 0.375, 0.5, side="BOTTOM", why=("drill bushing 3/8 ID" if k == "dowel" else "1/4-20 insert") + " for the D, from outside: AFTER the tube is weighed, through the D as a template")
                 for y, z, _d, k in holes]
         if side == "plain":
             s = hole(s, m["cable_yz"][1], m["cable_yz"][0], m["cable_hole"])
-        add("box_side_" + side, s, (z1 - z0, L["ring_bot"] - L["bot"]), ops=ops, mirror=(side == "plain"), notes=["INNER FACE UP"])
+        add("box_side_" + side, s, (z1 - z0, L["ring_bot"] - L["bot"]), ops=ops, mirror=(side == "plain"), notes=["INNER FACE UP", "WAIT: do not cut the D0.500 and D0.375 BOTTOM layers with the panel. Weigh the finished tube, set the axis, then drill them through the D"])
     xb = xi + m["dado"] - 0.01
     s = hole(rect(-xb, xb, z0 + 0.01, z1 - 0.01), 0, 0, m["board_open"])
     for a in cell["tri_angles"]:
-        for r, d in ((cell["r_bolt"], 0.5), (cell["push_r"], 0.375)):
+        for r, d in ((cell["r_bolt"], 0.515), (cell["push_r"], 0.375)):
             s = hole(s, r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), d)
-    add("box_mirror_board", s, (2 * xb, z1 - z0), notes=["3 x D0.500 flanged bushings (collimation bolts), 3 x D0.375 push-screw inserts"])
+    add("box_mirror_board", s, (2 * xb, z1 - z0), notes=["3 x D0.515 for the 1/2 OD flanged bushings (collimation bolts): set them in epoxy with the three bolts through the cell frame, frame as the jig", "3 x D0.375 push-screw inserts"])
     tx, tz = m["tongue"]
     s = hole(poly([(-xo, zb), (xo, zb), (xo, zf), (tx, zf), (tx, tz), (-tx, tz), (-tx, zf), (-xo, zf)]), 0, 0, 2 * m["open_r"])
     for a, xz in stubs.items():
@@ -192,7 +192,7 @@ def flats(ym, stubs, holes, cell, strut):
     for x, z in rs:
         s = hole(s, x, z, 0.177)
     add("box_top_ring", s, (2 * xo, tz - zb), ops=[X.csk(x, z, "#8", why="#8 x 1-1/2 down into the sides") for x, z in rs],
-        notes=["TOP FACE UP. D0.266: corner blocks (1/4-20 x 1-1/4 from below) and side struts"])
+        notes=["TOP FACE UP. D0.266: corner blocks (1/4-20 x 1 from below) and side struts"])
     for name, y0, ys in (("front", L["bot"], (-0.6, 2.4, 5.4, 8.4, 11.4)), ("back", L["board_bot"], (1.3, 4.3, 7.3, 10.3))):
         s = rect(-xo, xo, y0, L["ring_bot"])
         hs = [(sx * edge, L["board_top"] + q) for sx in (1, -1) for q in ys] + [(x, ybm) for x in (-8, -4, 0, 4, 8)]

@@ -209,9 +209,9 @@ def draw(ax, sec, title, dims):
 
 fig, axs = plt.subplots(1, 3, figsize=(16, 7.4), gridspec_kw=dict(width_ratios=[1, 1, 0.55]))
 draw(axs[0], secs["ring_lower"], "Lower ring (truss end)",
-     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut + 2 rail holes 0.257\" · 6 pair-block · 6 diagonal 0.201\" (#10)\nlayers TOP_/BOTTOM_CSK = countersinks (seen looking at the UNDERSIDE)")
+     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut + 2 rail holes 0.281\" · 6 pair-block · 6 diagonal 0.221\" (#10)\nlayers TOP_/BOTTOM_CSK = countersinks (seen looking at the UNDERSIDE)")
 draw(axs[1], secs["ring_upper"], "Upper ring (sky end)",
-     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut/extension + 2 rail + 12 spider-seat holes, 0.257\" · 6 diagonal 0.201\" (#10)\nhole sizes and countersinks: see the layers and notes in the DXF")
+     "1/4\" 6061 · ID 17.50\" · OD 20.50\" · arc lightening slots\n4 strut/extension + 2 rail holes 0.281\" · 12 spider-seat 0.257\" · 6 diagonal 0.221\" (#10)\nhole sizes and countersinks: see the layers and notes in the DXF")
 draw(axs[2], secs["focuser_board"], "Focuser board",
      "1/4\" 6061 · 7.30\" × 6.40\" · R0.25\" corners\n2.75\" drawtube hole · 4× #8-32 on a 2.75\" square\n4× 1/4-20 clearance: bolted solid to the rails")
 for ax in axs:

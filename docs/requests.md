@@ -9,7 +9,7 @@ items. Newest first. Mark a line `[done <date>]` when it lands; keep done items 
 
 - 2026-12-17: **machining review done** (`docs/machining.md`; step 1 of 3 of simulating the whole build). Solid-rod cage diagonals and side
   struts drawn the same day (Nick: "Sure"; no lathe, has a drill press and the rotary). To buy: 6061 1/2 round 72", 3/4 round 24",
-  5/8 x 2 flat 12". Next, not started: step 2 (build order, glue-ups, stacked errors), step 3 (phone shop guide), printed angle blocks for the rods.
+  5/8 x 2 flat 12". Step 2 done the same day: `docs/build_plan.md` (order of work, `build_plan.py`) and `docs/tolerances.md` (`tolerance_study.py`). Waiting on Nick: mirror focal length, birch thickness, corrector focal plane. Next, not started: step 3 (phone shop guide) with printed angle blocks and drill guides for the rods and posts.
 - DONE 2026-12-13 (Nick: "Ok do it"): **balance re-solved from the solids** (`balance.py`). The lumped list in
   `dob_model.py` was 18.6 lb short (focuser, socket blocks, gib clamps, collars, baffle, hub, cable, shroud, heavier
   cell): tube 92.9 lb, was 137 in-lb top-heavy. Axis moved 0.66" toward the sky (mirror face 13.12" below it),

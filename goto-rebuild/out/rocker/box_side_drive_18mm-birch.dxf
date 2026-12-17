@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461392.010925926
+2461392.3758449075
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461392.010925926
+2461392.3758449075
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-57
+58
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{A4EF3966-D842-41B0-8F08-DBCEDE0A9081}
+{20375AD4-AA88-4874-8E69-649FB5D10492}
   9
 $VERSIONGUID
   2
-{0D8755A8-1417-4D45-99BC-3386EF151D22}
+{C84AF869-1E8C-4B22-8545-D18020C6BA78}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -2771,7 +2771,7 @@ AcDbText
  40
 5.0
   1
-2 x BOTTOM_BLIND_D0.500_Z0.50  drill bushing 3/8 ID for the D, from outside: drill through the D as a template
+2 x BOTTOM_BLIND_D0.500_Z0.50  drill bushing 3/8 ID for the D, from outside: AFTER the tube is weighed, through the D as a template
 100
 AcDbText
   0
@@ -2795,7 +2795,7 @@ AcDbText
  40
 5.0
   1
-6 x BOTTOM_BLIND_D0.375_Z0.50  1/4-20 insert for the D, from outside: drill through the D as a template
+6 x BOTTOM_BLIND_D0.375_Z0.50  1/4-20 insert for the D, from outside: AFTER the tube is weighed, through the D as a template
 100
 AcDbText
   0
@@ -2838,6 +2838,30 @@ AcDbText
 -239.57279999999994
  20
 -503.04
+ 30
+0.0
+ 40
+5.0
+  1
+WAIT: do not cut the D0.500 and D0.375 BOTTOM layers with the panel. Weigh the finished tube, set the axis, then drill them through the D
+100
+AcDbText
+  0
+TEXT
+  5
+57
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-239.57279999999994
+ 20
+-511.04
  30
 0.0
  40
@@ -3849,7 +3873,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-17T07:15:44.355667+00:00
+1.4.5 @ 2026-12-17T16:01:13.464339+00:00
   0
 DICTIONARYVAR
   5
@@ -3861,7 +3885,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-17T07:15:44.361034+00:00
+1.4.5 @ 2026-12-17T16:01:13.470184+00:00
   0
 ENDSEC
   0
