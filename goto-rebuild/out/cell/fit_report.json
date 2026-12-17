@@ -13,9 +13,9 @@
  "weights_lb": {
   "frame": 3.18,
   "triangles": 0.89,
-  "pivots": 0.06,
-  "edge_posts": 0.96,
-  "guard_posts": 0.31,
+  "pivots": 0.05,
+  "edge_posts": 0.95,
+  "guard_posts": 0.3,
   "pads": 0.11,
   "collimation_bolts": 0.17,
   "fan": 0.0,
@@ -34,7 +34,7 @@
   ],
   "screws_10_32": 16
  },
- "cell_lb": 6.95,
+ "cell_lb": 6.92,
  "pivot_r": 4.143,
  "push_r": 7.7,
  "r_bolt": 6.5,

@@ -94,7 +94,7 @@ _bf = mirror_box.flats(F["y_mirror"], {int(k): tuple(q) for k, q in F["stub_xz"]
 flats.update(_bf); EXTRA.update(_bf)
 for side in ("drive", "plain"):
     o_ = rocker.bearing_outer(G, side)
-    dxf_ops.write(o_["solid"], 0.05, os.path.join(OUT, f"bearing_outer_{side}_18mm-birch.dxf"), ops=o_["ops"], notes=o_["notes"], mirror=o_["mirror"])
+    dxf_ops.write(o_["solid"], 0.05, os.path.join(OUT, f"bearing_outer_{side}_18mm-birch.dxf"), ops=o_["ops"], notes=o_["notes"], mirror=o_["mirror"], engrave=o_["engrave"])
 from shapely.geometry import Point as _Pt
 _cut = rocker.az_cutouts(G)
 _fx = [(x, y, rocker.WOOD_CLR) for x, y in rocker.floor_screws(G)] + [(x, y, d) for x, y, d, _ in rocker.floor_fixings(G)]

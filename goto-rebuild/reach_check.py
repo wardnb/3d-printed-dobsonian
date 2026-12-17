@@ -47,7 +47,7 @@ HOLE_D = (0.08, 0.42)
 # empty holes that are not waiting for a fastener: (part pattern, diameter or None) -> why
 NOT_FASTENER = [
     ("pair_blocks", 0.25, "vent over each pole bore's floor, and the dowel's hole"),
-    ("secondary_carrier", None, "dowel holes (carrier to body) and the wire slot: pressed, no driver"),
+    ("secondary_(carrier|body)$", 0.127, "dowel holes (carrier to body): pressed, no driver"),
     ("alt_bearing", 0.375, "3/8 dowels pressed into the D, running in drill bushings in the box side"),
     ("cage_ring_lower$", 0.25, "pair-block dowel holes"),
     ("corner_forks", 0.28, "the clamp plate's sliding slot: the clamp stud (drawn, tested on its own) stands at its end"),
@@ -61,9 +61,11 @@ ACCEPT = [
          why="standoff screws are #10-32 FLAT HEADS countersunk flush in both plates' outer faces: plate A runs 0.1 in off the base plate and the "
              "motor flange lies over the +3.10 standoff on plate B. They go in before the motor and before the arm is hung on its pivot"),
     dict(part="cage_ring_lower", dia=0.257, result="head fouls", blockers=["pair_blocks"],
-         why="270 deg diagonal node block: two 1/4-20 FLAT HEADS countersunk flush in the ring's underside, because the 270 deg pair block seats over them"),
+         why="270 deg diagonals: two 1/4-20 FLAT HEADS countersunk flush in the ring's underside, because the 270 deg pair block seats over them"),
     dict(part="cage_finder_cradle", result="head fouls", blockers=["pair_blocks"],
          why="cradle block screws are #10 FLAT HEADS countersunk flush in the rings' outer faces; under the lower ring the 150 deg pair block seats over them"),
+    dict(part="cell_edge_posts", dia=0.136, result="head fouls", blockers=["primary_mirror"],
+         why="#8-32 FLAT HEADS 0.02 under the Delrin face, put in on the bench before the mirror goes on the cell"),
     dict(part="boxfinder_adjuster", dia=0.136, result="BLOCKED",
          why="the bought finder shoe is drawn as a solid block fused to the tilt plate: its two #8-32 are reached down the open dovetail channel "
              "with the finder slid out (shoe size and hole spacing ASSUMED)"),

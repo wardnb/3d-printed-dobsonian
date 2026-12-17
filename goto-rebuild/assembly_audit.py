@@ -43,7 +43,6 @@ FASTENER = re.compile(r"bolt|screw|stud|shaft|axle|pin|rod|dowel|knob|standoff|s
 # 2. pairs that share volume on purpose (sorted names) -> why
 BY_DESIGN = {
     ("eyepiece", "feather_touch"): "eyepiece barrel in the drawtube",
-    ("cage_diagonal_nodes", "cage_diagonal_tubes"): "tube ends seat in the node and clevis blocks",
     ("az_enc_disc", "az_enc_ring"): "magnetic ring on its disc",
     ("az_enc_reader", "rocker_floor"): "reader block in the floor's relief pocket (G az_enc_floor_pocket), which is not cut in the drawn floor",
     ("cell_pivots", "cell_triangles"): "pivot ball in its conical seat",

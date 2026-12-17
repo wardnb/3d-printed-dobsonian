@@ -368,10 +368,12 @@ const FIN = {
   blued:  { color: 0x23262c, metalness: 0.85, roughness: 0.42 },   // screws, shafts, springs
   black:  { color: 0x0b0b0d, metalness: 0.2, roughness: 0.55 },    // carbon, belts, motors, focuser
   cloth:  { color: 0x3b2a1c, metalness: 0.0, roughness: 0.9 },     // cloth-braided cable
+  ivory:  { color: 0xe8d9b0, metalness: 0.0, roughness: 0.6 },     // paint-filled engraving
   leather:{ color: 0x5a3520, metalness: 0.0, roughness: 0.75 },
 };
 const FIN_RULES = [
   [/mirror$/, null],                                               // glass stays as drawn
+  [/alt_scale_marks/, "ivory"], [/ballast_weight|alt_scale_pointer/, "brass"],
   [/^cable|battery$|^elec_(?!tronics)/, "cloth"],
   [/knob|lever|fork|handle|cam(?!_bracket)|collar|bushing|insert|_clips|park_pin|pulley|pinion|enc_ring|lateral_tabs|cell_pads|feet$|boxfinder_adjuster|secondary_balls/, "brass"],
   [/screw|bolt|stud|spring|shaft|axle|rollers$|guide_rod|_pin|_nut|standoff|spacer|bearing_[AB]$|vanes|wires|stack/, "blued"],

@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 381,
+ "solids": 417,
  "tol_in": 0.02,
- "distance_checks": 1435,
- "seconds": 284,
- "connected_to_ground": 381,
+ "distance_checks": 1556,
+ "seconds": 365,
+ "connected_to_ground": 417,
  "floating": [],
  "ok": true,
  "lone_screws": [],
@@ -554,6 +554,24 @@
    "b": "track_plain",
    "gap_in": 0.0,
    "shared_in3": 0
+  },
+  {
+   "a": "alt_scale_pointer",
+   "b": "alt_scale_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_scale_pointer",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "alt_scale_screws",
+   "b": "rocker_wall_plain",
+   "gap_in": 0.0,
+   "shared_in3": 0.0066
   },
   {
    "a": "alt_spring",
@@ -1344,8 +1362,8 @@
   {
    "a": "cage_baffle_clips",
    "b": "cage_baffle_screws",
-   "gap_in": 0.0,
-   "shared_in3": 0.048
+   "gap_in": 0.003,
+   "shared_in3": 0
   },
   {
    "a": "cage_baffle_clips",
@@ -1370,12 +1388,30 @@
    "b": "cage_ring_upper",
    "gap_in": 0.0,
    "shared_in3": 0.006
+  },
+  {
+   "a": "cage_ballast_stud",
+   "b": "cage_ballast_weight",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_ballast_stud",
+   "b": "cage_board_rails",
+   "gap_in": 0.0,
+   "shared_in3": 0.0078
+  },
+  {
+   "a": "cage_ballast_weight",
+   "b": "cage_board_rails",
+   "gap_in": 0.0,
+   "shared_in3": 0
   },
   {
    "a": "cage_board_rails",
    "b": "cage_board_screws",
    "gap_in": 0.0,
-   "shared_in3": 0.098
+   "shared_in3": 0
   },
   {
    "a": "cage_board_rails",
@@ -1402,38 +1438,44 @@
    "shared_in3": 0.0172
   },
   {
-   "a": "cage_diagonal_nodes",
-   "b": "cage_diagonal_tubes",
+   "a": "cage_diagonal_ends",
+   "b": "cage_diagonal_screws",
    "gap_in": 0.0,
-   "shared_in3": 0.5544
+   "shared_in3": 0.078
   },
   {
-   "a": "cage_diagonal_nodes",
+   "a": "cage_diagonal_ends",
+   "b": "cage_diagonal_tubes",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cage_diagonal_ends",
    "b": "cage_ring_lower",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "cage_diagonal_nodes",
+   "a": "cage_diagonal_ends",
    "b": "cage_ring_upper",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "cage_diagonal_nodes",
-   "b": "cage_struts",
+   "a": "cage_diagonal_screws",
+   "b": "cage_ring_lower",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "cage_diagonal_nodes",
-   "b": "pair_dowels",
+   "a": "cage_diagonal_screws",
+   "b": "cage_ring_upper",
    "gap_in": 0.0,
    "shared_in3": 0
   },
   {
-   "a": "cage_diagonal_nodes",
-   "b": "pair_knobs",
+   "a": "cage_diagonal_screws",
+   "b": "pair_blocks",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1477,7 +1519,7 @@
    "a": "cage_struts",
    "b": "quad_studs",
    "gap_in": 0.0,
-   "shared_in3": 0.0852
+   "shared_in3": 0
   },
   {
    "a": "cell_bushings",
@@ -1889,6 +1931,12 @@
   },
   {
    "a": "quad_hub",
+   "b": "quad_pins",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "quad_hub",
    "b": "quad_vanes",
    "gap_in": 0.0025,
    "shared_in3": 0
@@ -1910,6 +1958,12 @@
    "b": "secondary_push_screws",
    "gap_in": 0.0,
    "shared_in3": 0.0201
+  },
+  {
+   "a": "quad_pins",
+   "b": "quad_vanes",
+   "gap_in": 0.0,
+   "shared_in3": 0
   },
   {
    "a": "quad_studs",
@@ -1997,6 +2051,18 @@
   },
   {
    "a": "secondary_body",
+   "b": "secondary_carrier_dowels",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_body",
+   "b": "secondary_carrier_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_body",
    "b": "secondary_centre_bolt",
    "gap_in": 0.0,
    "shared_in3": 0.0095
@@ -2021,6 +2087,18 @@
   },
   {
    "a": "secondary_carrier",
+   "b": "secondary_carrier_dowels",
+   "gap_in": 0.001,
+   "shared_in3": 0
+  },
+  {
+   "a": "secondary_carrier",
+   "b": "secondary_carrier_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0039
+  },
+  {
+   "a": "secondary_carrier",
    "b": "secondary_mirror",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -2039,13 +2117,6 @@
   }
  ],
  "shared_volume": [
-  {
-   "a": "cage_diagonal_nodes",
-   "b": "cage_diagonal_tubes",
-   "in3": 0.5544,
-   "kind": "by_design",
-   "why": "tube ends seat in the node and clevis blocks"
-  },
   {
    "a": "alt_axles",
    "b": "alt_rollers",
@@ -2075,13 +2146,6 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_board_rails",
-   "b": "cage_board_screws",
-   "in3": 0.098,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
    "a": "alt_pivot_bolt",
    "b": "alt_pivot_spacer_AB",
    "in3": 0.0884,
@@ -2096,16 +2160,16 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "cage_struts",
-   "b": "quad_studs",
-   "in3": 0.0852,
+   "a": "feet",
+   "b": "foot_studs",
+   "in3": 0.0828,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
-   "a": "feet",
-   "b": "foot_studs",
-   "in3": 0.0828,
+   "a": "cage_diagonal_ends",
+   "b": "cage_diagonal_screws",
+   "in3": 0.078,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2127,13 +2191,6 @@
    "a": "pivot_plate",
    "b": "pivot_stud",
    "in3": 0.0552,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "cage_baffle_clips",
-   "b": "cage_baffle_screws",
-   "in3": 0.048,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2355,6 +2412,13 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
+   "a": "cage_ballast_stud",
+   "b": "cage_board_rails",
+   "in3": 0.0078,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
    "a": "cell_pivots",
    "b": "cell_triangles",
    "in3": 0.0069,
@@ -2365,6 +2429,13 @@
    "a": "alt_brake_pivot_screw",
    "b": "alt_brake_pivot_spacer",
    "in3": 0.0068,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "alt_scale_screws",
+   "b": "rocker_wall_plain",
+   "in3": 0.0066,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2540,6 +2611,13 @@
    "a": "boxfinder_cradle",
    "b": "boxfinder_screws",
    "in3": 0.0042,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "secondary_carrier",
+   "b": "secondary_carrier_screws",
+   "in3": 0.0039,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

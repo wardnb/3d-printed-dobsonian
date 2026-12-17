@@ -44,7 +44,11 @@ P = dict(
     carrier_t=0.25,       # carrier plate (1/4" 6061)
     body_r=1.50,          # body cylinder radius: inside the mirror's shadow even with the offset
     body_top=2.2225,      # body top face height above the origin (along Y) = hub underside - gap - vee plate (see J)
-    dowel_dx=1.35,        # dowels at holder axis +/- this along the major axis
+    dowel_dy=1.10,        # dowels at the holder axis, +/- this along the MINOR axis (2026-12-17: at +/-1.35 along the major axis the
+    #                       lower one missed the body, x 1.64 against r 1.50, and the upper one ran into the 1/4-20 centre tap)
+    dowel_deep=0.25,      # 1/8 x 1/2 dowels pressed this deep in the body, slip fit in the carrier
+    scr_r=0.75, scr_seat=0.30,   # three #8-32 x 1/2 SHCS from the BODY side into the tapped carrier (the mirror covers the carrier's front):
+    #                       a D0.30 access hole square to the 45 deg face, head seat this far above that face, key from the body's round side
     jig_clear=0.010,      # jig pocket clearance per side
     jig_pocket=0.375,     # jig pocket depth (mirror sits face down in it)
 )
@@ -78,6 +82,12 @@ def holder_axis_local():
     return -OFF_MAJOR, 0.0
 
 
+def carrier_screws():
+    """(x, y) of the three carrier screws in the mirror-centred frame."""
+    ax, _ = holder_axis_local()
+    return [(ax + P["scr_r"] * math.cos(math.radians(120 * k)), P["scr_r"] * math.sin(math.radians(120 * k))) for k in range(3)]
+
+
 def carrier_flat():
     """Carrier in a mirror-centred frame: X = major axis toward the primary, Y = minor axis,
     Z = thickness; the pads touch the mirror back at Z = 0, plate from Z = pad_h up."""
@@ -95,38 +105,36 @@ def carrier_flat():
         c = c.cut(cq.Workplane("XY").center(wx * IN, wy * IN).circle(0.25 * IN)
                   .extrude(0.04 * IN).translate((0, 0, ph * IN)))
     ax, _ = holder_axis_local()
-    for k in range(3):                                  # 3x #8 clearance into the body, clear of pads and wells
-        ang = math.radians(120 * k)
-        sx, sy = ax + 0.75 * math.cos(ang), 0.75 * math.sin(ang)
-        c = c.cut(cq.Workplane("XY").center(sx * IN, sy * IN).circle(0.177 / 2 * IN).extrude(1 * IN))
-    c = c.cut(cq.Workplane("XY").center((ax - P["dowel_dx"]) * IN, 0).circle(0.0635 * IN).extrude(1 * IN))
-    c = c.cut(cq.Workplane("XY").center((ax + P["dowel_dx"]) * IN, 0)
-              .slot2D(0.25 * IN, 0.127 * IN, 0).extrude(1 * IN))
+    for sx, sy in carrier_screws():                     # 3x #8-32 tap (screws come from the body), clear of pads and wells
+        c = c.cut(cq.Workplane("XY").center(sx * IN, sy * IN).circle(0.136 / 2 * IN).extrude(1 * IN))
+    c = c.cut(cq.Workplane("XY").center(ax * IN, -P["dowel_dy"] * IN).circle(0.0635 * IN).extrude(1 * IN))
+    c = c.cut(cq.Workplane("XY").center(ax * IN, P["dowel_dy"] * IN)
+              .slot2D(0.25 * IN, 0.127 * IN, 90).extrude(1 * IN))
     return c
 
 
 def jig_flat():
     """Jig base and bridge, flat, in the same mirror-centred frame."""
     a, b = MAJOR / 2 + P["jig_clear"], P["minor"] / 2 + P["jig_clear"]
-    L, W = MAJOR + 1.8, P["minor"] + 1.4
+    L, W = MAJOR + 1.4, P["minor"] + 1.8
     base = cq.Workplane("XY").rect(L * IN, W * IN).extrude(0.5 * IN)
     base = base.edges("|Z").fillet(0.25 * IN)
     base = base.cut(cq.Workplane("XY").ellipse(a * IN, b * IN).extrude(P["jig_pocket"] * IN)
                     .translate((0, 0, (0.5 - P["jig_pocket"]) * IN)))
-    # finger notches at the minor-axis ends to lift the mirror out
+    # finger notches at the major-axis ends to lift the mirror out (the bridge stands across the minor axis)
     for sy in (-1, 1):
-        base = base.cut(cq.Workplane("XY").center(0, sy * b * IN).circle(0.4 * IN)
+        base = base.cut(cq.Workplane("XY").center(sy * a * IN, 0).circle(0.4 * IN)
                         .extrude(P["jig_pocket"] * IN).translate((0, 0, (0.5 - P["jig_pocket"]) * IN)))
-    sx = L / 2 - 0.45
-    for x in (-sx, sx):                                  # standoff holes (#8-32 tapped)
-        base = base.cut(cq.Workplane("XY").center(x * IN, 0).circle(0.136 / 2 * IN).extrude(0.5 * IN))
-    bridge = cq.Workplane("XY").rect(L * IN, 1.0 * IN).extrude(0.25 * IN)
-    bridge = bridge.edges("|Z").fillet(0.2 * IN)
     ax, _ = holder_axis_local()
-    for x in (ax - P["dowel_dx"], ax + P["dowel_dx"]):   # press-fit 1/8" pins
-        bridge = bridge.cut(cq.Workplane("XY").center(x * IN, 0).circle(0.1240 / 2 * IN).extrude(0.25 * IN))
-    for x in (-sx, sx):
-        bridge = bridge.cut(cq.Workplane("XY").center(x * IN, 0).circle(0.177 / 2 * IN).extrude(0.25 * IN))
+    sy = W / 2 - 0.45
+    for y in (-sy, sy):                                  # standoff holes (#8-32 tapped)
+        base = base.cut(cq.Workplane("XY").center(ax * IN, y * IN).circle(0.136 / 2 * IN).extrude(0.5 * IN))
+    bridge = cq.Workplane("XY").center(ax * IN, 0).rect(1.0 * IN, W * IN).extrude(0.25 * IN)
+    bridge = bridge.edges("|Z").fillet(0.2 * IN)
+    for y in (-P["dowel_dy"], P["dowel_dy"]):            # press-fit 1/8" pins
+        bridge = bridge.cut(cq.Workplane("XY").center(ax * IN, y * IN).circle(0.1240 / 2 * IN).extrude(0.25 * IN))
+    for y in (-sy, sy):
+        bridge = bridge.cut(cq.Workplane("XY").center(ax * IN, y * IN).circle(0.177 / 2 * IN).extrude(0.25 * IN))
     return base, bridge
 
 
@@ -205,7 +213,18 @@ def build():
         x, z = _pol(J["clamp_r"], a)
         body = body.cut(_ycyl(x, z, top - 0.25, 0.25, 0.136 / 2))
     body = body.cut(_ycyl(0, 0, top - J["tap_depth"], J["tap_depth"], 0.201 / 2))     # 1/4-20 centre tap
-    parts["body"] = body
+    nc = lambda x, y, n0, h, r: place(cq.Workplane("XY").center(x * IN, y * IN).circle(r * IN).extrude(h * IN), n0)   # square to the 45 deg face
+    ax, _ = holder_axis_local()
+    scr = dow = None
+    for x, y in carrier_screws():
+        body = body.cut(nc(x, y, n_back, P["scr_seat"], 0.177 / 2)).cut(nc(x, y, n_back + P["scr_seat"], 4.0, 0.15))
+        s = nc(x, y, n_back + P["scr_seat"] - 0.5, 0.5, 0.082).union(nc(x, y, n_back + P["scr_seat"], 0.164, 0.135))
+        scr = s if scr is None else scr.union(s)
+    for y in (-P["dowel_dy"], P["dowel_dy"]):
+        body = body.cut(nc(ax, y, n_back, P["dowel_deep"], 0.0625))
+        d = nc(ax, y, n_back + P["dowel_deep"] - 0.48, 0.48, 0.0625)
+        dow = d if dow is None else dow.union(d)
+    parts["body"], parts["carrier_screws"], parts["carrier_dowels"] = body, scr, dow
     y_pt = top + J["plate_t"]                             # vee-plate top
     parts["vee_plate"] = _flat_to_tube(vee_plate_flat(), top)
     yb = ball_y()
@@ -237,9 +256,9 @@ def build():
 
 
 DENS = dict(secondary_mirror=0.0806, carrier=0.0975, body=0.0975, vee_plate=0.283, balls=0.283, push_screws=0.283,
-            plate_screws=0.283, centre_bolt=0.283, bolt_stack=0.283)      # lb/in3 (glass 2.23 g/cc)
-HUNG = ("secondary_mirror", "carrier", "body", "vee_plate", "plate_screws", "centre_bolt")   # what hangs on the balls
-EXTRA_LB = (0.05, 0.45, 1.0)   # heater, NTC, carrier screws, dowels: lb, x, y ASSUMED
+            plate_screws=0.283, carrier_screws=0.283, carrier_dowels=0.283, centre_bolt=0.283, bolt_stack=0.283)      # lb/in3 (glass 2.23 g/cc)
+HUNG = ("secondary_mirror", "carrier", "body", "vee_plate", "plate_screws", "carrier_screws", "carrier_dowels", "centre_bolt")   # what hangs on the balls
+EXTRA_LB = (0.04, 0.45, 1.0)   # heater, NTC, RTV: lb, x, y ASSUMED
 
 
 def report(parts=None):

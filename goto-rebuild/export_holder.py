@@ -32,7 +32,7 @@ import upper_cage as uc
 chk = dict(parts)
 chk["hub"] = uc.quad_spider()[0]["hub"]
 by_design = [{"balls", "vee_plate"}, {"body", "centre_bolt"}, {"hub", "push_screws"}, {"balls", "push_screws"},
-             {"body", "plate_screws"}, {"secondary_mirror", "carrier"}]
+             {"body", "plate_screws"}, {"secondary_mirror", "carrier"}, {"carrier", "carrier_screws"}]
 rep = sh.report(parts)
 rep["clashes_in3"] = [(a, b, round(pa.intersect(pb).val().Volume() / IN ** 3, 5))
                       for (a, pa), (b, pb) in itertools.combinations(chk.items(), 2)
@@ -47,7 +47,7 @@ asm = cq.Assembly(name="secondary_holder")
 asm.add(parts["secondary_mirror"], name="mirror", color=cq.Color(0.7, 0.85, 0.95))
 asm.add(parts["carrier"], name="carrier", color=cq.Color(0.74, 0.76, 0.79))
 asm.add(parts["body"], name="body", color=cq.Color(0.15, 0.15, 0.16))
-for k in ("vee_plate", "balls", "push_screws", "plate_screws", "centre_bolt", "bolt_stack"):
+for k in ("vee_plate", "balls", "push_screws", "plate_screws", "carrier_screws", "carrier_dowels", "centre_bolt", "bolt_stack"):
     asm.add(parts[k], name=k, color=cq.Color(0.55, 0.57, 0.6))
 asm.add(chk["hub"], name="spider_hub", color=cq.Color(0.3, 0.3, 0.32))
 asm.save(os.path.join(OUT, "secondary_holder_v2.step"))
@@ -61,9 +61,9 @@ jig.add(base, name="jig_base", color=cq.Color(0.86, 0.72, 0.5))
 jig.add(mirror_flat.translate((0, 0, floor * IN)), name="mirror_face_down", color=cq.Color(0.7, 0.85, 0.95))
 jig.add(carrier.translate((0, 0, (floor + t) * IN)), name="carrier", color=cq.Color(0.74, 0.76, 0.79))
 standoff = 0.625   # 5/8" for the 0.70" thick 3.5" secondary (standoff = mirror thickness - 0.11")
-L = sh.MAJOR + 1.8
-for x in (-(L / 2 - 0.45), L / 2 - 0.45):
-    jig.add(cq.Workplane("XY").center(x * IN, 0).polygon(6, 0.25 * IN).extrude(standoff * IN)
+_ax, _sy = sh.holder_axis_local()[0], (sh.P["minor"] + 1.8) / 2 - 0.45
+for x in (-_sy, _sy):
+    jig.add(cq.Workplane("XY").center(_ax * IN, x * IN).polygon(6, 0.25 * IN).extrude(standoff * IN)
             .translate((0, 0, 0.5 * IN)), name=f"standoff_{x:+.1f}", color=cq.Color(0.6, 0.6, 0.6))
 jig.add(bridge.translate((0, 0, (0.5 + standoff) * IN)), name="jig_bridge", color=cq.Color(0.86, 0.72, 0.5))
 jig.save(os.path.join(OUT, "gluing_jig.step"))
@@ -92,10 +92,10 @@ fig, axs = plt.subplots(1, 4, figsize=(21, 5.8))
 draw(axs[0], s_car, "Carrier (1/4\" 6061)",
      f"Ellipse {2*(sh.MAJOR/2-sh.P['inset_major']):.2f}\" x {2*(sh.P['minor']/2-sh.P['inset']):.2f}\", stays inside the mirror's shadow\n"
      f"3 pads 0.35\" dia, {sh.P['pad_h']:.3f}\" proud · 3 RTV wells 0.50\" x 0.04\"\n"
-     f"3x #8 clr · 1/8\" dowel hole + slot · dashed = holder axis ({sh.OFF_MAJOR:.3f}\" off centre)")
+     f"3x #8-32 tap (screws from the body) · 1/8\" dowel hole + slot · dashed = holder axis ({sh.OFF_MAJOR:.3f}\" off centre)")
 draw(axs[1], s_base, "Jig base (1/2\" birch or 6061)",
      f"Mirror pocket {sh.MAJOR+2*sh.P['jig_clear']:.3f}\" x {sh.P['minor']+2*sh.P['jig_clear']:.3f}\", {sh.P['jig_pocket']}\" deep\n"
-     "finger notches at the minor-axis ends · 2x #8-32 tapped for standoffs")
+     "finger notches at the major-axis ends · 2x #8-32 tapped for standoffs")
 draw(axs[2], s_bridge, "Jig bridge (1/4\")",
      "2x 1/8\" press-fit pins on the holder-axis pattern\n"
      f"2x #8 clr · on 5/8\" standoffs: {gap:.3f}\" above the carrier")

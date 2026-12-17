@@ -83,6 +83,8 @@ RAIL_Z = 2.6                         # focuser board rails at z = +/-2.6
 # three-point board). "pushpull" = the old three push-pull pairs with a 0.06 in gap.
 BOARD_MOUNT = "solid"
 PP_GAP = 0.0 if BOARD_MOUNT == "solid" else 0.06   # gap between board and rails
+# ballast (2026-12-17): 1 lb of brass on the focuser rail for every focuser load under ~2.5 lb (a bare 1.25 in eyepiece); off with the heavy 2 in ones
+BALLAST = dict(yz=(1.75, 2.70), d=1.75, l=1.38)
 BOARD_Y, BOARD_Z = 7.3, 6.4
 PP = [(-3.0, +RAIL_Z), (-3.0, -RAIL_Z), (+3.0, +RAIL_Z)]   # board fixing points (y, z)
 if BOARD_MOUNT == "solid":
@@ -97,6 +99,8 @@ SPIDER_BLK = dict(radial=0.75, tang=1.0, tall=1.75)   # cut from 3/4" 6061 plate
 SPIDER_SEAT_R = R_IN + SPIDER_BLK["radial"] / 2      # seat bolt circle (block centre)
 y_lo_in = -I["ring_gap"] / 2         # lower ring inner (sky-side) face
 y_hi_in = +I["ring_gap"] / 2         # upper ring inner (mirror-side) face
+POST_TAP = 0.60                      # 1/4-20 tap drill depth in the post and rail ends
+VANE_Y = y_hi_in - 0.05 - 0.75       # middle of the quad vanes = the stud holes through the posts
 
 
 def pol(r, deg):
@@ -116,12 +120,8 @@ def ring_holes(kind):
         x, z = pol(R_BOLT, a)
         h.append((x, z, CLR_14, "strut 1/4-20"))
     if kind == "lower":
-        for a in DIAG_LO:                    # diagonal node block: 2 bolts, tangential +/-0.35"
-            if a in APEX:
-                continue                     # 270: shares the pair block's bolts
-            for d in (-0.35, 0.35):
-                x, z = pol(R_BOLT, a + math.degrees(d / R_BOLT))
-                h.append((x, z, CLR_14, "diagonal node 1/4-20"))
+        for a_lo, _hi, _m in diag_holes():   # diagonal end plugs, one 1/4-20 each
+            h.append((*pol(R_BOLT, a_lo), CLR_14, "diagonal 1/4-20"))
         for a in APEX:                       # truss pair block (truss_joints.pair_block): centre stud + two reamed dowels
             x, z = pol(R_PAIR - 0.45, a)
             # 2026-12-12: the stud is captive in the pair block (knob underneath) and screws UP into the ring. The ring is
@@ -130,11 +130,9 @@ def ring_holes(kind):
             h.append((x, z, 0.266, "pair block stud: 1/4-20 Helicoil 1D (17/64 drill, STI tap), 0.45 inboard"))
             x, z = pol(R_PAIR + PAIR_DOWEL_R, a)
             h.append((x, z, 0.250, "pair block 1/4 dowel, ream"))
-            if a in DIAG_LO:                 # 270: the diagonal node block sits on top here, own bolts at +/-0.5
-                for d in (-0.5, 0.5):
-                    x, z = pol(R_BOLT, a + math.degrees(d / R_BOLT))
-                    h.append((x, z, CLR_14, "diagonal node 1/4-20"))
     else:
+        for _lo, a_hi, _m in diag_holes():
+            h.append((*pol(R_BOLT, a_hi), CLR_14, "diagonal 1/4-20"))
         for a in sorted(set(TOPS) | set(QUAD)):   # spider block seats: curved (0/120/240) + quad (0/90/180/270)
             for d in (-0.3, 0.3):
                 x, z = pol(SPIDER_SEAT_R, a + math.degrees(d / SPIDER_SEAT_R))
@@ -222,6 +220,7 @@ def baffle():
         for ang in b["clip_deg"]:
             c = (cq.Workplane("XY").box(L * IN, b["clip_h"] * IN, b["clip_w"] * IN)
                  .translate(((b["r"] + L / 2) * IN, (y0 + b["clip_h"] / 2) * IN, 0)).rotate((0, 0, 0), (0, 1, 0), -ang))
+            c = c.cut(cq.Workplane("XZ").center(b["screw_r"] * IN, 0).circle(0.072 * IN).extrude(-2 * IN).translate((0, (y0 - 1) * IN, 0)).rotate((0, 0, 0), (0, 1, 0), -ang))
             q = (cq.Workplane("XY").add(cq.Solid.makeCylinder(0.069 * IN, (b["clip_h"] + T) * IN,
                  cq.Vector(b["screw_r"] * IN, ys * IN, 0), cq.Vector(0, 1, 0))).rotate((0, 0, 0), (0, 1, 0), -ang))
             clips = c if clips is None else clips.union(c)
@@ -397,6 +396,7 @@ QUAD_VANE = dict(t=0.020, h=1.5)                     # 0.5 mm stainless, 1.5" ta
 QUAD_HUB_DIA = 2.6                                   # inside the 3.5" secondary's shadow with the offset
 QUAD_HUB_BORE = 1.5                                  # hollow upper part; the centring gauge plug drops into it (was 2.0 until 2026-12-12: the wall now carries the three push screws at r 1.05)
 QUAD_VANE_RELIEF_R = 1.75                            # vane lower corner cut away inside this radius (holder body r 1.5 + 0.25)
+HUB_PIN = dict(r=1.17, y=(2.92, 3.40), past=0.11)     # vane pins: radius along the vane, heights, depth past the slot
 QUAD_VANE_R0 = 1.05                                  # vane inner end (slot 0.25" into the hub wall)
 
 
@@ -437,6 +437,15 @@ def quad_spider(hub_y0=2.66):
         hx, hz = pol(_sh.J["clamp_r"], a0)
         hub = hub.cut(cq.Workplane("XZ").center(hx * IN, hz * IN).circle(0.3125 / 2 * IN).extrude(-plate_h * IN).translate((0, hub_y0 * IN, 0)))
     r_face = R_BOLT - STRUT_SQ / 2
+    # two 3/32 x 3/8 roll pins per vane across the slot (they carry the vane's pull), in blind holes from the side away from the push screws
+    pins = None
+    for a, sd in ((45, 1), (135, 1), (225, -1), (315, -1)):
+        (ux, uz), (tx, tz) = pol(1.0, a), pol(1.0, a + 90 * sd)
+        for y in HUB_PIN["y"]:
+            o = cq.Vector(HUB_PIN["r"] * ux - HUB_PIN["past"] * tx, y, HUB_PIN["r"] * uz - HUB_PIN["past"] * tz) * IN
+            hub = hub.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.047 * IN, 1 * IN, o, cq.Vector(tx, 0, tz))))
+            q = cq.Workplane("XY").add(cq.Solid.makeCylinder(0.0465 * IN, 0.375 * IN, o, cq.Vector(tx, 0, tz)))
+            pins = q if pins is None else pins.union(q)
     vanes = studs = None
     for a in STRUTS:
         ux, uz = pol(1.0, a)
@@ -463,7 +472,8 @@ def quad_spider(hub_y0=2.66):
             cq.Vector(ux, 0, uz)))
         sn = stud.union(nut)
         studs = sn if studs is None else studs.union(sn)
-    return dict(hub=hub, vanes=vanes, studs=studs), dict(
+    vanes = vanes.cut(pins)
+    return dict(hub=hub, vanes=vanes, studs=studs, pins=pins), dict(
         vane_len_in=round(L, 2), vane_centre_y=round(y_c, 3), hub_top_y=round(y_top, 3), vane_angles=STRUTS)
 
 
@@ -520,41 +530,57 @@ def centering_gauge():
     return g, None
 
 
-def diagonals():
-    """v3 triangulation (iOptron RC-style): six 5/8" x 0.058" 6061 tubes in inverted Vs. Each runs
-    from a node block on the lower ring's sky face at 0/90/270 deg up to a clevis block bolted to the
-    side face of the neighbouring post near its top. The focuser bay (135-225) stays open.
-    Returns dict(tubes, nodes, clevises) and the list of tube lengths."""
-    tubes = nodes = clev = None
-    lens = []
-    y_lo_node = y_lo_in + 0.5                  # tube end centre above the lower ring
-    y_hi_node = y_hi_in - 0.55                 # tube end centre below the upper ring
+# DIAGONAL ENDS (2026-12-17). The node and clevis blocks drawn until now had no fasteners at all, and a 0.6 in block cannot take a 5/8 tube.
+# Now every tube end is a bonded turned plug (as on the side struts) whose head is cut flat to the ring, held by ONE 1/4-20 through the ring.
+# All six tubes and all twelve plugs are identical; the nine blocks are gone. "hole" = screw line from the node centre (lower) / post centre
+# (upper), along the ring; the tube's axis crosses the screw line `cross` inside the plug so that the thread stays in the middle of it.
+DIAG = dict(hole_lo=0.68, hole_hi=1.02, cross=0.20, head_d=0.75, head_l=1.05, shank_l=0.80, shank_d=0.505, tap=0.45, screw_l=0.625)
+
+
+def diag_holes():
+    """[(kind, angle of the screw hole, node/post)] on the bolt circle: one line per tube end, tube by tube (lower, upper)."""
+    out = []
     for m in DIAG_LO:
-        mx, mz = pol(R_BOLT, m)
-        nb = (cq.Workplane("XY").box(0.75 * IN, 1.0 * IN, 1.2 * IN)
-              .rotate((0, 0, 0), (0, 1, 0), -m).translate((mx * IN, (y_lo_in + 0.5) * IN, mz * IN)))
-        nodes = nb if nodes is None else nodes.union(nb)
-        for a in STRUTS:
-            da = ((a - m + 180) % 360) - 180
-            if abs(da) != 45:
-                continue
-            sgn = -1 if da > 0 else 1                       # clevis on the post face that looks toward m
-            tx, tz = pol(1.0, a + 90)
-            px, pz = pol(R_BOLT, a)
-            off = sgn * (STRUT_SQ / 2 + 0.3)
-            ex, ez = px + off * tx, pz + off * tz
-            cb = (cq.Workplane("XY").box(0.75 * IN, 1.1 * IN, 0.6 * IN)
-                  .rotate((0, 0, 0), (0, 1, 0), -a).translate((ex * IN, (y_hi_in - 0.55) * IN, ez * IN)))
-            clev = cb if clev is None else clev.union(cb)
-            p0 = cq.Vector(mx * IN, y_lo_node * IN, mz * IN)
-            p1 = cq.Vector(ex * IN, y_hi_node * IN, ez * IN)
-            d = p1 - p0
-            t_ = cq.Solid.makeCylinder(DIAG_OD / 2 * IN, d.Length, p0, d.normalized())
-            t_ = t_.cut(cq.Solid.makeCylinder((DIAG_OD / 2 - DIAG_WALL) * IN, d.Length, p0, d.normalized()))
-            tw = cq.Workplane("XY").add(t_)
-            tubes = tw if tubes is None else tubes.union(tw)
-            lens.append(round(d.Length / IN, 2))
-    return dict(tubes=tubes, nodes=nodes, clevises=clev), lens
+        for sg in (1, -1):
+            out.append((m + sg * math.degrees(DIAG["hole_lo"] / R_BOLT), m + sg * (45 - math.degrees(DIAG["hole_hi"] / R_BOLT)), m))
+    return out
+
+
+def diag_axis(a_lo, a_hi):
+    """Axis crossings with the two ring faces, and the direction (up)."""
+    c = DIAG["cross"]
+    (x0, z0), (x1, z1) = pol(R_BOLT, a_lo), pol(R_BOLT, a_hi)
+    q0, q1 = cq.Vector(x0, y_lo_in + c, z0), cq.Vector(x1, y_hi_in - c, z1)
+    d = (q1 - q0).normalized()
+    return (q0 - d * (c / d.y)) * IN, (q1 + d * (c / d.y)) * IN, d
+
+
+def diagonals():
+    """v3 triangulation (iOptron RC-style): six 5/8" x 0.058" 6061 tubes in inverted Vs from the lower ring at 0/90/270 deg up to the upper
+    ring beside the neighbouring posts. The focuser bay (135-225) stays open. Returns dict(tubes, ends, screws) and the tube lengths (cut)."""
+    D_, tubes, ends, screws, lens = DIAG, [], [], [], []
+    Y = cq.Vector(0, 1, 0)
+    for a_lo, a_hi, m in diag_holes():
+        p0, p1, d = diag_axis(a_lo, a_hi)
+        L, hl = (p1 - p0).Length, D_["head_l"] * IN
+        for p, u, n, ang, yf in ((p0, d, Y, a_lo, y_lo_in), (p1, d * -1, Y * -1, a_hi, y_hi_in)):
+            x, z = pol(R_BOLT, ang)
+            q = cq.Vector(x * IN, yf * IN, z * IN)
+            head = cq.Solid.makeCylinder(D_["head_d"] / 2 * IN, hl + 2 * IN, p - u * (2 * IN), u)
+            keep = cq.Workplane(cq.Plane(origin=p.toTuple(), normal=n.toTuple())).rect(8 * IN, 8 * IN).extrude(4 * IN)
+            tap = cq.Solid.makeCylinder(TAP_14 / 2 * IN, D_["tap"] * IN, q, n)
+            ends.append(cq.Workplane("XY").add(head).intersect(keep).cut(cq.Workplane("XY").add(tap)).val())
+            flush = m == 270 and n.y > 0                                        # flat head: the 270 deg pair block seats over it
+            s_ = cq.Solid.makeCylinder(0.125 * IN, D_["screw_l"] * IN, q - n * (T * IN), n)
+            if not flush:
+                s_ = s_.fuse(cq.Solid.makeCylinder(0.1875 * IN, 0.25 * IN, q - n * (T * IN), n * -1))
+            screws.append(s_)
+        t_ = cq.Solid.makeCylinder(DIAG_OD / 2 * IN, L - 2 * hl, p0 + d * hl, d).cut(
+            cq.Solid.makeCylinder((DIAG_OD / 2 - DIAG_WALL) * IN, L - 2 * hl, p0 + d * hl, d))
+        tubes.append(t_)
+        lens.append(round((L - 2 * hl) / IN, 3))
+    wp = lambda l: cq.Workplane("XY").add(cq.Compound.makeCompound(l))
+    return dict(tubes=wp(tubes), ends=wp(ends), screws=wp(screws)), lens
 
 
 def _local(flat, origin, xdir, normal):
@@ -707,11 +733,15 @@ def build():
         x, z = pol(R_BOLT, a)
         s = (cq.Workplane("XY").box(STRUT_SQ * IN, I["ring_gap"] * IN, STRUT_SQ * IN)
              .rotate((0, 0, 0), (0, 1, 0), -a).translate((x * IN, 0, z * IN)))
+        for ye, dy in ((y_lo_in, 1), (y_hi_in, -1)):                  # end taps; the vane stud's cross hole is 0.80 below the upper ring
+            s = s.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(TAP_14 / 2 * IN, POST_TAP * IN, cq.Vector(x * IN, ye * IN, z * IN), cq.Vector(0, dy, 0))))
+        ux, uz = pol(1.0, a)
+        s = s.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(CLR_10 / 2 * IN, 2 * IN, cq.Vector(x * IN, VANE_Y * IN, z * IN) - cq.Vector(ux, 0, uz) * IN, cq.Vector(ux, 0, uz))))
         struts = s if struts is None else struts.union(s)
     parts["struts"] = struts
     dg, _ = diagonals()
     parts["diagonal_tubes"] = dg["tubes"]
-    parts["diagonal_nodes"] = dg["nodes"].union(dg["clevises"])
+    parts["diagonal_ends"], parts["diagonal_screws"] = dg["ends"], dg["screws"]
 
     # board rails: 0.5 (x) x 0.75 (z) 6061 bar between the rings
     rails = None
@@ -719,7 +749,19 @@ def build():
     for z in (RAIL_Z, -RAIL_Z):
         r = (cq.Workplane("XY").box(0.5 * IN, I["ring_gap"] * IN, 0.75 * IN)
              .translate((rx * IN, 0, z * IN)))
+        for ye, dy in ((y_lo_in, 1), (y_hi_in, -1)):
+            r = r.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(TAP_14 / 2 * IN, POST_TAP * IN, cq.Vector(rx * IN, ye * IN, z * IN), cq.Vector(0, dy, 0))))
+        for yy, zz in PP:
+            if zz == z:                                               # board screws: clearance through the rail
+                r = r.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(CLR_14 / 2 * IN, 1 * IN, cq.Vector((rx - 0.5) * IN, yy * IN, z * IN), cq.Vector(1, 0, 0))))
         rails = r if rails is None else rails.union(r)
+    sx, (sy, sz) = -(rx - 0.25), BALLAST["yz"]                        # removable ballast: a brass weight screwed by hand onto a stud in the +z rail
+    X1 = cq.Vector(-1, 0, 0)
+    P0 = lambda x: cq.Vector(-x * IN, sy * IN, sz * IN)
+    rails = rails.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.1005 * IN, 0.5 * IN, P0(sx - 0.5), X1)))
+    parts["ballast_stud"] = cq.Workplane("XY").add(cq.Solid.makeCylinder(0.125 * IN, 1.10 * IN, P0(sx - 0.45), X1))
+    w = cq.Workplane("XY").add(cq.Solid.makeCylinder(BALLAST["d"] / 2 * IN, BALLAST["l"] * IN, P0(sx), X1)).faces("<X").edges().fillet(0.12 * IN)
+    parts["ballast_weight"] = w.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(0.125 * IN, 0.75 * IN, P0(sx), X1)))
     parts["board_rails"] = rails
     # push-pull screws (2026-12-12: not drawn before, so the board, focuser and eyepiece hung in the 0.06" gap): at each of
     # the three points a 1/4-20 pull screw from the rail's outer face into the board, and a push set screw beside it

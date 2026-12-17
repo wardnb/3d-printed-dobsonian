@@ -1,9 +1,9 @@
 {
- "socket_210_equals_330": true,
+ "cups_210_equal_330": true,
  "stations": [
   {
-   "station": "socket_point_L",
-   "part": "socket_point",
+   "station": "corner_point_L",
+   "part": "corner_point",
    "kind": "cup",
    "axis_in_block_t_u_r": [
     0.1943,
@@ -14,28 +14,28 @@
    "lean_az_deg_from_t": -33.77,
    "point_in_block_t_u_r": [
     0.8,
-    1.0,
+    0.75,
     -0.0
    ],
    "fixture_tilt_deg": 13.517,
    "block_rotation_deg": -56.23,
    "feature_xyz_from_post_corner": [
     4.0469,
-    3.7677,
-    0.0295
+    3.7092,
+    -0.2136
    ],
-   "block_top_highest_z": 1.423,
+   "block_top_highest_z": 1.034,
    "fixture_bottom_z": -2.221,
-   "block_top_z_at_feature_xy": 1.1608,
+   "block_top_z_at_feature_xy": 0.7635,
    "block_fence_corner_xyz": [
-    1.7704,
-    5.0949,
-    -1.318
+    3.7715,
+    2.1852,
+    -0.6186
    ],
    "block_top_high_vertex_xyz": [
     3.7715,
-    2.6761,
-    1.4232
+    2.5826,
+    1.0343
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -51,12 +51,22 @@
      6.737
     ]
    ],
-   "gcode": "socket_point_L.nc",
-   "gcode_lines": 31946
+   "gcode": "corner_point_L.nc",
+   "gcode_lines": 17962,
+   "check": {
+    "tool_to_strap_clamp_in": 0.228,
+    "gouge_in": 0.0001,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": 0.0035,
+    "tool_below_block_top_in": 1.35,
+    "points": 29869,
+    "ok": true
+   }
   },
   {
-   "station": "socket_point_R",
-   "part": "socket_point",
+   "station": "corner_point_R",
+   "part": "corner_point",
    "kind": "cup",
    "axis_in_block_t_u_r": [
     -0.1943,
@@ -67,19 +77,19 @@
    "lean_az_deg_from_t": -146.23,
    "point_in_block_t_u_r": [
     -0.8,
-    1.0,
+    0.75,
     0.0
    ],
    "fixture_tilt_deg": 13.517,
    "block_rotation_deg": 56.23,
    "feature_xyz_from_post_corner": [
     3.1575,
-    3.7677,
-    0.0295
+    3.7092,
+    -0.2136
    ],
-   "block_top_highest_z": 1.423,
+   "block_top_highest_z": 1.034,
    "fixture_bottom_z": -2.221,
-   "block_top_z_at_feature_xy": 1.1608,
+   "block_top_z_at_feature_xy": 0.7635,
    "block_fence_corner_xyz": [
     3.4329,
     2.1852,
@@ -87,8 +97,8 @@
    ],
    "block_top_high_vertex_xyz": [
     3.4329,
-    2.6761,
-    1.4232
+    2.5826,
+    1.0343
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -104,12 +114,22 @@
      6.737
     ]
    ],
-   "gcode": "socket_point_R.nc",
-   "gcode_lines": 31946
+   "gcode": "corner_point_R.nc",
+   "gcode_lines": 17962,
+   "check": {
+    "tool_to_strap_clamp_in": 0.228,
+    "gouge_in": 0.0001,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": 0.0035,
+    "tool_below_block_top_in": 1.35,
+    "points": 29776,
+    "ok": true
+   }
   },
   {
-   "station": "socket_back_L",
-   "part": "socket_back",
+   "station": "corner_back_L",
+   "part": "corner_back",
    "kind": "cup",
    "axis_in_block_t_u_r": [
     0.194,
@@ -120,28 +140,28 @@
    "lean_az_deg_from_t": -36.2,
    "point_in_block_t_u_r": [
     0.8,
-    1.0,
+    0.75,
     -0.0
    ],
    "fixture_tilt_deg": 13.909,
    "block_rotation_deg": -53.8,
    "feature_xyz_from_post_corner": [
     4.1208,
-    3.8115,
-    0.0139
+    3.7514,
+    -0.2287
    ],
-   "block_top_highest_z": 1.418,
+   "block_top_highest_z": 1.029,
    "fixture_bottom_z": -2.255,
-   "block_top_z_at_feature_xy": 1.1472,
+   "block_top_z_at_feature_xy": 0.75,
    "block_fence_corner_xyz": [
-    1.7782,
-    5.0343,
-    -1.3191
+    3.9045,
+    2.2145,
+    -0.6208
    ],
    "block_top_high_vertex_xyz": [
     3.9045,
-    2.7193,
-    1.4176
+    2.6232,
+    1.0294
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -157,12 +177,22 @@
      6.748
     ]
    ],
-   "gcode": "socket_back_L.nc",
-   "gcode_lines": 32094
+   "gcode": "corner_back_L.nc",
+   "gcode_lines": 18112,
+   "check": {
+    "tool_to_strap_clamp_in": 0.229,
+    "gouge_in": 0.0001,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": 0.0036,
+    "tool_below_block_top_in": 1.36,
+    "points": 30666,
+    "ok": true
+   }
   },
   {
-   "station": "socket_back_R",
-   "part": "socket_back",
+   "station": "corner_back_R",
+   "part": "corner_back",
    "kind": "cup",
    "axis_in_block_t_u_r": [
     -0.194,
@@ -173,19 +203,19 @@
    "lean_az_deg_from_t": -143.8,
    "point_in_block_t_u_r": [
     -0.8,
-    1.0,
+    0.75,
     0.0
    ],
    "fixture_tilt_deg": 13.909,
    "block_rotation_deg": 53.8,
    "feature_xyz_from_post_corner": [
     3.1758,
-    3.8115,
-    0.0139
+    3.7514,
+    -0.2287
    ],
-   "block_top_highest_z": 1.418,
+   "block_top_highest_z": 1.029,
    "fixture_bottom_z": -2.255,
-   "block_top_z_at_feature_xy": 1.1472,
+   "block_top_z_at_feature_xy": 0.75,
    "block_fence_corner_xyz": [
     3.392,
     2.2145,
@@ -193,8 +223,8 @@
    ],
    "block_top_high_vertex_xyz": [
     3.392,
-    2.7193,
-    1.4176
+    2.6232,
+    1.0294
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -210,8 +240,18 @@
      6.748
     ]
    ],
-   "gcode": "socket_back_R.nc",
-   "gcode_lines": 32094
+   "gcode": "corner_back_R.nc",
+   "gcode_lines": 18112,
+   "check": {
+    "tool_to_strap_clamp_in": 0.229,
+    "gouge_in": 0.0001,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": 0.0036,
+    "tool_below_block_top_in": 1.36,
+    "points": 30568,
+    "ok": true
+   }
   },
   {
    "station": "pair_30_L",
@@ -264,7 +304,17 @@
     ]
    ],
    "gcode": "pair_30_L.nc",
-   "gcode_lines": 7956
+   "gcode_lines": 7958,
+   "check": {
+    "tool_to_strap_clamp_in": 0.11,
+    "gouge_in": 0.0,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": -0.0001,
+    "tool_below_block_top_in": 1.32,
+    "points": 54987,
+    "ok": true
+   }
   },
   {
    "station": "pair_30_R",
@@ -287,20 +337,20 @@
    "feature_xyz_from_post_corner": [
     2.8938,
     3.4928,
-    -0.1836
+    -0.3489
    ],
-   "block_top_highest_z": 1.131,
-   "fixture_bottom_z": -1.979,
-   "block_top_z_at_feature_xy": 0.8949,
+   "block_top_highest_z": 0.966,
+   "fixture_bottom_z": -2.145,
+   "block_top_z_at_feature_xy": 0.7296,
    "block_fence_corner_xyz": [
-    3.3253,
-    5.964,
-    -1.3448
+    1.7342,
+    2.8241,
+    -0.7552
    ],
    "block_top_high_vertex_xyz": [
     3.1695,
     2.5106,
-    1.131
+    0.9657
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -317,7 +367,17 @@
     ]
    ],
    "gcode": "pair_30_R.nc",
-   "gcode_lines": 7956
+   "gcode_lines": 7958,
+   "check": {
+    "tool_to_strap_clamp_in": 0.1,
+    "gouge_in": 0.0,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": -0.0001,
+    "tool_below_block_top_in": 1.31,
+    "points": 55457,
+    "ok": true
+   }
   },
   {
    "station": "pair_150_L",
@@ -370,7 +430,17 @@
     ]
    ],
    "gcode": "pair_150_L.nc",
-   "gcode_lines": 7956
+   "gcode_lines": 7958,
+   "check": {
+    "tool_to_strap_clamp_in": 0.1,
+    "gouge_in": 0.0001,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": -0.0,
+    "tool_below_block_top_in": 1.31,
+    "points": 54977,
+    "ok": true
+   }
   },
   {
    "station": "pair_150_R",
@@ -393,20 +463,20 @@
    "feature_xyz_from_post_corner": [
     2.8543,
     3.4869,
-    -0.2017
+    -0.3569
    ],
-   "block_top_highest_z": 1.116,
-   "fixture_bottom_z": -2.021,
-   "block_top_z_at_feature_xy": 0.8785,
+   "block_top_highest_z": 0.961,
+   "fixture_bottom_z": -2.176,
+   "block_top_z_at_feature_xy": 0.7233,
    "block_fence_corner_xyz": [
-    3.1714,
-    5.9652,
-    -1.3836
+    1.7189,
+    2.7678,
+    -0.747
    ],
    "block_top_high_vertex_xyz": [
     3.1828,
     2.5258,
-    1.1165
+    0.9613
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -423,7 +493,17 @@
     ]
    ],
    "gcode": "pair_150_R.nc",
-   "gcode_lines": 7956
+   "gcode_lines": 7958,
+   "check": {
+    "tool_to_strap_clamp_in": 0.11,
+    "gouge_in": 0.0,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": -0.0,
+    "tool_below_block_top_in": 1.32,
+    "points": 55008,
+    "ok": true
+   }
   },
   {
    "station": "pair_270_L",
@@ -476,7 +556,17 @@
     ]
    ],
    "gcode": "pair_270_L.nc",
-   "gcode_lines": 7956
+   "gcode_lines": 7958,
+   "check": {
+    "tool_to_strap_clamp_in": 0.11,
+    "gouge_in": 0.0,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": -0.0001,
+    "tool_below_block_top_in": 1.32,
+    "points": 54987,
+    "ok": true
+   }
   },
   {
    "station": "pair_270_R",
@@ -499,20 +589,20 @@
    "feature_xyz_from_post_corner": [
     2.8543,
     3.4869,
-    -0.2017
+    -0.3569
    ],
-   "block_top_highest_z": 1.116,
-   "fixture_bottom_z": -2.021,
-   "block_top_z_at_feature_xy": 0.8785,
+   "block_top_highest_z": 0.961,
+   "fixture_bottom_z": -2.176,
+   "block_top_z_at_feature_xy": 0.7233,
    "block_fence_corner_xyz": [
-    3.1714,
-    5.9652,
-    -1.3836
+    1.7189,
+    2.7678,
+    -0.747
    ],
    "block_top_high_vertex_xyz": [
     3.1828,
     2.5258,
-    1.1165
+    0.9613
    ],
    "holddown_holes_xy_0p27": [
     [
@@ -529,48 +619,19 @@
     ]
    ],
    "gcode": "pair_270_R.nc",
-   "gcode_lines": 7956
+   "gcode_lines": 7958,
+   "check": {
+    "tool_to_strap_clamp_in": 0.11,
+    "gouge_in": 0.0,
+    "into_fixture_in": 0.0,
+    "low_rapids": 0,
+    "surface_left_in": -0.0,
+    "tool_below_block_top_in": 1.32,
+    "points": 55008,
+    "ok": true
+   }
   }
  ],
- "socket_op2_gib_holes_t_u_dia_depth": [
-  [
-   -0.8,
-   1.0,
-   0.625,
-   1.25
-  ],
-  [
-   -1.38,
-   1.56,
-   0.136,
-   0.4
-  ],
-  [
-   -0.22000000000000008,
-   1.56,
-   0.136,
-   0.4
-  ],
-  [
-   0.8,
-   1.0,
-   0.625,
-   1.25
-  ],
-  [
-   0.22000000000000008,
-   1.56,
-   0.136,
-   0.4
-  ],
-  [
-   1.38,
-   1.56,
-   0.136,
-   0.4
-  ]
- ],
- "socket_op2_gcode_lines": 12738,
  "pair_top_face_holes_t_r_dia": {
   "30": [
    [
@@ -641,20 +702,17 @@
  },
  "tube_bond_length_in": 1.08,
  "ops": {
-  "socket block (x3: 1 point, 2 back), stock 2-1/4 square bar cut 3.70 (faced to 3.6 t x 2.0 r x 2.1 u)": [
-   "Op1 vise: square the stock to 3.60 x 2.00 x 2.10",
-   "Op2 vise, outside (radial) face up: two \u00d80.625 gib bores 1.25 deep at t -/+0.8, u 1.00 (helical, 1/4 flat LOC >= 1.3) + four #8-32 tap drills at +/-0.58, 0.56 above the bore axes (socket_op2 DXF / .nc); tap #8-32 by hand",
-   "Op3/Op4 printed fixture, station L then R: 60 deg cup + \u00d80.70 apex hole + the leaning relief hole beside it (same tool, in the .nc; touch-plate zero on the post corner)",
-   "Op5 vise, underside up: \u00d80.504 register 0.12 deep + #7 (0.201) drill 0.70 deep on the centre, tap 1/4-20 0.60 deep (socket_op5 DXF)",
-   "Spigot (x3, milled upright in the vise from 1-3/4 square cut 2.40, 0.75 grip): \u00d81.569 x 1.50 (fit to the measured stub bore, 0.003 radial bond gap), \u00d80.50 x 0.11 pilot on top, 0.266 through hole, \u00d80.39 x 0.26 counterbore in the bottom (socket_spigot STEP)",
-   "Assemble: bond the spigot's top face and pilot to the block (structural epoxy) and pull up with a 1/4-20 x 1-3/4 SHCS + Loctite from below; then bond the spigot into the stub as before",
-   "Gib clamp x2 per block: 5/8 drill-rod gib 1.15 long (flush with the block face when tight), 0.34 slot 0.6 deep from the tip, underside milled to an 8 deg wedge (0.40 thick at the tip rising to the contact), 0.26 hole + 1/16 roll pin at the rear for the captive stud tip; 1/2 6061 spacer with a 0.64 hole (gib_retainer_spacer DXF: the gib backs 0.47 out into it, 9.5 turns) under the 1/8 steel retainer plate with a 1/4-20 PEM nut (gib_retainer_plate DXF), both on two #8-32 x 1; 1/4-20 x 1-3/4 stud knob \u00d81.25 with a 0.09 groove near the tip",
-   "Plug nose: tap 1/4-20 x 0.55 deep on the axis (on the Vortex or a drill press in a V-block); 1/4-20 x 1 SHCS head-down with a 1/4 spherical washer set on the head"
+  "corner block (x3: 90, 210, 330), stock 2-1/4 square bar cut 3.70 (faced to 3.6 t x 2.0 r x 1.70 u)": [
+   "Op1 vise, top up: square the stock; 17/64 stud hole 1.50 deep, STI tap and steel 1/4-20 insert in the bottom half inch (corner_<b>_op1 DXF)",
+   "Op2 vise, underside up: #7 holes, tap 1/4-20 for the ring screws (corner_<b>_op2 DXF)",
+   "Op3 / Op4 printed fixture, station L then R: cup + apex hole (corner_point files for the 90 deg block, corner_back for BOTH the 210 and the 330 one)",
+   "Op5 saw and face the outer corner of 210 and 330 (mirror images; outline in the Op1 DXF), then round the top edges R0.20"
   ],
   "pair block (x3: 30, 150 mirror, 270), stock 1-3/4 square bar cut 3.70 (faced to 3.6 t x 1.6 r x 1.6 u)": [
    "Op1 vise, top (ring) face up: 0.281 stud hole through at r -0.45, 1 x 1/4 dowel hole reamed 0.50 deep at r +0.35 (1/4 x 3/4 dowel; stud + dowel locate it, rotation slop \u00b10.6\u00b0 moves a node 0.008 in), 2 x 1/4 bond vents down to the bore floors (pair_<t> DXF)",
    "Op2/Op3 printed fixture, block upside down, station L then R: 1.244 blind bore (tube OD + 0.004; re-run after measuring the tubes) to the tube-end floor (.nc files)",
-   "Bond the tubes to the floor with a length jig (node-to-node 37.30 / 37.35)"
+   "Bond the tubes to the floor with a length jig (length follows from L, PROVISIONAL: see out/params.json)"
   ]
- }
+ },
+ "ok": true
 }

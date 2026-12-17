@@ -2,6 +2,8 @@
 ( units inch, WCS zero = datum post top front-left corner; the block top is ABOVE Z0, rapids at block top + 0.5; check every number before cutting )
 ( Z from the block, not the post: touch the block top face at X3.4999 Y3.4869; set that reading to Z0.7233 )
 ( caliper check of the print: fence inner corner at X4.635 Y2.768 Z-0.747 from the post corner; shift G54 by any X/Y difference )
+( PROVISIONAL: L = 13.2 in is not final. DO NOT CUT; regenerate after the coma corrector is measured )
+M0
 G20 G90 G17 G94
 M3 S10000
 G4 P3

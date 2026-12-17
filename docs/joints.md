@@ -17,9 +17,8 @@ How to use it:
 
 | Item | What is missing |
 | --- | --- |
-| Focuser to board | FTF2015 base bolt circle not measured. The placeholder focuser's knobs run into a board rail (the one overlap `assembly_audit.py` still lists): measure the knob shaft's height above the base, its offset from the drawtube axis, the knob diameters and the tip-to-tip length |
+| Fastening of bought electronics | Boost, Powerbox and USB-C adapter hole patterns: wait for the parts |
 | Sizes of bought parts drawn as boxes | Servo II, boost converter, Pocket Powerbox, USB-C PD adapter, battery, microswitch, spring plunger: ASSUMED until in hand |
-| Parts with a STEP solid but no dimensioned sheet | Cage posts, node and clevis blocks, focuser rails, spider hub and studs, secondary holder body, cell guard posts, pivot posts, trunk posts, baffle clips. Cut sizes are in the cut plan; hole positions only in the STEP. (Sheets 5-9 of `out/drawings/all_sheets.pdf`, 2026-12-16, cover the drive, strut and base blocks) |
 
 **Pole pair into its cups.** A pair is rigid and enters its two cups about 12° off each cup's axis. With the corner clamp
 (2026-12-17) nothing hangs below the plug, so the cones just guide it in; `motion_sweep.py` slides every pair in with the
@@ -42,8 +41,9 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Triangles on pivot posts | 3/8" ball in 90° seats, gravity | Drawn |
 | Pivot posts to arm bars and frame | 1/4-20 × 1-3/4 FHCS from below through frame and bar | Holes only |
 | Stiffening bars to frame | Epoxy + 16 × #10-32 FHCS from below | Holes only |
-| Load posts to frame | Two 1/4-20 per post up through radial slots | Slots only |
-| Guard posts to frame | One #10 per post through a radial slot | Slots only |
+| Load posts to frame | Two 1/4-20 per post up through radial slots into the post (tapped 0.6") | Holes only |
+| Delrin face on the load posts | Two #8-32 × 1/2 flat heads, below the face; put on before the mirror | Holes only |
+| Guard posts to frame | One #10-32 per post through a radial slot into the post (tapped 0.6") | Holes only |
 | Fan to frame | 4 × #6 | Holes only |
 | Cell to mirror board | Three 5/16-24 bolts through flanged bronze bushings in the board into steel inserts in the frame, each on two disc springs; three 1/4-20 push screws in flanged brass inserts carry the weight | Drawn (bushing and insert sizes ASSUMED; board opening 10" ASSUMED) |
 | Mirror box panels (2026-12-17) | Glue, plus #8 × 1-1/2 flat heads from the top ring into the side edges and #6 × 1 through the thin walls into the side edges; mirror board in a 1/4" dado in both sides; 18 mm cleats under the ring | Holes only (`mirror_box.flats`) |
@@ -71,11 +71,11 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Joint | Held by | In the model |
 | --- | --- | --- |
 | Rings to the four posts | 1/4-20 into each post end, 8 screws | Holes only |
-| Diagonal node and clevis blocks | 1/4-20 to the ring; clevis blocks to the post side faces. At 270° the two node-block screws are FLAT HEADS countersunk flush in the lower ring's underside: the 270° pair block seats over them | Holes only |
-| Diagonal tubes in their blocks | Ends seated in the blocks, cross-pinned or bonded | Seats drawn; pin or bond not decided |
+| Diagonal tubes to the rings (2026-12-17) | Each tube end is a bonded turned plug with a flat foot on the ring and ONE 1/4-20 × 5/8 through the ring (sheet 11). The two at 270° in the lower ring are FLAT HEADS, flush: the pair block seats over them. Replaces nine node and clevis blocks that never had a fastener | Drawn |
+| Plug to diagonal tube | Structural epoxy on 0.80" of shank, glued with the cage bolted up so nothing is forced | Drawn |
 | Board rails to rings | 1/4-20 into the rail ends, 4 screws | Holes only |
 | Focuser board to rails | Four 1/4-20 screws from the rails' outer faces into the board (tapped), board flat on the rails; squaring is done at the focuser base's levelling screws (2026-12-13; was three push-pull pairs) | Drawn |
-| Focuser to board | Base screws | NOT DESIGNED (bolt circle unmeasured) |
+| Focuser to board | Four #8-32 on a 2.75" square (measured 2026-12-13) into the board | Holes only |
 | Finder cradle to the mirror box | Two 1/2" 6061 spacer blocks, each with two #10-32 from inside through the back wall and its 18 mm pad; the bar on one #10-32 per block | Drawn / holes |
 | Cradle bar to blocks | #10 FHCS, two per end | Holes only |
 | Tilt plate on the bar | Three ball-point set screws, two clamp screws, two yaw screws in the yoke | Drawn since 2026-12-12 |
@@ -84,10 +84,12 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | USB hub on the finder cradle bar | Powered 4-port hub (3.5 × 1.2 × 0.8" ASSUMED) on the bar's inner face between the boards, hook-and-loop | Drawn as a box |
 | Finder cable | From the axis post down the outer face of the plain D's web (two adhesive clips), through the lightening window, a hole in the side panel and one in the back wall (three clips), to the cradle bar to the hub; 40" | Drawn; clips not |
 | Vanes to posts | #10-32 stud through each post, nut outside | Drawn |
-| Vanes to hub | Saw slot in the hub wall + two #4-40 pins each | Slot drawn, pins not |
+| Vanes to hub | Saw slot in the hub wall + two 3/32 × 3/8 roll pins each, in blind holes from the side away from the nearest push screw (2026-12-17; sheet 12) | Drawn |
 | Secondary holder to hub | 1/4-20 centre bolt on three disc springs; three push screws with balls in vees | Drawn |
 | Vee plate to body | Three #8-32 through arc slots; reached with a 9/64 key down the hub bore through three 5/16" access holes in the hub's bottom plate (added 2026-12-13) | Drawn |
-| Carrier to body, mirror to carrier | Dowels; RTV pads | Drawn as touching parts |
+| Carrier to body | Two 1/8 × 1/2 dowels at ±1.10" on the minor axis + three #8-32 × 1/2 SHCS driven from the BODY's round side into the tapped carrier (2026-12-17: the screws used to sit under the bonded mirror, and one dowel missed the body) | Drawn |
+| Mirror to carrier | RTV on three pads, in the gluing jig | Drawn as touching parts |
+| Ballast weight | 1 lb of brass screwed by hand onto a 1/4-20 stud (threadlocker) in the +z focuser rail; on for any focuser load under ~2.5 lb | Drawn |
 
 ## Base
 
@@ -132,7 +134,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 
 | Cable | Route and what holds it | In the model |
 | --- | --- | --- |
-| Trunk posts | Two 3/8" standoff posts 2" long on 1/4-20 studs in threaded inserts: one on the plain-side D's outer face ON the altitude axis, one on the plain wall 0.4" past the front horn tip | Drawn; inserts not |
+| Trunk posts | Two 3/8" standoff posts 2" long on 1/4-20 studs in threaded inserts: one on the plain-side D's outer face ON the altitude axis, one on the plain wall 0.4" past the front horn tip. Insert holes in both DXFs since 2026-12-17 | Drawn; inserts not |
+| Altitude pointer | Brass strip on a 3/8" spacer, two #6 × 3/4 wood screws into the plain wall behind the rollers; set against a digital level before the screws go in. The scale (0–90°, 1° marks) is engraved on the plain D | Drawn |
 | Rocker lead (USB3 + 12 V) | From the Powerbox along the floor to the plain wall, out through the hole 1.5" above the floor, up the outside of the wall, tied to the horn post, 16" free span to the connectors at the tip of the axis post. The span joins a fixed point to a point on the axis, so it twists 75° and never changes length; cut it 2 % long | Drawn; its slack envelope (1.5" radius at mid-span) is swept |
 | Tube trunk | Plugs in at the axis post, down the post, over the D's straight edge, down its inner face, along the corner with the box's top ring, up the 210→150 pole (three hook-and-loop wraps each night), outside the cage's lower ring to the hub | Drawn; wraps and tie mounts not |
 | Alt and az motor cables, home switch lead, tray link | From the Servo II across the floor to the drive wall, stacked against the wall in the floor corner (tie mounts), out through the two wall holes beside the drives; the last 6–9" to each motor is a free loop | Drawn; tie mounts not |

@@ -7,12 +7,15 @@
     -2.6
   ],
   "weights_lb": {
-    "ring_lower": 1.63,
-    "ring_upper": 1.66,
-    "struts": 1.65,
-    "diagonal_tubes": 0.56,
-    "diagonal_nodes": 0.55,
-    "board_rails": 0.55,
+    "ring_lower": 1.66,
+    "ring_upper": 1.72,
+    "struts": 1.62,
+    "diagonal_tubes": 0.45,
+    "diagonal_ends": 0.53,
+    "diagonal_screws": 0.06,
+    "ballast_stud": 0.01,
+    "ballast_weight": 0.32,
+    "board_rails": 0.53,
     "board_screws": 0.02,
     "focuser_board": 0.99,
     "spider_blocks": 0.37,
@@ -22,14 +25,14 @@
     "pair_connectors_concept": 0.94
   },
   "diagonal_lengths_in": [
-    9.27,
-    9.27,
-    9.27,
-    9.27,
-    9.27,
-    9.27
+    7.5,
+    7.5,
+    7.5,
+    7.5,
+    7.5,
+    7.5
   ],
-  "cage_metal_lb": 9.23,
+  "cage_metal_lb": 9.53,
   "finder_cradle": {
     "where": "box",
     "angle": 270,
@@ -134,9 +137,10 @@
   "quad_spider_internal": [],
   "quad_vanes_in_focuser_cone": false,
   "quad_spider_weights_lb": {
-    "hub": 0.39,
-    "vanes": 0.27,
-    "studs": 0.06
+    "hub": 0.38,
+    "vanes": 0.26,
+    "studs": 0.06,
+    "pins": 0.0
   },
   "quad_alignment_bar_clash": null,
   "wire_runs_in": [

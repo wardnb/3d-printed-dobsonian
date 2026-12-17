@@ -314,11 +314,10 @@ def truss_assy(name, poles_list, bottom_angles, blk_w):
     blocks = None
     for b in bottom_angles:
         x, z = base_xz(b)
-        # socket block: blk_w tangential x 1.6 radial x 1.2 tall, square to the radius, on the tube top
+        # simplified base block: blk_w tangential x 1.6 radial x 1.2 tall, square to the radius, on the box's top ring
         y_top = y_mcage_top + P["stub_proud"]
         blk = (cq.Workplane("XY").box(1.6 * IN, 1.2 * IN, blk_w * IN)
                .rotate((0, 0, 0), (0, 1, 0), -b).translate(v(x, y_top + P["socket_node_above_stub"], z)))
-        blk = blk.union(cyl_y(y_top - 1.5, 1.5, P["mcage_tube_od"] / 2 - P["mcage_tube_wall"] - 0.003, x, z))   # spigot into the stub bore
         blocks = blk if blocks is None else blocks.union(blk)
     a.add(blocks, name="truss_sockets_lower", color=ALU)
     poles = None
@@ -362,9 +361,9 @@ tube.add(rim(_xi + sum(_b["belt"]) / 2, _b["belt"][1] - _b["belt"][0], R + 0.09,
 import upper_cage
 cage_parts, _, _ = upper_cage.build()
 cage_colors = dict(ring_lower=ALU, ring_upper=ALU, struts=ALU, board_rails=ALU, focuser_board=ALU,
-                   spider_blocks=BLACK, pair_connectors_concept=cq.Color(0.85, 0.55, 0.25),
+                   ballast_weight=cq.Color(0.80, 0.62, 0.25), ballast_stud=BLACK, spider_blocks=BLACK, pair_connectors_concept=cq.Color(0.85, 0.55, 0.25),
                    finder_cradle=ALU, finder_adjuster=ALU, finder_screws=BLACK, board_screws=BLACK, baffle=BLACK, baffle_clips=BLACK, baffle_screws=BLACK, waypoint_finder=cq.Color(0.55, 0.12, 0.12),
-                   diagonal_tubes=cq.Color(0.6, 0.62, 0.65), diagonal_nodes=ALU)
+                   diagonal_tubes=cq.Color(0.6, 0.62, 0.65), diagonal_ends=ALU, diagonal_screws=BLACK)
 for k, part in cage_parts.items():
     if k in ("spider_blocks", "pair_connectors_concept"):
         continue                                   # spider towers live in the spider assemblies; pair blocks in the truss (truss_joints.py)
@@ -404,7 +403,7 @@ hparts = sh.build()
 tube.add(hparts["secondary_mirror"].translate(v(0, y_sec, 0)), name="secondary_mirror", color=MIRROR)
 tube.add(hparts["carrier"].translate(v(0, y_sec, 0)), name="secondary_carrier", color=ALU)
 tube.add(hparts["body"].translate(v(0, y_sec, 0)), name="secondary_body", color=BLACK)
-for _k, _col in (("vee_plate", cq.Color(0.45, 0.47, 0.5)), ("balls", cq.Color(0.85, 0.86, 0.88)), ("push_screws", BLACK),
+for _k, _col in (("vee_plate", cq.Color(0.45, 0.47, 0.5)), ("carrier_screws", BLACK), ("carrier_dowels", cq.Color(0.55, 0.57, 0.6)), ("balls", cq.Color(0.85, 0.86, 0.88)), ("push_screws", BLACK),
                  ("plate_screws", BLACK), ("centre_bolt", cq.Color(0.55, 0.57, 0.6)), ("bolt_stack", cq.Color(0.8, 0.5, 0.1))):
     tube.add(hparts[_k].translate(v(0, y_sec, 0)), name="secondary_" + _k, color=_col)   # hub joint (secondary_holder.J)
 # Destiny option only: a 3/4" stalk from the holder body up to the spider hub (a 1/4" stalk
@@ -438,7 +437,7 @@ for k, col in (("hub", BLACK), ("wires", WIRE), ("studs", cq.Color(0.55, 0.57, 0
 # quad spider (chosen): 0.020" stainless vanes on the quad towers, hub = holder top plate
 quad_parts, quad_info = upper_cage.quad_spider()
 spider_quad = cq.Assembly(name="spider_quad")
-for k, col in (("hub", BLACK), ("vanes", WIRE), ("studs", cq.Color(0.55, 0.57, 0.6))):
+for k, col in (("hub", BLACK), ("vanes", WIRE), ("studs", cq.Color(0.55, 0.57, 0.6)), ("pins", cq.Color(0.55, 0.57, 0.6))):
     spider_quad.add(quad_parts[k].translate(v(0, y_sec, 0)), name="quad_" + k, color=col)
 
 # --------------------------------------------------------------------------
@@ -459,7 +458,10 @@ bearing_lb_each = rocker.bearing_area_in2(G) * G["bearing_t"] * 0.0243
 out = os.path.join(os.path.dirname(__file__), "out")
 os.makedirs(out, exist_ok=True)
 base.save(os.path.join(out, "base.glb"))
-tube.save(os.path.join(out, "tube.glb"))
+_tv = cq.Assembly(name="tube_view")                 # the engraved altitude scale is drawn for the viewer only
+_tv.add(tube, name="tube")
+_tv.add(rocker.alt_scale_solid(G), name="alt_scale_marks", color=BLACK)
+_tv.save(os.path.join(out, "tube.glb"))
 truss_pairs.save(os.path.join(out, "truss_pairs.glb"))
 truss_zigzag.save(os.path.join(out, "truss_zigzag.glb"))
 spider_curved.save(os.path.join(out, "spider_curved.glb"))

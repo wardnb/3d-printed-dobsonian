@@ -8,10 +8,10 @@
   75,
   90
  ],
- "drawn_screws": 70,
- "hole_lines": 276,
- "lines_with_a_drawn_part": 90,
- "empty_lines": 186,
+ "drawn_screws": 96,
+ "hole_lines": 299,
+ "lines_with_a_drawn_part": 119,
+ "empty_lines": 180,
  "controls": 15,
  "unstaged_parts": [],
  "skipped": "pressed or hand-fitted, no driver: pivot post, dowels and pins, the parking plunger, foot studs (turned by the foot); collimation bolts are snugged once by their heads under the mirror board with the box on its side",
@@ -38,7 +38,7 @@
    "blockers": [
     "pair_blocks"
    ],
-   "why": "270 deg diagonal node block: two 1/4-20 FLAT HEADS countersunk flush in the ring's underside, because the 270 deg pair block seats over them"
+   "why": "270 deg diagonals: two 1/4-20 FLAT HEADS countersunk flush in the ring's underside, because the 270 deg pair block seats over them"
   },
   {
    "part": "cage_finder_cradle",
@@ -47,6 +47,15 @@
     "pair_blocks"
    ],
    "why": "cradle block screws are #10 FLAT HEADS countersunk flush in the rings' outer faces; under the lower ring the 150 deg pair block seats over them"
+  },
+  {
+   "part": "cell_edge_posts",
+   "dia": 0.136,
+   "result": "head fouls",
+   "blockers": [
+    "primary_mirror"
+   ],
+   "why": "#8-32 FLAT HEADS 0.02 under the Delrin face, put in on the bench before the mirror goes on the cell"
   },
   {
    "part": "boxfinder_adjuster",
@@ -111,6 +120,13 @@
    "dia_in": "",
    "result": "driver",
    "count": 1
+  },
+  {
+   "kind": "drawn screw",
+   "part": "alt_scale_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 2
   },
   {
    "kind": "drawn screw",
@@ -205,10 +221,24 @@
   },
   {
    "kind": "drawn screw",
+   "part": "cage_ballast_stud",
+   "dia_in": "",
+   "result": "driver",
+   "count": 1
+  },
+  {
+   "kind": "drawn screw",
    "part": "cage_board_screws",
    "dia_in": "",
    "result": "driver",
    "count": 4
+  },
+  {
+   "kind": "drawn screw",
+   "part": "cage_diagonal_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 12
   },
   {
    "kind": "drawn screw",
@@ -240,6 +270,13 @@
   },
   {
    "kind": "drawn screw",
+   "part": "quad_pins",
+   "dia_in": "",
+   "result": "driver",
+   "count": 8
+  },
+  {
+   "kind": "drawn screw",
    "part": "quad_studs",
    "dia_in": "",
    "result": "driver",
@@ -251,6 +288,13 @@
    "dia_in": "",
    "result": "driver",
    "count": 1
+  },
+  {
+   "kind": "drawn screw",
+   "part": "secondary_carrier_screws",
+   "dia_in": "",
+   "result": "driver",
+   "count": 3
   },
   {
    "kind": "drawn screw",
@@ -429,6 +473,20 @@
   },
   {
    "kind": "hole",
+   "part": "cage_board_rails + cage_ring_lower",
+   "dia_in": 0.201,
+   "result": "driver",
+   "count": 2
+  },
+  {
+   "kind": "hole",
+   "part": "cage_board_rails + cage_ring_upper",
+   "dia_in": 0.201,
+   "result": "driver",
+   "count": 2
+  },
+  {
+   "kind": "hole",
    "part": "cage_focuser_board",
    "dia_in": 0.136,
    "result": "driver",
@@ -436,24 +494,31 @@
   },
   {
    "kind": "hole",
-   "part": "cage_ring_lower",
-   "dia_in": 0.257,
+   "part": "cage_ring_lower + cage_struts",
+   "dia_in": 0.201,
    "result": "driver",
-   "count": 10
-  },
-  {
-   "kind": "hole",
-   "part": "cage_ring_lower",
-   "dia_in": 0.257,
-   "result": "head fouls",
-   "count": 2
+   "count": 4
   },
   {
    "kind": "hole",
    "part": "cage_ring_upper",
    "dia_in": 0.257,
    "result": "driver",
-   "count": 18
+   "count": 12
+  },
+  {
+   "kind": "hole",
+   "part": "cage_ring_upper + cage_struts",
+   "dia_in": 0.201,
+   "result": "driver",
+   "count": 4
+  },
+  {
+   "kind": "hole",
+   "part": "cell_edge_posts",
+   "dia_in": 0.136,
+   "result": "head fouls",
+   "count": 4
   },
   {
    "kind": "hole",
@@ -471,17 +536,17 @@
   },
   {
    "kind": "hole",
-   "part": "cell_frame + cell_ribs",
-   "dia_in": 0.159,
+   "part": "cell_frame + cell_pivots + cell_ribs + cell_triangles",
+   "dia_in": 0.201,
    "result": "driver",
-   "count": 16
+   "count": 3
   },
   {
    "kind": "hole",
    "part": "cell_frame + cell_ribs",
-   "dia_in": 0.257,
+   "dia_in": 0.159,
    "result": "driver",
-   "count": 3
+   "count": 16
   },
   {
    "kind": "hole",
@@ -520,17 +585,10 @@
   },
   {
    "kind": "hole",
-   "part": "secondary_carrier",
-   "dia_in": 0.127,
-   "result": "not a fastener",
+   "part": "rocker_wall_plain",
+   "dia_in": 0.375,
+   "result": "driver",
    "count": 1
-  },
-  {
-   "kind": "hole",
-   "part": "secondary_carrier",
-   "dia_in": 0.177,
-   "result": "not a fastener",
-   "count": 3
   },
   {
    "kind": "knob",
@@ -590,17 +648,17 @@
   },
   {
    "kind": "slot",
-   "part": "cell_frame",
-   "dia_in": 0.205,
+   "part": "cell_edge_posts + cell_frame",
+   "dia_in": 0.201,
    "result": "driver",
-   "count": 3
+   "count": 4
   },
   {
    "kind": "slot",
-   "part": "cell_frame",
-   "dia_in": 0.27,
+   "part": "cell_frame + cell_guard_posts",
+   "dia_in": 0.159,
    "result": "driver",
-   "count": 4
+   "count": 3
   },
   {
    "kind": "slot",
@@ -608,13 +666,6 @@
    "dia_in": 0.28,
    "result": "not a fastener",
    "count": 3
-  },
-  {
-   "kind": "slot",
-   "part": "secondary_carrier",
-   "dia_in": 0.127,
-   "result": "not a fastener",
-   "count": 1
   }
  ],
  "not_reachable_on_finished_scope": [
@@ -1286,6 +1337,22 @@
    "h": 6.604
   },
   {
+   "name": "head:rocker_wall_plain",
+   "tube": false,
+   "at": [
+    -287.5153000000001,
+    254.90121058181,
+    348.58803315119
+   ],
+   "dir": [
+    1.0,
+    -1.110223024625e-16,
+    1.110223024625e-16
+   ],
+   "r": 7.620000000000001,
+   "h": 9.525
+  },
+  {
    "name": "head:alt_lateral_tabs",
    "tube": false,
    "at": [
@@ -1914,16 +1981,16 @@
    "tube": true,
    "at": [
     91.128953184184,
-    -234.58421215495872,
-    344.05600914664274
+    -189.32372130477017,
+    389.3164999968312
    ],
    "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cell_frame",
@@ -2042,16 +2109,16 @@
    "tube": true,
    "at": [
     -91.12895318418,
-    -234.58421215495872,
-    344.05600914664274
+    -189.32372130477017,
+    389.3164999968312
    ],
    "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cell_frame",
@@ -2170,16 +2237,16 @@
    "tube": true,
    "at": [
     9.307470402659e-15,
-    -346.1939302025636,
-    455.66572719424767
+    -300.93343935237505,
+    500.92621804443615
    ],
    "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
+    0.0,
+    0.7071067811865477,
+    0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cell_frame",
@@ -2246,7 +2313,7 @@
    "h": 3.6576
   },
   {
-   "name": "head:cell_frame",
+   "name": "head:cell_edge_posts",
    "tube": true,
    "at": [
     140.54100829472998,
@@ -2258,11 +2325,11 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.4864,
-   "h": 6.858
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
-   "name": "head:cell_frame",
+   "name": "head:cell_edge_posts",
    "tube": true,
    "at": [
     162.09362298528998,
@@ -2274,8 +2341,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.4864,
-   "h": 6.858
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cell_frame",
@@ -2290,11 +2357,11 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 4.1656,
-   "h": 5.207
+   "r": 3.23088,
+   "h": 4.0386
   },
   {
-   "name": "head:cell_frame",
+   "name": "head:cell_edge_posts",
    "tube": true,
    "at": [
     -140.54100829465,
@@ -2306,11 +2373,11 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.4864,
-   "h": 6.858
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
-   "name": "head:cell_frame",
+   "name": "head:cell_edge_posts",
    "tube": true,
    "at": [
     -162.09362298525002,
@@ -2322,8 +2389,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.4864,
-   "h": 6.858
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cell_frame",
@@ -2338,8 +2405,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 4.1656,
-   "h": 5.207
+   "r": 3.23088,
+   "h": 4.0386
   },
   {
    "name": "head:cell_frame",
@@ -2354,8 +2421,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 4.1656,
-   "h": 5.207
+   "r": 3.23088,
+   "h": 4.0386
   },
   {
    "name": "head:cell_triangles",
@@ -2770,11 +2837,11 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
-   "name": "head:cage_ring_lower",
+   "name": "head:cage_board_rails",
    "tube": true,
    "at": [
     -234.95,
@@ -2786,8 +2853,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_lower",
@@ -2802,27 +2869,11 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
-   "name": "head:cage_ring_lower",
-   "tube": true,
-   "at": [
-    241.1362553648,
-    626.8204552659498,
-    1267.2976406658074
-   ],
-   "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
-   ],
-   "r": 5.22224,
-   "h": 6.5278
-  },
-  {
-   "name": "head:cage_ring_lower",
+   "name": "head:cage_board_rails",
    "tube": true,
    "at": [
     -234.95,
@@ -2834,8 +2885,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_lower",
@@ -2850,56 +2901,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
-  },
-  {
-   "name": "head:cage_ring_lower",
-   "tube": true,
-   "at": [
-    -8.887989009984,
-    450.02661660749754,
-    1444.0914793242596
-   ],
-   "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
-   ],
-   "r": 5.22224,
-   "h": 6.5278
-  },
-  {
-   "name": "head:cage_ring_lower",
-   "tube": true,
-   "at": [
-    241.1362553648,
-    614.2509406658074,
-    1279.8671552659498
-   ],
-   "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
-   ],
-   "r": 5.22224,
-   "h": 6.5278
-  },
-  {
-   "name": "head:cage_ring_lower",
-   "tube": true,
-   "at": [
-    8.887989009984,
-    450.02661660749754,
-    1444.0914793242596
-   ],
-   "dir": [
-    -0.0,
-    -0.7071067811865477,
-    -0.7071067811865475
-   ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_lower",
@@ -2914,8 +2917,8 @@
     -0.7071067811865477,
     -0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_upper",
@@ -2946,8 +2949,8 @@
     0.7071067811865477,
     0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_upper",
@@ -2982,7 +2985,7 @@
    "h": 6.5278
   },
   {
-   "name": "head:cage_ring_upper",
+   "name": "head:cage_board_rails",
    "tube": true,
    "at": [
     -234.95,
@@ -2994,8 +2997,8 @@
     0.7071067811865477,
     0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_upper",
@@ -3042,8 +3045,8 @@
     0.7071067811865477,
     0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_upper",
@@ -3078,7 +3081,7 @@
    "h": 6.5278
   },
   {
-   "name": "head:cage_ring_upper",
+   "name": "head:cage_board_rails",
    "tube": true,
    "at": [
     -234.95,
@@ -3090,8 +3093,8 @@
     0.7071067811865477,
     0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_upper",
@@ -3106,8 +3109,8 @@
     0.7071067811865477,
     0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_ring_upper",
@@ -3202,8 +3205,8 @@
     0.7071067811865477,
     0.7071067811865475
    ],
-   "r": 5.22224,
-   "h": 6.5278
+   "r": 4.084320000000001,
+   "h": 5.1054
   },
   {
    "name": "head:cage_focuser_board",
@@ -3302,6 +3305,6 @@
    "h": 4.0386
   }
  ],
- "seconds": 198,
+ "seconds": 243,
  "ok": true
 }

@@ -44,17 +44,19 @@ def layer(o):
     return s
 
 
-def write(solid, z_in, path, ops=(), notes=(), mirror=False):
+def write(solid, z_in, path, ops=(), notes=(), mirror=False, engrave=()):
     """Section `solid` at z_in and write the DXF. mirror=True turns the part over (x -> -x); ops are given in the UNMIRRORED
-    frame with the side as it is AFTER turning (what is up on the machine)."""
-    if ops or notes or mirror:                                 # CadQuery writes a DXF relative to the workplane's own origin: put it back on the sketch's
+    frame with the side as it is AFTER turning (what is up on the machine).
+    engrave: polylines [(x, y), ...] for a V-bit, on layer TOP_ENGRAVE (part not mirrored)."""
+    assert not (engrave and mirror)
+    if ops or notes or mirror or engrave:                                 # CadQuery writes a DXF relative to the workplane's own origin: put it back on the sketch's
         solid = cq.Workplane("XY").add(solid.val())
     if mirror:
         solid = solid.mirror("YZ")
         ops = [dict(o, x=-o["x"]) for o in ops]
     sec = solid.section(z_in * IN)
     cq.exporters.export(sec, path)
-    if not ops and not notes:
+    if not ops and not notes and not engrave:
         return sec
     doc = ezdxf.readfile(path)
     m = doc.modelspace()
@@ -73,6 +75,10 @@ def write(solid, z_in, path, ops=(), notes=(), mirror=False):
         else:
             m.add_circle((o["x"] * IN, o["y"] * IN), o["d"] / 2 * IN, dxfattribs=dict(layer=ly))
         groups.setdefault((ly, o["why"]), []).append(o)
+    if engrave:
+        doc.layers.add("TOP_ENGRAVE", color=3)
+        for pl in engrave:
+            m.add_lwpolyline([(x * IN, y * IN) for x, y in pl], dxfattribs=dict(layer="TOP_ENGRAVE"))
     lines = [f"{len(v)} x {ly}  {why}" for (ly, why), v in groups.items()] + list(notes)
     if any(o["side"] == "BOTTOM" for o in ops):
         lines.append("BOTTOM layers: turn the part over, circles are drawn as seen through it from this side")

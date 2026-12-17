@@ -1,4 +1,4 @@
-"""Dimensioned sheets for the small shop-made parts (2026-12-16): sheets 5-9, appended to all_sheets.pdf by drawings.py.
+"""Dimensioned sheets for the small shop-made parts (2026-12-16): sheets 5-13, appended to all_sheets.pdf by drawings.py.
 
 Views are hidden-line projections of the very solids in the model (drive.module, rocker.build), seen along the part's own axes.
 Dimensions are ordinates: the numbers under a view are distances from its LEFT edge, those beside it from its BOTTOM edge, read off the
@@ -11,12 +11,13 @@ import os
 
 import cadquery as cq
 import matplotlib.pyplot as plt
+from OCP.BRepAdaptor import BRepAdaptor_Surface
 
 import drive
 import rocker
 from drawings import DIM, HID, INK, IN, OUT, project, title_block
 
-DATE = "2026-12-16"
+DATE = "2026-12-17"
 
 
 def V(t):
@@ -29,7 +30,7 @@ def circles(shape, view):
     for f in shape.val().Faces():
         if f.geomType() != "CYLINDER":
             continue
-        c = f._geomAdaptor().Cylinder()
+        c = BRepAdaptor_Surface(f.wrapped).Cylinder()
         ax, loc, r = c.Axis().Direction(), c.Axis().Location(), c.Radius()
         if abs(ax.X() * view.x + ax.Y() * view.y + ax.Z() * view.z) < 0.9999:
             continue
@@ -247,4 +248,119 @@ def sheets(pdf):
         for x, c in zip((0.0, 0.17, 0.21, 0.35, 0.42), r):
             ax.text(x, i + 0.5, c, fontsize=10, va="center", color=INK, fontweight="bold" if i == 0 else None)
         ax.plot([0, 1], [i + 1, i + 1], color="#c9d0d8", lw=0.6)
+    done()
+
+    cage_sheets(pdf)
+
+
+def near(compound, *at):
+    """The solid of a compound whose centre is nearest to a point (in)."""
+    q = cq.Vector(*[c * IN for c in at])
+    return cq.Workplane("XY").add(min(compound.val().Solids(), key=lambda b: (b.Center() - q).Length))
+
+
+def cage_sheets(pdf):
+    """Sheets 10-13 (2026-12-17): upper cage, hub, secondary body, cell posts."""
+    import cell
+    import secondary_holder as sh
+    import upper_cage as uc
+    parts, info, _ = uc.build()
+    Y, rad = (0, 1, 0), lambda a: (math.cos(math.radians(a)), 0, math.sin(math.radians(a)))
+    neg = lambda t: tuple(-c for c in t)
+    al = "6061-T6 · break all edges 0.02-0.06"
+    sg = lambda a: 1 if math.sin(math.radians(a)) > 0 else -1
+
+    # ---------------------------------------------------------------- 10 cage bars
+    fig, done = page(pdf, "10", "Upper cage: posts, focuser rails, baffle clip", al, "4 posts · 1 + 1 rails · 8 clips", "sheet10_cage_bars.png")
+    p = near(parts["struts"], *[uc.R_BOLT * c for c in rad(45)])
+    view(fig, [0.02, 0.12, 0.20, 0.76], p, rad(45), Y, "POST x 4, outer face (lower ring at the bottom)", {0.201: "#10 through: vane stud"})
+    view(fig, [0.24, 0.50, 0.15, 0.30], p, Y, rad(45), "POST, either end", {0.201: "#7 drill x 0.60, tap 1/4-20 x 0.5, both ends"})
+    rx = uc.RAIL_X
+    r1, r2 = near(parts["board_rails"], rx, 0, uc.RAIL_Z), near(parts["board_rails"], rx, 0, -uc.RAIL_Z)
+    view(fig, [0.42, 0.12, 0.18, 0.76], r1, (-1, 0, 0), Y, "RAIL with the ballast stud, outer face", {0.257: "through: 1/4-20 into the focuser board", 0.201: "#7 drill, tap 1/4-20: ballast stud"})
+    view(fig, [0.82, 0.60, 0.14, 0.25], r2, Y, (-1, 0, 0), "RAILS, either end", {0.201: "#7 drill x 0.60, tap 1/4-20 x 0.5"})
+    b = uc.BAFFLE
+    c = near(parts["baffle_clips"], *[8.8 * k for k in rad(18)][:1], uc.y_lo_in, 8.8 * math.sin(math.radians(18)))
+    view(fig, [0.80, 0.18, 0.18, 0.28], c, Y, rad(18), "BAFFLE CLIP x 8 (ASA print or 6061)", {0.144: "through, #6 clearance"})
+    text(fig, 0.23, 0.42, ["Both rails are 3/4 x 1/2 bar, 7.50 long.", "The second rail is the same without", "the ballast tap.", "Post and rail lengths: all six equal",
+                           "within 0.003 (they set the rings", "parallel)."])
+    done()
+
+    # ---------------------------------------------------------------- 11 diagonals
+    fig, done = page(pdf, "11", "Upper cage: diagonal tube ends; ballast; altitude pointer", "plugs 3/4 rod 6061 · tube 5/8 x 0.058 6061", "12 plugs, 6 tubes", "sheet11_diagonals.png")
+    a_lo, a_hi, m = uc.diag_holes()[0]
+    p0, p1, d = uc.diag_axis(a_lo, a_hi)
+    e = near(parts["diagonal_ends"], *[q / IN for q in (p0 + d * (0.5 * IN)).toTuple()])
+    side = cq.Vector(0, 1, 0).cross(d).normalized().toTuple()
+    view(fig, [0.03, 0.40, 0.28, 0.46], e, side, Y, "PLUG HEAD in place (ring face at the bottom)", {}, steps=True)
+    view(fig, [0.33, 0.40, 0.26, 0.46], e, (0, -1, 0), (d - cq.Vector(0, d.y, 0)).normalized().toTuple(), "FOOT, seen from the ring", {0.201: "#7 drill x 0.45, tap 1/4-20 x 0.40"})
+    D_ = uc.DIAG
+    lean = math.degrees(math.acos(d.y))
+    L = uc.diagonals()[1][0]
+    bl = uc.BALLAST
+    text(fig, 0.64, 0.84, [
+        "PLUG (12, all the same)",
+        f"  head  D{D_['head_d']:.2f}, {D_['head_l']:.2f} long on the axis from the cut foot",
+        f"        to the shoulder",
+        f"  shank D{D_['shank_d']:.3f} x {D_['shank_l']:.2f}: bonded in the tube (bore 0.509:",
+        "        measure the tube, keep 0.002-0.004 of glue all round)",
+        f"  foot  cut at {90 - lean:.1f} deg to the axis = {lean:.1f} deg off square",
+        f"  tap   square to the foot; its centre is {D_['cross'] * math.tan(math.radians(lean)):.3f} from where the",
+        "        plug's axis meets the foot, toward the plug's SHORT side",
+        "",
+        f"TUBE (6): cut {L:.3f} between the shoulders, ends square.",
+        "  Glue up in the cage: rings on their posts, plugs screwed down,",
+        "  so the tubes are not forced when the glue sets.",
+        "SCREWS: 1/4-20 x 5/8 SHCS. The two at 270 deg in the lower ring are",
+        "  FLAT heads, flush: the pair block sits over them.",
+        "",
+        f"BALLAST: brass rod D{bl['d']:.2f} x {bl['l']:.2f}; 1/4-20 tapped through on the axis;",
+        "  knurl or tape the rim. Screws on a 1/4-20 stud in the rail. 1.0 lb.",
+        "ALTITUDE POINTER: brass strip 1/16 x 0.70, tip filed to a point, on a 3/8",
+        "  spacer; two #6 x 3/4 round-head wood screws."], fs=9)
+    done()
+
+    # ---------------------------------------------------------------- 12 hub + secondary body
+    fig, done = page(pdf, "12", "Spider hub; secondary holder body", "6061-T6 · hub 2.6 rod, body 3.0 rod", "1 each", "sheet12_hub_secondary.png")
+    hub, H = uc.quad_spider()[0]["hub"], sh.build()
+    body = H["body"]
+    view(fig, [0.02, 0.50, 0.29, 0.40], hub, Y, (0, 0, 1), "HUB, from the sky",
+         {0.266: "down to 0.5 above the bottom (clearance)", 0.270: "through: 1/4-20 centre bolt", 0.312: "through the bottom plate: key to the vee plate screws", 1.5: "bore, leaves a 0.30 bottom plate"}, ignore=(0.213,))
+    view(fig, [0.02, 0.06, 0.27, 0.36], hub, rad(315), Y, "HUB, along the pins of the 45 deg vane", {0.094: "blind, 3/32 roll pins"}, steps=True)
+    text(fig, 0.31, 0.40, ["HUB: 1.04 tall. Bottom 0.5 of the three push-screw holes: #3 (0.213) drill, tap 1/4-28.",
+                           "Four saw slots 0.025 x 0.25 deep at 45 deg to the push-screw line.",
+                           f"Two D0.094 blind holes per slot for 3/32 x 3/8 roll pins, {uc.HUB_PIN['r']:.2f} from the axis,",
+                           f"  {uc.HUB_PIN['y'][0] - sh.J['hub_y0']:.2f} and {uc.HUB_PIN['y'][1] - sh.J['hub_y0']:.2f} above the bottom, drilled from the side AWAY from the nearest",
+                           f"  push screw and {uc.HUB_PIN['past']:.2f} past the slot. Drill with the vane in its slot.", "",
+                           "BODY: turn D3.00, face the top, drill it, then saw and mill the 45 deg face.",
+                           "  Screw holes: D0.177 through, D0.30 from the round side to 0.30 from the 45 deg face;",
+                           "  #8-32 x 1/2 SHCS into the tapped carrier, driven from the round side (the mirror",
+                           "  covers the carrier's front, so this is the only way in).",
+                           "  Dowels: 1/8 x 1/2, pressed 0.25 into the body, slip in the carrier.",
+                           "  Pocket the top between the three vee lands; floor 0.40 off the 45 deg face (step it)."], fs=8.5)
+    nb, um = sh.NB.toTuple(), sh.U.toTuple()
+    view(fig, [0.33, 0.50, 0.31, 0.40], body, Y, (0, 0, 1), "BODY, top", {0.136: "#29 drill x 0.25, tap 8-32", 0.201: "#7 x 0.60, tap 1/4-20"}, ignore=(3.0, 1.44, 2.6))
+    view(fig, [0.67, 0.50, 0.31, 0.40], body, neg(nb), (0, 0, 1), "BODY, square to the 45 deg face", {0.177: "#8 clearance", 0.125: "ream 0.124 x 0.25 deep, 1/8 dowels"}, ignore=(0.30,))
+    done()
+
+    # ---------------------------------------------------------------- 13 cell posts
+    fig, done = page(pdf, "13", "Mirror cell: load post, guard post, pivot post, trunk posts", al, "2 · 3 · 3 · 2", "sheet13_cell_posts.png")
+    C, (P, Lv) = cell.C, cell.build()
+    ro = 8.4
+    a = C["load_posts"][0]
+    lp = near(P["edge_posts"], ro * rad(a)[0], Lv["cg"] - 1.5, ro * rad(a)[2])
+    view(fig, [0.02, 0.45, 0.24, 0.42], lp, neg(rad(a)), Y, "LOAD POST x 2, mirror side", {0.177: "Delrin: countersink 82 deg, head 0.02 under", 0.136: "post: #29 x 0.45, tap 8-32"})
+    view(fig, [0.02, 0.08, 0.24, 0.28], lp, (0, -1, 0), neg(rad(a)), "LOAD POST, underside", {0.201: "#7 x 0.60, tap 1/4-20"})
+    view(fig, [0.28, 0.45, 0.18, 0.42], lp, rad(a + 90), Y, "LOAD POST, end", {}, steps=True)
+    g = near(P["guard_posts"], 0, -1.5, 8.2)
+    view(fig, [0.48, 0.45, 0.20, 0.42], g, (1, 0, 0), Y, "GUARD POST x 3, side", {}, steps=True)
+    view(fig, [0.50, 0.08, 0.16, 0.28], g, (0, -1, 0), (0, 0, 1), "GUARD POST, underside", {0.159: "#21 x 0.60, tap 10-32"})
+    pv = near(P["pivots"], 0, -3, 4.143)
+    view(fig, [0.70, 0.45, 0.14, 0.42], pv, (1, 0, 0), Y, "PIVOT POST x 3", {}, steps=True)
+    view(fig, [0.70, 0.08, 0.14, 0.28], pv, (0, -1, 0), (0, 0, 1), "PIVOT POST, underside", {0.201: "#7 x 0.60, tap 1/4-20"})
+    text(fig, 0.29, 0.36, ["LOAD POST: 2.00 x 0.60 bar; the outer", "corners are clipped to r 8.75 so the", "cell lifts out of the box.",
+                           "Face: 1/8 Delrin, 2.00 x 1.40, two", "#8-32 x 1/2 flat heads."])
+    text(fig, 0.86, 0.84, ["GUARD POST: one piece from", "3/4 square; the tab reaches", "0.20 over the glass.", "",
+                           "PIVOT POST: 1/2 rod, 3/8", "steel ball bonded in a 90 deg", "seat; ball top 0.25 above", "the rod's end.", "",
+                           "TRUNK POSTS (2): 3/8 rod,", "2.00 long, one end tapped", "1/4-20 x 0.5; on a 1/4-20", "stud in a threaded insert."])
     done()

@@ -303,6 +303,12 @@ def gusset_solid(c, L, a):
          .extrude(c["gusset_t"] * IN).translate((0, 0, -c["gusset_t"] / 2 * IN)))
     pad = (cq.Workplane("XY").box(c["edge_pad_t"] * IN, c["edge_pad_h"] * IN, c["gusset_t"] * IN)
            .translate(((R + c["edge_pad_t"] / 2) * IN, L["cg"] * IN, 0)))
+    ccx = lambda x0, l, y, z, r: cq.Workplane("XY").add(cq.Solid.makeCylinder(r * IN, l * IN, cq.Vector(x0 * IN, y * IN, z * IN), cq.Vector(1, 0, 0)))
+    uy = lambda x, z, l, r: cq.Workplane("XY").add(cq.Solid.makeCylinder(r * IN, l * IN, cq.Vector(x * IN, L["frame_top"] * IN, z * IN), cq.Vector(0, 1, 0)))
+    for t in (-0.6, 0.6):                       # 1/4-20 from the frame's slots; #8-32 x 1/2 FHCS holding the Delrin face, heads 0.02 under it
+        g = g.cut(uy(R + c["edge_pad_t"] + c["gusset_base"] / 2, t, 0.60, 0.1005)).cut(ccx(R + c["edge_pad_t"], 0.45, L["cg"], t, 0.068))
+        pad = pad.cut(ccx(R, c["edge_pad_t"], L["cg"], t, 0.0885)).cut(cq.Workplane("XY").add(cq.Solid.makeCone(
+            0.197 * IN, 0.0885 * IN, 0.124 * IN, cq.Vector((R + 0.0) * IN, L["cg"] * IN, t * IN), cq.Vector(1, 0, 0))))
     g = g.union(pad)
     if c.get("lift_out"):                      # clip the outer corners to the lift-out radius
         r_clip = c["ring_id"] / 2 - c["lift_clear"]
@@ -340,7 +346,7 @@ def build(c=C):
             pd = p if pd is None else pd.union(p)
         px, pz = pivot_xy(tri)
         foot = L["frame_top"] + (c["rib_h"] if c.get("ribs") else 0)        # the post stands on the arm bar
-        p = cyl(px, pz, foot, L["post_top"] - foot, 0.25)
+        p = cyl(px, pz, foot, L["post_top"] - foot, 0.25).cut(cyl(px, pz, foot, 0.60, 0.1005))      # 1/4-20 tap from below
         p = p.union(cq.Workplane("XY").sphere(c["ball"] / 2 * IN).translate((px * IN, (L["post_top"] + 0.06) * IN, pz * IN)))
         posts = p if posts is None else posts.union(p)
     P["triangles"], P["pads"], P["pivots"] = tris, pd, posts
@@ -358,7 +364,7 @@ def build(c=C):
         top = L["face"] + c["tab_gap"] + c["tab_t"]
         h = top - L["frame_top"]
         x, z = pol(r0 + rad / 2, a)
-        b = blk(x, L["frame_top"] + h / 2, z, rad, h, tan_, a)
+        b = blk(x, L["frame_top"] + h / 2, z, rad, h, tan_, a).cut(cyl(x, z, L["frame_top"], 0.60, 0.0795))      # #10-32 tap from below
         r_in, r_out = R - c["tab_over"], r0 + rad
         x, z = pol((r_in + r_out) / 2, a)
         tab = blk(x, top - c["tab_t"] / 2, z, r_out - r_in, c["tab_t"], tan_, a)

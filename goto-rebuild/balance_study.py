@@ -43,7 +43,7 @@ UNKNOWN = [("birch box (10.7 lb drawn, density and outline assumed)", 2.1, -14.2
            ("mirror (Hubble's figure)", 1.0, -13.95),
            ("cell with hardware", 0.5, -16.7),
            ("two Ds (ply density)", 1.3, -4.8),
-           ("sockets, clamps, collars", 0.7, -4.9),
+           ("corner blocks, clamp plates, levers", 0.7, -4.9),
            ("poles, plugs, pair blocks, shroud, cable", 0.7, 16.0),
            ("cage, spider, secondary, finder, hub", 1.0, 37.0),
            ("focuser", 0.2, 36.8),

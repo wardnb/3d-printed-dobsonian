@@ -2,6 +2,34 @@
 
 Oct 18, 2026 · @Nickolous Ward
 
+## Current design (December 17, 2026)
+
+This section is the design as drawn today. The sections below record how it got there; where they differ, this one is right.
+
+| Part | As drawn |
+| --- | --- |
+| Mirror box | New flat-panel birch box, about 21.7 × 20.0 × 15.2" and 24 lb. It replaces the DobStuff box and is also the mirror’s travel case, with a lid and a bottom cover |
+| Pole corners | One ratchet lever per corner pulls a forked 3/8" plate onto both pole plugs, seating their cones in one 6061 block. Setup is three levers and three knobs |
+| Poles | Six carbon tubes, 1.240" OD, cut about 34.3". Provisional until the focal plane is measured |
+| Focal plane | 13.2" from the secondary. Provisional until the Explore Scientific corrector is measured |
+| Secondary | 3.5", on a ball-and-vee joint with three push screws |
+| Upper cage | Two 1/4" rings, four posts, six diagonal tubes with a bonded plug and one screw at each end |
+| Mirror cell | New 6061 nine-point cell that lifts straight out through the box’s top ring |
+| Bearings | Spoked birch Ds on ball-bearing rollers; rollers on azimuth too, with a brake on each axis |
+| Electronics | Inside the rocker, on the floor at both ends: Servo II, 12 to 24 V boost, MeLE N100 PC, Pegasus Powerbox. A 20 Ah LiFePO4 battery sits on an outside shelf. The Nexus is left off for now |
+| Position | Motor encoders track, the azimuth ring encoder and plate solving give position. No altitude scope encoder |
+| Balance | Tube 100.7 lb, mirror face 10.65" below the altitude axis. A 1 lb brass weight goes on with light eyepieces |
+| Size | Eyepiece 64.3" high at zenith, rocker 15.0" tall, travel 15–90° |
+| Finish | Antique: dark stained birch, satin and black aluminum, brass fittings, an engraved altitude scale |
+
+Focus drift from horizon to zenith adds up to about 0.4 mm, against a 0.5 mm limit. Every number is calculated, not measured. The stiffness of the pole-corner clamps and of the pair blocks is not in any model.
+
+Do not cut the poles, corner blocks, pair blocks, Ds, rocker walls or box yet. They wait for these:
+
+- [ ] Measure the corrector’s focal plane; this fixes the pole length and the machining fixtures
+- [ ] Build and test one pole corner before making three
+- [ ] Weigh the finished tube and find its balance point before cutting the Ds and rocker walls
+
 ## Goals and requirements
 
 Rebuild the 16" f/3.9 DobStuff strut Dob into a visual-first GoTo and tracking scope that holds collimation across the full altitude range. Figures marked *est.* are placeholders until measured.
@@ -21,7 +49,7 @@ The electronics and focuser are already owned; the open purchases are the second
 | --- | --- | --- |
 | Hubble Optics 16" f/4 sandwich primary | Owned | In the DobStuff cell |
 | SiTech Servo Controller II | Owned | 12–28V, 5A min; servo motors + scope encoders |
-| Nexus DSC Pro | Owned | Talks to SiTech over RS232; Wi-Fi to SkySafari |
+| Nexus DSC Pro | Owned | Left off the scope for now |
 | Pittman GM9413 24V 19.7:1 500 CPR | Owned | Higher torque; goes on the harder axis |
 | Pittman GM9213 24V 19.7:1 500 CPR | Owned | Second axis |
 | 1800Destiny 180 Series curved-vane spider | Owned | 10–18" range; ¼-20 center |
@@ -31,7 +59,7 @@ The electronics and focuser are already owned; the open purchases are the second
 | Axis encoders ×2 | To buy | For SiTech S.E. inputs; 8k–32k steps/rev |
 | Nexus–SiTech serial cable | Check | RJ11 to RJ22 |
 | 12V LiFePO4, 10Ah+ | To buy | Must supply 5A; powers both units |
-| R10 roller bearings, 6061 tracks, GT2 belts and pulleys | To buy | Bearings and drive stages (laminate and PTFE pads dropped 2026-11-07) |
+| Ebonystar, PTFE pads, Dyneema or SS cable, GT2 belts and pulleys | To buy | Bearings and drive stages |
 | ¼" 6061 plate, 12–18mm Baltic birch | To buy | Cage, cell, brackets; box, rocker, ground board |
 
 ## Optical design
@@ -90,7 +118,7 @@ Keep the DobStuff mirror cage and rocker layout; replace the three struts and st
 
 - Mirror cage as built: two 3/4" plywood rings, six short tubes between them, two side panels for the bearings, and three 1.25" tube holes through the top ring to mounts on the bottom ring. Short stubs of those tubes stay in the holes, 1" proud, and the truss sockets plug into them.
 - Truss: wide pairs (an octahedron). Three pre-joined pairs of 1" × 0.058" 6061 poles, about 30" long, each pair joined at a block under the cage's lower ring (30/150/270°) and spreading to cone sockets on two neighbouring stubs (90/210/330°). Cone-ended plugs, nine knobs, no tools.
-- Altitude bearings: 14" radius D, two laminated layers of 18 mm Baltic birch, running on R10 ball-bearing rollers at ±30° via a 1/16" 6061 strip on the rim (PTFE pads on Ebony Star until 2026-11-07), doweled so they return to the same place. Drive side carries the GT2 belt and the magnetic tape.
+- Altitude bearings: 14" radius D, two laminated layers of 3/4" Baltic birch, Ebony Star on PTFE pads at ±35°, doweled so they return to the same place. Drive side carries the GT2 belt and the magnetic tape.
 - Rocker and ground board: rocker carries both motors; the ground board gets a 30" ring whose rim carries the azimuth belt and tape.
 - Balance: solved with no counterweight; mirror face 14.6" below the altitude axis, eyepiece about 60.6" at zenith.
 
@@ -132,7 +160,7 @@ Both axes use a GT2 belt glued teeth-out on the rim and a sprung 20T pinion on a
 
 The SiTech runs the motors and reads all four encoders; the Nexus sits on top as the user interface, so no PC is needed at the scope.
 
-&#91;embedded content: control and power wiring · 7 parts\]
+*Diagram: The SiTech drives the motors; the Nexus reads it over serial (control and power wiring · 7 parts)*
 
 - **Connections:** Nexus serial port to SiTech RS232; both scope encoders to the SiTech S.E. inputs, not the Nexus encoder port; encoder step values entered identically in both units.
 - **Power-up order:** SiTech first, then Nexus. If the SiTech loses power, redo the two-star alignment.
@@ -198,7 +226,7 @@ The az drive now runs on the rocker's round floor disc, with the motor and rolle
 
 Everything on the upper cage plugs into a cage hub, so only one trunk of two cables (USB3 and 12 V) runs down the truss. Moving the az drive onto the rocker means nothing electrical crosses the azimuth bearing.
 
-&#91;embedded content: wiring plan · cage hub, one trunk, rocker box\]
+*Diagram: One cable bundle crosses the altitude axis; nothing crosses azimuth (wiring plan · cage hub, one trunk, rocker box)*
 
 | Device | Location | Power | Data |
 | --- | --- | --- | --- |
@@ -364,7 +392,7 @@ What passed: the 17.5" ring ID clears a 1.5° true field without vignetting; the
 
 ## Collimation hold: model results
 
-&#91;embedded content: cage\_fe.py, 2026-10-18 · 7 configurations, each swept 0–90° altitude\]
+*Chart: Focal-point drift from horizon to zenith: v2 spider on 3/8" rings holds 0.12 mm (cage\_fe.py, 2026-10-18 · 7 configurations, each swept 0–90° altitude)*
 
 The number is how far the primary's focus moves across the eyepiece between the horizon and the zenith, with the truss and mirror box taken as rigid. Collimating at 45° halves what you see at either end. The spider change does most of the work; the ring change matters because the hub's position depends on eight anchor points spread round the cage, so any out-of-plane flexure of the rings tilts the secondary. Diagonal braces were tried and made it worse: they stiffened some anchors and not others. Thicker rings help evenly.
 
@@ -448,7 +476,7 @@ Take-down is the reverse; the trunk cable, if it runs inside a pole, stays with 
 
 Near the horizon two poles pull up to 27 lb in tension. A side knob on a brass pad only locks the cone by friction and gives it no axial preload, so those cones could lift and rattle, and the stub could slide up in its holes.
 
-**Fix: an axial preload, now a gib clamp (2026-11-08).** The first version (2026-10-31) was a 1/4-20 stud along the pole axis with a 0.9" thumbwheel nut in a pocket milled in from the socket block's outside face. Checked for reach a week later, it failed: the wheel sat 1.0" inside the block behind a 1.0 × 0.75" opening and could not be gripped, let alone turned to 100 lb. The nut cannot go under the block either, because the pole axis below the cup runs into the stub (0.55–0.69" from its centre), and a quick-release cam on the stud has no room to swing. The replacement keeps the geometry and moves the hand to the outside face: a 1/4-20 × 1" cap screw is screwed head-down into the plug nose with a 1/4" spherical washer set on its head (the screw leans 13° and the gib is horizontal), and hangs through a Ø0.70" hole at the cup apex. A 5/8" steel gib pin slides in a horizontal bore drilled 1.25" in from the block's outside face at the apex level; its forked tip straddles the screw shank and its underside is milled to an 8° wedge that bears on the washer. A 1/4-20 stud knob (Ø1.25") threaded through a 1/8" steel plate on the face pushes the gib in, its tip captive in the gib so backing off withdraws it (about 7 turns between released and tight). 5 in-lb on the knob gives ~100 lb of push and, through the wedge, ~200–300 lb of pull on the cone, self-locking, seven to ten times the worst tension. The machining gets simpler: no pocket, no wedge washer, the apex hole is cut with the cup, and the gib bores are two plain holes from a flat face with no fixture.
+**Fix: an axial preload, now a gib clamp (2026-11-08).** The first version (2026-10-31) was a 1/4-20 stud along the pole axis with a 0.9" thumbwheel nut in a pocket milled in from the socket block's outside face. Checked for reach a week later, it failed: the wheel sat 1.0" inside the block behind a 1.0 × 0.75" opening and could not be gripped, let alone turned to 100 lb. The nut cannot go under the block either, because the pole axis below the cup runs into the stub (0.55–0.69" from its centre), and a quick-release cam on the stud has no room to swing. The replacement keeps the geometry and moves the hand to the outside face: a 1/4-20 × 1" cap screw is screwed head-down into the plug nose with a 1/4" spherical washer set on its head (the screw leans 13° and the gib is horizontal), and hangs through a Ø0.70" hole at the cup apex. A 5/8" steel gib pin slides in a horizontal bore drilled 1.25" in from the block's outside face at the apex level; its forked tip straddles the screw shank and its underside is milled to an 8° wedge that bears on the washer. A 1/4-20 stud knob (Ø1.25") threaded through a 1/8" steel plate on the face pushes the gib in, its tip captive in the gib so backing off withdraws it (about 7 turns between released and tight). 5 in-lb on the knob gives \~100 lb of push and, through the wedge, \~200–300 lb of pull on the cone, self-locking, seven to ten times the worst tension. The machining gets simpler: no pocket, no wedge washer, the apex hole is cut with the cup, and the gib bores are two plain holes from a flat face with no fixture.
 
 **Geometry change.** The socket block grows to 2.1" tall, and the cone apex (the truss node) sits 1.0" above the stub top instead of 0.6". The poles shorten to 37.88" and 37.93" node to node, with the carbon cut at 35.8".
 
@@ -651,15 +679,15 @@ The arm pivots on a 3/8" shoulder bolt 4" from the pinion, on the rim's tangent,
 
 ## Roller bearings replace the PTFE pads (2026-11-07)
 
-Ebony Star is discontinued, and the pad design was marginal anyway: with μ 0.12 (assumed) the PTFE/laminate friction was ~145 in-lb on altitude and ~183 on azimuth, leaving about 1.7× torque margin on the 45 oz-in gearboxes (none at μ 0.2), and because that friction exceeded the tube's imbalance (~25 in-lb) the altitude gear train crossed its backlash at every direction reversal. Both axes now run on steel ball-bearing rollers on aluminium tracks (`roller_study.py`, `rocker.py` with `bearing_kind = "rollers"`; the PTFE version is kept as `"ptfe"`).
+Ebony Star is discontinued, and the pad design was marginal anyway: with μ 0.12 (assumed) the PTFE/laminate friction was \~145 in-lb on altitude and \~183 on azimuth, leaving about 1.7× torque margin on the 45 oz-in gearboxes (none at μ 0.2), and because that friction exceeded the tube's imbalance (\~25 in-lb) the altitude gear train crossed its backlash at every direction reversal. Both axes now run on steel ball-bearing rollers on aluminium tracks (`roller_study.py`, `rocker.py` with `bearing_kind = "rollers"`; the PTFE version is kept as `"ptfe"`).
 
 **Altitude.** Each D rim carries a 1/16" × 5/8" 6061-T6 strip, bent elastically around the 14" radius and epoxy-bonded (strap-clamped while curing; no screw heads under the rollers). Two R10 ball bearings (5/8 × 1-3/8 × 11/32") per side, used as wheels on 5/8" × 1" shoulder bolts, sit at ±30° in 6061 blocks (1.4 × 2.0 × 2.2") that straddle the rocker wall in a notch cut into the wall top (wall top at R + 2.0" over the block's 2" length, 0.5" saddle, two 1/4-20 cross bolts). A 1/8" aluminium tab with a 1/16" PTFE face on each block's outer cheek, 0.05" off the D's outer face, replaces the lateral-stop brackets. Rim bands from the inner face: 0.16" bare, 0.36" GT2 belt, 0.63" roller track, 0.26" magnetic tape; the pinion hub has to be ≤ 12.5 mm because it passes 0.04" under the strip.
 
-**Azimuth.** Four R10 rollers at the floor's corners (45/135/225/315°, r 12.75") in 1.5"-tall blocks, roller side down, hung through cutouts in the rocker floor under 1/8" flange plates, running on a 1/8" 6061 track ring (r 12.25–13.25", four 90° segments with the joints at 45° + k·90°, off the birch ring's joints; #8 flat-heads countersunk flush). Three rollers at the ground board's 90/210/330° stations would have sat under the end boards. The floor rises 1.0" (rocker 16.0" tall, eyepiece 64.2" at zenith). With no pad friction the pivot alone centres the rocker, so the 3/8" bolt-in-a-bushing becomes a 3/8" shoulder bolt in an FR6-2RS flanged ball bearing in a 6061 housing on the floor: 0.005" of pivot play would read as 69" at the azimuth tape.
+**Azimuth.** Four R10 rollers at the floor's corners (45/135/225/315°, r 12.75") in 1.1"-tall blocks hung through cutouts in the rocker floor under 1/8" flange plates, running on a 1/8" 6061 track ring (r 12.25–13.25", four 90° segments with the joints at 45° + k·90°, off the birch ring's joints; #8 flat-heads countersunk flush). Three rollers at the ground board's 90/210/330° stations would have sat under the end boards. The floor rises 0.6" (rocker 15.6" tall, eyepiece 63.8" at zenith). With no pad friction the pivot alone centres the rocker, so the 3/8" bolt-in-a-bushing becomes a 3/8" shoulder bolt in an FR6-2RS flanged ball bearing in a 6061 housing on the floor: 0.005" of pivot play would read as 69" at the azimuth tape.
 
-**Numbers.** Alt roller load 21 lb (static), Hertz contact 75 MPa on 6061 (130 MPa at 3 g; yield 276); the strip on the plywood edge carries 1.3 MPa and gives ~120,000 lb/in of radial support, comparable to the PTFE pad. Az rollers 26 lb each, 82 MPa. Friction: ~11 in-lb altitude (10 N·mm of seal drag per 2RS bearing assumed, plus the tab rubbing on a 2° slope) and ~7 in-lb azimuth. Drive torque 36 in-lb alt → 5 oz-in at the gearbox output, 8.8× margin (was 1.9×); azimuth 20×. The D-to-box joint FE (`bearing_fe.py`) re-run with 0.15" point loads instead of 0.8" pads: windup and fastener loads unchanged, the joint sets them. Rim runout: 0.010" of differential left/right runout tilts the tube 95", smooth with altitude and absorbed by the pointing model.
+**Numbers.** Alt roller load 21 lb (static), Hertz contact 75 MPa on 6061 (130 MPa at 3 g; yield 276); the strip on the plywood edge carries 1.3 MPa and gives \~120,000 lb/in of radial support, comparable to the PTFE pad. Az rollers 26 lb each, 82 MPa. Friction: \~11 in-lb altitude (10 N·mm of seal drag per 2RS bearing assumed, plus the tab rubbing on a 2° slope) and \~7 in-lb azimuth. Drive torque 36 in-lb alt → 5 oz-in at the gearbox output, 8.8× margin (was 1.9×); azimuth 20×. The D-to-box joint FE (`bearing_fe.py`) re-run with 0.15" point loads instead of 0.8" pads: windup and fastener loads unchanged, the joint sets them. Rim runout: 0.010" of differential left/right runout tilts the tube 95", smooth with altitude and absorbed by the pointing model.
 
-**What changes in use.** With ~11 in-lb of friction gravity keeps the altitude train loaded one way, so the gearbox backlash is never crossed at transit or on guide pulses: balance with the lightest eyepiece so every heavier one adds nose-heavy bias, aiming for 20–30 in-lb. The tube no longer stays put when the pinion is lifted, so each cam lever also presses a 1" rubber or cork shoe onto the track (~15 lb normal → ~100 in-lb hold on alt, 1.6 lb at the eyepiece; ~19 lb → 120 in-lb on az); the brake is off whenever the pinion is engaged. Still to draw: brake shoes, the tabs' screws, the pivot housing. To buy: 1-1/2 × 2" 6061 bar (18"), two 1/16 × 5/8 × 48" strips, one 1/8 × 12 × 48" plate, 9 R10 bearings, 8 shoulder bolts, the FR6 pivot bearing; laminate, PTFE pads and contact cement are off the list.
+**What changes in use.** With \~11 in-lb of friction gravity keeps the altitude train loaded one way, so the gearbox backlash is never crossed at transit or on guide pulses: balance with the lightest eyepiece so every heavier one adds nose-heavy bias, aiming for 20–30 in-lb. The tube no longer stays put when the pinion is lifted, so each cam lever also presses a 1" rubber or cork shoe onto the track (\~15 lb normal → \~100 in-lb hold on alt, 1.6 lb at the eyepiece; \~19 lb → 120 in-lb on az); the brake is off whenever the pinion is engaged. Still to draw: brake shoes, the tabs' screws, the pivot housing. To buy: 1-1/2 × 2" 6061 bar (18"), two 1/16 × 5/8 × 48" strips, one 1/8 × 12 × 48" plate, 9 R10 bearings, 8 shoulder bolts, the FR6 pivot bearing; laminate, PTFE pads and contact cement are off the list.
 
 ## Truss joint blocks: machining (2026-10-31)
 
@@ -669,4 +697,23 @@ Found while detailing: the carbon tubes were bonded only 0.43" into the pair blo
 
 ## Predictions register (2026-11-07)
 
-Everything the models predict that the finished scope can confirm is collected in `docs/predictions.md`, each line with its assumptions, the script that produced it, how to measure it, and a blank Measured column. Headline numbers (horizon-to-zenith unless stated): cage + spider 0.012 mm; truss 0.038 mm with ideal joints (0.29 mm if the joints were only 20,000 lb/in), lateral mode 93 Hz; mirror box +0.012–0.016 mm; primary lateral shift 0.008 mm; whole scope ≈ 0.2–0.25 mm of the 0.5 mm budget; Waypoint 0.70′; alt windup 0.058″/in-lb at 15°; friction ~11 in-lb alt / ~7 az; drive margin 8.8× / 20×; backlash ~32″ never crossed while the alt bias is kept; slew 12–13°/s; support figure 1.0 nm RMS; tube 74.3 lb. Weakest inputs: plywood moduli, truss joint stiffness, seal drag and brake μ, the sandwich's plate rigidity; thermal focus shift of the aluminium cage against the carbon poles is not yet modelled.
+Everything the models predict that the finished scope can confirm is collected in `docs/predictions.md` in the repo, each line with its assumptions, the script that produced it, how to measure it, and a blank Measured column. The headline numbers, all for the horizon-to-zenith sweep unless stated:
+
+| What | Predicted | Measure with |
+| --- | --- | --- |
+| Upper cage + spider drift | 0.012 mm (0.009 after collimating at 45°) | Laser in the focuser at 15/45/90° |
+| Truss drift, ideal joints | 0.038 mm (0.027 after 45°); 0.29 mm if the joints were only 20,000 lb/in | Same, with a dial indicator on the cage ring as a cross-check |
+| Truss lateral mode | 93 Hz carbon (35 Hz with soft joints) | Rap the cage, time the wobble on a star |
+| Mirror box as built | +0.012–0.016 mm over a rigid box | Remainder of the full-tube laser test |
+| Primary lateral shift in the new cell | 0.008 mm | Indicator on the mirror edge |
+| Whole scope | ≈ 0.2–0.25 mm of the 0.5 mm budget | Barlowed laser at 15/45/90°, repeat after three cage off/on cycles |
+| Waypoint vs main axis | 0.70′ | Plate-solve both at 15/45/90° |
+| Tube windup at the alt pinion | 0.058 / 0.021 ″ per in-lb at 15° / 45° (×2 if the D bolts slip) | 5 lb hung at the eyepiece with the pinion locked: \~19″ at 15° |
+| Friction | \~11 in-lb alt, \~7 az (was 145 / 183 with PTFE) | Luggage scale: \~0.2 lb to start the tube at the eyepiece |
+| Drive margin | 8.8× alt, 20× az on 45 oz-in gearboxes | Motor current tracking and slewing |
+| Backlash | \~32″ on the sky, never crossed on alt while the 20–30 in-lb bias is kept | Track through transit at high power |
+| Slew | 12–13°/s | Stopwatch a 90° slew |
+| Support figure | 1.0 nm RMS (9-point) | Star test zenith vs 45° |
+| Weights | tube 74.3 lb, cage metal 9.3, each D 6.6, cell 4.9, rocker 28 (assumed) | Bathroom scale |
+
+The weakest inputs, in order: plywood moduli (assumed, ±20–30%), truss joint stiffness (the whole budget turns on it), bearing seal drag and brake μ, the sandwich mirror's plate rigidity. Thermal focus shift of the aluminium cage against the carbon poles (\~0.1 mm per 10 °C) is not yet modelled.

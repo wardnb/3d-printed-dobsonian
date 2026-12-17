@@ -8,12 +8,22 @@
   "carrier": {
    "lb": 0.267,
    "cg_x": 0.818,
-   "cg_y": 0.367
+   "cg_y": 0.366
   },
   "body": {
-   "lb": 0.48,
-   "cg_x": 0.536,
-   "cg_y": 1.44
+   "lb": 0.47,
+   "cg_x": 0.527,
+   "cg_y": 1.443
+  },
+  "carrier_screws": {
+   "lb": 0.017,
+   "cg_x": 0.826,
+   "cg_y": 0.826
+  },
+  "carrier_dowels": {
+   "lb": 0.003,
+   "cg_x": 0.687,
+   "cg_y": 0.687
   },
   "vee_plate": {
    "lb": 0.254,
@@ -47,9 +57,9 @@
   }
  },
  "hanging_lb": 1.866,
- "hanging_cg_x": 0.488,
- "hanging_cg_y": 0.84,
- "extra_lb_assumed": 0.05,
+ "hanging_cg_x": 0.489,
+ "hanging_cg_y": 0.836,
+ "extra_lb_assumed": 0.04,
  "ball_plane_y": 2.4768,
  "r_push": 1.05,
  "push_ang": [

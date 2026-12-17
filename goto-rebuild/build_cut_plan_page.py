@@ -31,12 +31,14 @@ BARS = [
     # Midwest and OnlineMetals prices checked 2-3 Nov 2026 (plates and the 3" round / 1-3/4 square from Midwest, the rest from OnlineMetals) (their per-piece cut fee is ~$7.50, so fewer, longer pieces win; a 72" piece of
     # 3/4" square costs less than a 48" one). 6061-T6 throughout.
     dict(id="sq34", stock="6061 square bar 3/4\" × 3/4\"", order="48\"", cuts="4 × 7.50\" + 3 × 4.15\"", parts="Upper cage posts; cell guard posts milled down to 1/2\" square"),
-    dict(id="fl34x114", stock="6061 flat bar 3/4\" × 1 1/4\"", order="36\"", cuts="3 × 1.20\" + 6 × 0.60\" + 2 × 7.50\" + 6\"", parts="Diagonal node (3) and clevis (6) blocks; focuser rails ripped to 1/2\" × 3/4\" (the 6\" once meant for wedge washers is spare)"),
+    dict(id="fl34x114", stock="6061 flat bar 3/4\" × 1 1/4\"", order="36\"", cuts="2 × 7.50\"", parts="Focuser rails ripped to 1/2\" × 3/4\" (sheet 10); the node and clevis blocks are gone since 2026-12-17, so ~20\" is spare"),
     dict(id="rd12", stock="6061 round bar 1/2\"", order="12\"", cuts="3 × 0.90\"", parts="Cell pivot posts (0.90\" since 2026-12-12: they stand on the arm bars; tap 1/4-20 in the bottom)"),
     # cell stiffening bars (2026-12-12, cell_frame_fe.py): not yet ordered
     dict(id="fl12x34", stock="6061 flat bar 1/2\" × 3/4\"", order="36\"", cuts="3 × 6.20\" + 2 × 2.75\" (mitre to fit)", parts="Cell frame stiffening bars, on edge on top of the 1/2\" frame: one per arm, two braces to the load posts; epoxy + #10-32 FHCS from below"),
     dict(id="rd78", stock="6061 round bar 7/8\"", order="12\"", cuts="2 × 3.0\" + 2 × 2.6\"", parts="Side strut ends (2026-12-15): turned shank 0.8\" long to fit the 5/8 tube bore, head mitred to the wood face, tapped 1/4-20 square to the mitre. Not yet ordered"),
-    dict(id="tube58", stock="6061-T6 drawn round tube 5/8\" OD × 0.058\" wall", order="72\"", cuts="6 × 9.27\" + 2 × 6.98\"", parts="Upper cage diagonals; the last 14\" makes the two side struts (D tip to box) (OnlineMetals has 0.058\"; Midwest only 0.065\")"),
+    dict(id="tube58", stock="6061-T6 drawn round tube 5/8\" OD × 0.058\" wall", order="72\"", cuts="6 × 7.50\" + 2 × 6.98\"", parts="Upper cage diagonals (between the plug shoulders, sheet 11); another 14\" makes the two side struts (D tip to box) (OnlineMetals has 0.058\"; Midwest only 0.065\")"),
+    dict(id="rd34", stock="6061 round bar 3/4\"", order="36\"", cuts="12 × 2.4\"", parts="Diagonal end plugs (sheet 11): shank turned to the tube bore, foot cut at 38.6° off square, tapped 1/4-20. Not yet ordered"),
+    dict(id="brass", stock="Brass round 1-3/4\" and strip 1/16 × 3/4\"", order="1-1/2\" and 3\"", cuts="1 × 1.38\"; 1 × 2.2\"", parts="Ballast weight, 1.0 lb (sheet 11); altitude pointer. Not yet ordered"),
     dict(id="smallal", stock="6061 offcuts for the drive blocks (sheets 5-8)", order="see cuts", cuts="3/4 plate 1.7 × 1.5 (az cam bracket); 1/2 plate 3\" dia (pivot plate); 1 × 1 bar ~12\" (spring, tail, park, striker, follower blocks, brake shoes: check the 1.15 × 0.90 × 2.30 park block); 1-1/2 round × 0.4 (bearing housing); 3/16 plate offcut (az brake bracket)", parts="Small machined blocks; every size is on drawing sheets 5-8. Not yet ordered"),
     dict(id="angles", stock="6061 angle: 2 × 2 × 1/4 and 3/4 × 3/4 × 1/8", order="1\" and 2\"", cuts="1 × 1.00\"; 1 × 1.40\"", parts="Azimuth arm's wall angle; azimuth spring anchor. Not yet ordered"),
     dict(id="rods", stock="Ground steel rod 3/8\" and 1/4\"; 1/2\" brass rod", order="12\" each", cuts="3/8: 1.91 + 1.42; 1/4: 3.12; brass: 1.30 + 0.25", parts="Altitude arm pivot stud, azimuth cam shaft, altitude guide rod, clutch grip (sheet 9). Not yet ordered"),
@@ -65,7 +67,7 @@ def B(id, item, n, spec, when, src=""):
 
 BUY = [
     dict(group="Truss and joints", items=[
-        B("turn", "Turning job: cone plugs (only if not made in-house)", 1, "12 plugs from the pole_plug STEP, 6061; skip if the rotary-axis trial plug seats well. Plug shank is sized to a 1.126\" bore: send the measured carbon bore with the order. Spigots are milled on the AltMill", "measure", "local shop / Xometry"),
+        B("turn", "Turning job: pole plugs (only if not made in-house)", 1, "6 plugs from out/corner_clamp/pole_plug_x6.step (sheet 3), 6061; skip if the rotary-axis trial plug seats well. Shank 1.100\" for the first tube measured: measure the other five bores first", "measure", "local shop / Xometry"),
         B("pin14x34", "Steel dowel pin 1/4\" × 3/4\"", 3, "Pair block locating dowels (reamed 0.250\")", "now", "McMaster"),
         B("cornerlever", "Ratcheting clamp lever, 1/4-20 female, ~2-1/2\" handle (Kipp / Vlier type) + 1/4-20 threaded rod + washers", 3, "Corner clamps: one lever per corner pulls both poles down through a 3/8\" plate. Stud in a steel thread insert in the block", "test", "McMaster"),
         B("bar38", "6061 flat bar 3/8 × 2-1/2 × 13\"", 1, "Three corner clamp plates (corner_clamp_plate DXF); 1/4\" was too weak", "now", "OnlineMetals"),
@@ -74,13 +76,15 @@ BUY = [
         B("epoxy", "Structural epoxy + gun + nozzles", 1, "3M DP420 or DP460 (50 ml cartridges, 3): plugs in poles, poles in pair blocks, corner blocks on the ring, and the 1/16\" roller track strips on the D rims", "now", ""),
     ]),
     dict(group="Upper cage, spider, finder", items=[
-        B("cage14", "1/4-20 stainless FHCS / SHCS assortment", 1, "~24 screws: 8 ring-to-post, 6 diagonal node, 4 focuser rails, 4 focuser board screws; buy 5/8\" and 3/4\" lengths", "now", "McMaster / Bolt Depot"),
-        B("cage10", "#10-32 stainless assortment", 1, "~30: 4 vane tension studs (+ nuts, washers), 12 diagonal clevis pins/bolts with nyloc nuts, 6 clevis-to-post, 4 finder cradle FHCS through the mirror box boards (#10-32 x 1-1/4) + cradle screws", "now", ""),
+        B("cage14", "1/4-20 stainless FHCS / SHCS assortment", 1, "~32 screws: 8 ring-to-post, 12 diagonal ends (10 SHCS + 2 FHCS, 5/8\"), 4 focuser rails, 4 focuser board screws; buy 5/8\" and 3/4\" lengths", "now", "McMaster / Bolt Depot"),
+        B("cage10", "#10-32 stainless assortment", 1, "~30: 4 vane tension studs (+ nuts, washers), 4 finder cradle FHCS through the mirror box boards (#10-32 x 1-1/4) + cradle screws", "now", ""),
         B("setscr", "#10-32 ball-point set screws", 6, "Finder tilt plate (3) and yaw yoke (2) + spare", "now", "McMaster"),
         B("shoe", "Synta-style metal finder shoe", 1, "For the Waypoint (WO slide base); drill the tilt plate to the shoe you get", "now", ""),
         B("shroud", "Light shroud: four-way stretch black Lycra, about 1.25 yd of 60\" width + 4 yd of 1/2\" elastic", 1, "Sock from the cage's lower ring to the box's top ring (soft_parts.py): cut 58\" round the top, 64\" round the bottom, 42\" long (10 % under size), elastic hems; the top must go round the OUTSIDE of the ring, not the pair blocks", "later", ""),
         B("cables", "USB3 cables 0.75 m (rocker lead) + 2 m (tube trunk) with a coupler; powered USB3 hub (now on the finder cradle on the mirror box); USB3 1 m finder cable + 0.3 m camera patch lead; 2-conductor 18 AWG (12 V) and 22 AWG (heater) 3 m each with an inline connector pair; two 3/8 x 2 in aluminium standoffs + two 1/4-20 threaded inserts (trunk posts); adhesive tie mounts; 3 hook-and-loop wraps", 1, "Rocker lead: panel -> post under the plain wall's front horn tip -> 16 in free span -> connectors at the tip of a post on the plain-side D at the altitude axis (the span twists, its length never changes). Tube trunk: from there over the D's straight edge, up a pole, to the hub on the cage's lower ring. All drawn as solids (cables.py) and swept; lengths in out/audit/soft_parts.json; SiTech motor cables need 60 and 52 in: check the supplied length", "later", ""),
         B("baffle", "Black Kydex or ABS sheet 0.04\" × 8 × 20\" + 8 × #6-32 × 3/4 screws", 1, "Cage baffle opposite the focuser (upper_cage.baffle): bent to r 8.38, ±65°, on eight printed clips (four per ring, #6-32 tapped in the rings); two slots from the sky edge pass the 45° and 315° vanes", "later", ""),
+        B("rollpin", "3/32 × 3/8\" stainless roll pins", 1, "8, two per spider vane in the hub (sheet 12)", "now", "McMaster"),
+        B("secscr", "#8-32 × 1/2\" SHCS (3) + 1/8 × 1/2\" dowel pins (2)", 1, "Secondary body to carrier, from the body side (sheet 12)", "now", "McMaster"),
         B("helicoil", "Helicoil kit 1/4-20, 1 D inserts (STI tap, 17/64 drill)", 1, "Three in the cage's lower ring for the pair-block studs: a thread used at every setup must not be cut straight into cast plate", "now", "McMaster"),
     ]),
     dict(group="Optics", items=[

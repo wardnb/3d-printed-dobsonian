@@ -2,10 +2,11 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one-screen viewer on top, a scrolling drawing sheet underneath. Engineering-sheet feel: condensed display face, tabular numbers, brass accent taken from the pads. */
+/* Layout: one-screen viewer on top, a scrolling drawing sheet underneath. Engineering-sheet feel: condensed display face, tabular numbers, brass accent taken from the clamp plate. */
 :root {
   --bg: #e9ebee; --paper: #f6f7f8; --ink: #1c2330; --muted: #5b6676; --line: #c6ccd5;
   --accent: #b8862b; --accent-ink: #7a5712; --alu: #9aa3ad; --carbon: #1a1d22; --scene: #dde1e6;
+  --s-alu: #aeb6bf; --s-plug: #dfe3e8; --s-carbon: #1a1d22; --s-brass: #cc9e40; --s-steel: #5d6673; --s-knob: #2a2d33; --s-birch: #dbb880; --s-edge: #4d5661;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -27,6 +28,7 @@ header .sub { color: var(--muted); font-size: 14px; }
 .stage { position: relative; height: 58dvh; min-height: 320px; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--scene); touch-action: none; }
 .stage canvas { display: block; width: 100%; height: 100%; }
 .stage .msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--mono); font-size: 13px; padding: 16px; text-align: center; }
+.stage .msg[hidden] { display: none; }
 .hint { position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 14px; }
 .sheet h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0; letter-spacing: .01em; }
@@ -40,6 +42,9 @@ header .sub { color: var(--muted); font-size: 14px; }
 .diagram svg { display: block; max-width: 100%; height: auto; }
 .diagram text { font-family: var(--body); font-size: 13px; fill: var(--ink); }
 .diagram .lbl { fill: var(--muted); }
+.diagram .tags circle { fill: var(--paper); stroke: var(--accent); stroke-width: 2.5; }
+.diagram .tags text { font-family: var(--mono); font-size: 26px; text-anchor: middle; }
+.keys { margin: 0; padding-left: 1.6em; columns: 2 220px; column-gap: 28px; } .keys li::marker { color: var(--accent-ink); font-family: var(--mono); }
 .diagram .mono { font-family: var(--mono); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -52,8 +57,9 @@ header .sub { color: var(--muted); font-size: 14px; }
 
   <div class="chips" role="group" aria-label="View">
     <button class="chip" data-view="full" aria-pressed="true">Whole truss</button>
-    <button class="chip" data-view="socket" aria-pressed="false">Socket</button>
+    <button class="chip" data-view="corner" aria-pressed="false">Corner</button>
     <button class="chip" data-view="section" aria-pressed="false">Cut-away</button>
+    <button class="chip" data-view="open" aria-pressed="false">Opened</button>
     <button class="chip" data-view="pair" aria-pressed="false">Pair block</button>
   </div>
 
@@ -65,94 +71,60 @@ header .sub { color: var(--muted); font-size: 14px; }
   <div class="legend">
     <span style="--sw:#b7bec7">6061 aluminium</span>
     <span style="--sw:#1a1d22">carbon tube</span>
-    <span style="--sw:#cc9e40">stud / dowel</span>
-    <span style="--sw:#9d9fa5">45 mm stub</span>
+    <span style="--sw:#cc9e40">clamp plate (drawn brass, made in 6061)</span>
+    <span style="--sw:#2a2d33">lever / knob</span>
     <span style="--sw:#dbb880">plywood ring</span>
   </div>
 
   <section class="sheet" id="caption"></section>
 
   <section class="sheet">
-    <h2>Section through one cone joint</h2>
-    <p>Drawn along the pole axis. The pole hangs from the cage at the top and seats in the socket block at the bottom. Scale in inches.</p>
+    <h2>Section through one corner</h2>
+    <p>Cut along both pole axes, straight from the 3D model. Each pole ends in a plug with a 60° cone. The plate sits on a rounded lip on each plug, and one lever in the middle pulls it down, so both cones seat in the same block.</p>
     <div class="diagram">
-      <svg viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Section through a cone joint: carbon tube with a bonded aluminium plug ending in a 60 degree cone, seated in a countersunk cup in the socket block; a cap screw in the plug nose hangs through the cup apex and a horizontal gib pin, pushed in by a knob on the block's outside face, wedges under its washer and pulls the cone into the cup; the block's spigot sits in the 45 mm (1.77 inch) stub tube, held by clamp collars.">
-        <!-- stub tube under the block -->
-        <rect x="203" y="400" width="9" height="70" fill="#9d9fa5"/>
-        <rect x="388" y="400" width="9" height="70" fill="#9d9fa5"/>
-        <!-- block + spigot -->
-        <path d="M150 200 H450 V400 H385 V445 H215 V400 H150 Z" fill="#b7bec7" stroke="#6c7682" stroke-width="1.5"/>
-        <!-- cup (cut) -->
-        <path d="M231 200 L300 320 L369 200 Z" fill="var(--scene)" stroke="#6c7682" stroke-width="1.2"/>
-        <!-- apex hole for the head screw + gib bore in from the outside face -->
-        <rect x="282" y="300" width="36" height="78" fill="var(--scene)" stroke="#6c7682" stroke-width="1"/>
-        <rect x="300" y="305" width="150" height="32" fill="var(--scene)" stroke="#6c7682" stroke-width="1"/>
-        <!-- carbon tube -->
-        <rect x="231" y="20" width="7" height="136" fill="#1a1d22"/>
-        <rect x="362" y="20" width="7" height="136" fill="#1a1d22"/>
-        <!-- plug: shank in tube, shoulder, cone -->
-        <rect x="238" y="20" width="124" height="136" fill="#d9dde2" stroke="#6c7682" stroke-width="1"/>
-        <path d="M231 156 H369 V200 L322 282 H278 L231 200 Z" fill="#d9dde2" stroke="#6c7682" stroke-width="1.2"/>
-        <!-- epoxy line -->
-        <rect x="236" y="20" width="2.5" height="136" fill="#cc9e40"/>
-        <rect x="361.5" y="20" width="2.5" height="136" fill="#cc9e40"/>
-        <!-- head screw (1/4-20 SHCS, head down) with a spherical washer, gib pin, retainer plate, knob -->
-        <rect x="295" y="282" width="10" height="60" fill="#cc9e40" stroke="#7a5712" stroke-width="1"/>
-        <rect x="286" y="342" width="28" height="12" fill="#cc9e40" stroke="#7a5712" stroke-width="1"/>
-        <rect x="284" y="332" width="32" height="10" fill="#8f98a3" stroke="#4d5661" stroke-width="1"/>
-        <path d="M318 308 H440 V334 H330 L318 331 Z" fill="#8f98a3" stroke="#4d5661" stroke-width="1"/>
-        <rect x="448" y="296" width="8" height="50" fill="#5d6673"/>
-        <rect x="456" y="316" width="30" height="10" fill="#2a2d33"/>
-        <rect x="486" y="300" width="22" height="42" rx="4" fill="#2a2d33"/>
-        <!-- node -->
-        <circle cx="300" cy="320" r="3.5" fill="#b8862b"/>
-        <!-- dimension: 60 deg -->
-        <path d="M262 253 A45 45 0 0 1 338 253" fill="none" stroke="#b8862b" stroke-width="1" stroke-dasharray="3 3"/>
-        <text x="345" y="262" class="mono" fill="#b8862b">60°</text>
-        <!-- labels -->
-        <text x="20" y="60" class="lbl">1.25 × 0.062 carbon tube</text>
-        <path d="M165 55 L231 55" stroke="var(--muted)" stroke-width="1"/>
-        <text x="20" y="110">6061 plug, bonded</text>
-        <text x="20" y="128" class="mono">1.75 in in the bore</text>
-        <path d="M150 112 L238 112" stroke="var(--muted)" stroke-width="1"/>
-        <text x="20" y="178">shoulder, flush</text>
-        <path d="M118 174 L231 174" stroke="var(--muted)" stroke-width="1"/>
-        <text x="20" y="225">cup machined</text>
-        <text x="20" y="243">in the block</text>
-        <path d="M120 230 L240 215" stroke="var(--muted)" stroke-width="1"/>
-        <text x="470" y="250" class="lbl">1/4-20 SHCS in the plug nose,</text>
-        <text x="470" y="268" class="lbl">head down, spherical washer</text>
-        <path d="M466 256 L306 300" stroke="var(--muted)" stroke-width="1"/>
-        <text x="470" y="372" class="lbl">gib pin, 8° wedge under the</text>
-        <text x="470" y="390" class="lbl">washer; knob on the face pushes it</text>
-        <path d="M466 378 L400 336" stroke="var(--muted)" stroke-width="1"/>
-        <text x="20" y="300">cone apex: the node</text>
-        <path d="M160 296 L297 318" stroke="var(--muted)" stroke-width="1"/>
-        <text x="470" y="420">spigot bonded</text>
-        <text x="470" y="438">into the stub</text>
-        <path d="M466 426 L388 430" stroke="var(--muted)" stroke-width="1"/>
-        <text x="20" y="440" class="lbl">45 × 2.5 mm DobStuff tube,</text>
-        <text x="20" y="458" class="lbl">clamp collars on the box ring</text>
-        <path d="M190 445 L203 440" stroke="var(--muted)" stroke-width="1"/>
+      <svg viewBox="-290 -470 580 660" width="580" height="660" role="img" aria-label="Section through one corner: two carbon poles with bonded aluminium plugs, 60 degree cones seated in one corner block on the box's birch top ring, and a plate pulled down on both plugs' lips by a lever on a central stud">
+__SECTION__
+        <g class="tags">
+          <circle cx="-214" cy="-372" r="19"/><text x="-214" y="-363">1</text>
+          <circle cx="178" cy="-330" r="19"/><text x="178" y="-321">2</text>
+          <circle cx="-163" cy="-147" r="19"/><text x="-163" y="-138">3</text>
+          <circle cx="212" cy="-160" r="19"/><text x="212" y="-151">4</text>
+          <circle cx="0" cy="-215" r="19"/><text x="0" y="-206">5</text>
+          <circle cx="-60" cy="40" r="19"/><text x="-60" y="49">6</text>
+          <circle cx="108" cy="-30" r="19"/><text x="108" y="-21">7</text>
+          <circle cx="-200" cy="125" r="19"/><text x="-200" y="134">8</text>
+        </g>
       </svg>
     </div>
+    <ol class="keys">
+      <li>carbon pole</li><li>aluminium plug, glued in</li><li>rounded lip on the plug</li><li>clamp plate</li>
+      <li>ratchet lever on its stud</li><li>corner block</li><li>60° cone in its cup</li><li>birch top ring of the box</li>
+    </ol>
   </section>
 
   <section class="sheet">
     <h2>Why it holds collimation</h2>
-    <p>A pin in a hole always has clearance, and the truss analysis puts the whole error budget in that clearance: a 5,000 lb/in joint drifts a millimetre from horizon to zenith. A cone in a cup has no clearance by construction: it self-centres and the load spreads over the whole conical face. But near the horizon two poles are in tension, up to 27 lb, and one socket is pulled up by 46 lb, so gravity alone cannot keep the cones seated. A cap screw in each plug's nose hangs through the cup apex; a horizontal steel gib pin, pushed in by a 1.25 inch knob on the block's outside face, wedges under the screw's washer (8°, self-locking) and pulls the cone into the cup with roughly 200–300 lb from 5 in-lb of hand torque, far more than the worst tension, so the joint stays closed and stiff at every altitude. (The first version put a thumbwheel on a stud inside a pocket in the block; it could not be reached, let alone turned hard enough.) Above 50,000 lb/in per socket the joints stop mattering (the mirror-box model shows 0.03 mm or less); a preloaded cone is far stiffer than that.</p>
+    <p>A pin in a hole always has some play, and play shows up directly as lost collimation. A cone in a cup has none: it centres itself. Near the horizon, though, two of the poles are pulled upward, with up to 46 lb on one corner, so the cones have to be held down.</p>
+    <p>One lever per corner does that for both poles. A 15 lb push on the lever gives about 375 lb on each cone, eight times the worst uplift. The plate bears on the aluminium plug itself, so none of the clamp force goes through the glue joint in the pole.</p>
+    <p>The 15 lb push and the friction in the thread are assumed values. Build and test one corner before cutting all three.</p>
     <dl class="spec">
-      <dt>Pole, node to node</dt><dd>PROVISIONAL (13 Dec): 36.61 in to the point socket, 36.68 in to the back sockets, for a focus 13.2 in from the secondary. Final only after the coma corrector is bought and measured.</dd>
-      <dt>Carbon tube cut length</dt><dd>DO NOT CUT YET. Provisional 35.18 in (to the point socket) and 35.25 in (to the back sockets), two poles per 72 in tube; 1.08 in of each tube is bonded into its pair block. Tube: Rock West 45562, 1.125 ID × 1.24 OD, unidirectional (ordered 3 Nov)</dd>
-      <dt>Plug shank, for a 1.126 in bore</dt><dd>1.120 in</dd>
+      <dt>To tighten at setup</dt><dd>3 levers, 3 knobs</dd>
+      <dt>Clamp force per pole, 15 lb on the lever</dt><dd>375 lb</dd>
+      <dt>Worst uplift at one corner</dt><dd>46 lb</dd>
+      <dt>Peak stress in the clamp plate</dt><dd>19 of 40 ksi</dd>
+      <dt>Corner block</dt><dd>3.6 × 2.0 × 1.7 in</dd>
       <dt>Cone, included angle</dt><dd>60°</dd>
-      <dt>Cup depth, apex to rim</dt><dd>1.08 in</dd>
-      <dt>Cups per socket, spaced on the tangent</dt><dd>2 at ±0.8 in</dd>
-      <dt>Socket spigot, in the 40 mm stub bore</dt><dd>1.569 × 1.5 in, a separate turned part bolted (1/4-20) and bonded to the block</dd>
-      <dt>Socket block</dt><dd>3.6 × 2.0 × 2.1 in, cone apex 1.0 in above the stub</dd>
-      <dt>Things to turn at setup</dt><dd>6 gib knobs (about 7 turns each) + 3 pair-block knobs</dd>
-      <dt>Worst pole tension (horizon)</dt><dd>27 lb; worst socket uplift 46 lb</dd>
-      <dt>Truss drift after 45° collimation, preloaded joints</dt><dd>0.03 mm</dd>
+      <dt>Plug shank in the pole</dt><dd>__SHANK__ in</dd>
+    </dl>
+  </section>
+
+  <section class="sheet">
+    <h2>Pole lengths: do not cut yet</h2>
+    <p>These lengths assume the focus sits __LF__ in from the secondary mirror. The real distance is known only after the coma corrector is measured, and then the poles, corner blocks and pair blocks can be cut.</p>
+    <dl class="spec">
+      <dt>Carbon, cut length (provisional)</dt><dd>__CUT__ in</dd>
+      <dt>Cone to pair-block centre</dt><dd>__NODE__ in</dd>
+      <dt>Poles per 72 in tube</dt><dd>2</dd>
     </dl>
   </section>
 </div>
@@ -167,10 +139,11 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const CAPTIONS = {
-  full: { h: "Whole truss, three pairs", p: "Each pair is two carbon poles bonded permanently into one block that hangs under the cage's lower ring on a single knob. The poles spread 60° each way to the socket blocks on the three stubs left in the mirror box, so every socket receives one pole from each neighbouring pair. Six cones pulled in by gib knobs below, three knobs above." },
-  socket: { h: "Socket block on a stub", p: "An aluminium block on a turned spigot (bolted and bonded to the block, so the block is short enough to machine on the AltMill) bonded into the 45 mm (1.77 inch) DobStuff stub, 40 mm bore. Two countersunk cups, 0.8 inch either side of the stub's centre, point up along the two poles that meet here. A 1/4-20 cap screw in each plug's nose hangs through a 0.70 inch hole at the cup apex; a 5/8 inch steel gib pin in a horizontal bore from the outside face, driven by a knob on that face, wedges under the screw's washer and pulls the cone into its cup, so it stays seated when the pole goes into tension near the horizon. Two clamp collars, one above and one below the box's top ring, stop the stub sliding in its holes, and a 1/4 inch steel pin drilled radially in from the edge of the mirror board through both walls of the stub holds its bottom end, so the stub is fixed at both boards (twice as stiff as at the top ring only)." },
-  section: { h: "Cut-away through the cups", p: "Sectioned on the vertical plane through the stub's centre. The plug's cone sits fully in the cup with the shoulder flush at the block's top face; the cap screw hangs from the plug nose through the apex hole, and the gib bore crosses under it from the outside face. The block's underside bears on the stub's end face; the spigot, bolted up into the block from below, locates it and takes the side and uplift loads into the stub and the mirror board." },
-  pair: { h: "Pair block under the cage", p: "The two poles are bonded 1.33 inch deep into blind bores cut along the pole angles; the bore floor sets each pole's length, and a small vent over each floor lets the epoxy breathe. The pair comes out of the car as one rigid V. A stud 0.45 inch inboard of centre (on the centre it would break into both bores) and one dowel locate the block on the ring; a knob on the stud holds it. The block's top face is the ring's mirror-side face." },
+  full: { h: "Whole truss, three pairs", p: "Each pair is two carbon poles bonded for good into one block that hangs under the upper cage on a single knob. The poles spread to the three corner blocks on top of the mirror box, so each corner takes one pole from each neighbouring pair." },
+  corner: { h: "Corner, clamped", p: "The aluminium block is screwed and glued to the box's top ring and has two cone-shaped cups. A forked plate sits on the lips of both pole plugs. Turning the one ratchet lever pulls the plate down and seats both cones." },
+  section: { h: "Cut-away along the poles", p: "The front half is removed on the plane through both pole axes. The cones touch their cups all round, and the plate bears on the rounded lips just above the block." },
+  open: { h: "Corner, opened", p: "With the lever loosened, the plate slides 0.8 in toward the middle of the box and clears both plugs, so the pair lifts straight out. The plate stays captive on the stud, so there is nothing loose to drop in the dark." },
+  pair: { h: "Pair block under the cage", p: "Both poles are bonded 1.08 in deep into blind holes; the bottom of each hole sets the pole's length. A small vent lets the glue breathe. One knob on an extension, low enough for a hand between the poles, and one dowel hold the block to the cage." },
 };
 
 const stage = document.getElementById("stage"), msg = document.getElementById("msg"), cap = document.getElementById("caption");
@@ -208,11 +181,12 @@ async function load(name) {
   for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
   const g = await new Promise((res, rej) => loader.parse(buf.buffer, "", res, rej));
   g.scene.traverse(o => { if (o.isMesh && o.material) { o.material.metalness = 0.15; o.material.roughness = 0.6; o.material.side = THREE.DoubleSide; } });
+  g.scene.rotation.x = Math.PI / 2;   // the models are drawn Y-up; the exporter assumes Z-up
   cache[name] = g.scene; return g.scene;
 }
 
 let current = null;
-const VIEWS = { full: "joints_full", socket: "socket_detail", section: "socket_section", pair: "pair_detail" };
+const VIEWS = { full: "joints_full", corner: "corner", section: "corner_section", open: "corner_open", pair: "pair_detail" };
 async function show(view) {
   for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
   cap.innerHTML = "<h2>" + CAPTIONS[view].h + "</h2><p>" + CAPTIONS[view].p + "</p>";
@@ -224,8 +198,8 @@ async function show(view) {
     const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const r = size.length() / 2;
     controls.target.copy(c);
-    const dir = view === "full" ? new THREE.Vector3(0.9, 0.5, 1.1) : view === "section" ? new THREE.Vector3(0.15, 0.35, 1.0) : new THREE.Vector3(1.0, 0.7, 1.3);
-    camera.position.copy(c).add(dir.normalize().multiplyScalar(r * (view === "section" ? 1.9 : 2.3)));
+    const dir = new THREE.Vector3(...({ full: [0.9, 0.35, 1.2], corner: [0.7, 0.75, 1.3], section: [-0.12, 0.3, -1], open: [0.9, 1.0, -0.9], pair: [0.7, -0.5, 1.2] })[view]);
+    camera.position.copy(c).add(dir.normalize().multiplyScalar(r * (view === "full" ? 3.0 : 2.5) * Math.max(1, 1.15 / camera.aspect)));
     camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
     controls.update();
     msg.hidden = true;
@@ -233,6 +207,6 @@ async function show(view) {
 }
 for (const b of document.querySelectorAll(".chip")) b.addEventListener("click", () => show(b.dataset.view));
 (function tick() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick); })();
-const initial = ["full", "socket", "section", "pair"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "full";
+const initial = Object.keys(VIEWS).includes(location.hash.slice(1)) ? location.hash.slice(1) : "full";
 show(initial);
 </script>

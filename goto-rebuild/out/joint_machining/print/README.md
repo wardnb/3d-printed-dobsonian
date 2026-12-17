@@ -1,15 +1,21 @@
 # Wedge fixtures: printing notes
 
-Eight 3D-printed fixtures that hold the truss socket and pair blocks on the AltMill while their 60° cups and
-Ø1.244 bores are cut (one per machining station; see `../report.json` and `../sheet.png`). They are tooling only:
-not part of the finished scope. STLs here are in mm with the flat base on z = 0, print as exported.
+**Do not print or cut yet.** The fixtures and the G-code next to them are drawn for a focus 13.2" from the secondary.
+That distance is provisional until the coma corrector is measured, and it sets every angle here. When it is final,
+set `L_FINAL = True` in `joint_machining.py`, re-run it, and print from `out/joint_machining/`. Until then every `.nc`
+file stops on an `M0` at its first line.
+
+Eight 3D-printed fixtures hold the corner blocks and pair blocks on the AltMill while their 60° cups and Ø1.244 bores
+are cut (see `../report.json` and `../sheet.png`). They are tooling only. STLs are in mm, flat base on z = 0.
 
 | File | Holds | Footprint (mm) | Height |
 | --- | --- | --- | --- |
-| fixture_socket_point_L / _R | 90° socket block, left / right cup | 165 × 183 | 56 |
-| fixture_socket_back_L / _R | 210° and 330° socket blocks (same part), left / right cup | 167 × 183 | 57 |
-| fixture_pair_30_L / _R | pair block 30°; `_L` also does pair 270° left bore | 144–147 × 176 | 50–55 |
-| fixture_pair_150_L / _R | pair block 150°; `_R` also does pair 270° right bore | 144–147 × 176 | 51–54 |
+| fixture_corner_point_L / _R | 90° corner block, left / right cup | 165 × 183 | 56 |
+| fixture_corner_back_L / _R | 210° and 330° corner blocks (same part), left / right cup | 167 × 183 | 57 |
+| fixture_pair_30_L / _R | pair block 30°; check `report.json` for which also does 270° | 143–147 × 177 | 55 |
+| fixture_pair_150_L / _R | pair block 150°; the same | 143–147 × 177 | 55 |
+
+The fence stands at the cup's end of the block and the strap clamp goes at the other end.
 
 ## Slicer settings (Voron Trident)
 
@@ -58,8 +64,6 @@ corner), clear of the sloped body so a 1/4" screw head seats on the flat slab to
 
 - Fixture base clamped flat to the spoilboard, datum post toward the machine's front-left; G-code zero =
   the post's top front-left corner (touch plate X, Y, Z).
-- Z need with the socket fixtures: ~5.7" from spoilboard to collet nut at full retract (stack 3.65" + 0.5"
-  retract + ~1.55" tool stickout). Measure this before cutting the sockets.
+- Z need: the corner blocks are 0.4" shorter than the old socket blocks, so less than the 5.7" worked out for those.
+  Still measure spoilboard to collet nut at full retract before the first cut.
 - Feeds in the `.nc` files are conservative guesses: cut one cup in scrap first.
-
-**2026-12-17:** the socket-block fixtures are gone (the new mirror box has corner blocks, whose fixtures wait for L). The pair fixtures here are for L = 12.5 and must be re-made at the final L.

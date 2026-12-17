@@ -124,8 +124,9 @@ SENSES = dict(same={a: (+1, -1) for a in uc.STRUTS},
 def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
           focuser_lb=6.0, focuser_arm=3.5, E_ring=E_AL, G_ring=G_AL, rigid_wires=False,
           y_anchor=(6.025, 0.9), rims=(3.11, 5.75), senses="paired", cross=True, offset=50,
-          stud_tang=0.15, v1_layout=False, sec_cg=0.9, diagonals="vinv0", spider="quad", finder=None):
-    """y_anchor = (high anchor y, low anchor y) on the posts (above the upper ring = on a
+          stud_tang=0.15, v1_layout=False, sec_cg=0.9, diagonals="plug", spider="quad", finder=None):
+    """diagonals="plug": as drawn since 2026-12-17 (each tube end on the ring at its own screw, off the post and node centres);
+    y_anchor = (high anchor y, low anchor y) on the posts (above the upper ring = on a
     post extension block); rims = (hub low rim y, hub high rim y); cross: high anchor ->
     low rim and low anchor -> high rim; senses: which side of the hub each post's wires
     land on (see SENSES); offset: degrees round the hub from the post direction."""
@@ -153,6 +154,9 @@ def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
     feature_angles = set(uc.STRUTS) | set(uc.TOPS) | set(uc.APEX) | {uc.FINDER, 0, 90, 270}
     rail_angles = [uc.ang_of(uc.RAIL_X, z) for z in (uc.RAIL_Z, -uc.RAIL_Z)]
     feature_angles |= set(round(a, 3) for a in rail_angles)
+    plug = [(round(a % 360, 3), round(b % 360, 3)) for a, b, _m in uc.diag_holes()]
+    if diagonals == "plug":
+        feature_angles |= {q for p in plug for q in p}
     grid = set(np.round(np.arange(0, 360, 3.0), 3)) | feature_angles
     angles = sorted(grid)
     rings = {}
@@ -232,7 +236,9 @@ def build(ring_t=T, ring_w=1.5, slotted=True, apex="pinned", wire_dia=0.025,
             for a0, a1, m in open_bays:
                 pairs += [(("lower", a0), ("upper", a1)), (("lower", a1), ("upper", a0))]
         # focuser-bay sub-bays: an X between each post and its neighbouring rail
-        if diagonals != "vinv0":                # vinv0 = leave the focuser bay open
+        if diagonals == "plug":                # ends at the ring's mid-plane, at the screw holes
+            pairs += [(("lower", a), ("upper", b)) for a, b in plug]
+        if diagonals not in ("vinv0", "plug"):                # vinv0 = leave the focuser bay open
             for p, r in ((135, ra[0]), (225, ra[1])):
                 pairs += [(("lower", p), ("upper", r)), (("lower", r), ("upper", p))]
         for (k0, a0), (k1, a1) in pairs:

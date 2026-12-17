@@ -56,7 +56,6 @@ def derive(P, R, swing, panel_x):
     # box side the D bolts to: the existing 3" strip (z +/-1.5) + a new 18 mm back wing between the boards (2026-10-31)
     G["box_inside_h"] = P["mcage_height"] - 2 * ply            # 11.38 (measured 11 3/8)
     G["wing_z"] = (-6.4, -1.5)                                 # to the end of the boards' side flat (z -6.49, ASSUMED)
-    G["wing_notch"] = (-6.4, -4.1, 0.70)                       # clears the 330/210 deg stub's lower collar (2.75" OD)
     # bearing kind (2026-11-07): "rollers" = R10 ball-bearing wheels on an aluminium track (adopted), "ptfe" = the
     # earlier PTFE-on-laminate pads (kept for comparison; Ebony Star is discontinued)
     G["kind"] = P.get("bearing_kind", "rollers")
@@ -195,7 +194,7 @@ D_CBORE = (0.625, 0.30)     # counterbore for the six D-to-box bolt heads, in th
 
 
 # Spoked D (Nick 2026-12-13, antique look): a hub on the altitude axis and ONE spoke each side of the web at 38 deg, rim unchanged.
-# The 210/330 deg socket blocks and their gib knobs stand through the D's plane at D-frame y -3.6..-1.7, z -6.7..-4.2
+# The old box's 210/330 deg socket blocks and gib knobs stood (the new corner blocks are trimmed at x 10.75) through the D's plane at D-frame y -3.6..-1.7, z -6.7..-4.2
 # (49-76 deg from the web, r 5.5-6.9): a spoke there (the first try, 38 + 70 deg) cut the knobs; nothing may go between
 # ~45 and ~86 deg. bearing_fe.py spoked: windup 0.053 in/in-lb at 15 deg (two plain windows 0.058), 3 g bolt 160 lb (175),
 # 7.4 lb per D (6.6).
@@ -314,6 +313,69 @@ def bearing_outline(G, thick=None, outer=0):
             cb = cq.Workplane("YZ").center(y * IN, z * IN).circle(D_CBORE[0] / 2 * IN).extrude(D_CBORE[1] * IN)
             solid = solid.cut(cb.translate(((t - D_CBORE[1]) * IN, 0, 0)) if outer > 0 else cb)
     return solid
+
+
+# ALTITUDE SCALE (2026-12-17): engraved on the plain D's OUTER face (the eyepiece side), read at a fixed brass pointer on the plain wall,
+# on the rear side of the rollers: that part of the rim is past the pointer at every altitude. 1 deg = 0.24 in; read to about 1/4 deg.
+# It is a rough finder and a check on the plate solve, not an encoder. Set the pointer against a digital level on the tube before its screws go in.
+SCALE = dict(world_deg=-38.0, r0=13.85, minor=0.15, mid=0.25, major=0.35, digit_h=0.24, digit_w=0.14, step=1)
+POINTER = dict(w=0.70, spacer=0.375, strip=0.0625, r_tip=13.50, r_shoulder=13.95, r_end=15.70, screw_r=(14.75, 15.35))
+_DIGIT = {"0": [[(0, 0), (1, 0), (1, 2), (0, 2), (0, 0)]], "1": [[(0.5, 0), (0.5, 2)]], "2": [[(0, 2), (1, 2), (1, 1), (0, 1), (0, 0), (1, 0)]],
+          "3": [[(0, 2), (1, 2), (1, 0), (0, 0)], [(0.3, 1), (1, 1)]], "4": [[(0, 2), (0, 1), (1, 1)], [(1, 2), (1, 0)]], "5": [[(1, 2), (0, 2), (0, 1), (1, 1), (1, 0), (0, 0)]],
+          "6": [[(1, 2), (0, 2), (0, 0), (1, 0), (1, 1), (0, 1)]], "7": [[(0, 2), (1, 2), (0.4, 0)]], "8": [[(0, 0), (1, 0), (1, 2), (0, 2), (0, 0)], [(0, 1), (1, 1)]], "9": [[(1, 1), (0, 1), (0, 2), (1, 2), (1, 0), (0, 0)]]}
+
+
+def alt_scale():
+    """Engraving lines in the D's own frame: list of polylines [(y, z), ...], seen from outside the plain side (z to the right, y up)."""
+    S, out = SCALE, []
+    t = math.radians(S["world_deg"])
+    for a in range(0, 91, S["step"]):
+        c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        yw, zw = math.sin(t), -math.cos(t)                                # where the pointer stands, seen from the axis (world y front, z up)
+        u = (yw * c + zw * s_, -yw * s_ + zw * c)                          # the same direction on the D at altitude a
+        L = S["major"] if a % 10 == 0 else S["mid"] if a % 5 == 0 else S["minor"]
+        out.append([(u[0] * r, u[1] * r) for r in (S["r0"], S["r0"] - L)])
+        if a % 10 == 0:                                                    # digits stand upright when they are at the pointer: up = toward the axis
+            up = (-u[0], -u[1])
+            rt = (-up[1], up[0])                                           # X x up, (y, z): to the right for a viewer outside the plain side
+            txt, w = str(a), S["digit_w"]
+            x0 = -(len(txt) * w + (len(txt) - 1) * 0.08) / 2
+            base = S["r0"] - S["major"] - 0.06                             # foot of the digits, then inward
+            for k, ch in enumerate(txt):
+                for pl in _DIGIT[ch]:
+                    out.append([tuple(u[i] * base + rt[i] * (x0 + k * (w + 0.08) + px * w) + up[i] * py * S["digit_h"] / 2 for i in (0, 1)) for px, py in pl])
+    return out
+
+
+def alt_scale_solid(G, w=0.03, t=0.006):
+    """The engraving as thin raised lines for the 3D viewer only (tube frame, plain side)."""
+    ss = []
+    for pl in alt_scale():
+        for (y0, z0), (y1, z1) in zip(pl, pl[1:]):
+            L = math.hypot(y1 - y0, z1 - z0)
+            ss.append(cq.Solid.makeBox(t * IN, (L + w) * IN, w * IN, cq.Vector(-t / 2 * IN, -(L + w) / 2 * IN, -w / 2 * IN))
+                      .rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), math.degrees(math.atan2(z1 - z0, y1 - y0)))
+                      .translate(v(-G["bearing_x_out"], (y0 + y1) / 2, (z0 + z1) / 2)))
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(ss))
+
+
+def alt_pointer(G):
+    """Brass pointer strip + spacer on the plain wall's outer face, and its two screws (world frame)."""
+    K = POINTER
+    def slab(x0, x1, pts):
+        return (cq.Workplane("YZ").polyline([(a * IN, b * IN) for a, b in pts]).close().extrude((x1 - x0) * IN).translate(v(x0, 0, 0)))
+    h = K["w"] / 2
+    xw = -G["wall_out"]
+    sp = slab(xw - K["spacer"], xw, [(-h, -K["r_end"]), (h, -K["r_end"]), (h, -14.50), (-h, -14.50)])
+    st = slab(xw - K["spacer"] - K["strip"], xw - K["spacer"], [(-h, -K["r_end"]), (h, -K["r_end"]), (h, -K["r_shoulder"]), (0, -K["r_tip"]), (-h, -K["r_shoulder"])])
+    scr = None
+    for r in K["screw_r"]:
+        hole = cyl_x(xw - 1, 2, 0.085).translate(v(0, 0, -r))
+        sp, st = sp.cut(hole), st.cut(hole)
+        q = cyl_x(xw - K["spacer"] - K["strip"], 1.0, 0.07).union(cyl_x(xw - K["spacer"] - K["strip"] - 0.10, 0.10, 0.15)).translate(v(0, 0, -r))
+        scr = q if scr is None else scr.union(q)
+    mv = lambda s: s.rotate((0, 0, 0), (1, 0, 0), SCALE["world_deg"]).translate(v(0, 0, G["z_alt"]))
+    return mv(sp.union(st)), mv(scr)
 
 
 def bearing_area_in2(G):
@@ -439,6 +501,11 @@ def wall_flat(G, drive, thick):
     else:                                                                            # #8 x 1-1/2 from inside into the battery shelf's cheeks
         for y, h in shelf_screws():
             w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(0.085 * IN).extrude(thick * IN))
+        _sl = (G["h_horn"] - G["end_h"]) / (G["L"] / 2 - G["y_horn"])
+        w = w.cut(cq.Workplane("XY").center((G["y_horn"] + 0.4) * IN, (G["h_horn"] - _sl * 0.4 - 0.6) * IN).circle(0.1875 * IN).extrude(thick * IN))   # 1/4-20 insert: horn trunk post (cables.py)
+        for r in POINTER["screw_r"]:                                                  # pilots for the altitude pointer
+            t = math.radians(SCALE["world_deg"])
+            w = w.cut(cq.Workplane("XY").center(r * math.sin(t) * IN, (ha - r * math.cos(t)) * IN).circle(0.055 * IN).extrude(thick * IN))
     for y, h, r_ in G["grommets"]["drive" if drive else "plain"]:                    # cable holes (2026-12-13: wiring inside the rocker)
         w = w.cut(cq.Workplane("XY").center(y * IN, h * IN).circle(r_ * IN).extrude(thick * IN))
     return w, holes
@@ -742,6 +809,7 @@ def build(G):
     bd = 0.6                                                               # shelf dropped 0.6 (2026-12-13): with the measured cage weight the axis and the
     #                                                                        rear roller block came down 0.33 onto the battery top and its cross bolts sat behind it
     S["battery"] = (box(bx_, -7.0, ft - bd + 0.5 + 6.7 / 2, 3.03, 7.13, 6.7), "ELEC")
+    S["alt_scale_pointer"], S["alt_scale_screws"] = [(q, c) for q, c in zip(alt_pointer(G), ("STRIP", "STEEL"))]
     k = SHELF
     z_sh = ft - k["drop"]                                                  # shelf underside; its inner edge bears on the floor's edge
     sh = shelf_flat(k["t"]).mirror("YZ").translate(v(xw, k["y"], z_sh))
@@ -873,13 +941,18 @@ def bearing_outer(G, side):
     hs = [(z, y) for y, z, d, k in G.get("bearing_holes", BEARING_HOLES) if k == "bolt"]
     ops = [X.cbore(x, y, *D_CBORE, why="1/4-20 to the box") for x, y in hs] + [X.cbore(STRUT["z"], STRUT["y"], *D_CBORE, why="1/4-20 x 1-1/2 to the side strut")]
     notes = ["OUTER FACE UP, %s side, cut 1" % side]
+    engrave = []
+    if side == "plain":
+        engrave = [[(z, y) for y, z in pl] for pl in alt_scale()]
+        ops.append(X.blind(0, 0, 0.375, 0.60, why="1/4-20 threaded insert: trunk post, on the altitude axis"))
+        notes.append("Altitude scale: layer TOP_ENGRAVE, V-bit 0.02-0.03 deep AFTER the rim is cut to size, before stain; after the varnish fill the lines with cream or gold paint and wipe the face; 0 to 90 deg, long marks every 10")
     if side == "drive":
         pk = drive.park_numbers(G)
         (yb, zb), (yh, zh) = pk["bushing_yz_in"], pk["home_dimple_yz_in"]
         ops += [X.blind(zb, yb, 0.5, 0.50, why="parking bushing 1/4 ID x 1/2 OD x 1/2: better drilled on the finished scope, tube plumb"),
                 X.blind(zh, yh, 0.25, 0.06, why="home switch dimple: same")]
     # in this outline x = 0 is the face that is up: the OUTER face on the plain side, the inner one on the drive side (so mirror that)
-    return dict(solid=bl, ops=ops, notes=notes, mirror=(side == "drive"))
+    return dict(solid=bl, ops=ops, notes=notes, mirror=(side == "drive"), engrave=engrave)
 
 
 def az_cutouts(G):
