@@ -14,11 +14,11 @@ After: nothing
 - Calipers, four places a sheet. Set `ply` and re-run before cutting any birch.
 - **Check:** Sheets within 0.010 of each other, or mark which sheet makes what
 
-## M2  MEASURE the mirror's focal length
+## M2  CONFIRM the mirror's focal length (63.2 in assumed, f/3.95 from memory)
 
 After: nothing
 
-- Torch beside a screen at about 125 in from the mirror: where the returned spot is sharpest, half that distance is the focal length.
+- Torch beside a screen at about 126 in from the mirror: where the returned spot is sharpest, half that distance is the focal length.
 - **Check:** To 0.1 in. 1 % wrong moves the focus 16 mm, more than the spare travel
 
 ## M3  MEASURE the coma corrector's focal plane above its shoulder

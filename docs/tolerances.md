@@ -7,7 +7,7 @@ parts are rigid except the poles. Not in it: warp in glue-ups, birch moving with
 
 | What | Why | How close |
 | --- | --- | --- |
-| Mirror focal length | It has never been measured. Each 1 % moves the focus 16 mm; the corrector has +10 to -9 mm to spare. The poles would come out the wrong length | Measure to 0.1 in **before cutting poles** |
+| Mirror focal length | f/3.95 (63.2 in) from Nick's memory, "or so" (2026-12-17); 0.02 in the f-number is 8 mm of focus. Each 1 % moves the focus 16 mm; the corrector has +10 to -9 mm to spare. The poles would come out the wrong length | Measure to 0.1 in **before cutting poles** |
 | Corrector focal plane | Same budget | 1 mm |
 | Birch thickness | Six layers add up across the tube. Unmeasured, about 4 tubes in 100 would not drop in between the side tabs and the rollers could run at the strip's edge; measured, none | Measure, set `ply`, re-run |
 | Balance point | Fixes where the Ds bolt on and how tall the rocker walls are | 0.15 in |

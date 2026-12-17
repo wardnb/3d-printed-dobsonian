@@ -1,27 +1,27 @@
 {
- "tube_lb": 101.0,
- "moment_along_in_lb": 49.6,
- "moment_across_in_lb": 35.2,
- "moment_light_eyepiece_in_lb": 18.8,
+ "tube_lb": 101.1,
+ "moment_along_in_lb": 51.7,
+ "moment_across_in_lb": 35.4,
+ "moment_light_eyepiece_in_lb": 20.4,
  "bias_wanted_in_lb": 15.0,
- "mirror_face_below_axis_now_in": 10.65,
- "axis_shift_still_needed_in": 0.04,
- "in_lb_per_lb_at_eyepiece": 38.55,
+ "mirror_face_below_axis_now_in": 10.84,
+ "axis_shift_still_needed_in": 0.06,
+ "in_lb_per_lb_at_eyepiece": 39.16,
  "groups": {
   "mirror": {
    "lb": 23.0,
-   "cg_along_in": -11.5,
-   "moment_in_lb": -264
+   "cg_along_in": -11.7,
+   "moment_in_lb": -268
   },
   "cell": {
    "lb": 7.2,
-   "cg_along_in": -14.3,
-   "moment_in_lb": -103
+   "cg_along_in": -14.5,
+   "moment_in_lb": -105
   },
   "box": {
    "lb": 24.1,
-   "cg_along_in": -10.6,
-   "moment_in_lb": -255
+   "cg_along_in": -10.8,
+   "moment_in_lb": -259
   },
   "bearings + track": {
    "lb": 15.0,
@@ -30,175 +30,175 @@
   },
   "cage, spider, secondary, finder, hub": {
    "lb": 11.7,
-   "cg_along_in": 36.5,
-   "moment_in_lb": 426
+   "cg_along_in": 37.0,
+   "moment_in_lb": 432
   },
   "finder + hub on the box": {
    "lb": 2.2,
-   "cg_along_in": -8.6,
-   "moment_in_lb": -19
+   "cg_along_in": -8.8,
+   "moment_in_lb": -20
   },
   "focuser + eyepiece + corrector": {
    "lb": 5.4,
-   "cg_along_in": 38.6,
-   "moment_in_lb": 210
+   "cg_along_in": 39.2,
+   "moment_in_lb": 214
   },
   "poles, plugs, pair blocks, shroud, cable": {
-   "lb": 7.9,
-   "cg_along_in": 17.0,
-   "moment_in_lb": 135
+   "lb": 8.0,
+   "cg_along_in": 17.3,
+   "moment_in_lb": 138
   },
   "corner joints": {
    "lb": 4.4,
-   "cg_along_in": -1.2,
-   "moment_in_lb": -5
+   "cg_along_in": -1.4,
+   "moment_in_lb": -6
   }
  },
  "parts": [
   {
    "part": "primary_mirror",
    "lb": 23.0,
-   "along_in": -11.48,
+   "along_in": -11.67,
    "across_in": 0.0,
    "note": "MEASURED 2026-12-13"
   },
   {
    "part": "cell_frame",
    "lb": 3.18,
-   "along_in": -14.88,
+   "along_in": -15.07,
    "across_in": 0.78,
    "note": ""
   },
   {
    "part": "cell_triangles",
    "lb": 0.89,
-   "along_in": -12.74,
+   "along_in": -12.93,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cell_edge_posts",
    "lb": 0.95,
-   "along_in": -12.61,
+   "along_in": -12.8,
    "across_in": 5.94,
    "note": ""
   },
   {
    "part": "cell_guard_posts",
    "lb": 0.3,
-   "along_in": -12.51,
+   "along_in": -12.7,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cell_pivots",
    "lb": 0.05,
-   "along_in": -13.35,
+   "along_in": -13.54,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cell_pads",
    "lb": 0.11,
-   "along_in": -12.46,
+   "along_in": -12.65,
    "across_in": -0.0,
    "note": "Delrin"
   },
   {
    "part": "cell_collimation_bolts",
    "lb": 0.17,
-   "along_in": -15.96,
+   "along_in": -16.15,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "cell_fan",
    "lb": 0.2,
-   "along_in": -15.63,
+   "along_in": -15.82,
    "across_in": 0.0,
    "note": "80 mm fan"
   },
   {
    "part": "cell_disc_springs",
    "lb": 0.04,
-   "along_in": -16.58,
-   "across_in": 0.0,
+   "along_in": -16.77,
+   "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cell_push_pads",
    "lb": 0.05,
-   "along_in": -14.96,
-   "across_in": -0.0,
+   "along_in": -15.15,
+   "across_in": 0.0,
    "note": ""
   },
   {
    "part": "cell_push_screws",
    "lb": 0.34,
-   "along_in": -16.77,
+   "along_in": -16.96,
    "across_in": 0.0,
    "note": "steel screw + phenolic knob, mixed"
   },
   {
    "part": "cell_ribs",
    "lb": 0.82,
-   "along_in": -14.26,
+   "along_in": -14.45,
    "across_in": 0.91,
    "note": ""
   },
   {
    "part": "cell_bushings",
    "lb": 0.1,
-   "along_in": -16.17,
+   "along_in": -16.36,
    "across_in": -0.0,
    "note": "bronze / brass"
   },
   {
    "part": "cell_push_inserts",
    "lb": 0.05,
-   "along_in": -15.94,
+   "along_in": -16.13,
    "across_in": -0.0,
    "note": "bronze / brass"
   },
   {
    "part": "mirror_cage_sides",
    "lb": 9.49,
-   "along_in": -10.19,
+   "along_in": -10.39,
    "across_in": -0.43,
    "note": "new birch box (mirror_box.py): weigh it"
   },
   {
    "part": "mirror_cage_board",
    "lb": 5.55,
-   "along_in": -16.09,
+   "along_in": -16.28,
    "across_in": -0.44,
    "note": "new birch box (mirror_box.py): weigh it"
   },
   {
    "part": "mirror_cage_ring",
    "lb": 3.17,
-   "along_in": -2.75,
+   "along_in": -2.94,
    "across_in": -1.12,
    "note": "new birch box (mirror_box.py): weigh it"
   },
   {
    "part": "mirror_cage_walls",
    "lb": 3.46,
-   "along_in": -10.08,
+   "along_in": -10.27,
    "across_in": -0.76,
    "note": "new birch box (mirror_box.py): weigh it"
   },
   {
    "part": "mirror_cage_cleats",
    "lb": 0.93,
-   "along_in": -10.28,
+   "along_in": -10.47,
    "across_in": 4.26,
    "note": "new birch box (mirror_box.py): weigh it"
   },
   {
    "part": "mirror_cage_feet",
    "lb": 0.02,
-   "along_in": -17.79,
+   "along_in": -17.98,
    "across_in": -1.28,
    "note": "rubber"
   },
@@ -218,16 +218,16 @@
   },
   {
    "part": "d_strut_rods",
-   "lb": 0.72,
-   "along_in": 0.42,
+   "lb": 0.73,
+   "along_in": 0.32,
    "across_in": 10.37,
    "note": ""
   },
   {
    "part": "d_strut_screws",
    "lb": 0.04,
-   "along_in": 0.27,
-   "across_in": 10.5,
+   "along_in": -0.3,
+   "across_in": 10.25,
    "note": ""
   },
   {
@@ -254,231 +254,231 @@
   {
    "part": "cage_ring_lower",
    "lb": 1.66,
-   "along_in": 34.67,
+   "along_in": 35.28,
    "across_in": -0.24,
    "note": ""
   },
   {
    "part": "cage_ring_upper",
    "lb": 1.72,
-   "along_in": 42.43,
+   "along_in": 43.04,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cage_struts",
    "lb": 1.62,
-   "along_in": 38.53,
+   "along_in": 39.14,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cage_diagonal_rods",
    "lb": 1.09,
-   "along_in": 38.55,
+   "along_in": 39.16,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cage_diagonal_screws",
    "lb": 0.09,
-   "along_in": 38.93,
+   "along_in": 39.54,
    "across_in": -0.87,
    "note": ""
   },
   {
    "part": "cage_ballast_stud",
    "lb": 0.0,
-   "along_in": 40.3,
+   "along_in": 40.91,
    "across_in": -2.7,
    "note": "1 lb brass, on only with loads under 2.5 lb: already inside P['eyepiece_light_lb']"
   },
   {
    "part": "cage_ballast_weight",
    "lb": 0.0,
-   "along_in": 40.3,
+   "along_in": 40.91,
    "across_in": -2.7,
    "note": "1 lb brass, on only with loads under 2.5 lb: already inside P['eyepiece_light_lb']"
   },
   {
    "part": "cage_board_rails",
    "lb": 0.53,
-   "along_in": 38.54,
+   "along_in": 39.15,
    "across_in": 0.01,
    "note": ""
   },
   {
    "part": "cage_board_screws",
    "lb": 0.06,
-   "along_in": 38.55,
+   "along_in": 39.16,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "cage_focuser_board",
    "lb": 0.99,
-   "along_in": 38.55,
+   "along_in": 39.16,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "cage_baffle",
    "lb": 0.27,
-   "along_in": 38.54,
+   "along_in": 39.15,
    "across_in": 0.0,
    "note": "Kydex"
   },
   {
    "part": "cage_baffle_clips",
    "lb": 0.12,
-   "along_in": 38.55,
+   "along_in": 39.16,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "cage_baffle_screws",
    "lb": 0.02,
-   "along_in": 38.55,
+   "along_in": 39.16,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "boxfinder_cradle",
    "lb": 0.45,
-   "along_in": -9.43,
+   "along_in": -9.62,
    "across_in": 10.17,
    "note": ""
   },
   {
    "part": "boxfinder_adjuster",
    "lb": 0.31,
-   "along_in": -9.2,
+   "along_in": -9.39,
    "across_in": 10.79,
    "note": ""
   },
   {
    "part": "boxfinder_screws",
    "lb": 0.04,
-   "along_in": -9.11,
+   "along_in": -9.3,
    "across_in": 10.6,
    "note": ""
   },
   {
    "part": "boxfinder_waypoint",
    "lb": 1.14,
-   "along_in": -7.82,
+   "along_in": -8.01,
    "across_in": 12.77,
    "note": "515 g measured"
   },
   {
    "part": "feather_touch",
    "lb": 2.15,
-   "along_in": 38.61,
+   "along_in": 39.22,
    "across_in": 0.1,
    "note": "Feather Touch + BA20FL base + screws, 974 g MEASURED 2026-12-13"
   },
   {
    "part": "eyepiece",
    "lb": 3.3,
-   "along_in": 38.55,
+   "along_in": 39.16,
    "across_in": 0.0,
    "note": "eyepiece + ES coma corrector (P['eyepiece_lb'])"
   },
   {
    "part": "secondary_mirror",
    "lb": 0.77,
-   "along_in": 38.57,
+   "along_in": 39.18,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "secondary_carrier",
    "lb": 0.27,
-   "along_in": 38.92,
+   "along_in": 39.53,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "secondary_body",
    "lb": 0.47,
-   "along_in": 39.99,
+   "along_in": 40.6,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "secondary_vee_plate",
    "lb": 0.26,
-   "along_in": 40.87,
+   "along_in": 41.48,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "secondary_carrier_screws",
    "lb": 0.02,
-   "along_in": 39.38,
+   "along_in": 39.99,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "secondary_carrier_dowels",
    "lb": 0.0,
-   "along_in": 39.24,
+   "along_in": 39.85,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "secondary_balls",
    "lb": 0.01,
-   "along_in": 41.03,
+   "along_in": 41.64,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "secondary_push_screws",
    "lb": 0.15,
-   "along_in": 42.23,
+   "along_in": 42.84,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "secondary_plate_screws",
    "lb": 0.02,
-   "along_in": 40.89,
+   "along_in": 41.5,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "secondary_centre_bolt",
    "lb": 0.03,
-   "along_in": 41.35,
+   "along_in": 41.96,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "secondary_bolt_stack",
    "lb": 0.02,
-   "along_in": 41.69,
+   "along_in": 42.3,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "cable_trunk",
-   "lb": 0.24,
-   "along_in": 9.28,
-   "across_in": 0.64,
+   "lb": 0.28,
+   "along_in": 11.91,
+   "across_in": 0.27,
    "note": "ASSUMED"
   },
   {
    "part": "cable_finder",
    "lb": 0.1,
-   "along_in": -5.85,
-   "across_in": 4.45,
+   "along_in": -5.89,
+   "across_in": 4.49,
    "note": ""
   },
   {
    "part": "cable_finder_camera",
    "lb": 0.02,
-   "along_in": -13.3,
+   "along_in": -13.49,
    "across_in": 10.65,
    "note": ""
   },
@@ -492,119 +492,119 @@
   {
    "part": "box_usb_hub",
    "lb": 0.3,
-   "along_in": -9.42,
+   "along_in": -9.61,
    "across_in": 10.08,
    "note": "ASSUMED"
   },
   {
    "part": "truss_poles",
-   "lb": 2.62,
-   "along_in": 17.34,
+   "lb": 2.68,
+   "along_in": 17.55,
    "across_in": 0.07,
    "note": ""
   },
   {
    "part": "pole_plugs",
    "lb": 1.95,
-   "along_in": 0.65,
+   "along_in": 0.46,
    "across_in": 0.14,
    "note": ""
   },
   {
    "part": "pair_blocks",
    "lb": 1.85,
-   "along_in": 33.86,
+   "along_in": 34.47,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "pair_knobs",
    "lb": 0.29,
-   "along_in": 31.21,
+   "along_in": 31.82,
    "across_in": 0.0,
    "note": "stud + plastic knob, mixed"
   },
   {
    "part": "pair_dowels",
    "lb": 0.03,
-   "along_in": 34.42,
+   "along_in": 35.04,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "corner_blocks",
-   "lb": 3.23,
-   "along_in": -1.59,
-   "across_in": 0.12,
+   "lb": 3.26,
+   "along_in": -1.78,
+   "across_in": 0.15,
    "note": ""
   },
   {
    "part": "corner_forks",
    "lb": 0.38,
-   "along_in": 0.01,
+   "along_in": -0.18,
    "across_in": 0.15,
    "note": ""
   },
   {
    "part": "corner_studs",
    "lb": 0.12,
-   "along_in": -0.82,
+   "along_in": -1.01,
    "across_in": 0.14,
    "note": "levers drawn solid: zinc body, steel handle"
   },
   {
    "part": "corner_levers",
    "lb": 0.42,
-   "along_in": 0.94,
+   "along_in": 0.75,
    "across_in": 0.28,
    "note": "levers drawn solid: zinc body, steel handle"
   },
   {
    "part": "corner_block_screws",
-   "lb": 0.23,
-   "along_in": -2.68,
+   "lb": 0.19,
+   "along_in": -2.99,
    "across_in": -0.73,
    "note": "levers drawn solid: zinc body, steel handle"
   },
   {
    "part": "quad_hub",
    "lb": 0.38,
-   "along_in": 41.69,
+   "along_in": 42.3,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "quad_vanes",
    "lb": 0.27,
-   "along_in": 41.51,
+   "along_in": 42.12,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "quad_studs",
    "lb": 0.06,
-   "along_in": 41.5,
+   "along_in": 42.11,
    "across_in": 0.0,
    "note": ""
   },
   {
    "part": "quad_pins",
    "lb": 0.01,
-   "along_in": 41.71,
+   "along_in": 42.32,
    "across_in": -0.0,
    "note": ""
   },
   {
    "part": "latches, box screws, glue, finish",
    "lb": 1.5,
-   "along_in": -10.19,
+   "along_in": -10.39,
    "across_in": 0.0,
    "note": "ASSUMED, at mid-box"
   },
   {
    "part": "shroud (not a solid)",
    "lb": 0.8,
-   "along_in": 17.34,
+   "along_in": 17.55,
    "across_in": 0.0,
    "note": "ASSUMED, at mid-truss"
   }

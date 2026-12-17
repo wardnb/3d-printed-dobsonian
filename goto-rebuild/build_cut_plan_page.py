@@ -57,7 +57,7 @@ OTHER = [
     dict(id="delrin18", stock="Delrin sheet 1/8\"", order="small offcut", cuts="2 × 0.5\" × 1.4\"", parts="Edge gusset faces"),
     dict(id="cork", stock="Cork sheet 1/16\"", order="6\" × 6\"", cuts="9 × 1\" discs", parts="Pad faces"),
     dict(id="ss020", stock="301/302 stainless strip 0.020\" × 1.5\"", order="36\"", cuts="4 × 8.5\"", parts="Quad spider vanes"),
-    dict(id="carbon", stock="Roll-wrapped carbon tube, Rock West 45562: 1.125\" ID × 1.240\" OD × 72\", unidirectional", order="3 × 72\" (ORDERED 3 Nov, ~$564 delivered)", cuts="34.26\" ×2 and 34.33\" ×4 at L = 13.2 (PROVISIONAL, do not cut), two per tube (pair-block bond trimmed to 1.08\" so a pair fits in 72\")", parts="Truss poles. Also priced: Clearwater 1.125-1.253-TW-72 $164 ea (twill skin, $535 shipped), DragonPlate FDPT1.125*1.25*72 $169.43 ea."),
+    dict(id="carbon", stock="Roll-wrapped carbon tube, Rock West 45562: 1.125\" ID × 1.240\" OD × 72\", unidirectional", order="3 × 72\" (ORDERED 3 Nov, ~$564 delivered)", cuts="35.04\" ×2 and 35.10\" ×4 at L = 13.2, f/3.95 (PROVISIONAL, do not cut), two per tube (pair-block bond trimmed to 1.08\" so a pair fits in 72\")", parts="Truss poles. Also priced: Clearwater 1.125-1.253-TW-72 $164 ea (twill skin, $535 shipped), DragonPlate FDPT1.125*1.25*72 $169.43 ea."),
 ]
 
 # Everything else to buy (2026-10-31). when: "now" = drawn and fixed; "measure" = wait for a measurement or the part it

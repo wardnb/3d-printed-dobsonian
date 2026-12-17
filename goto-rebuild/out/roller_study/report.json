@@ -10,8 +10,8 @@
   "roller_support_stiffness_lb_in": 119000.0,
   "friction_in_lb": 12.1,
   "friction_old_in_lb": 145.0,
-  "drive_in_lb": 58.1,
-  "drive_old_in_lb": 191.0
+  "drive_in_lb": 59.1,
+  "drive_old_in_lb": 192.0
  },
  "az": {
   "roller_load_lb": 32.2,
@@ -22,12 +22,12 @@
  },
  "drive": {
   "alt": {
-   "gearbox_oz_in": 8.3,
-   "margin": 5.4
+   "gearbox_oz_in": 8.4,
+   "margin": 5.3
   },
   "alt_old": {
-   "gearbox_oz_in": 27.2,
-   "margin": 1.7
+   "gearbox_oz_in": 27.3,
+   "margin": 1.6
   },
   "az": {
    "gearbox_oz_in": 2.2,
@@ -40,7 +40,7 @@
  },
  "preload": {
   "alt_friction_in_lb": 12.1,
-  "imbalance_in_lb": 46.0,
+  "imbalance_in_lb": 47.0,
   "imbalance_light_eyepiece_in_lb": 15.0,
   "brake_holds_heaviest": true,
   "train_preloaded": true,
@@ -49,7 +49,7 @@
    30
   ],
   "note": "balance with the lightest eyepiece and let every heavier one add nose-heavy bias; with ~10 in-lb of friction the drive torque never reverses, so no backlash crossing at transit",
-  "brake_margin_heaviest": 3.31
+  "brake_margin_heaviest": 3.24
  },
  "brake": {
   "alt": {
@@ -88,7 +88,7 @@
   "mu_brake": 0.5,
   "e_ply_inplane_MPa": 7000.0,
   "gearbox_oz_in": 45.0,
-  "imbalance_in_lb": 46.0
+  "imbalance_in_lb": 47.0
  },
  "parts": {
   "roller": {

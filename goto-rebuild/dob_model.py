@@ -25,7 +25,7 @@ IN = 25.4  # mm per inch; the model is built in mm
 P = dict(
     # Optics (known)
     aperture=16.0,
-    focal_ratio=3.9,          # Nick: mirror is about f/3.9 (confirm from Hubble test report ROC)
+    focal_ratio=3.95,         # Nick 2026-12-17: "I believe the measured focal length was 3.95 or so" (f/3.9 before). Still to 0.1 in: torch test or the Hubble report, before the poles
     secondary_minor=3.5,
     L_secondary_to_focus=13.2,    # PROVISIONAL 2026-12-13: the real Feather Touch stands 2.94 in above the board racked in (model had 1.4), so at 12.5 no corrector reached focus. 13.2 = mid-bracket for the ES HR, fine for a Paracorr 2, cone at the secondary 3.38 in (full aperture needs <= 13.65 with the 3.5 in mirror). FIX after the corrector is bought and measured; DO NOT CUT THE POLES before.
     #   was 12.5 from 2026-10-31 to 2026-12-13:     # 2026-10-31: was 11.9; moved out 0.6" so the ES HR corrector (focus ~35 mm outward, barrel 85 mm) has >= 13 mm of in-travel and its nose stays (nearly) out of the beam; Paracorr / no corrector need a 2" extension tube

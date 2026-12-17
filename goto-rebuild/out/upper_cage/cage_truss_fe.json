@@ -8,24 +8,24 @@
  "cases": [
   {
    "name": "cage on carbon truss, pair blocks rigid",
-   "drift_mm": 0.0692,
-   "after_45_mm": 0.0486,
-   "lateral_hz": 50.5,
+   "drift_mm": 0.0717,
+   "after_45_mm": 0.0504,
+   "lateral_hz": 49.8,
    "mass_lb": 19.8
   },
   {
    "name": "the same with 1 in solid rings (cage ~rigid, heavier)",
-   "drift_mm": 0.0873,
-   "after_45_mm": 0.0621,
-   "lateral_hz": 50.7,
-   "mass_lb": 33.9
+   "drift_mm": NaN,
+   "after_45_mm": NaN,
+   "lateral_hz": NaN,
+   "mass_lb": 34.0
   },
   {
    "name": "cage on 1.25 Al truss, pair blocks rigid",
-   "drift_mm": 0.0837,
-   "after_45_mm": 0.0589,
-   "lateral_hz": 45.3,
-   "mass_lb": 22.0
+   "drift_mm": 0.087,
+   "after_45_mm": 0.0614,
+   "lateral_hz": 44.5,
+   "mass_lb": 22.1
   }
  ]
 }

@@ -23,7 +23,7 @@ REP = cell.report()
 
 LB = 4.4482          # N per lbf
 IN = 25.4
-F_IN = 62.4          # focal length, in (f/3.9 ASSUMED until the ROC is read)
+F_IN = 63.2          # focal length, in: f/3.95 (Nick 2026-12-17, "or so"; confirm)
 R_BOLT, R_PUSH = REP["r_bolt"], REP["push_r"]
 LEVER = 1.5 * R_PUSH                 # one push point to the line through the other two
 MIRROR_LB = 23.0

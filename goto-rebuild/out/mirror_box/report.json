@@ -1,14 +1,14 @@
 {
  "levels": {
-  "top": -2.4,
-  "ring_bot": -3.109,
-  "board_top": -15.74,
-  "board_bot": -16.449,
-  "bot": -17.6,
-  "mid": -9.425
+  "top": -2.59,
+  "ring_bot": -3.299,
+  "board_top": -15.93,
+  "board_bot": -16.639,
+  "bot": -17.79,
+  "mid": -9.614
  },
- "swing": 20.43,
- "height_with_Ds": 21.6,
+ "swing": 20.59,
+ "height_with_Ds": 21.8,
  "outside": [
   21.68,
   20.04,

@@ -51,40 +51,40 @@
    "worst": 0.0115
   },
   "cage_off_centre_in": {
-   "p50": 0.0209,
-   "p95": 0.0432,
-   "worst": 0.0796
+   "p50": 0.0214,
+   "p95": 0.0441,
+   "worst": 0.0813
   },
   "cage_tilt_mrad": {
-   "p50": 0.5299,
-   "p95": 1.1066,
-   "worst": 2.026
+   "p50": 0.5293,
+   "p95": 1.1056,
+   "worst": 2.025
   },
   "cage_turn_mrad": {
-   "p50": 0.871,
-   "p95": 2.5449,
-   "worst": 5.4726
+   "p50": 0.8894,
+   "p95": 2.6021,
+   "worst": 5.5979
   },
-  "pole_end_misses_its_cup_by_in": 0.192,
-  "side_push_to_seat_it_lb": 6.2,
+  "pole_end_misses_its_cup_by_in": 0.196,
+  "side_push_to_seat_it_lb": 5.9,
   "mirror_re_aim_mrad": {
-   "p50": 0.4251,
-   "p95": 0.8784,
-   "worst": 1.6173
+   "p50": 0.4272,
+   "p95": 0.8822,
+   "worst": 1.6265
   }
  },
  "focus": {
   "shop_errors_mm": {
    "p50": 0.2913,
-   "p95": 0.7839,
-   "worst": 1.6271
+   "p95": 0.784,
+   "worst": 1.6272
   },
   "with_unmeasured_focal_length_mm": {
-   "p50": 5.3438,
-   "p95": 15.8012,
-   "worst": 31.373
+   "p50": 5.4104,
+   "p95": 16.0038,
+   "worst": 31.7753
   },
-  "mm_per_pct_of_focal_length": 15.8,
+  "mm_per_pct_of_focal_length": 16.1,
   "es_spare_in_travel_mm": {
    "es_H57": 10.1,
    "es_H67": 0.1,

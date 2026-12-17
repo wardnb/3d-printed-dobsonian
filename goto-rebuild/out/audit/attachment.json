@@ -2,8 +2,8 @@
  "step": "dob16_alt45.step",
  "solids": 401,
  "tol_in": 0.02,
- "distance_checks": 1526,
- "seconds": 353,
+ "distance_checks": 1528,
+ "seconds": 351,
  "connected_to_ground": 401,
  "floating": [],
  "ok": true,
@@ -1333,6 +1333,12 @@
    "a": "cable_tray_link",
    "b": "rocker_wall_drive",
    "gap_in": 0.01,
+   "shared_in3": 0
+  },
+  {
+   "a": "cable_trunk",
+   "b": "cage_ring_lower",
+   "gap_in": 0.0063,
    "shared_in3": 0
   },
   {

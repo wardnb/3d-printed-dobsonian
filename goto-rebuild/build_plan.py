@@ -16,7 +16,7 @@ def j(i, title, needs="", parts="", cure=0, how="", check=""):
 
 # ---- measurements: nothing else unlocks the waiting parts
 j("M1", "MEASURE the birch thickness, every sheet", how="Calipers, four places a sheet. Set `ply` and re-run before cutting any birch.", check="Sheets within 0.010 of each other, or mark which sheet makes what")
-j("M2", "MEASURE the mirror's focal length", how="Torch beside a screen at about 125 in from the mirror: where the returned spot is sharpest, half that distance is the focal length.", check="To 0.1 in. 1 % wrong moves the focus 16 mm, more than the spare travel")
+j("M2", "CONFIRM the mirror's focal length (63.2 in assumed, f/3.95 from memory)", how="Torch beside a screen at about 126 in from the mirror: where the returned spot is sharpest, half that distance is the focal length.", check="To 0.1 in. 1 % wrong moves the focus 16 mm, more than the spare travel")
 j("M3", "MEASURE the coma corrector's focal plane above its shoulder", how="When it arrives.", check="To 1 mm; then L is fixed")
 j("M4", "Re-run the model with M1-M3; set L_FINAL; print the angle blocks and fixtures", "M1 M2 M3", how="New pole lengths, corner and pair fixtures, rod blocks.", check="All checks OK")
 # ---- base

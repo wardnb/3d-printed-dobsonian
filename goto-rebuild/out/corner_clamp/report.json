@@ -14,16 +14,16 @@
     0.0
    ],
    "plate_to_pole_in": [
-    0.341,
-    0.341
+    0.346,
+    0.346
    ],
    "released_plate_to_plug_in": [
-    0.062,
-    0.062
+    0.06,
+    0.06
    ],
    "lever_to_pole_in": [
-    0.248,
-    0.248
+    0.246,
+    0.246
    ],
    "solids": {
     "block": 1,
@@ -44,16 +44,16 @@
     0.0
    ],
    "plate_to_pole_in": [
-    0.334,
-    0.334
+    0.339,
+    0.339
    ],
    "released_plate_to_plug_in": [
-    0.062,
-    0.062
+    0.06,
+    0.06
    ],
    "lever_to_pole_in": [
-    0.248,
-    0.248
+    0.246,
+    0.246
    ],
    "solids": {
     "block": 1,
@@ -74,16 +74,16 @@
     0.0
    ],
    "plate_to_pole_in": [
-    0.334,
-    0.334
+    0.339,
+    0.339
    ],
    "released_plate_to_plug_in": [
-    0.062,
-    0.062
+    0.06,
+    0.06
    ],
    "lever_to_pole_in": [
-    0.248,
-    0.248
+    0.246,
+    0.246
    ],
    "solids": {
     "block": 1,
@@ -95,7 +95,7 @@
   "lever_torque_in_lb": 37.5,
   "stud_pull_lb": 750,
   "per_pole_lb": 375,
-  "pole_lean_deg": 13.5,
+  "pole_lean_deg": 13.2,
   "stud_stress_ksi": 23.6,
   "plate_span_stud_to_plug_in": 0.97,
   "plate_bending_ksi": 6.7,
@@ -105,20 +105,20 @@
  "plate_fe": [
   {
    "t_in": 0.25,
-   "stress_99pct_ksi": 38.6,
-   "peak_ksi": 42.3,
+   "stress_99pct_ksi": 38.3,
+   "peak_ksi": 45.5,
    "lift_at_the_tips_in": 0.0377
   },
   {
    "t_in": 0.375,
-   "stress_99pct_ksi": 17.1,
-   "peak_ksi": 18.8,
+   "stress_99pct_ksi": 17.0,
+   "peak_ksi": 20.2,
    "lift_at_the_tips_in": 0.0112
   }
  ],
  "carbon_cut_in": [
-  34.26,
-  34.33
+  35.04,
+  35.1
  ],
  "ok": true
 }

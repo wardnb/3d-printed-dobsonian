@@ -30,7 +30,7 @@ T = dict(cnc=0.008,           # a CNC edge or hole in birch or plate, from its d
          bond=0.010,          # pole length after bonding the plugs (cut + glue)
          fixture_deg=0.30,    # printed wedge fixture's angle
          flat=0.020,          # birch ring or floor out of flat, at a roller
-         fl_pct=1.0)          # mirror focal length against the nominal f/3.9, not measured
+         fl_pct=1.0)          # mirror focal length: f/3.95 from Nick's memory, 0.01 of f-ratio = 0.25 %
 n = lambda k, size=N: rng.normal(0, T[k] / 2, size)
 q = lambda a: dict(p50=round(float(np.percentile(np.abs(a), 50)), 4), p95=round(float(np.percentile(np.abs(a), 95)), 4), worst=round(float(np.abs(a).max()), 4))
 out = dict(tolerances=T)
