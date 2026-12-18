@@ -72,7 +72,7 @@ r(g, "Vee plate", "secondary_vee_plate", "secondary_holder/vee_plate", 1, "3/16 
 r(g, "Secondary body", "secondary_body", "", 1, "3 round (bought)", [SAW, MILL, DRILL], 3, "vise with V jaws for the top, then the printed wedge, bolted through the body's own threads", "Drill and tap the top first: those threads hold it on the wedge for the 45 deg face")
 g = "Blocks"
 r(g, "Corner clamp test block", "", "", 1, "1-3/4 square (bought), the last 3.4 in", [MILL, DRILL], 2, VISE, "Straight cups: no tilted fixture and no final pole length. First run of the cup G-code")
-r(g, "Collimation test pieces", "", "tests/test_b_", 2, "18 mm birch scrap, 1/2 plate offcut", [MILL, DRILL], 1, TAPE, "")
+r(g, "Push plates", "cell_(push_plates)", "cell/push_plate", 3, "1/4 x 2 steel flat bar, 9 in (to buy)", [SAW, DRILL], 1, VISE, "Steel: sawn and drilled, not routed. Tapped 1/4-20 and 4 x #10-32. The DXF is a 1:1 drilling pattern")
 g = "Round parts"
 r(g, "Pole plugs", "pole_plugs", "", 6, "1-3/8 round (bought)", [TURN], 1, "chuck + centre", "The clamp lip and 60 deg cone in one setup")
 r(g, "Cage diagonals", "cage_diagonal_rods", "", 6, "1/2 round: NOT BOUGHT", [SAW, DRILL], 3, "printed saw sleeve, then the printed drill block", "Saw both ends without turning the rod: the flats must be parallel. Holes 0.38 deep at most")
@@ -90,7 +90,7 @@ r(g, "Cell pads, brake pads", "cell_pads|a(lt|z)_brake_pad", "", 11, "Delrin, co
 r(g, "Alignment bar (a tool)", "", "", 1, "1/2 square (to buy)", [SAW, DRILL], 3, VISE, "Never left on the scope")
 r(g, "Baffle and clips", "cage_baffle(_clips)?$", "", 9, "Kydex, ASA", [HAND, PRINT], 1, HAND)
 
-BOUGHT = r"feet$|foot_studs|.*_screws?(_\d)?$|.*_bolts?$|.*_nut$|.*_head$|.*_belt_on_rim|.*_rollers$|.*_axles$|.*pinion.*|.*pulley.*|.*jack.*|.*_motor.*|.*spring.*|.*_pin$|.*_pins$|.*knobs?$|.*switch$|az_enc_.*|elec_.*|battery$|cable_.*|primary_mirror|secondary_mirror|secondary_balls|secondary_bolt_stack|.*dowels$|cell_(fan|push_pads|bushings|push_inserts)|mirror_cage_feet|cage_ballast_stud|boxfinder_waypoint|feather_touch|eyepiece|box_usb_hub|corner_(studs|levers)|quad_studs"
+BOUGHT = r"feet$|foot_studs|.*_screws?(_\d)?$|.*_bolts?$|.*_nut$|.*_head$|.*_belt_on_rim|.*_rollers$|.*_axles$|.*pinion.*|.*pulley.*|.*jack.*|.*_motor.*|.*spring.*|.*_pin$|.*_pins$|.*knobs?$|.*switch$|az_enc_.*|elec_.*|battery$|cable_.*|primary_mirror|secondary_mirror|secondary_balls|secondary_bolt_stack|.*dowels$|cell_(fan|push_pads|bushings)|mirror_cage_feet|cage_ballast_stud|boxfinder_waypoint|feather_touch|eyepiece|box_usb_hub|corner_(studs|levers)|quad_studs"
 
 # bars: stock length, [(cut, n)], kerf 0.12 in
 BARS = {"1-3/4 square": (20, [(3.70, 3), (2.4, 1), (0.95, 1), (0.85, 1), (0.4, 1), (3.25, 1)]), "3/4 x 1-1/4": (36, [(7.6, 2), (1.5, 1), (0.7, 2), (0.5, 1), (1.6, 1)]),

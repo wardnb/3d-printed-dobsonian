@@ -7,7 +7,7 @@
   "arm_friction_in": 3.66,
   "arm_bushing_in": 4.26,
   "mu_tip": 0.15,
-  "k_push": 100000.0,
+  "k_push": 171682.09732896765,
   "k_bolt": 100000.0
  },
  "loads": {
@@ -17,7 +17,7 @@
    "gain_210_330_lb": 3.7
   },
   "bushing": {
-   "moment_inlb": 104.1,
+   "moment_inlb": 104.3,
    "unload_90_lb": 9.0,
    "gain_210_330_lb": 4.5
   },
@@ -37,172 +37,172 @@
   {
    "stack": "1 x 16x8.2x0.6",
    "preload_lb": [
-    66.0,
+    67.0,
     87.0,
     105.0
    ],
    "screw_travel_in": 0.0074,
    "fine_range_pm_mm": 0.51,
-   "k_lbin": 5099,
-   "tilt_mm": 0.018,
+   "k_lbin": 5098,
+   "tilt_mm": 0.011,
    "friction_hold_x": 1.31,
    "knob_inlb": 4.3,
-   "ply_1pct_lb": 10.9,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 113,
    "snug_back_off_turns": 0.13
   },
   {
    "stack": "2 x 16x8.2x0.6",
    "preload_lb": [
-    66.0,
+    67.0,
     87.0,
     105.0
    ],
    "screw_travel_in": 0.0148,
    "fine_range_pm_mm": 1.03,
    "k_lbin": 2549,
-   "tilt_mm": 0.018,
+   "tilt_mm": 0.011,
    "friction_hold_x": 1.31,
    "knob_inlb": 4.3,
-   "ply_1pct_lb": 5.4,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 113,
    "snug_back_off_turns": 0.26
   },
   {
    "stack": "3 x 16x8.2x0.6",
    "preload_lb": [
-    66.0,
+    67.0,
     87.0,
     105.0
    ],
    "screw_travel_in": 0.0222,
    "fine_range_pm_mm": 1.54,
-   "k_lbin": 1700,
-   "tilt_mm": 0.018,
+   "k_lbin": 1699,
+   "tilt_mm": 0.011,
    "friction_hold_x": 1.31,
    "knob_inlb": 4.3,
-   "ply_1pct_lb": 3.6,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 113,
    "snug_back_off_turns": 0.39
   },
   {
    "stack": "1 x 16x8.2x0.9",
    "preload_lb": [
-    66.0,
-    171.0,
+    67.0,
+    172.0,
     269.0
    ],
    "screw_travel_in": 0.0096,
    "fine_range_pm_mm": 0.67,
    "k_lbin": 20882,
-   "tilt_mm": 0.016,
+   "tilt_mm": 0.01,
    "friction_hold_x": 2.58,
    "knob_inlb": 8.6,
-   "ply_1pct_lb": 44.5,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 297,
    "snug_back_off_turns": 0.15
   },
   {
    "stack": "2 x 16x8.2x0.9",
    "preload_lb": [
-    66.0,
-    171.0,
+    67.0,
+    172.0,
     269.0
    ],
    "screw_travel_in": 0.0192,
    "fine_range_pm_mm": 1.34,
    "k_lbin": 10441,
-   "tilt_mm": 0.017,
+   "tilt_mm": 0.01,
    "friction_hold_x": 2.58,
    "knob_inlb": 8.6,
-   "ply_1pct_lb": 22.2,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 297,
    "snug_back_off_turns": 0.3
   },
   {
    "stack": "3 x 16x8.2x0.9",
    "preload_lb": [
-    66.0,
-    171.0,
+    67.0,
+    172.0,
     269.0
    ],
    "screw_travel_in": 0.0288,
    "fine_range_pm_mm": 2.0,
    "k_lbin": 6961,
-   "tilt_mm": 0.018,
+   "tilt_mm": 0.011,
    "friction_hold_x": 2.58,
    "knob_inlb": 8.6,
-   "ply_1pct_lb": 14.8,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 297,
    "snug_back_off_turns": 0.45
   },
   {
    "stack": "1 x 18x8.2x0.8",
    "preload_lb": [
-    66.0,
+    67.0,
     141.0,
     203.0
    ],
    "screw_travel_in": 0.013,
    "fine_range_pm_mm": 0.91,
    "k_lbin": 10261,
-   "tilt_mm": 0.017,
+   "tilt_mm": 0.01,
    "friction_hold_x": 2.12,
-   "knob_inlb": 7.0,
-   "ply_1pct_lb": 21.9,
+   "knob_inlb": 7.1,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 221,
    "snug_back_off_turns": 0.2
   },
   {
    "stack": "2 x 18x8.2x0.8",
    "preload_lb": [
-    66.0,
+    67.0,
     141.0,
     203.0
    ],
-   "screw_travel_in": 0.0261,
+   "screw_travel_in": 0.026,
    "fine_range_pm_mm": 1.81,
    "k_lbin": 5131,
-   "tilt_mm": 0.018,
+   "tilt_mm": 0.011,
    "friction_hold_x": 2.12,
-   "knob_inlb": 7.0,
-   "ply_1pct_lb": 10.9,
+   "knob_inlb": 7.1,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 221,
    "snug_back_off_turns": 0.41
   },
   {
    "stack": "3 x 18x8.2x0.8",
    "preload_lb": [
-    66.0,
+    67.0,
     141.0,
     203.0
    ],
    "screw_travel_in": 0.0391,
    "fine_range_pm_mm": 2.72,
    "k_lbin": 3420,
-   "tilt_mm": 0.018,
+   "tilt_mm": 0.011,
    "friction_hold_x": 2.12,
-   "knob_inlb": 7.0,
-   "ply_1pct_lb": 7.3,
+   "knob_inlb": 7.1,
+   "ply_1pct_lb": 0.0,
    "flat_lb": 221,
    "snug_back_off_turns": 0.61
   }
  ],
- "tilt_rigid_lock_mm": 0.009,
+ "tilt_rigid_lock_mm": 0.007,
  "chosen": {
   "stack": "2 x 18x8.2x0.8",
   "preload_lb": [
-   66.0,
+   67.0,
    141.0,
    203.0
   ],
-  "screw_travel_in": 0.0261,
+  "screw_travel_in": 0.026,
   "fine_range_pm_mm": 1.81,
   "k_lbin": 5131,
-  "tilt_mm": 0.018,
+  "tilt_mm": 0.011,
   "friction_hold_x": 2.12,
-  "knob_inlb": 7.0,
-  "ply_1pct_lb": 10.9,
+  "knob_inlb": 7.1,
+  "ply_1pct_lb": 0.0,
   "flat_lb": 221,
   "snug_back_off_turns": 0.41
  },
@@ -217,24 +217,47 @@
    "support_r_in": 6.5,
    "tip_load_lb": 10.7,
    "pivot_defl_in": 0.00034,
-   "focus_mm": 0.132
+   "focus_mm": 0.133
   }
  },
  "k_push_sweep": [
   {
-   "k_push": 30000.0,
+   "k_push": 37748.11959350899,
    "rigid_mm": 0.014,
-   "spring_mm": 0.054
+   "spring_mm": 0.044
   },
   {
-   "k_push": 100000.0,
-   "rigid_mm": 0.009,
-   "spring_mm": 0.018
+   "k_push": 171682.09732896765,
+   "rigid_mm": 0.007,
+   "spring_mm": 0.011
   },
   {
-   "k_push": 300000.0,
-   "rigid_mm": 0.005,
-   "spring_mm": 0.006
+   "k_push": 231228.8880152127,
+   "rigid_mm": 0.006,
+   "spring_mm": 0.008
   }
- ]
+ ],
+ "push_plate": {
+  "k_push_lbin": 171682,
+  "terms_lbin": {
+   "screw_column": 639750,
+   "thread_in_plate": 1000000,
+   "tip_on_button": 500000,
+   "plate_bending": 792638
+  },
+  "k_low_lbin": 37748,
+  "k_high_lbin": 231229,
+  "couple_on_board_inlb": 244,
+  "glue_line_peak_psi": 97,
+  "screw_pair_lb_if_glue_fails": 139,
+  "plate_bending_ksi": 11.7,
+  "plate_ok": true,
+  "board_in_preload_loop": false,
+  "ball_tip_hertz_ksi": {
+   "at_mid": 1009,
+   "at_top": 1131,
+   "limit": 350
+  },
+  "tip": "swivel flat pad, NOT a ball point: a ball tip is far over the 350 ksi limit at these loads and flattens"
+ }
 }

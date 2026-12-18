@@ -17,9 +17,9 @@ STAGES = [
     ("az drive on the rocker", r"az_(?!enc_(disc|ring|boss))", ["rocker carcass", "roller blocks", "az drive arm (bench)"]),
     ("electronics", r"elec|battery", ["rocker carcass", "roller blocks", "alt drive on the wall", "az drive on the rocker"]),
     ("cell triangles (bench)", r"cell_(triangles|pads)", []),
-    ("cell (bench)", r"cell_(?!collimation|push_screws|bushings|push_inserts|disc_springs)", ["cell triangles (bench)"]),
+    ("cell (bench)", r"cell_(?!collimation|push_screws|bushings|push_plates|plate_screws|disc_springs)", ["cell triangles (bench)"]),
     ("mirror on the cell", r"primary_mirror", ["cell (bench)"]),
-    ("mirror box", r"mirror_cage|corner_", []),
+    ("mirror box", r"mirror_cage|corner_|cell_(push_plates|plate_screws)", []),      # the push plates go on the board before the cell goes in
     ("finder cradle (bench), then onto the back wall", r"boxfinder_(cradle|adjuster|screws)|box_usb_hub", []),
     ("D bearings on the box", r"alt_bearing|d_strut|track_|alt_belt|trunk_post_axis", ["mirror box"]),
     ("cell into the box", r"cell_", ["cell (bench)", "mirror on the cell", "mirror box", "D bearings on the box"]),

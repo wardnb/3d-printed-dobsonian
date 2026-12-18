@@ -88,7 +88,7 @@ P = dict(
 # BALANCE INPUTS, re-set 2026-12-13 from the solids (balance.py weighs every tube solid; run it after this script and
     # keep these lumps in step with its groups). The old list left out the focuser (3 lb), socket blocks, gib clamps,
     # collars, baffle, hub, cable and shroud and had the cell at 4.9 lb: the tube is ~93 lb, not 74, and was 137 in-lb top heavy.
-    cell_lb=7.3, cell_cg_below_face=3.64,            # frame + bars + triangles + posts + hardware + fan
+    cell_lb=8.5, cell_cg_below_face=3.96,            # frame + bars + triangles + posts + hardware + fan (7.3 at 3.64) + the three steel push plates under the board (1.2 at 5.9)
     mcage_lb_per_in=1.715, mcage_cg_below_mid=1.9,   # new birch box 24.1 lb from the solids incl. 1.5 for latches, screws, glue, finish (ASSUMED): weigh it
     bearings_lb=15.0, bearings_cg=-4.95,              # two SPOKED Ds (7.4 lb each since 2026-12-13) + track strips, CG from the axis (they move with the axis)
     sockets_lb=4.5, sockets_above_top=1.2,           # corner blocks, clamp plates, studs, levers, screws
@@ -296,7 +296,7 @@ _cp, _ = _cell.build()
 for _k, _col in (("frame", ALU), ("triangles", ALU), ("edge_posts", ALU), ("guard_posts", ALU),
                  ("pivots", BLACK), ("pads", cq.Color(0.95, 0.95, 0.9)), ("collimation_bolts", BLACK), ("fan", BLACK),
                  ("disc_springs", cq.Color(0.8, 0.5, 0.1)), ("push_pads", BLACK), ("push_screws", BLACK), ("ribs", ALU),
-                 ("bushings", cq.Color(0.75, 0.55, 0.3)), ("push_inserts", cq.Color(0.8, 0.7, 0.3))):
+                 ("bushings", cq.Color(0.75, 0.55, 0.3)), ("push_plates", BLACK), ("plate_screws", BLACK)):
     tube.add(_cp[_k].translate(v(0, y_mirror, 0)), name="cell_" + _k, color=_col)
 
 # mirror box (mirror_box.py, 2026-12-17): a closed birch box; the corner blocks of the truss stand on its top ring

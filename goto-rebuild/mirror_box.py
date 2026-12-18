@@ -24,6 +24,9 @@ M = dict(top=8.25, board_top=-5.09, skirt=-6.95, foot=0.375,       # from the mi
          cleat=0.709, pad=(3.0, 1.5), finder_x=-3.7, cable_hole=0.5, cable_yz=(-8.0, -7.2), cable_x=-9.4)
 # corner block screws, (tangential, radial) from the pole node; the outer back corner of each 210/330 block lies over the side panel
 BLOCK_SCREWS = {90: [(-1.4, -0.55), (1.4, -0.55), (-1.4, 0.65), (1.4, 0.65)], 330: [(-1.4, -0.6), (-1.4, 0.6), (1.4, -0.6)], 210: [(1.4, -0.6), (1.4, 0.6), (-1.4, -0.6)]}
+PUSH_HOLE = 0.313                # 5/16 clearance through the mirror board for the 1/4-20 push screws (they thread into the steel push plates)
+PLATE_SCREW_D = 0.221            # #10 clearance with room for the plate used as the drilling template
+import cell as _cell             # plate_screws(): the push plates' screw pattern
 BLOCK_SCREW_D = 0.281            # was 0.266: 4 % of simulated builds had a screw that would not start (2026-12-17)
 
 
@@ -88,8 +91,12 @@ def parts(ym, stubs, holes, cell, strut=None):
     p["mirror_cage_sides"] = sides
     b = box(-xi - m["dado"], xi + m["dado"], L["board_bot"], L["board_top"], zb + w, zf - w).cut(cy(0, 0, m["board_open"] / 2, L["bot"], L["top"]))
     for a in cell["tri_angles"]:
-        for r, d in ((cell["r_bolt"], 0.5), (cell["push_r"], 0.375)):
+        for r, d in ((cell["r_bolt"], 0.5), (cell["push_r"], PUSH_HOLE)):
             b = b.cut(cy(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), d / 2, L["bot"], L["top"]))
+        for x, z in _cell.plate_screws(cell, a):                                                              # push-plate screws, from the top
+            b = b.cut(cy(x, z, PLATE_SCREW_D / 2, L["bot"], L["top"]))
+            b = b.cut(cq.Workplane("XZ").center(x * IN, z * IN).circle(0.1925 * IN).workplane(offset=0.105 * IN).circle(0.095 * IN).loft()
+                      .translate((0, L["board_top"] * IN, 0)))                                                # 82 deg countersink
     p["mirror_cage_board"] = b
     ring = box(-xo, xo, L["ring_bot"], L["top"], zb, zf).union(box(-m["tongue"][0], m["tongue"][0], L["ring_bot"], L["top"], zf - 1, m["tongue"][1]))
     ring = ring.cut(cy(0, 0, m["open_r"], L["bot"], L["top"] + 1))
@@ -177,10 +184,14 @@ def flats(ym, stubs, holes, cell, strut):
         add("box_side_" + side, s, (z1 - z0, L["ring_bot"] - L["bot"]), ops=ops, mirror=(side == "plain"), notes=["INNER FACE UP", "WAIT: do not cut the D0.500 and D0.375 BOTTOM layers with the panel. Weigh the finished tube, set the axis, then drill them through the D"])
     xb = xi + m["dado"] - 0.01
     s = hole(rect(-xb, xb, z0 + 0.01, z1 - 0.01), 0, 0, m["board_open"])
+    bops = []
     for a in cell["tri_angles"]:
-        for r, d in ((cell["r_bolt"], 0.515), (cell["push_r"], 0.375)):
+        for r, d in ((cell["r_bolt"], 0.515), (cell["push_r"], PUSH_HOLE)):
             s = hole(s, r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), d)
-    add("box_mirror_board", s, (2 * xb, z1 - z0), notes=["3 x D0.515 for the 1/2 OD flanged bushings (collimation bolts): set them in epoxy with the three bolts through the cell frame, frame as the jig", "3 x D0.375 push-screw inserts"])
+        for x, z in _cell.plate_screws(cell, a):
+            s = hole(s, x, z, PLATE_SCREW_D)
+            bops.append(X.csk(x, z, "#10", side="TOP", why="#10-32 x 1 flat head down into the steel push plate under the board"))
+    add("box_mirror_board", s, (2 * xb, z1 - z0), ops=bops, notes=["TOP = the mirror side", "3 x D0.515 for the 1/2 OD flanged bushings (collimation bolts), flange on TOP: set them in epoxy with the three bolts through the cell frame, frame as the jig", f"3 x D{PUSH_HOLE} clearance for the 1/4-20 push screws (they thread into the steel plates underneath, not into the wood)", f"12 x D{PLATE_SCREW_D}, countersunk on top: push-plate screws"])
     tx, tz = m["tongue"]
     s = hole(poly([(-xo, zb), (xo, zb), (xo, zf), (tx, zf), (tx, tz), (-tx, tz), (-tx, zf), (-xo, zf)]), 0, 0, 2 * m["open_r"])
     for a, xz in stubs.items():

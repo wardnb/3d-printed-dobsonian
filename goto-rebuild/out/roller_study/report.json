@@ -1,22 +1,22 @@
 {
  "alt": {
-  "roller_load_lb": 29.1,
-  "hertz_MPa": 87,
-  "hertz_3g_MPa": 151,
+  "roller_load_lb": 29.5,
+  "hertz_MPa": 88,
+  "hertz_3g_MPa": 152,
   "al_yield_MPa": 276,
-  "foundation_MPa": 1.74,
-  "strip_deflection_in": 0.00024,
+  "foundation_MPa": 1.76,
+  "strip_deflection_in": 0.00025,
   "strip_char_length_in": 0.17,
   "roller_support_stiffness_lb_in": 119000.0,
-  "friction_in_lb": 12.1,
+  "friction_in_lb": 12.2,
   "friction_old_in_lb": 145.0,
-  "drive_in_lb": 59.1,
+  "drive_in_lb": 59.2,
   "drive_old_in_lb": 192.0
  },
  "az": {
-  "roller_load_lb": 32.2,
+  "roller_load_lb": 32.5,
   "hertz_MPa": 92,
-  "foundation_MPa": 0.64,
+  "foundation_MPa": 0.65,
   "friction_in_lb": 6.6,
   "friction_old_in_lb": 183.0
  },
@@ -39,7 +39,7 @@
   }
  },
  "preload": {
-  "alt_friction_in_lb": 12.1,
+  "alt_friction_in_lb": 12.2,
   "imbalance_in_lb": 47.0,
   "imbalance_light_eyepiece_in_lb": 15.0,
   "brake_holds_heaviest": true,

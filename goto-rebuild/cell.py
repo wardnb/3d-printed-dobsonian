@@ -57,11 +57,16 @@ C = dict(
     arm_w=1.5, hub_r=2.45, branch_w=1.4, fan_holes=2.815,
     edge_pad_t=0.125, edge_pad_h=1.4,     # Delrin face on the load posts, spans both plates
     guard_gap=0.02, tab_over=0.2, tab_gap=0.04, tab_t=0.125,
-    board_gap=0.6,                         # frame underside to mirror-board top (push-pull range +/-0.25)
+    board_gap=0.6075,                      # frame underside to mirror-board top (push-pull range +/-0.25); puts the board top where mirror_box.M has it (-5.09)
     board_t=0.709,                         # mirror board (18 mm ply)
     # collimation joint (2026-12-12): push screws outboard of the bolts on the same arms, so a 1.5" knob clears
     # the bolt head and its disc springs (inner edge r 6.95 vs spring r 6.85; a 1/2" socket fits) and the pad clears the case's support blocks (r 5.7-7.3)
     push_r=7.7, push_knob_d=1.5, push_knob_h=0.5,
+    # push plates (2026-12-17, Nick: "do it"): a 1/4 x 2 steel flat bar under the board at each point. The push screw threads into it
+    # and the bolt's springs bear on it, so the preload closes in metal: bolt - springs - plate - push screw - frame. The board's
+    # thickness is out of that loop; the board only sees the cell's weight and the couple (preload x 1.2 in) over the bonded plate.
+    # Epoxy-bedded on the board's underside and pulled up by four #10-32 x 1 flat heads from the board's top into tapped holes.
+    plate_t=0.25, plate_w=2.0, plate_r=(5.65, 8.40), plate_screw_r=(5.95, 7.7), plate_screw_t=0.70, plate_bolt_hole=0.344,
     pad_d=0.5, pad_h=0.25, pad_shank_d=0.25,        # hardened rest button (Carr Lane type): sizes ASSUMED, check the catalogue
     pad_cbore_d=0.56,
     spring_od=0.709, spring_stack=0.102, spring_washer=0.06,   # 2 x DIN 2093 18 x 8.2 x 0.8 (l0 1.30 mm) on a hardened washer
@@ -321,6 +326,33 @@ def to_tube(flat, y_top):
     return flat.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, y_top * IN, 0))
 
 
+def plate_holes(c=C):
+    """one push plate in its own frame (x along the radius from the inner end, y across): [(x, y, d, note)]"""
+    r0 = c["plate_r"][0]
+    return ([(c["r_bolt"] - r0, 0.0, c["plate_bolt_hole"], "11/32 clearance: collimation bolt (the bushing in the board locates it)"),
+             (c["push_r"] - r0, 0.0, 0.201, "#7, tap 1/4-20 through: push screw")] +
+            [(r - r0, t, 0.159, "#21, tap #10-32 through: screws from the board's top") for r in c["plate_screw_r"]
+             for t in (-c["plate_screw_t"], c["plate_screw_t"])])
+
+
+def plate_flat(c=C):
+    r0, r1 = c["plate_r"]
+    w = cq.Workplane("XY").center((r1 - r0) / 2 * IN, 0).rect((r1 - r0) * IN, c["plate_w"] * IN).extrude(c["plate_t"] * IN)
+    for x, y, d, _ in plate_holes(c):
+        w = w.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(d / 2 * IN).extrude(c["plate_t"] * IN))
+    return w
+
+
+def plate_screws(c, a):
+    """(x, z) of the four #10-32 screws that hold one push plate to the board: two beside the push screw, two at the inner end"""
+    out = []
+    ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+    for r in c["plate_screw_r"]:
+        for t in (-c["plate_screw_t"], c["plate_screw_t"]):
+            out.append((r * ca - t * sa, r * sa + t * ca))
+    return out
+
+
 def cyl(x, z, y0, h, r):
     """Cylinder along +Y from y0 (the XZ workplane's normal is -Y, so extrude(-h) goes up)."""
     return cq.Workplane("XZ").center(x * IN, z * IN).circle(r * IN).extrude(-h * IN).translate((0, y0 * IN, 0))
@@ -375,41 +407,49 @@ def build(c=C):
     board_bot = L["board_top"] - c["board_t"]
     for a in c["tri_angles"]:
         x, z = pol(c["r_bolt"], a)
-        y0 = board_bot - 0.25                             # head under the mirror board
+        plate_bot = board_bot - c["plate_t"]
+        y0 = plate_bot - c["spring_stack"] - c["spring_washer"] - 0.01      # head under the springs, which bear on the push plate
         b = cyl(x, z, y0, L["frame_top"] - 0.05 - y0, 0.156).union(cyl(x, z, y0 - 0.2, 0.2, 0.28))
         bolts = b if bolts is None else bolts.union(b)
-        # bushing flange 0.06, then the hardened washer and the two disc springs, then the head
+        # push plate, then the hardened washer and the two disc springs, then the head
         sp = (cq.Workplane("XZ").center(x * IN, z * IN).circle(c["spring_od"] / 2 * IN).circle(0.161 * IN)
               .extrude(-(c["spring_stack"] + c["spring_washer"]) * IN)
-              .translate((0, (board_bot - 0.06 - c["spring_stack"] - c["spring_washer"]) * IN, 0)))
+              .translate((0, (plate_bot - c["spring_stack"] - c["spring_washer"]) * IN, 0)))
         springs = sp if springs is None else springs.union(sp)
         x, z = pol(c["push_r"], a)
         pd_ = cyl(x, z, L["frame_bot"], c["pad_h"], c["pad_d"] / 2).union(
             cyl(x, z, L["frame_bot"] + c["pad_h"], c["frame_t"] - c["pad_h"], c["pad_shank_d"] / 2))   # shank flush with the frame top (an arm bar sits over it)
         pads_ = pd_ if pads_ is None else pads_.union(pd_)
-        y_knob = board_bot - 0.15 - c["push_knob_h"]
+        y_knob = plate_bot - 0.15 - c["push_knob_h"]
         ps = cyl(x, z, y_knob, L["frame_bot"] - y_knob, 0.125).union(
             cyl(x, z, y_knob, c["push_knob_h"], c["push_knob_d"] / 2))
         push = ps if push is None else push.union(ps)
     P["collimation_bolts"], P["disc_springs"], P["push_pads"], P["push_screws"] = bolts, springs, pads_, push
     # what joins the cell to the mirror board (stays on the board when the cell lifts out): a flanged SAE 841 bronze bushing
-    # per bolt (5/16 bore x 1/2 OD, flange 3/4 x 0.06 under the board) and a flanged brass 1/4-20 insert per push screw
-    # (3/8 OD, flange 0.6 x 0.06 on the board top, i.e. the frame side). Sizes ASSUMED: check the catalogue.
-    bush = ins = None
+    # per bolt (5/16 bore x 1/2 OD, flange 3/4 x 0.06 on the board TOP since the push plate took the underside), and the push plate
+    # with its four screws. Bushing size ASSUMED: check the catalogue.
+    bush = plates = pscr = None
     for a in c["tri_angles"]:
         x, z = pol(c["r_bolt"], a)
         b = (cq.Workplane("XZ").center(x * IN, z * IN).circle(0.25 * IN).circle(0.158 * IN).extrude(-c["board_t"] * IN)
              .translate((0, board_bot * IN, 0)))
         b = b.union(cq.Workplane("XZ").center(x * IN, z * IN).circle(0.375 * IN).circle(0.158 * IN).extrude(-0.06 * IN)
-                    .translate((0, (board_bot - 0.06) * IN, 0)))
+                    .translate((0, L["board_top"] * IN, 0)))
         bush = b if bush is None else bush.union(b)
+        r0, r1 = c["plate_r"]
+        xm, zm = pol((r0 + r1) / 2, a)
+        pl = blk(xm, board_bot - c["plate_t"] / 2, zm, r1 - r0, c["plate_t"], c["plate_w"], a)
+        pl = pl.cut(cyl(x, z, board_bot - 1, 2, c["plate_bolt_hole"] / 2))
         x, z = pol(c["push_r"], a)
-        i_ = (cq.Workplane("XZ").center(x * IN, z * IN).circle(0.1875 * IN).circle(0.126 * IN).extrude(-0.6 * IN)
-              .translate((0, (L["board_top"] - 0.6) * IN, 0)))
-        i_ = i_.union(cq.Workplane("XZ").center(x * IN, z * IN).circle(0.3 * IN).circle(0.126 * IN).extrude(-0.06 * IN)
-                      .translate((0, L["board_top"] * IN, 0)))
-        ins = i_ if ins is None else ins.union(i_)
-    P["bushings"], P["push_inserts"] = bush, ins
+        pl = pl.cut(cyl(x, z, board_bot - 1, 2, 0.1005))                     # 1/4-20 tap (#7)
+        for xs, zs in plate_screws(c, a):
+            pl = pl.cut(cyl(xs, zs, board_bot - 1, 2, 0.0795))               # #10-32 tap (#21)
+            sc = cyl(xs, zs, L["board_top"] - 1.0, 1.0, 0.095).union(
+                cq.Workplane("XZ").center(xs * IN, zs * IN).circle(0.1925 * IN).workplane(offset=0.105 * IN).circle(0.095 * IN).loft()
+                .translate((0, L["board_top"] * IN, 0)))                     # 82 deg flat head, flush with the board top
+            pscr = sc if pscr is None else pscr.union(sc)
+        plates = pl if plates is None else plates.union(pl)
+    P["bushings"], P["push_plates"], P["plate_screws"] = bush, plates, pscr
     P["fan"] = cq.Workplane("XZ").rect(3.15 * IN, 3.15 * IN).extrude(1.0 * IN).translate((0, (L["frame_bot"]) * IN, 0))
     P["mirror"] = cyl(0, 0, L["back"], c["mirror_thick"], R)
     return P, L

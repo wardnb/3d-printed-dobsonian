@@ -73,7 +73,7 @@ dialog button { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-
 <script type="module">
 const app = document.getElementById("app"), zoom = document.getElementById("zoom");
 const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (v === false || v == null) continue; else if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
-const KEY = "dob-shop-v1", MEAS = { M1: "Thickness of each 18 mm sheet, in or mm", M2: "Focal length, in", M3: "Focal plane above the 2 in shoulder, mm", T5: "Balance point and weight", X1: "Movement at 150 lb, in (three readings), and anything odd", X2: "Movement at 80 lb, turns to slack, turns to slack after a week" };
+const KEY = "dob-shop-v1", MEAS = { M1: "Thickness of each 18 mm sheet, in or mm", M2: "Focal length, in", M3: "Focal plane above the 2 in shoulder, mm", T5: "Balance point and weight", X1: "Movement at 150 lb, in (three readings), and anything odd" };
 const KIND = { saw: "Saw sleeve", drill: "Drill block", end: "End cap", side: "Side drilling trough", wedge: "45 degree wedge" };
 let PICS = {}, DATA, st = { done: {}, measure: {}, q: {} }, db = null, note = "", open = new Set(), from = "now";
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}

@@ -53,6 +53,7 @@ BARS = [
     dict(id="pl18", stock="6061 plate 1/8\" × 12\" × 48\"", order="1", cuts="4 × 90° ring segments (r 12.25–13.25, 18.7 × 4.6 each) + 4 flange plates 2.4 × 3.0", parts="Az roller track ring on the ground ring (joints at 45°+k·90°, off the birch joints); az block flange plates (DXFs in out/rocker/)"),
 ]
 OTHER = [
+    dict(id="st14x2", stock="Steel flat bar 1/4\" × 2\"", order="12\"", cuts="3 × 2.75\"", parts="Push plates under the mirror board"),
     dict(id="delrin1", stock="Delrin (acetal) rod 1\"", order="6\"", cuts="9 × 0.25\"", parts="Cell pads"),
     dict(id="delrin18", stock="Delrin sheet 1/8\"", order="small offcut", cuts="2 × 0.5\" × 1.4\"", parts="Edge gusset faces"),
     dict(id="cork", stock="Cork sheet 1/16\"", order="6\" × 6\"", cuts="9 × 1\" discs", parts="Pad faces"),
@@ -106,7 +107,8 @@ BUY = [
         B("bush516", "Flanged SAE 841 bronze bushing, 5/16\" ID", 3, "In the mirror board around the collimation bolts", "measure", "McMaster"),
         B("ins516", "5/16-24 steel thread insert", 3, "In the cell frame if it is cast plate", "now", ""),
         B("ribscr", "#10-32 × 3/4\" FHCS (16) + 1/4-20 × 1-3/4\" FHCS (3) + structural epoxy (3M DP420 / JB Weld)", 1, "Cell stiffening bars: bonded AND screwed from below (countersunk flush in the frame underside); the 1/4-20s go up through frame and bar into the pivot posts", "now", "McMaster"),
-        B("push14", "1/4-20 ball-point (ball-tipped) screws ~1-3/4\" + 1.5\" knobs + flanged brass 1/4-20 inserts for wood", 3, "The collimation adjusters: carry the weight, always loaded one way. Insert flange on the FRAME side of the board (up to 200 lb push). Damping grease (Nyogel 767A)", "now", "McMaster / E-Z LOK"),
+        B("push14", "1/4-20 swivel flat-pad screws (pivoting steel pad on the tip, not a ball point), about 2\" under the knob (1.7\" from knob to tip, plus adjustment) + 1.5\" knobs", 3, "The collimation adjusters: carry the weight, always loaded one way, up to about 210 lb each. They thread into the steel push plates under the mirror board. A ball point would see about 1,000 ksi at this load and flatten: check the pad's rated load in the catalogue. Damping grease (Nyogel 767A)", "now", "McMaster / Carr Lane / Jergens"),
+        B("pplate", "Low-carbon steel flat bar 1/4 × 2\", 12\" + 12 × #10-32 × 1\" flat-head screws", 1, "Three push plates, 2.75\" each, bedded in epoxy under the mirror board: the push screw threads into the plate and the bolt's disc springs bear on it, so the preload never crosses the birch", "now", "hardware store / McMaster"),
         B("restbtn", "Hardened rest button, 1/2\" head × 1/4\" high, 1/4\" press shank (Carr Lane type)", 3, "Let flush into the frame underside at r 7.7\" under each push screw; sizes ASSUMED, check the catalogue and set cell.C pad_*", "now", "Carr Lane / McMaster"),
         B("fan80", "80 mm 12 V fan + finger guard", 1, "Under the hub, #6 screws", "measure", ""),
         B("wiresaw", "Debonding line (braided fishing line or 0.010\" piano wire)", 1, "Saw through the 9 old glue dabs", "now", ""),

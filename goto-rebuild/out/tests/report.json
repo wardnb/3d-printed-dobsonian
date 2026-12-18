@@ -44,18 +44,6 @@
    "drift_at_pass_mm": 0.1378,
    "drift_stiff_mm": 0.0783,
    "expected_in": 0.0006
-  },
-  "B": {
-   "weight_lb": 80.0,
-   "pass_in": 0.001,
-   "pass_k": 40000,
-   "good_in": 0.0005,
-   "tilt_mm": {
-    "30000": 0.054,
-    "50000": 0.034,
-    "100000": 0.018
-   },
-   "expected_in": 0.0004
   }
  },
  "faults": []

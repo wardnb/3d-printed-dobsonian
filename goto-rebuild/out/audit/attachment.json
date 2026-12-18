@@ -1,10 +1,10 @@
 {
  "step": "dob16_alt45.step",
- "solids": 401,
+ "solids": 413,
  "tol_in": 0.02,
- "distance_checks": 1528,
- "seconds": 350,
- "connected_to_ground": 401,
+ "distance_checks": 1603,
+ "seconds": 368,
+ "connected_to_ground": 413,
  "invalid_solids": 0,
  "floating": [],
  "ok": true,
@@ -1530,7 +1530,7 @@
   },
   {
    "a": "cell_bushings",
-   "b": "cell_disc_springs",
+   "b": "cell_push_plates",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -1538,7 +1538,7 @@
    "a": "cell_bushings",
    "b": "mirror_cage_board",
    "gap_in": 0.0,
-   "shared_in3": 0.0054
+   "shared_in3": 0
   },
   {
    "a": "cell_collimation_bolts",
@@ -1551,6 +1551,18 @@
    "b": "cell_frame",
    "gap_in": 0.0,
    "shared_in3": 0.0249
+  },
+  {
+   "a": "cell_collimation_bolts",
+   "b": "cell_push_plates",
+   "gap_in": 0.016,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_disc_springs",
+   "b": "cell_push_plates",
+   "gap_in": 0.0,
+   "shared_in3": 0
   },
   {
    "a": "cell_edge_posts",
@@ -1619,13 +1631,13 @@
    "shared_in3": 0.0069
   },
   {
-   "a": "cell_push_inserts",
-   "b": "cell_push_screws",
-   "gap_in": 0.001,
-   "shared_in3": 0
+   "a": "cell_plate_screws",
+   "b": "cell_push_plates",
+   "gap_in": 0.0,
+   "shared_in3": 0.0252
   },
   {
-   "a": "cell_push_inserts",
+   "a": "cell_plate_screws",
    "b": "mirror_cage_board",
    "gap_in": 0.0,
    "shared_in3": 0
@@ -1639,6 +1651,18 @@
   {
    "a": "cell_push_pads",
    "b": "cell_ribs",
+   "gap_in": 0.0,
+   "shared_in3": 0
+  },
+  {
+   "a": "cell_push_plates",
+   "b": "cell_push_screws",
+   "gap_in": 0.0,
+   "shared_in3": 0.0129
+  },
+  {
+   "a": "cell_push_plates",
+   "b": "mirror_cage_board",
    "gap_in": 0.0,
    "shared_in3": 0
   },
@@ -2247,6 +2271,13 @@
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
   {
+   "a": "cell_plate_screws",
+   "b": "cell_push_plates",
+   "in3": 0.0252,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
    "a": "cage_diagonal_rods",
    "b": "cage_diagonal_screws",
    "in3": 0.0252,
@@ -2348,6 +2379,13 @@
    "a": "boxfinder_adjuster",
    "b": "boxfinder_screws",
    "in3": 0.0143,
+   "kind": "by_design",
+   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
+  },
+  {
+   "a": "cell_push_plates",
+   "b": "cell_push_screws",
+   "in3": 0.0129,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },
@@ -2502,13 +2540,6 @@
    "a": "cage_baffle_screws",
    "b": "cage_ring_upper",
    "in3": 0.006,
-   "kind": "by_design",
-   "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
-  },
-  {
-   "a": "cell_bushings",
-   "b": "mirror_cage_board",
-   "in3": 0.0054,
    "kind": "by_design",
    "why": "fastener, shaft or spring through a part drawn without its hole (reviewed pair)"
   },

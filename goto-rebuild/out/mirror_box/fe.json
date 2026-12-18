@@ -1,37 +1,37 @@
 {
  "as drawn": {
-  "drift_mm": 0.025,
-  "after45_mm": 0.0175,
-  "cage_side_lbin": 8754,
-  "cage_updown_lbin": 4649,
+  "drift_mm": 0.0248,
+  "after45_mm": 0.0172,
+  "cage_side_lbin": 8718,
+  "cage_updown_lbin": 4641,
   "panel_lb": 22.2
  },
  "mesh 0.35": {
-  "drift_mm": 0.0267,
-  "after45_mm": 0.0195,
-  "cage_side_lbin": 8696,
-  "cage_updown_lbin": 4624,
+  "drift_mm": 0.0263,
+  "after45_mm": 0.0191,
+  "cage_side_lbin": 8651,
+  "cage_updown_lbin": 4619,
   "panel_lb": 22.2
  },
  "mesh 0.22": {
-  "drift_mm": 0.0185,
-  "after45_mm": 0.0134,
-  "cage_side_lbin": 8847,
-  "cage_updown_lbin": 4633,
+  "drift_mm": 0.0183,
+  "after45_mm": 0.0131,
+  "cage_side_lbin": 8802,
+  "cage_updown_lbin": 4625,
   "panel_lb": 22.2
  },
  "12 mm walls": {
-  "drift_mm": 0.0157,
-  "after45_mm": 0.013,
-  "cage_side_lbin": 8976,
-  "cage_updown_lbin": 5889,
+  "drift_mm": 0.0153,
+  "after45_mm": 0.0127,
+  "cage_side_lbin": 8943,
+  "cage_updown_lbin": 5877,
   "panel_lb": 25.6
  },
  "birch 25 % softer": {
-  "drift_mm": 0.0491,
-  "after45_mm": 0.0347,
-  "cage_side_lbin": 8115,
-  "cage_updown_lbin": 3923,
+  "drift_mm": 0.0488,
+  "after45_mm": 0.0342,
+  "cage_side_lbin": 8073,
+  "cage_updown_lbin": 3916,
   "panel_lb": 22.2
  }
 }

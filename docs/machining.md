@@ -4,7 +4,7 @@ Written by `goto-rebuild/machining_review.py` (2026-12-17); edit the routes ther
 tolerances, then a shop guide. **A setup is one clamping.** The counts are a judgement, not a simulation: no feed, clamp or tool length was tested,
 and only the corner and pair blocks have G-code.
 
-**206 made parts, about 348 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
+**207 made parts, about 349 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
 
 ## Birch
 
@@ -56,7 +56,7 @@ and only the corner and pair blocks have G-code.
 | Vee plate | 1 | 3/16 O1 | AltMill | 2 | vise | Steel: light cuts. Harden after milling |
 | Secondary body | 1 | 3 round (bought) | saw, AltMill, drill press | 3 | vise with V jaws for the top, then the printed wedge, bolted through the body's own threads | Drill and tap the top first: those threads hold it on the wedge for the 45 deg face |
 | Corner clamp test block | 1 | 1-3/4 square (bought), the last 3.4 in | AltMill, drill press | 2 | vise | Straight cups: no tilted fixture and no final pole length. First run of the cup G-code |
-| Collimation test pieces | 2 | 18 mm birch scrap, 1/2 plate offcut | AltMill, drill press | 1 | tape + CA on the spoilboard |  |
+| Push plates | 3 | 1/4 x 2 steel flat bar, 9 in (to buy) | saw, drill press | 1 | vise | Steel: sawn and drilled, not routed. Tapped 1/4-20 and 4 x #10-32. The DXF is a 1:1 drilling pattern |
 
 ## Round parts
 

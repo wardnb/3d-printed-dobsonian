@@ -236,7 +236,7 @@ def setup_moves(tube, base, ground, rocker, z_alt):
     under = [(n, s) for n, s in tz if (is_truss.match(n) and n != "pair_knobs") or is_box.match(n) or n == "cable_trunk"]
     out += slide(cage, under, Z, far, SETUP_NAMES[3], allow=[("cage_ring_lower", "cable_trunk")])
     # e. cell with the mirror straight up through the box's top ring, truss off; bolts out, push screws stay in the board
-    stay = re.compile(r"cell_(collimation_bolts|disc_springs|push_screws|bushings|push_inserts)")
+    stay = re.compile(r"cell_(collimation_bolts|disc_springs|push_screws|bushings|push_plates|plate_screws)")
     cell = [(n, s) for n, s in tz if (n.startswith("cell_") and not stay.match(n)) or n == "primary_mirror"]
     boxo = [(n, s) for n, s in tz if (is_box.match(n) and not n.startswith("cell_") and n != "primary_mirror") or stay.match(n)]
     out += slide(cell, boxo, Z, far + [8.0, 10.0, 12.0, 14.0, 16.0], SETUP_NAMES[4])

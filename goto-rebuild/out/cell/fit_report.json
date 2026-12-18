@@ -7,7 +7,7 @@
   "post_top": -2.333,
   "frame_top": -3.982,
   "frame_bot": -4.482,
-  "board_top": -5.082,
+  "board_top": -5.09,
   "cg": -0.825
  },
  "weights_lb": {
@@ -17,7 +17,7 @@
   "edge_posts": 0.95,
   "guard_posts": 0.3,
   "pads": 0.11,
-  "collimation_bolts": 0.17,
+  "collimation_bolts": 0.18,
   "fan": 0.0,
   "push_pads": 0.05,
   "ribs": 0.82
@@ -34,7 +34,7 @@
   ],
   "screws_10_32": 16
  },
- "cell_lb": 6.92,
+ "cell_lb": 6.93,
  "pivot_r": 4.143,
  "push_r": 7.7,
  "r_bolt": 6.5,
@@ -100,5 +100,15 @@
  "lift_out_clearance_to_top_ring_in": 0.25,
  "lift_out_clearance_to_corner_blocks_in": 0.5,
  "lift_out_ok": true,
- "bolt_circle_r_in": 6.5
+ "bolt_circle_r_in": 6.5,
+ "push_plates": {
+  "plate_to_board_opening_in": 0.5,
+  "plate_to_box_wall_in": 1.67,
+  "hole_edge_min_in": 0.22,
+  "hole_to_hole_min_in": 0.52,
+  "screw_to_spring_in": 0.456,
+  "knob_inside_skirt_in": 0.251,
+  "plate_lb_each": 0.39,
+  "ok": true
+ }
 }

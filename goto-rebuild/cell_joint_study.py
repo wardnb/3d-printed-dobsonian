@@ -35,7 +35,34 @@ ARM_FRICTION = LV["cg"] - LV["frame_bot"]     # reacted by friction at the push-
 ARM_BUSHING = LV["cg"] - LV["board_top"]      # reacted by the bolts in the board bushings
 CELL_ARM = 0.9                                # cell metal CG above the board top, ASSUMED
 MU_TIP = 0.15                                 # steel ball on a hardened steel pad, dry, ASSUMED
-K_PUSH = 1.0e5                                # 1/4-20 push screw + insert in the ply board, lb/in, ASSUMED
+C = cell.C
+E_ST = 2.9e7
+K_THREAD = 1.0e6                              # 1/4-20 in 1/4 in of steel, lb/in, ASSUMED
+K_TIP = 5.0e5                                 # swivel flat-pad tip on the rest button, lb/in, ASSUMED
+BALL_TIP_R = 0.085                            # a ball-point 1/4-20 screw's tip radius, for the Hertz figure only
+
+
+def push_path(k_thread=K_THREAD, k_tip=K_TIP, bonded=True):
+    """Push-path stiffness with the steel push plate (2026-12-17), every term in series, lb/in.
+    RIGID: the birch under the bonded plate (the load enters the board's face over the whole plate, nothing crosses its
+    thickness), the rest button in the frame, the frame itself (cell_frame_fe.py), the board's own bending (box_shell_fe.py).
+    bonded=False: glue line gone, only the two #10 screw heads beside the push screw hold the plate up (head on birch ASSUMED 3e4 each)."""
+    column = E_ST * 0.0318 / (C["board_t"] + C["board_gap"] + C["plate_t"] / 2)          # 1/4-20 stress area, plate to tip
+    span, width = 2 * C["plate_screw_t"], 1.2                                             # strip between the two screws beside the push screw
+    plate = 48 * E_ST * (width * C["plate_t"] ** 3 / 12) / span ** 3
+    t = dict(screw_column=column, thread_in_plate=k_thread, tip_on_button=k_tip, plate_bending=plate)
+    if not bonded:
+        t["screw_heads_on_birch"] = 2 * 3.0e4
+    return 1 / sum(1 / v for v in t.values()), {k: round(v) for k, v in t.items()}
+
+
+def hertz_ball_ksi(p_lb, r=BALL_TIP_R):
+    """peak contact pressure of a steel ball tip on a hard flat"""
+    es = E_ST / (2 * (1 - 0.3 ** 2))
+    return (6 * p_lb * es ** 2 / (math.pi ** 3 * r ** 2)) ** (1 / 3) / 1e3
+
+
+K_PUSH, K_PUSH_TERMS = push_path()            # was 1.0e5 ASSUMED for a brass insert in the birch
 K_BOLT = 1.0e5                                # bolt + head seat on the bushing flange (rigid lock), lb/in, ASSUMED
 PLY_T = 0.71
 CHOSEN = "2 x 18x8.2x0.8"
@@ -122,7 +149,8 @@ def main():
     res["tilt_rigid_lock_mm"] = round(rigid, 3)
     print(f"cell + mirror {W:.1f} lb; unload at the 90 deg point at the horizon {unload:.1f} lb (1 g)")
     print(f"preload floor: {p_liftoff:.0f} lb (3 g no lift-off), {p_friction:.0f} lb (friction holds sideways) -> {p_min:.0f} lb")
-    print(f"rigid lock as drawn: tilt term {rigid:.3f} mm at focus (k_push = k_bolt = 1e5 ASSUMED)\n")
+    print(f"push path with the steel plate: {K_PUSH:,.0f} lb/in from {K_PUSH_TERMS}")
+    print(f"rigid lock as drawn: tilt term {rigid:.3f} mm at focus (k_bolt = 1e5 ASSUMED)\n")
     hdr = f"{'stack':<16}{'P window lb':>14}{'travel in':>11}{'range mm':>10}{'k lb/in':>9}{'tilt mm':>9}{'mu hold':>9}{'knob in-lb':>11}{'ply 1% lb':>10}"
     print(hdr)
     for name, w in WASHERS.items():
@@ -143,7 +171,7 @@ def main():
             t = tilt_mm(K_PUSH + k_tens, unload)
             hold = MU_TIP * 3 * p_mid / W             # friction capacity / sideways load at the horizon
             knob = 0.2 * 0.25 * p_mid                 # T = K d F on the 1/4-20 push screw, K 0.2
-            ply = k * PLY_T * 0.003                   # preload change for 1 % moisture (0.3 % thickness) in the board
+            ply = 0.0                                 # the board's thickness is no longer inside the preload loop (push plates)
             row = dict(stack=f"{n} x {name}", preload_lb=[round(p_min, 0), round(p_mid, 0), round(p_hi, 0)],
                        screw_travel_in=round(travel, 4), fine_range_pm_mm=round(rng, 2), k_lbin=round(k),
                        tilt_mm=round(t, 3), friction_hold_x=round(hold, 2), knob_inlb=round(knob, 1),
@@ -159,7 +187,8 @@ def main():
     print("\nsweep of the ASSUMED push-path stiffness (tilt mm, rigid lock vs the chosen stack):")
     w = WASHERS["18x8.2x0.8"]
     sw = []
-    for kp in (3e4, 1e5, 3e5):
+    k_lo, k_hi = push_path(5e5, 2e5, bonded=False)[0], push_path(2e6, 1e6)[0]
+    for kp in (k_lo, K_PUSH, k_hi):
         s_lo = defl_at(w, p_min * LB)
         s_mid = (s_lo + 0.9 * (w[3] - w[2])) / 2
         k = (load_N(w, s_mid + 0.01) - load_N(w, s_mid - 0.01)) / 0.02 / LB * IN / 2
@@ -167,6 +196,22 @@ def main():
         sw.append(dict(k_push=kp, rigid_mm=round(a, 3), spring_mm=round(b, 3)))
         print(f"  k_push {kp:>8.0f}: rigid {a:.3f}  spring {b:.3f}")
     res["k_push_sweep"] = sw
+    # what the push plate carries and what the board still sees
+    arm = R_PUSH - R_BOLT
+    p_hi, p_mid = res["chosen"]["preload_lb"][2], res["chosen"]["preload_lb"][1]
+    plen = C["plate_r"][1] - C["plate_r"][0]
+    m = p_hi * arm
+    beam = m / (C["plate_w"] * C["plate_t"] ** 2 / 6) / 1e3
+    res["push_plate"] = dict(k_push_lbin=round(K_PUSH), terms_lbin=K_PUSH_TERMS, k_low_lbin=round(k_lo), k_high_lbin=round(k_hi),
+                             couple_on_board_inlb=round(m), glue_line_peak_psi=round(m / (C["plate_w"] * plen ** 2 / 6)),
+                             screw_pair_lb_if_glue_fails=round(m / (C["push_r"] - C["plate_r"][0] - 0.3)),
+                             plate_bending_ksi=round(beam, 1), plate_ok=beam < 24.0,
+                             board_in_preload_loop=False,
+                             ball_tip_hertz_ksi=dict(at_mid=round(hertz_ball_ksi(p_mid + W / 3)), at_top=round(hertz_ball_ksi(p_hi + W / 3)), limit=350),
+                             tip="swivel flat pad, NOT a ball point: a ball tip is far over the 350 ksi limit at these loads and flattens")
+    pp = res["push_plate"]
+    print(f"push plate: couple on the board {pp['couple_on_board_inlb']} in-lb = {pp['glue_line_peak_psi']} psi peak on the glue line; "
+          f"plate bending {pp['plate_bending_ksi']} ksi; ball tip would see {pp['ball_tip_hertz_ksi']['at_mid']} ksi (limit 350)")
     out = os.path.join(HERE, "out", "cell", "joint_study.json")
     json.dump(res, open(out, "w"), indent=1)
     print("\nwrote", out)

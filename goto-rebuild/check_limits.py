@@ -110,7 +110,7 @@ OPEN = [
     ("Focus with the coma corrector", "Spare in-travel is +10, 0 or -9 mm depending on a height its maker does not publish", "Measure it on arrival, then fix L"),
     ("Focal length", "63.2 in is from memory; 1 % wrong moves the focus 16 mm", "Torch test to 0.1 in before any pole is cut"),
     ("Corner clamp stiffness", "Needs 100,000 lb/in; hand figure {corner:,.0f}", "Bench test A"),
-    ("Push screws in birch", "Needs 40,000 lb/in; assumed 100,000", "Bench test B"),
+    ("Push screw thread and tip", "Both stiffnesses are assumed; even with the plate's glue line gone the term is {push_bad} mm", "Look for a dent on the rest button after first collimation"),
     ("Balance point", "Model is good to about +/-0.6 in", "Weigh the finished tube before the D holes and rocker walls"),
     ("Birch thickness", "3.8 % of builds jam if it is not measured first", "Calipers, every sheet"),
     ("Not in any model", "Focuser drawtube play, heat, wind, glue-up warp, the feeds", "First light and scrap cuts"),
@@ -139,7 +139,8 @@ def judge():
             md += ["", f"## {grp}", "", "| Check | Result | Limit | |", "| --- | --- | --- | --- |"]
         md.append(f"| {x[1]} | {f(x[2])} {x[5]} | {'under' if x[3] == '<' else 'over'} {f(x[4])} | {'**FAIL**' if x in fails else 'pass'} |")
     js = R("audit/joint_stiffness")["by_hand"]["corner_lb_in"] if os.path.exists("out/audit/joint_stiffness.json") else 0
-    md += ["", "## What no calculation can settle", "", "| Unknown | Why it matters | What settles it |", "| --- | --- | --- |"] + [f"| {a} | {b.format(corner=js)} | {c} |" for a, b, c in OPEN]
+    pb = max(s["spring_mm"] for s in R("cell/joint_study")["k_push_sweep"])
+    md += ["", "## What no calculation can settle", "", "| Unknown | Why it matters | What settles it |", "| --- | --- | --- |"] + [f"| {a} | {b.format(corner=js, push_bad=pb)} | {c} |" for a, b, c in OPEN]
     open("../docs/check_report.md", "w").write("\n".join(md) + "\n")
     print("\n".join(["FAILED " + b for b in bad] + [f"FAILED {x[1]}: {f(x[2])} {x[5]}, limit {x[3]} {f(x[4])}" for x in fails]))
     print(f"{len(runs)} scripts, {n} reports, {len(L)} limits:", "ALL PASS" if not bad and not fails else "FAULTS")

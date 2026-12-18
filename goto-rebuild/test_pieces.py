@@ -1,10 +1,10 @@
 """
-Two bench tests before the metal is cut in quantity (2026-12-17, Nick: "Yes, for sure").
+The bench test before the metal is cut in quantity (2026-12-17, Nick: "Yes, for sure").
   .venv/bin/python test_pieces.py   -> out/tests/ (DXFs, G-code, drawings, report.json); exit 1 on a fault. After joint_stiffness.py.
 T-A  corner clamp: a test block with both cups STRAIGHT UP. The clamp plate bears on spheres on the plugs, so the real plate fits plugs at any
      lean: no tilted fixture, no final pole length, and the same cup G-code as the real blocks gets its first run.
-T-B  collimation joint: a strip of 1/2 plate pulled down by the real bolt and springs between two real push screws in scrap birch.
-The pass limits come from the models (joint_stiffness.py, cell_joint_study.py): see report.json.
+(T-B, one collimation bolt in birch, was dropped the same day: the push screws now thread into steel plates under the board, cell.py.)
+The pass limit comes from joint_stiffness.py: see report.json.
 """
 import json
 import math
@@ -14,7 +14,6 @@ import sys
 import cadquery as cq
 import matplotlib.pyplot as plt
 
-import cell_joint_study as cj
 import dxf_ops as X
 import joint_machining as jm
 import truss_joints as T
@@ -24,8 +23,6 @@ W, D = 3.20, 1.75                                         # the last 3.4 in of t
 H = T.CORNER["top"] - (T.Y_STUB_TOP - T.Y_NODE)           # same height as the real blocks
 APEX = T.Y_NODE - T.Y_STUB_TOP                            # cup apex above the underside
 SCREWS = [(s * 1.25, q * 0.55) for s in (-1, 1) for q in (-1, 1)]
-BOLT_X, STRIP = 1.20, (4.0, 1.5, 0.5)                     # T-B: push screws this far each side of the bolt (r 7.7 - 6.5 on the cell)
-WT = 80.0                                                 # two full 5 gallon buckets on a board, lb
 
 
 def cup_t():
@@ -138,11 +135,7 @@ def limits():
     js = json.load(open("out/audit/joint_stiffness.json"))
     sw = js["sweep"]
     drift = {k: sw[f"corners {k} lb/in"][0] for k in (1000000, 300000, 100000, 50000, 20000)}
-    unload = cj.loads()["bushing"]["unload_90_lb"]
-    k_spring = json.load(open("out/cell/joint_study.json"))["chosen"]["k_lbin"]
-    tb = {k: round(cj.tilt_mm(k + 1 / (1 / k_spring + 1 / cj.K_BOLT), unload), 3) for k in (30000, 50000, 100000)}
-    return dict(A=dict(pull_lb=150, good_in=0.0005, pass_in=0.0015, pass_k=100000, drift_at_pass_mm=drift[100000], drift_stiff_mm=drift[1000000], expected_in=round(150 / js["by_hand"]["corner_lb_in"], 4)),
-                B=dict(weight_lb=WT, pass_in=0.0010, pass_k=round(WT / 2 / 0.0010), good_in=0.0005, tilt_mm=tb, expected_in=round(WT / (2 * cj.K_PUSH + k_spring), 4)))
+    return dict(A=dict(pull_lb=150, good_in=0.0005, pass_in=0.0015, pass_k=100000, drift_at_pass_mm=drift[100000], drift_stiff_mm=drift[1000000], expected_in=round(150 / js["by_hand"]["corner_lb_in"], 4)))
 
 
 def picture(t, blk, plate):
@@ -160,9 +153,9 @@ def picture(t, blk, plate):
 
 
 def setups(lim):
-    """sheets 15 and 16: how the two tests are set up (sketches, not to scale)"""
+    """sheet 15: how test A is set up (a sketch, not to scale)"""
     from matplotlib.patches import Circle, Polygon, Rectangle
-    (fa, a), (fb, b) = plt.subplots(figsize=(11, 7)), plt.subplots(figsize=(11, 7))
+    fa, a = plt.subplots(figsize=(11, 7))
     R_ = lambda ax, x, y, w, h, c, **k: ax.add_patch(Rectangle((x, y), w, h, fc=c, ec="#1b2328", lw=1.2, **k))
     say = lambda ax, x, y, t, xy=None: ax.annotate(t, xy or (x, y), (x, y), fontsize=14, ha="center", va="center", arrowprops=dict(arrowstyle="-", color="#b91c1c", lw=1.2) if xy else None)
     R_(a, 0, 0, 50, 2, "#d6d3cd"); say(a, 25, 1, "bench")
@@ -180,32 +173,10 @@ def setups(lim):
     say(a, 26, 7, "post: the pivot", (18.2, 7))
     a.plot([3.2, 3.2, 5.3], [3, 11, 11], color="#b91c1c", lw=1.6); a.plot([5.3, 8.5], [11, 8.3], color="#b91c1c", lw=1.6); say(a, 0.6, 13.2, "indicator: foot on the BIRCH,\ntip on the pulled plug", (3.2, 11))
     a.set_xlim(-4, 51); a.set_ylim(-.5, 17); a.set_title("TEST A: corner clamp", fontsize=20, loc="left", fontweight="bold")
-    R_(b, 0, 0, 2, 5, "#d6d3cd"); R_(b, 14, 0, 2, 5, "#d6d3cd"); say(b, 15, 2.5, "block"); say(b, 1, 2.5, "block")
-    R_(b, 0, 5, 16, 1.6, "#d9b77e"); say(b, 2.6, 5.8, "18 mm birch")
-    R_(b, 3.5, 8, 9, 1.2, "#c3c8cc"); say(b, 5.2, 8.6, "1/2 in plate")
-    R_(b, 7.65, 2.7, .7, 6, "#8d969c"); R_(b, 7.2, 1.9, 1.6, .8, "#8d969c")
-    for y, f in ((3.95, 1), (3.3, 0)):                                        # cupped faces toward each other: in series
-        b.add_patch(Polygon([(6.9, y), (9.1, y), (8.6, y + .55), (7.4, y + .55)] if f else [(7.4, y), (8.6, y), (9.1, y + .55), (6.9, y + .55)], fc="#e8a33d", ec="#1b2328"))
-    say(b, 8, .9, "bolt, 2 disc springs with their hollow\nsides facing, hardened washers", (8, 1.9))
-    for x in (5, 11):
-        R_(b, x - .3, 3.3, .6, 4.4, "#8d969c"); b.add_patch(Circle((x, 7.75), .3, fc="#fff", ec="#1b2328")); R_(b, x - 1, 2.6, 2, .7, "#39424a"); R_(b, x - .6, 5.4, 1.2, 1.3, "#caa14a"); 
-    say(b, 1.0, 8.4, "push screw in a\nbrass insert,\nflange on top", (4.6, 6.4))
-    b.annotate("", (8, 9.3), (8, 11.6), arrowprops=dict(arrowstyle="-|>", lw=3, color="#b91c1c")); say(b, 8, 12.2, f"{lim['B']['weight_lb']:.0f} lb: two full 5 gallon buckets on a board")
-    b.plot([13.4, 13.4, 12.2], [6.6, 10.2, 9.3], color="#b91c1c", lw=1.6); say(b, 14.4, 11, "indicator: foot on the birch,\ntip on the strip", (13.4, 10.2))
-    b.set_xlim(-1.5, 17.5); b.set_ylim(0, 13); b.set_title("TEST B: one collimation bolt", fontsize=20, loc="left", fontweight="bold")
-    for ax in (a, b):
+    for ax in (a,):
         ax.axis("off")
-    for fig, f in ((fa, "sheet15_bench_test_a"), (fb, "sheet16_bench_test_b")):
+    for fig, f in ((fa, "sheet15_bench_test_a"),):
         fig.tight_layout(); fig.savefig(f"out/drawings/{f}.png", dpi=110); plt.close(fig)
-
-
-def flat_b():
-    s = cq.Workplane("XY").rect(STRIP[0] * IN, STRIP[1] * IN).extrude(0.1 * IN).cut(cq.Workplane("XY").circle(0.136 * IN).extrude(0.1 * IN))
-    X.write(s, 0.05, f"{OUT}/test_b_strip_half-inch-plate.dxf", ops=[], notes=["1 x D0.272: 5/16-24, tapped straight for this test", "1/2 plate offcut. Dimple or rest button under each push screw at 1.20 from the bolt"])
-    w = cq.Workplane("XY").rect(10 * IN, 7 * IN).extrude(0.1 * IN)
-    for x, d in ((0, 0.515), (BOLT_X, 0.375), (-BOLT_X, 0.375)):
-        w = w.cut(cq.Workplane("XY").center(x * IN, 0).circle(d / 2 * IN).extrude(0.1 * IN))
-    X.write(w, 0.05, f"{OUT}/test_b_board_18mm-birch.dxf", ops=[], notes=["D0.515: bronze bushing in epoxy", "2 x D0.375: brass inserts, flange on the side the strip is on (check your insert's own drill size)"])
 
 
 def main():
@@ -219,7 +190,7 @@ def main():
              plate_above_block_in=gap(plate, blk), screw_to_cup_in=round(min(math.hypot(x - s * t, y) for x, y in SCREWS for s in (-1, 1)) - 0.125 - max(0, 0.42 + 0.06 - APEX) * jm.K30, 3))
     r["gcode"] = {os.path.basename(p): check_cut(p, t, blk) for p in gcode(t)}
     r["limits"] = limits()
-    flat_b(); picture(t, blk, plate); setups(r["limits"])
+    picture(t, blk, plate); setups(r["limits"])
     cq.exporters.export(blk, f"{OUT}/corner_test_block.step")
     bad = []
     if max(r["plate_on_plugs"]["overlap_in3"] + r["block_on_plugs"]["overlap_in3"]) > 1e-3: bad.append("parts overlap")

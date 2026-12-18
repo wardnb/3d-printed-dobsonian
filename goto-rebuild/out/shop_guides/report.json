@@ -27,11 +27,11 @@
   },
   "saw_side_strut_right": {
    "size_mm": [
-    283,
+    280,
     44,
     48
    ],
-   "in3": 23.3,
+   "in3": 22.9,
    "use": "Right side strut: both cuts, 48 deg apart about the rod",
    "wait": "the weighed tube and the birch thickness",
    "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
@@ -39,11 +39,11 @@
   },
   "drill_strut_D_end": {
    "size_mm": [
-    87,
+    85,
     36,
     50
    ],
-   "in3": 8.4,
+   "in3": 8.2,
    "use": "Side struts, D end: #7 drill",
    "wait": "the weighed tube and the birch thickness",
    "drill": 0.201,
@@ -52,11 +52,11 @@
   },
   "drill_strut_ring_end": {
    "size_mm": [
-    73,
+    75,
     36,
     50
    ],
-   "in3": 7.1,
+   "in3": 7.3,
    "use": "Side struts, ring end: #7 drill",
    "wait": "the weighed tube and the birch thickness",
    "drill": 0.201,
@@ -65,11 +65,11 @@
   },
   "saw_side_strut_left": {
    "size_mm": [
-    283,
+    280,
     44,
     48
    ],
-   "in3": 23.3,
+   "in3": 22.9,
    "use": "Left side strut: both cuts, 48 deg apart about the rod",
    "wait": "the weighed tube and the birch thickness",
    "bolts": "2 x 1/4-20 x 1-1/4 + nuts",

@@ -45,7 +45,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | Delrin face on the load posts | Two #8-32 × 1/2 flat heads, below the face; put on before the mirror | Holes only |
 | Guard posts to frame | One #10-32 per post through a radial slot into the post (tapped 0.6") | Holes only |
 | Fan to frame | 4 × #6 | Holes only |
-| Cell to mirror board | Three 5/16-24 bolts through flanged bronze bushings in the board into steel inserts in the frame, each on two disc springs; three 1/4-20 push screws in flanged brass inserts carry the weight | Drawn (bushing and insert sizes ASSUMED; board opening 10" ASSUMED) |
+| Cell to mirror board | Three 5/16-24 bolts through flanged bronze bushings in the board (flange on top) into steel inserts in the frame, each on two disc springs that bear on a steel push plate under the board; three 1/4-20 swivel-pad push screws threaded in those plates carry the weight (2026-12-17: no thread in wood, the preload closes in metal) | Drawn (bushing size ASSUMED) |
+| Push plates to mirror board | Three 1/4 x 2 x 2.75 steel plates bedded in epoxy on the board's underside, each pulled up by four #10-32 x 1 flat heads from the board's top into tapped holes | Drawn |
 | Mirror box panels (2026-12-17) | Glue, plus #8 × 1-1/2 flat heads from the top ring into the side edges and #6 × 1 through the thin walls into the side edges; mirror board in a 1/4" dado in both sides; 18 mm cleats under the ring | Holes only (`mirror_box.flats`) |
 | Corner block to the top ring | 1/4-20 × 1 button heads from below (4 at 90°, 3 at 210/330°) and thickened epoxy, set with the poles in place so the cups line up by themselves | Screws drawn, glue not |
 | Lid and bottom cover (transport only) | Two draw latches; four turn buttons. The foam ring in the lid rests on the guard-post tabs and stops the mirror lifting | NOT drawn; bought parts, sizes ASSUMED |

@@ -79,10 +79,15 @@ Zero on the MIDDLE of the top face, long side along X. Run corner_test_cup_left.
 Underside: drill the four #7 holes 0.42 deep and tap 1/4-20.
 Epoxy and screw it to a 10 x 10 in piece of scrap 18 mm birch, with four 1/4-20 x 1 screws from below. Leave it overnight.
 """, d="14")
-p("Collimation test pieces", """
-Cut the 10 x 7 in board from the SAME birch as the mirror board. Set the bronze bushing in epoxy. Fit the two brass inserts with their flanges on top.
-Cut the strip from 1/2 plate. Tap the middle hole 5/16-24. Mark 1.20 in each side of it and set a rest button or a hardened washer there for the ball tips.
-""", d="16")
+p("Push plates", """
+Saw three pieces 2.75 long from 1/4 x 2 steel flat bar. File the ends square and break the edges.
+Tape the paper drawing on, or print the DXF 1:1. Centre-punch the six holes.
+Drill press: 11/32 for the bolt, #7 for the push screw, #21 for the four screws. Clamp the plate; steel grabs.
+Tap 1/4-20 and four #10-32, straight through, with oil. Start each tap in the drill press chuck, turned by hand.
+Paint or cold-blue them: bare steel rusts.
+Fit them AFTER the bushings are set: push screw up through the board, plate on the board's underside, mark and drill the four board holes through the plate if the routed ones do not line up.
+Bed each plate in epoxy and pull it up with four #10-32 x 1 flat heads from the top. Wax the push screw so it does not get glued in.
+""")
 p("Pair blocks", """
 Do not cut until the pole length is fixed.
 Face to size, drill the top face (stud hole 17/64 for a thread insert, dowel hole reamed 1/4).
@@ -225,7 +230,7 @@ Cut a test dado in scrap and try the mirror board in it.
 Inner face up: dado, holes, outline. Turn over on two of the holes for the countersinks.
 Leave out the D0.500 and D0.375 BOTTOM layers: those holes are drilled through the Ds after the tube is weighed.
 """)
-p("Mirror board", "Cut after the dado test on scrap.\nBore the three bushing holes 0.515: the bushings are set in epoxy later, with the cell's own bolts as the jig.")
+p("Mirror board", "Cut after the dado test on scrap.\nBore the three bushing holes 0.515: the bushings are set in epoxy later, flange on top, with the cell's own bolts as the jig.\nThe three 0.313 holes only pass the push screws; the twelve small holes are countersunk on the mirror side for the push-plate screws.")
 p("Box top ring", "Top face up. Holes and countersinks first, then the 18 in opening, then the outline.\nTry the cell frame through the opening.")
 p("Box walls, lid, bottom cover", "Thin plywood lifts: a screw every 8 in through the waste.\nOuter face up. Drill, countersink, cut out.")
 p("Box cleats and pads", "Saw from 18 mm offcuts to the saw list in docs/machining.md.\nLeave out the 0.38 in piece: it is a sliver.")

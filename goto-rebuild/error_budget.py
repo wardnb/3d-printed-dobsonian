@@ -18,7 +18,7 @@ R = lambda f: json.load(open(f"out/{f}.json"))
 def terms():
     js, bx, cj, hj = R("audit/joint_stiffness"), R("mirror_box/fe"), R("cell/joint_study"), R("secondary_holder/joint_study")
     cf, cell, fb = R("cell/frame_fe"), R("cell/fit_report"), R("upper_cage/focuser_board_fe")
-    sw = {s["k_push"]: s["spring_mm"] for s in cj["k_push_sweep"]}
+    sw = sorted(s["spring_mm"] for s in cj["k_push_sweep"])            # stiff end, as drawn, bad end (glue line gone, soft thread and tip)
     h = next(o for o in hj["options"] if o["contact"].startswith("1/4 ball") and o["stack"].startswith("3 x"))
     fr = cf["cases"][0]["bushing"]["total_mm"]
     e = cell["mirror_shift_horizon_mm"]
@@ -29,7 +29,7 @@ def terms():
         "secondary's three push screws": (h["tilt_mm"], h["tilt_mm_k_screw_2e5"], h["tilt_mm"] * 1.7, "screws 30,000 lb/in"),
         "mirror box": (bx["as drawn"]["drift_mm"], bx["mesh 0.22"]["drift_mm"], bx["birch 25 % softer"]["drift_mm"], "birch 25 % softer"),
         "mirror on its two edge posts": (e, e * 0.8, e * 1.5, "posts bedded on paint or dirt"),
-        "primary's push screws in birch": (cj["chosen"]["tilt_mm"], sw[300000.0], sw[30000.0], "insert 30,000 lb/in (test B settles it)"),
+        "primary's push screws on their steel plates": (cj["chosen"]["tilt_mm"], sw[0], sw[-1], "plate's glue line gone, soft thread and tip"),
         "focuser board": (fb["cases"][0]["focal_plane_mm"], fb["cases"][0]["focal_plane_mm"] * 0.8, fb["cases"][0]["focal_plane_mm"] * 1.5, "heavier eyepiece"),
     }
 

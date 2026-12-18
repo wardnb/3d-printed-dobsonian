@@ -18,8 +18,8 @@ rep = cell.report()
 
 # --- fit checks (inside the cell; the ball-in-seat and bolt-in-thread overlaps are by design)
 skip = [{"triangles", "pivots"}, {"frame", "collimation_bolts"}, {"frame", "push_pads"}, {"collimation_bolts", "disc_springs"},
-        {"push_pads", "push_screws"}, {"collimation_bolts", "bushings"}, {"push_screws", "push_inserts"},
-        {"disc_springs", "bushings"}]
+        {"push_pads", "push_screws"}, {"collimation_bolts", "bushings"}, {"push_screws", "push_plates"},
+        {"plate_screws", "push_plates"}]
 # stiffening bars: every bar must lie on the plate, and every screw inside its bar with >= 0.12" of metal each side
 arms_, braces_ = cell.rib_polys()
 fp = cell.frame_poly()
@@ -57,6 +57,20 @@ rep["lift_out_clearance_to_top_ring_in"] = round(_mb.M["open_r"] - r_unit, 2)
 rep["lift_out_clearance_to_corner_blocks_in"] = round(min(r for _, r in stubs) - 1.0 - r_unit, 2)      # clamp plates slid off or lifted away
 rep["lift_out_ok"] = rep["lift_out_clearance_to_top_ring_in"] >= 0.2 and rep["lift_out_clearance_to_corner_blocks_in"] >= 0.2
 rep["bolt_circle_r_in"] = c["r_bolt"]
+# push plates (2026-12-17): on the board, clear of its opening and the box walls; every hole with metal round it; knobs and bolt heads inside the skirt
+_ph = cell.plate_holes()
+_len = c["plate_r"][1] - c["plate_r"][0]
+_pl = dict(plate_to_board_opening_in=round(math.hypot(c["plate_r"][0], 0) - _mb.M["board_open"] / 2, 2),
+           plate_to_box_wall_in=round(min(_mb.M["z_front"] - _mb.M["wall"] - math.hypot(c["plate_r"][1], c["plate_w"] / 2),
+                                          _xi - math.hypot(c["plate_r"][1], c["plate_w"] / 2)), 2),
+           hole_edge_min_in=round(min(min(x, _len - x, c["plate_w"] / 2 - abs(y)) - d / 2 for x, y, d, _ in _ph), 3),
+           hole_to_hole_min_in=round(min(math.hypot(a[0] - b[0], a[1] - b[1]) - (a[2] + b[2]) / 2 for a, b in itertools.combinations(_ph, 2)), 3),
+           screw_to_spring_in=round(min(math.hypot(x - (c["r_bolt"] - c["plate_r"][0]), y) for x, y, d, n in _ph if "#10" in n) - c["spring_od"] / 2 - 0.08, 3),
+           knob_inside_skirt_in=round((_mb.M["board_top"] - _mb.M["ply"] - c["plate_t"] - 0.15 - c["push_knob_h"]) - _mb.M["skirt"], 3),
+           plate_lb_each=round(_len * c["plate_w"] * c["plate_t"] * 0.283, 2))
+_pl["ok"] = (_pl["plate_to_board_opening_in"] > 0.3 and _pl["plate_to_box_wall_in"] > 0.2 and _pl["hole_edge_min_in"] > 0.12
+             and _pl["hole_to_hole_min_in"] > 0.15 and _pl["screw_to_spring_in"] > 0.05 and _pl["knob_inside_skirt_in"] > 0.1)
+rep["push_plates"] = _pl
 
 # --- cut files
 import dxf_ops as X
@@ -78,12 +92,13 @@ secs = dict(
     frame=dxf(cell.frame_flat(), c["frame_t"], "cell_frame_half-inch-6061-or-MIC6", ops=fr_ops, notes=["UNDERSIDE (away from the mirror) UP"] + X.hole_notes(cell.frame_holes())),
     triangle=dxf(cell.tri_flat(cell.pads()[0]), c["tri_t"], "cell_triangle_x3_quarter-inch-6061"),
 )
+secs["push_plate"] = dxf(cell.plate_flat(), c["plate_t"], "push_plate_x3_quarter-inch-steel", notes=["1/4 x 2 steel flat bar, sawn 2.75 long: saw and drill press, not the router"] + X.hole_notes(cell.plate_holes()))
 if c.get("ribs"):      # plan view of the five bars with their screw holes (drilling template; the bars are sawn from 1/2 x 3/4 bar)
     secs["ribs"] = dxf(cell.ribs_flat(), c["rib_h"] * 1.7, "cell_stiffening_bars_plan_half-by-three-quarter-6061")
 asm = cq.Assembly(name="mirror_cell")
 cols = dict(frame=(0.74, 0.76, 0.79), triangles=(0.6, 0.62, 0.65), pads=(0.95, 0.95, 0.9), pivots=(0.3, 0.3, 0.3),
             edge_posts=(0.74, 0.76, 0.79), guard_posts=(0.6, 0.62, 0.65), collimation_bolts=(0.2, 0.2, 0.2),
-            fan=(0.1, 0.1, 0.1), bushings=(0.75, 0.55, 0.3), push_inserts=(0.8, 0.7, 0.3), ribs=(0.85, 0.6, 0.25), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
+            fan=(0.1, 0.1, 0.1), bushings=(0.75, 0.55, 0.3), push_plates=(0.25, 0.25, 0.28), plate_screws=(0.2, 0.2, 0.2), ribs=(0.85, 0.6, 0.25), mirror=(0.75, 0.85, 0.95), disc_springs=(0.8, 0.5, 0.1), push_pads=(0.2, 0.2, 0.2),
             push_screws=(0.2, 0.2, 0.2))
 for k, p in P.items():
     asm.add(p, name=k, color=cq.Color(*cols[k]))
