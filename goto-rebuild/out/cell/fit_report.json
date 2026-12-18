@@ -5,22 +5,22 @@
   "tri_top": -1.962,
   "tri_bot": -2.212,
   "post_top": -2.333,
-  "frame_top": -3.982,
-  "frame_bot": -4.482,
-  "board_top": -5.09,
+  "frame_top": -3.083,
+  "frame_bot": -3.583,
+  "board_top": -4.19,
   "cg": -0.825
  },
  "weights_lb": {
-  "frame": 3.18,
-  "triangles": 0.89,
-  "pivots": 0.05,
-  "edge_posts": 0.95,
-  "guard_posts": 0.3,
+  "frame": 3.19,
+  "triangles": 0.88,
+  "pivots": 0.01,
+  "edge_posts": 0.74,
+  "guard_posts": 0.24,
   "pads": 0.11,
   "collimation_bolts": 0.18,
   "fan": 0.0,
   "push_pads": 0.05,
-  "ribs": 0.82
+  "ribs": 0.83
  },
  "stiffening_bars": {
   "section_in": [
@@ -34,7 +34,7 @@
   ],
   "screws_10_32": 16
  },
- "cell_lb": 6.93,
+ "cell_lb": 6.63,
  "pivot_r": 4.143,
  "push_r": 7.7,
  "r_bolt": 6.5,
@@ -85,12 +85,12 @@
    ]
   ]
  ],
- "edge_post_k_lbin": 27922,
- "edge_support_k_lbin": 27922,
- "mirror_shift_horizon_mm": 0.021,
+ "edge_post_k_lbin": 57739,
+ "edge_support_k_lbin": 57739,
+ "mirror_shift_horizon_mm": 0.0102,
  "bars_on_plate": true,
  "bar_screw_edge_min_in": 0.155,
- "bar_top_to_triangle_in": 1.02,
+ "bar_top_to_triangle_in": 0.12,
  "push_knob_to_bolt_head_in": 0.17,
  "clashes_in3": [],
  "frame_to_box_walls_in": 1.41,

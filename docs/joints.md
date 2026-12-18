@@ -38,8 +38,8 @@ unchecked: they are glued wood joints with screws as clamps, and pulley set scre
 | --- | --- | --- |
 | Mirror on the cell | Gravity on nine pads; two edge posts at 225/315°; guard-post tabs 1 mm over the face. Not clamped, by design | Drawn |
 | Pads to triangles | #10-32 screw from below, one per pad | Holes only |
-| Triangles on pivot posts | 3/8" ball in 90° seats, gravity | Drawn |
-| Pivot posts to arm bars and frame | 1/4-20 × 1-3/4 FHCS from below through frame and bar | Holes only |
+| Triangles on the arm bars | 3/8" ball bonded in a 90° seat in the bar's top, 90° seat in the triangle, gravity (no pivot posts since 2026-12-18) | Drawn |
+| Pads to triangles | #10-32 × 3/8 flat heads, flush in the triangle's underside, into tapped Delrin pads | Holes only |
 | Stiffening bars to frame | Epoxy + 16 × #10-32 FHCS from below | Holes only |
 | Load posts to frame | Two 1/4-20 per post up through radial slots into the post (tapped 0.6") | Holes only |
 | Delrin face on the load posts | Two #8-32 × 1/2 flat heads, below the face; put on before the mirror | Holes only |

@@ -17,14 +17,14 @@ import math
 import cadquery as cq
 
 IN = 25.4
-M = dict(top=8.25, board_top=-5.09, skirt=-6.95, foot=0.375,       # from the mirror face: ring top, mirror board top, skirt end; rubber feet
+M = dict(top=8.25, board_top=-4.19, skirt=-6.05, foot=0.375,       # from the mirror face: ring top, mirror board top, skirt end; rubber feet
          ply=0.709, wall=0.236, xo=10.839, dado=0.25,
          z_front=10.368, z_back=-9.668, step_z=-7.3,               # outer faces; the skirt's belly-side end
          open_r=9.0, tongue=(2.6, 11.32), board_open=10.3,
          cleat=0.709, pad=(3.0, 1.5), finder_x=-3.7, cable_hole=0.5, cable_yz=(-8.0, -7.2), cable_x=-9.4)
 # corner block screws, (tangential, radial) from the pole node; the outer back corner of each 210/330 block lies over the side panel
 BLOCK_SCREWS = {90: [(-1.4, -0.55), (1.4, -0.55), (-1.4, 0.65), (1.4, 0.65)], 330: [(-1.4, -0.6), (-1.4, 0.6), (1.4, -0.6)], 210: [(1.4, -0.6), (1.4, 0.6), (-1.4, -0.6)]}
-PUSH_HOLE = 0.313                # 5/16 clearance through the mirror board for the 1/4-20 push screws (they thread into the steel push plates)
+PUSH_HOLE = 0.375                # 3/8 through the mirror board: passes the push screw's 5/16 swivel tip (McMaster 91925A115); the screw threads into the steel plate below
 PLATE_SCREW_D = 0.221            # #10 clearance with room for the plate used as the drilling template
 import cell as _cell             # plate_screws(): the push plates' screw pattern
 BLOCK_SCREW_D = 0.281            # was 0.266: 4 % of simulated builds had a screw that would not start (2026-12-17)

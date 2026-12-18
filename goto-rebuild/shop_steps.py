@@ -25,6 +25,8 @@ Try the focuser base on it before you take the tape off.
 p("Cell triangles", """
 Cut three from the middle of a ring disc.
 On the drill press, turn each one over and countersink the centre hole at 90 deg for the 3/8 ball. Stop when the ball sits steady; make all three the same depth.
+Countersink the three pad holes on the same face until a 10-32 flat head sits just under flush: the bar is only 0.12 in below.
+Tap the Delrin pads 10-32 and screw them on with 3/8 flat heads and a drop of epoxy.
 """, hold="Pad holes: first send a photo of the bare back of the mirror, so the pads can go under its glass pucks")
 p("Finder cradle plates, spacers, yoke", """
 Cut the cradle bar, tilt plate, spacers and yoke. Countersink the bar's outer face.
@@ -131,6 +133,7 @@ p("Cell stiffening bars", """
 Saw three bars 6.2 in and two about 2.7 in from the 1/2 x 3/4 bar. Mitre the short ones to the plan drawing.
 Clamp each bar on the frame on its 1/2 edge and drill #21 through the frame's holes into it, 1/2 deep. Tap 10-32.
 Roughen both faces, then epoxy and screw on the same day.
+Long bars only: mark the top 2.44 in from the inner end (4.14 from the cell's centre) and cut a 90 deg seat there with a countersink in the drill press, until a 3/8 ball stands 0.25 in above the bar.
 """)
 p("Spring, tail, park, striker, follower blocks, cam bracket, brake shoes and bracket", """
 Nine small blocks from offcuts. Sheets 5 to 7 give every face.
@@ -190,12 +193,11 @@ Pivot plate: drill and ream 3/8 square to the face. A loose fit here shows up as
 Housing: bore 0.875 until the FR6 bearing pushes in by hand.
 Drill and tap the 10-32 cross hole in the pivot plate's rim.
 """, d="8")
-p("Pivot posts of the cell", """
-Saw three pieces of 1/2 rod and face them to 0.90 in, all the same.
-Put each in the 1/2 pocket marked #7 of the printed block. Bottom end: drill #7 by 0.60 deep and tap 1/4-20.
-Top end: use the same pocket to start the centre, then cut a 90 deg seat until the 3/8 ball stands 0.25 in above the rod.
-Bond the balls in.
-""", g="end_round_rods", d="13")
+p("Pivot balls of the cell", """
+There are no pivot posts: each 3/8 ball sits in a seat cut in the top of its arm bar.
+After the bars are glued on, set a ball in each seat and check all three stand 0.25 in above the bar within 0.003.
+Deepen a high seat a touch, then bond the balls in.
+""", d="13")
 p("Spacers, studs, shafts (sheet 9)", """
 Leave every rod at the size you bought it. Nothing here needs turning.
 Drill the end holes in the printed block: the pocket is marked with the drill.
@@ -230,7 +232,7 @@ Cut a test dado in scrap and try the mirror board in it.
 Inner face up: dado, holes, outline. Turn over on two of the holes for the countersinks.
 Leave out the D0.500 and D0.375 BOTTOM layers: those holes are drilled through the Ds after the tube is weighed.
 """)
-p("Mirror board", "Cut after the dado test on scrap.\nBore the three bushing holes 0.515: the bushings are set in epoxy later, flange on top, with the cell's own bolts as the jig.\nThe three 0.313 holes only pass the push screws; the twelve small holes are countersunk on the mirror side for the push-plate screws.")
+p("Mirror board", "Cut after the dado test on scrap.\nBore the three bushing holes 0.515: the bushings are set in epoxy later, flange on top, with the cell's own bolts as the jig.\nThe three 0.375 holes only pass the push screws and their snap-on tips; the twelve small holes are countersunk on the mirror side for the push-plate screws.")
 p("Box top ring", "Top face up. Holes and countersinks first, then the 18 in opening, then the outline.\nTry the cell frame through the opening.")
 p("Box walls, lid, bottom cover", "Thin plywood lifts: a screw every 8 in through the waste.\nOuter face up. Drill, countersink, cut out.")
 p("Box cleats and pads", "Saw from 18 mm offcuts to the saw list in docs/machining.md.\nLeave out the 0.38 in piece: it is a sliver.")

@@ -346,7 +346,7 @@ def cage_sheets(pdf):
     done()
 
     # ---------------------------------------------------------------- 13 cell posts
-    fig, done = page(pdf, "13", "Mirror cell: load post, guard post, pivot post, trunk posts", al, "2 · 3 · 3 · 2", "sheet13_cell_posts.png")
+    fig, done = page(pdf, "13", "Mirror cell: load post, guard post, trunk posts", al, "2 · 3 · 2", "sheet13_cell_posts.png")
     C, (P, Lv) = cell.C, cell.build()
     ro = 8.4
     a = C["load_posts"][0]
@@ -357,12 +357,9 @@ def cage_sheets(pdf):
     g = near(P["guard_posts"], 0, -1.5, 8.2)
     view(fig, [0.48, 0.45, 0.20, 0.42], g, (1, 0, 0), Y, "GUARD POST x 3, side", {}, steps=True)
     view(fig, [0.50, 0.08, 0.16, 0.28], g, (0, -1, 0), (0, 0, 1), "GUARD POST, underside", {0.159: "#21 x 0.60, tap 10-32"})
-    pv = near(P["pivots"], 0, -3, 4.143)
-    view(fig, [0.70, 0.45, 0.14, 0.42], pv, (1, 0, 0), Y, "PIVOT POST x 3", {}, steps=True)
-    view(fig, [0.70, 0.08, 0.14, 0.28], pv, (0, -1, 0), (0, 0, 1), "PIVOT POST, underside", {0.201: "#7 x 0.60, tap 1/4-20"})
     text(fig, 0.29, 0.36, ["LOAD POST: 2.00 x 0.60 bar; the outer", "corners are clipped to r 8.75 so the", "cell lifts out of the box.",
                            "Face: 1/8 Delrin, 2.00 x 1.40, two", "#8-32 x 1/2 flat heads."])
     text(fig, 0.86, 0.84, ["GUARD POST: one piece from", "3/4 square; the tab reaches", "0.20 over the glass.", "",
-                           "PIVOT POST: 1/2 rod, 3/8", "steel ball bonded in a 90 deg", "seat; ball top 0.25 above", "the rod's end.", "",
+                           "PIVOT BALLS (3): 3/8 steel,", "bonded in 90 deg seats in the", "arm bars at r 4.14; ball top", "0.25 above the bar.", "",
                            "TRUNK POSTS (2): 3/8 rod,", "2.00 long, one end tapped", "1/4-20 x 0.5; on a 1/4-20", "stud in a threaded insert."])
     done()

@@ -7,9 +7,9 @@
    "bad_end_is": "corner joint 50,000 lb/in (test A settles it)"
   },
   "cell frame and load posts": {
-   "nominal_mm": 0.094,
-   "low_mm": 0.0799,
-   "high_mm": 0.1175,
+   "nominal_mm": 0.0563,
+   "low_mm": 0.0479,
+   "high_mm": 0.0704,
    "bad_end_is": "bars slip a little on the plate"
   },
   "play of the collimation bolts in their bushings": {
@@ -25,21 +25,21 @@
    "bad_end_is": "screws 30,000 lb/in"
   },
   "mirror box": {
-   "nominal_mm": 0.0248,
-   "low_mm": 0.0183,
-   "high_mm": 0.0488,
+   "nominal_mm": 0.0102,
+   "low_mm": 0.0053,
+   "high_mm": 0.0291,
    "bad_end_is": "birch 25 % softer"
   },
   "mirror on its two edge posts": {
-   "nominal_mm": 0.021,
-   "low_mm": 0.0168,
-   "high_mm": 0.0315,
+   "nominal_mm": 0.0102,
+   "low_mm": 0.0082,
+   "high_mm": 0.0153,
    "bad_end_is": "posts bedded on paint or dirt"
   },
   "primary's push screws on their steel plates": {
-   "nominal_mm": 0.011,
-   "low_mm": 0.008,
-   "high_mm": 0.044,
+   "nominal_mm": 0.009,
+   "low_mm": 0.006,
+   "high_mm": 0.035,
    "bad_end_is": "plate's glue line gone, soft thread and tip"
   },
   "focuser board": {
@@ -49,28 +49,28 @@
    "bad_end_is": "heavier eyepiece"
   }
  },
- "nominal_straight_mm": 0.324,
- "all_bad_straight_mm": 0.577,
+ "nominal_straight_mm": 0.259,
+ "all_bad_straight_mm": 0.485,
  "straight_mm": {
-  "p50": 0.373,
-  "p95": 0.434,
-  "worst": 0.508
+  "p50": 0.301,
+  "p95": 0.361,
+  "worst": 0.429
  },
  "random_direction_mm": {
-  "p50": 0.157,
-  "p95": 0.281,
-  "worst": 0.392
+  "p50": 0.138,
+  "p95": 0.238,
+  "worst": 0.34
  },
  "factor_after_45": 0.71,
  "straight_after_45_mm": {
-  "p50": 0.264,
-  "p95": 0.307,
-  "worst": 0.36
+  "p50": 0.213,
+  "p95": 0.256,
+  "worst": 0.304
  },
  "random_after_45_mm": {
-  "p50": 0.111,
-  "p95": 0.199,
-  "worst": 0.277
+  "p50": 0.098,
+  "p95": 0.169,
+  "worst": 0.241
  },
  "share_over_limit_pct": {
   "straight": 0.0,
@@ -91,25 +91,25 @@
    0.043
   ],
   [
-   "cell frame and load posts",
-   0.038
-  ],
-  [
    "primary's push screws on their steel plates",
-   0.036
+   0.029
   ],
   [
    "mirror box",
-   0.031
+   0.024
   ],
   [
-   "mirror on its two edge posts",
-   0.015
+   "cell frame and load posts",
+   0.023
   ],
   [
    "focuser board",
    0.01
+  ],
+  [
+   "mirror on its two edge posts",
+   0.007
   ]
  ],
- "all_bad_after_45_mm": 0.408
+ "all_bad_after_45_mm": 0.343
 }

@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461388.861400463
+2461392.998842593
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461388.861400463
+2461392.998842593
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-BA
+C2
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{86194191-FD1B-4AF6-93C0-DFA4A7AB36A7}
+{0572EDF2-8C2C-4FEF-9572-028C75C2AFA7}
   9
 $VERSIONGUID
   2
-{DAF05642-C8C9-436A-8826-DD7E33969FBF}
+{D8D88EFE-96E1-4063-A24B-450332C45B6A}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1573,7 +1573,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-2
+4
   0
 LAYER
   5
@@ -1618,6 +1618,54 @@ Defpoints
 Continuous
 290
 0
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+BA
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+BOTTOM_CSK82_D0.385
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+BE
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOTES
+ 70
+0
+ 62
+8
+  6
+Continuous
 370
 -3
 390
@@ -5209,7 +5257,7 @@ AcDbCircle
  30
 3.175
  40
-2.0193
+2.5527
   0
 CIRCLE
   5
@@ -5229,7 +5277,7 @@ AcDbCircle
  30
 3.175
  40
-2.0193
+2.5527
   0
 CIRCLE
   5
@@ -5269,7 +5317,139 @@ AcDbCircle
  30
 3.175
  40
-2.0193
+2.5527
+  0
+CIRCLE
+  5
+BB
+330
+17
+100
+AcDbEntity
+  8
+BOTTOM_CSK82_D0.385
+100
+AcDbCircle
+ 10
+5.362679347594294e-15
+ 20
+87.5792
+ 30
+0.0
+ 40
+4.8895
+  0
+CIRCLE
+  5
+BC
+330
+17
+100
+AcDbEntity
+  8
+BOTTOM_CSK82_D0.385
+100
+AcDbCircle
+ 10
+74.34850538034844
+ 20
+114.05037695557301
+ 30
+0.0
+ 40
+4.8895
+  0
+CIRCLE
+  5
+BD
+330
+17
+100
+AcDbEntity
+  8
+BOTTOM_CSK82_D0.385
+100
+AcDbCircle
+ 10
+-74.34850538034841
+ 20
+114.05037695557301
+ 30
+0.0
+ 40
+4.8895
+  0
+TEXT
+  5
+BF
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-90.85850538034842
+ 20
+61.37762609276281
+ 30
+0.0
+ 40
+3.0286168460116145
+  1
+3 x BOTTOM_CSK82_D0.385  #10 flat head: pad screw, head flush: the arm bar is 0.12 under the triangle
+100
+AcDbText
+  0
+TEXT
+  5
+C0
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-90.85850538034842
+ 20
+56.531839139144225
+ 30
+0.0
+ 40
+3.0286168460116145
+  1
+3 x #10 clearance, countersunk 82 deg on the UNDERSIDE (the ball-seat side)
+100
+AcDbText
+  0
+TEXT
+  5
+C1
+330
+17
+100
+AcDbEntity
+  8
+NOTES
+100
+AcDbText
+ 10
+-90.85850538034842
+ 20
+51.68605218552565
+ 30
+0.0
+ 40
+3.0286168460116145
+  1
+BOTTOM layers: turn the part over, circles are drawn as seen through it from this side
+100
+AcDbText
   0
 ENDSEC
   0
@@ -6273,7 +6453,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T03:40:25.382036+00:00
+1.4.5 @ 2026-12-18T06:58:20.908779+00:00
   0
 DICTIONARYVAR
   5
@@ -6285,7 +6465,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T03:40:25.386958+00:00
+1.4.5 @ 2026-12-18T06:58:20.922450+00:00
   0
 ENDSEC
   0

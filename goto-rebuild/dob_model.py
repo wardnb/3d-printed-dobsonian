@@ -47,7 +47,7 @@ P = dict(
     mcage_ring_id=18.0,           # measured
     mboard_opening=10.0,          # ASSUMED (about 10" from a photo): the mirror board's central hole
     mcage_top_above_mirror=8.25,   # mirror_box.M: ring's top face above the mirror face
-    mcage_height=14.049,   # ring top to the mirror board's underside; the skirt goes 1.15 lower (mirror_box.M)
+    mcage_height=13.149,   # ring top to the mirror board's underside; the skirt goes 1.15 lower (mirror_box.M)
     cell_depth=3.0,               # measured: mirror face down to the bottom of the cell triangle
     # Rocker / ground board (DESIGN, 2026-10-19: rebuild on the AltMill, see rocker.py)
     alt_pad_angle=30,             # alt rollers (were PTFE pads) +/-30 deg from the bottom of the bearing arc
@@ -88,8 +88,8 @@ P = dict(
 # BALANCE INPUTS, re-set 2026-12-13 from the solids (balance.py weighs every tube solid; run it after this script and
     # keep these lumps in step with its groups). The old list left out the focuser (3 lb), socket blocks, gib clamps,
     # collars, baffle, hub, cable and shroud and had the cell at 4.9 lb: the tube is ~93 lb, not 74, and was 137 in-lb top heavy.
-    cell_lb=8.5, cell_cg_below_face=3.96,            # frame + bars + triangles + posts + hardware + fan (7.3 at 3.64) + the three steel push plates under the board (1.2 at 5.9)
-    mcage_lb_per_in=1.715, mcage_cg_below_mid=1.9,   # new birch box 24.1 lb from the solids incl. 1.5 for latches, screws, glue, finish (ASSUMED): weigh it
+    cell_lb=8.2, cell_cg_below_face=3.10,            # frame + bars + triangles + posts + hardware + fan (7.0 at 2.8) + the three steel push plates under the board (1.2 at 5.0); mirror 0.9 nearer the frame since 2026-12-17
+    mcage_lb_per_in=1.772, mcage_cg_below_mid=1.9,   # new birch box 23.3 lb from the solids incl. 1.5 for latches, screws, glue, finish (ASSUMED): weigh it
     bearings_lb=15.0, bearings_cg=-4.95,              # two SPOKED Ds (7.4 lb each since 2026-12-13) + track strips, CG from the axis (they move with the axis)
     sockets_lb=4.5, sockets_above_top=1.2,           # corner blocks, clamp plates, studs, levers, screws
     poles_lb=8.1, poles_cg_frac=0.53,               # poles, plugs, pair blocks + knobs, shroud 0.8 (ASSUMED), trunk cable; CG as a fraction from the box top to the cage

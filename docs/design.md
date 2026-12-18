@@ -8,7 +8,7 @@ This section is the design as drawn today. The sections below record how it got 
 
 | Part | As drawn |
 | --- | --- |
-| Mirror box | New flat-panel birch box, about 21.7 × 20.0 × 15.2" and 24 lb. It replaces the DobStuff box and is also the mirror’s travel case, with a lid and a bottom cover |
+| Mirror box | New flat-panel birch box, about 21.7 × 20.0 × 14.3" and 23 lb. It replaces the DobStuff box and is also the mirror’s travel case, with a lid and a bottom cover |
 | Pole corners | One ratchet lever per corner pulls a forked 3/8" plate onto both pole plugs, seating their cones in one 6061 block. Setup is three levers and three knobs |
 | Poles | Six carbon tubes, 1.240" OD, cut about 34.3". Provisional until the focal plane is measured |
 | Focal plane | 13.2" from the secondary. Provisional until the Explore Scientific corrector is measured |

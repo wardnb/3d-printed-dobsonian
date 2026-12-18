@@ -57,7 +57,9 @@ C = dict(
     arm_w=1.5, hub_r=2.45, branch_w=1.4, fan_holes=2.815,
     edge_pad_t=0.125, edge_pad_h=1.4,     # Delrin face on the load posts, spans both plates
     guard_gap=0.02, tab_over=0.2, tab_gap=0.04, tab_t=0.125,
-    board_gap=0.6075,                      # frame underside to mirror-board top (push-pull range +/-0.25); puts the board top where mirror_box.M has it (-5.09)
+    stack=0.75,                            # frame top to the ball seat. = rib_h since 2026-12-17: the pivot ball sits in a 90 deg seat in the arm bar
+                                           # itself (was 1.65: a 0.90 post on the bar, kept only so the mirror face matched the OLD box)
+    board_gap=0.6075,                      # frame underside to mirror-board top (push-pull range +/-0.25); puts the board top where mirror_box.M has it (-4.19)
     board_t=0.709,                         # mirror board (18 mm ply)
     # collimation joint (2026-12-12): push screws outboard of the bolts on the same arms, so a 1.5" knob clears
     # the bolt head and its disc springs (inner edge r 6.95 vs spring r 6.85; a 1/2" socket fits) and the pad clears the case's support blocks (r 5.7-7.3)
@@ -91,7 +93,7 @@ def levels(c=C):
     L["tri_top"] = L["back"] - c["pad_t"] - c["cork"]
     L["tri_bot"] = L["tri_top"] - c["tri_t"]
     L["post_top"] = L["tri_bot"] - 0.12            # ball sits in 90-deg seats in both
-    L["frame_top"] = L["post_top"] - 1.65
+    L["frame_top"] = L["post_top"] - c["stack"]
     L["frame_bot"] = L["frame_top"] - c["frame_t"]
     L["board_top"] = L["frame_bot"] - c["board_gap"]
     L["cg"] = -c["mirror_thick"] / 2
@@ -132,10 +134,16 @@ def ribs_flat(c=C):
     for x, z in rib_screws(c):
         out = out.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(0.159 / 2 * IN).extrude(0.5 * IN)
                       .translate((0, 0, (c["rib_h"] - 0.5) * IN)))              # tapped from the frame side (sketch Z = h is the bottom)
-    for tri in pads(c):
-        px, pz = pivot_xy(tri)
-        out = out.cut(cq.Workplane("XY").center(px * IN, pz * IN).circle(0.257 / 2 * IN).extrude(c["rib_h"] * IN))
+    if has_posts(c):
+        for tri in pads(c):
+            px, pz = pivot_xy(tri)
+            out = out.cut(cq.Workplane("XY").center(px * IN, pz * IN).circle(0.257 / 2 * IN).extrude(c["rib_h"] * IN))
     return out
+
+
+def has_posts(c=C):
+    """True if a separate pivot post stands under each ball (False: the ball sits in the arm bar)."""
+    return c["stack"] - (c["rib_h"] if c.get("ribs") else 0) > 0.01
 
 
 def frame_poly(c=C):
@@ -219,6 +227,8 @@ def frame_holes(c=C):
     h = []
     for tri in pads(c):
         px, pz = pivot_xy(tri)
+        if not has_posts(c):
+            continue
         if c.get("ribs"):
             h.append((px, pz, 0.257, "1/4 clearance, 82 deg countersink on the UNDERSIDE: 1/4-20 x 1-3/4 FHCS up through the frame "
                                      "and the arm bar into the pivot post"))
@@ -280,8 +290,8 @@ def tri_flat(tri, c=C):
     px, pz = pivot_xy(tri)
     hull = unary_union([Point(*p).buffer(c["pad_dia"] / 2 + 0.15, 32) for p in tri]).convex_hull
     t = _poly_to_wp(hull, c["tri_t"])
-    for x, z in tri:     # #10-32 tap: pad screw from below
-        t = t.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(0.159 / 2 * IN).extrude(c["tri_t"] * IN))
+    for x, z in tri:     # #10 clearance, countersunk on the underside: #10-32 x 3/8 flat head up into the tapped Delrin pad, head FLUSH
+        t = t.cut(cq.Workplane("XY").center(x * IN, z * IN).circle(0.201 / 2 * IN).extrude(c["tri_t"] * IN))     # (the arm bar is 0.12 under the triangle)
     t = t.cut(cq.Workplane("XY").center(px * IN, pz * IN).circle(0.25 / 2 * IN).extrude(c["tri_t"] * IN))
     return t
 
@@ -378,12 +388,15 @@ def build(c=C):
             pd = p if pd is None else pd.union(p)
         px, pz = pivot_xy(tri)
         foot = L["frame_top"] + (c["rib_h"] if c.get("ribs") else 0)        # the post stands on the arm bar
-        p = cyl(px, pz, foot, L["post_top"] - foot, 0.25).cut(cyl(px, pz, foot, 0.60, 0.1005))      # 1/4-20 tap from below
-        p = p.union(cq.Workplane("XY").sphere(c["ball"] / 2 * IN).translate((px * IN, (L["post_top"] + 0.06) * IN, pz * IN)))
+        p = cq.Workplane("XY").sphere(c["ball"] / 2 * IN).translate((px * IN, (L["post_top"] + 0.06) * IN, pz * IN))
+        if L["post_top"] - foot > 0.01:                                     # a post under the ball (none since 2026-12-17: the ball sits in the bar)
+            p = p.union(cyl(px, pz, foot, L["post_top"] - foot, 0.25).cut(cyl(px, pz, foot, 0.60, 0.1005)))      # 1/4-20 tap from below
         posts = p if posts is None else posts.union(p)
     P["triangles"], P["pads"], P["pivots"] = tris, pd, posts
     if c.get("ribs"):
         P["ribs"] = to_tube(ribs_flat(c), L["frame_top"] + c["rib_h"])
+        if not has_posts(c):
+            P["ribs"] = P["ribs"].cut(posts)                # the balls' seats in the bars
     ep = None
     for a in c["load_posts"]:
         g = gusset_solid(c, L, a)

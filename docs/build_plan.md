@@ -40,7 +40,7 @@ After: nothing · 1 night(s) of glue
 
 After: nothing · 1 night(s) of glue
 
-- Makes: Cell frame; Cell triangles; Cell load posts; Cell guard posts; Cell stiffening bars; Pivot posts of the cell
+- Makes: Cell frame; Cell triangles; Cell load posts; Cell guard posts; Cell stiffening bars; Pivot balls of the cell
 - Bars epoxied and screwed. Can start today.
 - **Check:** Frame flat to 0.005 after the glue sets
 

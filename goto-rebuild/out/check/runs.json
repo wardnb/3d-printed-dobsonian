@@ -37,15 +37,15 @@
  },
  "drawings": {
   "exit": 0,
-  "s": 25
+  "s": 24
  },
  "soft_parts": {
   "exit": 0,
-  "s": 25
+  "s": 24
  },
  "balance": {
   "exit": 0,
-  "s": 25
+  "s": 24
  },
  "roller_study": {
   "exit": 0,
@@ -61,55 +61,55 @@
  },
  "truss_fe": {
   "exit": 0,
-  "s": 109
+  "s": 110
  },
  "cage_fe": {
   "exit": 0,
-  "s": 220
+  "s": 224
  },
  "cage_truss_fe": {
   "exit": 0,
-  "s": 220
+  "s": 224
  },
  "cell_frame_fe": {
   "exit": 0,
-  "s": 220
+  "s": 224
  },
  "cell_joint_study": {
   "exit": 0,
-  "s": 220
+  "s": 224
  },
  "holder_joint_study": {
   "exit": 0,
-  "s": 220
+  "s": 224
  },
  "focuser_board_fe": {
   "exit": 0,
-  "s": 220
+  "s": 224
  },
  "box_shell_fe": {
   "exit": 0,
-  "s": 80
+  "s": 75
  },
  "rocker_wall_fe": {
   "exit": 0,
-  "s": 80
+  "s": 75
  },
  "rocker_base_fe": {
   "exit": 0,
-  "s": 80
+  "s": 75
  },
  "ground_ring_fe": {
   "exit": 0,
-  "s": 113
+  "s": 109
  },
  "box_bearing_fe": {
   "exit": 0,
-  "s": 183
+  "s": 176
  },
  "joint_stiffness": {
   "exit": 0,
-  "s": 183
+  "s": 176
  },
  "error_budget": {
   "exit": 0,
@@ -157,14 +157,14 @@
  },
  "assembly_audit": {
   "exit": 0,
-  "s": 408
+  "s": 402
  },
  "reach_check": {
   "exit": 0,
-  "s": 408
+  "s": 402
  },
  "motion_sweep": {
   "exit": 0,
-  "s": 642
+  "s": 636
  }
 }

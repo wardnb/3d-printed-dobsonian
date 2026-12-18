@@ -27,11 +27,11 @@
   },
   "saw_side_strut_right": {
    "size_mm": [
-    280,
+    285,
     44,
     48
    ],
-   "in3": 22.9,
+   "in3": 23.5,
    "use": "Right side strut: both cuts, 48 deg apart about the rod",
    "wait": "the weighed tube and the birch thickness",
    "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
@@ -39,11 +39,11 @@
   },
   "drill_strut_D_end": {
    "size_mm": [
-    85,
+    88,
     36,
     50
    ],
-   "in3": 8.2,
+   "in3": 8.5,
    "use": "Side struts, D end: #7 drill",
    "wait": "the weighed tube and the birch thickness",
    "drill": 0.201,
@@ -52,11 +52,11 @@
   },
   "drill_strut_ring_end": {
    "size_mm": [
-    75,
+    72,
     36,
     50
    ],
-   "in3": 7.3,
+   "in3": 6.9,
    "use": "Side struts, ring end: #7 drill",
    "wait": "the weighed tube and the birch thickness",
    "drill": 0.201,
@@ -65,11 +65,11 @@
   },
   "saw_side_strut_left": {
    "size_mm": [
-    280,
+    285,
     44,
     48
    ],
-   "in3": 22.9,
+   "in3": 23.5,
    "use": "Left side strut: both cuts, 48 deg apart about the rod",
    "wait": "the weighed tube and the birch thickness",
    "bolts": "2 x 1/4-20 x 1-1/4 + nuts",
@@ -115,12 +115,12 @@
   },
   "end_round_rods": {
    "size_mm": [
-    132,
+    115,
     31,
     41
    ],
-   "in3": 8.7,
-   "use": "Round rods, hole on centre: 3/8 rod, #21: arm standoffs; 3/8 rod, #7: trunk posts; 1/2 rod, #7: cell pivot posts; 1/2 rod, #21: alt grip; 1/2 rod, 1/4: brake pivot spacer; 5/8 rod, 3/8: arm pivot spacers; 3/4 rod, 3/8: pivot spacers",
+   "in3": 7.6,
+   "use": "Round rods, hole on centre: 3/8 rod, #21: arm standoffs; 3/8 rod, #7: trunk posts; 1/2 rod, #21: alt grip; 1/2 rod, 1/4: brake pivot spacer; 5/8 rod, 3/8: arm pivot spacers; 3/4 rod, 3/8: pivot spacers",
    "wait": "",
    "drill": "five sizes",
    "stop_collar": "0.80 + the hole's depth",

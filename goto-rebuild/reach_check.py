@@ -67,6 +67,8 @@ ACCEPT = [
          why="cradle block screws are #10 FLAT HEADS countersunk flush in the rings' outer faces; under the lower ring the 150 deg pair block seats over them"),
     dict(part="cell_edge_posts", dia=0.136, result="head fouls", blockers=["primary_mirror"],
          why="#8-32 FLAT HEADS 0.02 under the Delrin face, put in on the bench before the mirror goes on the cell"),
+    dict(part="cell_triangles", dia=0.201, result="head fouls", blockers=["primary_mirror", "cell_ribs"],
+         why="pad screws are #10-32 FLAT HEADS countersunk flush in the triangle's underside (the arm bar is 0.12 in under it), put in on the bench"),
     dict(part="boxfinder_adjuster", dia=0.136, result="BLOCKED",
          why="the bought finder shoe is drawn as a solid block fused to the tilt plate: its two #8-32 are reached down the open dovetail channel "
              "with the finder slid out (shoe size and hole spacing ASSUMED)"),

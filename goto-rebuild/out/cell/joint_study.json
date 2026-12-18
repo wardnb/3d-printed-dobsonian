@@ -1,32 +1,32 @@
 {
  "inputs": {
-  "W_lb": 29.9,
+  "W_lb": 29.6,
   "lever_in": 11.55,
   "r_push_in": 7.7,
   "r_bolt_in": 6.5,
-  "arm_friction_in": 3.66,
-  "arm_bushing_in": 4.26,
+  "arm_friction_in": 2.76,
+  "arm_bushing_in": 3.37,
   "mu_tip": 0.15,
   "k_push": 171682.09732896765,
   "k_bolt": 100000.0
  },
  "loads": {
   "friction": {
-   "moment_inlb": 86.2,
-   "unload_90_lb": 7.5,
-   "gain_210_330_lb": 3.7
+   "moment_inlb": 65.4,
+   "unload_90_lb": 5.7,
+   "gain_210_330_lb": 2.8
   },
   "bushing": {
-   "moment_inlb": 104.3,
-   "unload_90_lb": 9.0,
-   "gain_210_330_lb": 4.5
+   "moment_inlb": 83.4,
+   "unload_90_lb": 7.2,
+   "gain_210_330_lb": 3.6
   },
-  "zenith_each_lb": 10.0
+  "zenith_each_lb": 9.9
  },
  "preload_min_lb": {
-  "no_liftoff_3g": 33.8,
-  "friction_hold": 66.5,
-  "governing": 66.5
+  "no_liftoff_3g": 27.0,
+  "friction_hold": 65.8,
+  "governing": 65.8
  },
  "sensitivity_mm_per_16th_turn": {
   "push_1_4_20": 0.43,
@@ -37,15 +37,15 @@
   {
    "stack": "1 x 16x8.2x0.6",
    "preload_lb": [
-    67.0,
+    66.0,
     87.0,
     105.0
    ],
-   "screw_travel_in": 0.0074,
-   "fine_range_pm_mm": 0.51,
-   "k_lbin": 5098,
-   "tilt_mm": 0.011,
-   "friction_hold_x": 1.31,
+   "screw_travel_in": 0.0075,
+   "fine_range_pm_mm": 0.52,
+   "k_lbin": 5109,
+   "tilt_mm": 0.009,
+   "friction_hold_x": 1.32,
    "knob_inlb": 4.3,
    "ply_1pct_lb": 0.0,
    "flat_lb": 113,
@@ -54,49 +54,49 @@
   {
    "stack": "2 x 16x8.2x0.6",
    "preload_lb": [
-    67.0,
+    66.0,
     87.0,
     105.0
    ],
-   "screw_travel_in": 0.0148,
-   "fine_range_pm_mm": 1.03,
-   "k_lbin": 2549,
-   "tilt_mm": 0.011,
-   "friction_hold_x": 1.31,
+   "screw_travel_in": 0.015,
+   "fine_range_pm_mm": 1.04,
+   "k_lbin": 2554,
+   "tilt_mm": 0.009,
+   "friction_hold_x": 1.32,
    "knob_inlb": 4.3,
    "ply_1pct_lb": 0.0,
    "flat_lb": 113,
-   "snug_back_off_turns": 0.26
+   "snug_back_off_turns": 0.27
   },
   {
    "stack": "3 x 16x8.2x0.6",
    "preload_lb": [
-    67.0,
+    66.0,
     87.0,
     105.0
    ],
-   "screw_travel_in": 0.0222,
-   "fine_range_pm_mm": 1.54,
-   "k_lbin": 1699,
-   "tilt_mm": 0.011,
-   "friction_hold_x": 1.31,
+   "screw_travel_in": 0.0225,
+   "fine_range_pm_mm": 1.57,
+   "k_lbin": 1703,
+   "tilt_mm": 0.009,
+   "friction_hold_x": 1.32,
    "knob_inlb": 4.3,
    "ply_1pct_lb": 0.0,
    "flat_lb": 113,
-   "snug_back_off_turns": 0.39
+   "snug_back_off_turns": 0.4
   },
   {
    "stack": "1 x 16x8.2x0.9",
    "preload_lb": [
-    67.0,
-    172.0,
+    66.0,
+    171.0,
     269.0
    ],
    "screw_travel_in": 0.0096,
    "fine_range_pm_mm": 0.67,
-   "k_lbin": 20882,
-   "tilt_mm": 0.01,
-   "friction_hold_x": 2.58,
+   "k_lbin": 20886,
+   "tilt_mm": 0.008,
+   "friction_hold_x": 2.6,
    "knob_inlb": 8.6,
    "ply_1pct_lb": 0.0,
    "flat_lb": 297,
@@ -105,15 +105,15 @@
   {
    "stack": "2 x 16x8.2x0.9",
    "preload_lb": [
-    67.0,
-    172.0,
+    66.0,
+    171.0,
     269.0
    ],
-   "screw_travel_in": 0.0192,
+   "screw_travel_in": 0.0193,
    "fine_range_pm_mm": 1.34,
-   "k_lbin": 10441,
-   "tilt_mm": 0.01,
-   "friction_hold_x": 2.58,
+   "k_lbin": 10443,
+   "tilt_mm": 0.008,
+   "friction_hold_x": 2.6,
    "knob_inlb": 8.6,
    "ply_1pct_lb": 0.0,
    "flat_lb": 297,
@@ -122,15 +122,15 @@
   {
    "stack": "3 x 16x8.2x0.9",
    "preload_lb": [
-    67.0,
-    172.0,
+    66.0,
+    171.0,
     269.0
    ],
-   "screw_travel_in": 0.0288,
-   "fine_range_pm_mm": 2.0,
-   "k_lbin": 6961,
-   "tilt_mm": 0.011,
-   "friction_hold_x": 2.58,
+   "screw_travel_in": 0.0289,
+   "fine_range_pm_mm": 2.01,
+   "k_lbin": 6962,
+   "tilt_mm": 0.008,
+   "friction_hold_x": 2.6,
    "knob_inlb": 8.6,
    "ply_1pct_lb": 0.0,
    "flat_lb": 297,
@@ -139,16 +139,16 @@
   {
    "stack": "1 x 18x8.2x0.8",
    "preload_lb": [
-    67.0,
+    66.0,
     141.0,
     203.0
    ],
-   "screw_travel_in": 0.013,
+   "screw_travel_in": 0.0131,
    "fine_range_pm_mm": 0.91,
-   "k_lbin": 10261,
-   "tilt_mm": 0.01,
-   "friction_hold_x": 2.12,
-   "knob_inlb": 7.1,
+   "k_lbin": 10269,
+   "tilt_mm": 0.008,
+   "friction_hold_x": 2.14,
+   "knob_inlb": 7.0,
    "ply_1pct_lb": 0.0,
    "flat_lb": 221,
    "snug_back_off_turns": 0.2
@@ -156,16 +156,16 @@
   {
    "stack": "2 x 18x8.2x0.8",
    "preload_lb": [
-    67.0,
+    66.0,
     141.0,
     203.0
    ],
-   "screw_travel_in": 0.026,
-   "fine_range_pm_mm": 1.81,
-   "k_lbin": 5131,
-   "tilt_mm": 0.011,
-   "friction_hold_x": 2.12,
-   "knob_inlb": 7.1,
+   "screw_travel_in": 0.0262,
+   "fine_range_pm_mm": 1.82,
+   "k_lbin": 5134,
+   "tilt_mm": 0.009,
+   "friction_hold_x": 2.14,
+   "knob_inlb": 7.0,
    "ply_1pct_lb": 0.0,
    "flat_lb": 221,
    "snug_back_off_turns": 0.41
@@ -173,35 +173,35 @@
   {
    "stack": "3 x 18x8.2x0.8",
    "preload_lb": [
-    67.0,
+    66.0,
     141.0,
     203.0
    ],
-   "screw_travel_in": 0.0391,
-   "fine_range_pm_mm": 2.72,
-   "k_lbin": 3420,
-   "tilt_mm": 0.011,
-   "friction_hold_x": 2.12,
-   "knob_inlb": 7.1,
+   "screw_travel_in": 0.0392,
+   "fine_range_pm_mm": 2.73,
+   "k_lbin": 3423,
+   "tilt_mm": 0.009,
+   "friction_hold_x": 2.14,
+   "knob_inlb": 7.0,
    "ply_1pct_lb": 0.0,
    "flat_lb": 221,
    "snug_back_off_turns": 0.61
   }
  ],
- "tilt_rigid_lock_mm": 0.007,
+ "tilt_rigid_lock_mm": 0.006,
  "chosen": {
   "stack": "2 x 18x8.2x0.8",
   "preload_lb": [
-   67.0,
+   66.0,
    141.0,
    203.0
   ],
-  "screw_travel_in": 0.026,
-  "fine_range_pm_mm": 1.81,
-  "k_lbin": 5131,
-  "tilt_mm": 0.011,
-  "friction_hold_x": 2.12,
-  "knob_inlb": 7.1,
+  "screw_travel_in": 0.0262,
+  "fine_range_pm_mm": 1.82,
+  "k_lbin": 5134,
+  "tilt_mm": 0.009,
+  "friction_hold_x": 2.14,
+  "knob_inlb": 7.0,
   "ply_1pct_lb": 0.0,
   "flat_lb": 221,
   "snug_back_off_turns": 0.41
@@ -209,32 +209,32 @@
  "frame_flex_estimate": {
   "push_at_r_push": {
    "support_r_in": 7.7,
-   "tip_load_lb": 9.0,
-   "pivot_defl_in": 0.00039,
-   "focus_mm": 0.15
+   "tip_load_lb": 7.2,
+   "pivot_defl_in": 0.00031,
+   "focus_mm": 0.12
   },
   "push_at_bolt_circle": {
    "support_r_in": 6.5,
-   "tip_load_lb": 10.7,
-   "pivot_defl_in": 0.00034,
-   "focus_mm": 0.133
+   "tip_load_lb": 8.5,
+   "pivot_defl_in": 0.00027,
+   "focus_mm": 0.106
   }
  },
  "k_push_sweep": [
   {
    "k_push": 37748.11959350899,
-   "rigid_mm": 0.014,
-   "spring_mm": 0.044
+   "rigid_mm": 0.011,
+   "spring_mm": 0.035
   },
   {
    "k_push": 171682.09732896765,
-   "rigid_mm": 0.007,
-   "spring_mm": 0.011
+   "rigid_mm": 0.006,
+   "spring_mm": 0.009
   },
   {
    "k_push": 231228.8880152127,
-   "rigid_mm": 0.006,
-   "spring_mm": 0.008
+   "rigid_mm": 0.005,
+   "spring_mm": 0.006
   }
  ],
  "push_plate": {

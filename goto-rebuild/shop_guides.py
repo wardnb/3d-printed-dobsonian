@@ -201,7 +201,7 @@ def ends():
         p = uc_bar("struts" if "post" in nm else "rails")[0]
         check(nm, g, p.translate(V(0, 0, LAND * IN)), [(0, 0, d)])
         save(nm, g, use, "", p.translate(V(0, 0, LAND * IN)), drill=d, stop_collar=round(LAND + 0.60, 2), vise_width=round(2 * B + 0.64, 2))
-    st = [(0.375, 0.159, "3/8 rod, #21: arm standoffs"), (0.375, 0.201, "3/8 rod, #7: trunk posts"), (0.5, 0.201, "1/2 rod, #7: cell pivot posts"), (0.5, 0.159, "1/2 rod, #21: alt grip"),
+    st = [(0.375, 0.159, "3/8 rod, #21: arm standoffs"), (0.375, 0.201, "3/8 rod, #7: trunk posts"), (0.5, 0.159, "1/2 rod, #21: alt grip"),
           (0.5, 0.25, "1/2 rod, 1/4: brake pivot spacer"), (0.625, 0.375, "5/8 rod, 3/8: arm pivot spacers"), (0.75, 0.375, "3/4 rod, 3/8: pivot spacers")]
     xs, x = [], 0.0
     for i, (od, _d, _n) in enumerate(st):

@@ -90,7 +90,9 @@ for x_, z_, d_, n_ in cell.frame_holes():
 
 secs = dict(
     frame=dxf(cell.frame_flat(), c["frame_t"], "cell_frame_half-inch-6061-or-MIC6", ops=fr_ops, notes=["UNDERSIDE (away from the mirror) UP"] + X.hole_notes(cell.frame_holes())),
-    triangle=dxf(cell.tri_flat(cell.pads()[0]), c["tri_t"], "cell_triangle_x3_quarter-inch-6061"),
+    triangle=dxf(cell.tri_flat(cell.pads()[0]), c["tri_t"], "cell_triangle_x3_quarter-inch-6061",
+                 ops=[X.csk(x_, z_, "#10", side="BOTTOM", why="pad screw, head flush: the arm bar is 0.12 under the triangle") for x_, z_ in cell.pads()[0]],
+                 notes=["3 x #10 clearance, countersunk 82 deg on the UNDERSIDE (the ball-seat side)"]),
 )
 secs["push_plate"] = dxf(cell.plate_flat(), c["plate_t"], "push_plate_x3_quarter-inch-steel", notes=["1/4 x 2 steel flat bar, sawn 2.75 long: saw and drill press, not the router"] + X.hole_notes(cell.plate_holes()))
 if c.get("ribs"):      # plan view of the five bars with their screw holes (drilling template; the bars are sawn from 1/2 x 3/4 bar)
@@ -127,16 +129,16 @@ draw(axs[0], secs["frame"], "Cell frame (1 off)",
      "1/2\" 6061, or MIC-6 cast plate (stays flat after pocketing)\n"
      f"3× 5/16-24 (steel insert) at r {c['r_bolt']}\" (90/210/330°, next to the truss stubs): collimation bolts\n"
      f"3× Ø{c['pad_shank_d']} ream at r {c['push_r']}\" + Ø{c['pad_cbore_d']} × {c['pad_h']} c'bore from the UNDERSIDE: hardened rest buttons, flush\n"
-     f"3× 1/4 clearance, csk underside, at r {rep['pivot_r']}\": pivot-post screws · 4× #6 for the 80 mm fan\n"
+     "4× #6 for the 80 mm fan\n"
      "radial slots: 2 per load gusset (225/315°), 1 per guard post (90/210/330°)\n"
      f"stiffening bars on TOP (orange in the STEP): 3 × 1/2 × 3/4 × {rep['stiffening_bars']['arm_bar_len_in']}\" on the arms, 2 braces ~{rep['stiffening_bars']['brace_len_in'][0]}\" to the load posts;\n"
-     f"epoxy + {rep['stiffening_bars']['screws_10_32']} × #10-32 FHCS from below; pivot posts stand on the arm bars (1/4-20 FHCS from below)" if c.get("ribs") else "")
+     f"epoxy + {rep['stiffening_bars']['screws_10_32']} × #10-32 FHCS from below; the 3/8 pivot balls sit in 90° seats in the arm bars at r {rep['pivot_r']}\"" if c.get("ribs") else "")
 draw(axs[1], secs["triangle"], "Flotation triangle (3 off)",
-     "1/4\" 6061 · 3× #10-32 tap: pad screws from below\n"
+     "1/4\" 6061 · 3× #10 clearance, csk underside: #10-32 × 3/8\nflat heads into the tapped pads, heads flush\n"
      "centre: 1/4\" hole, 90° countersink on the underside\nfor the 3/8\" steel ball (pivot)\n"
      f"pads: r1 {c['r1'] * R:.2f}\", r2 {c['r2'] * R:.2f}\" at ±{c['beta']}°\nmove pads under the pucks before drilling")
 axs[2].axis("off")
-axs[2].text(0.05, 0.6, "Load posts (2), guard posts (3), pivot posts (3):\ndrawing sheet 13", fontsize=11)
+axs[2].text(0.05, 0.6, "Load posts (2), guard posts (3):\ndrawing sheet 13", fontsize=11)
 fig.suptitle("16\" mirror cell — 9-point flotation, load posts at ±45° from down, push screws on rest buttons, sprung bolts in bushings", fontsize=13, x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.08, 1, 0.95), w_pad=3)
 fig.savefig(os.path.join(OUT, "cut_sheet_cell.png"), dpi=150)

@@ -106,7 +106,7 @@ def branch_zones(rib_w, rib_h, t):
 
 
 class Frame:
-    def __init__(self, t=None, rib=DRAWN, branch=DRAWN, max_area=0.03, poly=None, pivot_hole=True):
+    def __init__(self, t=None, rib=DRAWN, branch=DRAWN, max_area=0.03, poly=None, pivot_hole=None):
         """rib = (rib_w, rib_h, r0, r1): a rib along each of the three arms between radii r0 and r1.
         branch = (rib_w, rib_h): a rib from each 210/330 arm (at r 6.2) out to the inner face of its load post.
         Defaults = the bars drawn in cell.py; pass None for the bare plate. pivot_hole: the 1/4" pivot-screw hole
@@ -115,7 +115,7 @@ class Frame:
             rib = (C["rib_w"], C["rib_h"], *C["rib_r"]) if C.get("ribs") else None
         if branch == DRAWN:
             branch = (C["rib_w"], C["rib_h"]) if C.get("ribs") else None
-        self.pivot_hole = pivot_hole
+        self.pivot_hole = cell.has_posts() if pivot_hole is None else pivot_hole
         self.t0 = t or C["frame_t"]
         self.rib = rib
         self.branch = branch
