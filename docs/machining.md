@@ -4,7 +4,7 @@ Written by `goto-rebuild/machining_review.py` (2026-12-17); edit the routes ther
 tolerances, then a shop guide. **A setup is one clamping.** The counts are a judgement, not a simulation: no feed, clamp or tool length was tested,
 and only the corner and pair blocks have G-code.
 
-**207 made parts, about 346 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
+**207 made parts, about 340 setups.** 6 of the parts (6 setups) need the rotary axis (Nick, 2026-12-17: no lathe; drill press and rotary on hand).
 
 ## Birch
 
@@ -42,7 +42,7 @@ and only the corner and pair blocks have G-code.
 
 | Part | Qty | From | Machine | Setups each | Held by | Watch |
 | --- | --- | --- | --- | --- | --- | --- |
-| Corner blocks | 3 | 2-1/4 square (bought) | AltMill | 5 | vise, then two printed fixtures | Face two ways, underside taps, two tilted cups. Waits for L |
+| Corner blocks | 3 | 2-1/4 square (bought) | AltMill | 3 | vise | Top up: stud hole, then both leaning cups in one 3D program with the block flat (no fixture since 2026-12-18). Underside taps. Corner trim last. Waits for L |
 | Pair blocks | 3 | 1-3/4 square (bought) | AltMill | 4 | vise, then two printed fixtures | Waits for L |
 | Altitude roller blocks | 4 | 1-1/2 x 2 bar | AltMill, drill press | 4 | vise | Slot 1.19 deep: 1/4 x 1-1/2 bit. Near cheek 0.625, far cheek 27/64 tapped 1/2-13. The arched top is looks only |
 | Azimuth roller blocks | 4 | 1-1/2 x 2 bar | AltMill, drill press | 3 | vise | As above, no saddle |

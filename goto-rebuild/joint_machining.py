@@ -4,8 +4,11 @@ Machining package for the truss joint blocks. Run after truss_joints.py's inputs
 2026-12-17: the corner blocks of the corner clamp replace the gib-clamp socket blocks; the pair blocks are unchanged.
 
 Every cup in a corner block and every bonded bore in a pair block lies on its pole's axis, which leans ~13.5 deg on a compound angle.
-The AltMill is 3-axis, so each one is cut with the block sitting on a small 3D-printed wedge fixture (one per station) that stands that
-axis vertical; the cut itself is generated G-code (helical, so no special tools).
+CUPS (2026-12-18, Nick: "Yes"): cut with the block lying FLAT in the vise, top up, both cups in one program. A 60 deg cone leaning 13 deg
+has no undercut (steepest wall 17 deg off vertical), so a 1/4 flat roughs it in level steps and a 1/8 ball finishes it in rings square
+to the cone's own axis. No printed fixture; the angle is in the G-code. Zero = the block's top face, the corner at -t, -r.
+BORES: a leaning straight bore does undercut, so each pair-block bore is still cut with the block on a small 3D-printed wedge fixture
+(one per station) that stands its axis vertical; helical G-code.
 
 Block frames (inches): t tangential (+ toward increasing angle), u up the tube, r radial outward.
   corner block: datum = centre of the underside (it stands on the box's top ring); stock 3.6 t x 2.0 r x 1.7 u.
@@ -37,7 +40,7 @@ os.makedirs(OUT, exist_ok=True)
 L_FINAL = False                                                 # True only when the coma corrector is measured and L is fixed in dob_model.P
 BLOCK_H = T.CORNER["top"] + T.Y_NODE - T.Y_STUB_TOP             # corner block height over the ring
 SOCK_STOCK = (T.CORNER["t"], T.CORNER["r"], BLOCK_H)            # t, r, u
-APEX_D, APEX_S = 0.44, (0.40, -0.10)                            # relief hole through the cup's apex, as truss_joints.corner cuts it
+CUP_FLOOR = T.CUP_FLOOR                                         # flat floor of the cup, up the axis from the apex (truss_joints.cup_cutter)
 PAIR_STOCK = (T.PAIR_T, T.PAIR_R, T.PAIR_H)
 BORE_D = round(T.POLE_OD + 0.004, 3)                            # pair-block bore: tube OD + 0.002 radial epoxy gap
 K30 = math.tan(T.HALF)                                          # cone wall: r = K30 * (z - apex)
@@ -213,7 +216,9 @@ RPM_EIGHTH = 18000 # 1/8" ball and flat: 35 ipm = 0.001"/tooth, 590 SFM (at 10k 
 
 def g_header(title, g=None, rpm=None):
     L = [f"( {title} )", "( units inch, WCS zero = datum post top front-left corner; the block top is ABOVE Z0, rapids at block top + 0.5; check every number before cutting )"]
-    if g is not None:
+    if g is not None and g.get("zero_note"):
+        L[1] = g["zero_note"]
+    elif g is not None:
         fx, fy, fz = g["feat"]
         L += [f"( Z from the block, not the post: touch the block top face at X{fx:.4f} Y{fy:.4f}; set that reading to Z{g['top_z_at_feat']:.4f} )",
               f"( caliper check of the print: fence inner corner at X{g['fence_corner'][0]:.3f} Y{g['fence_corner'][1]:.3f} Z{g['fence_corner'][2]:.3f} from the post corner; shift G54 by any X/Y difference )"]
@@ -253,49 +258,105 @@ def helix_ring(cx, cy, r, z_from, z_to, step, feed, pts=48):
     return out
 
 
-def gcode_cup(f, g):
-    """Corner-block cup: rough with a 1/4" 2-flute flat end mill in stepped rings and cut the apex relief hole with the same tool, then
-    finish the 60 deg cone with a 1/8" ball on one continuous helix."""
-    cx, cy, za = g["feat"]
-    z0 = g["top_z"] + 0.05
-    sz = safe_z(g)
-    L = g_header(f"{f['label']}: 60 deg cup + {APEX_D:.2f} apex hole; fixture tilt {math.degrees(g['st']['tau']):.2f} deg", g)
-    L += ["( T1 = 1/4 2FL carbide flat end mill for aluminium, rough; 0.002 in/tooth at 10k rpm )", f"G0 Z{sz:.3f}", f"G0 X{cx:.4f} Y{cy:.4f}"]
-    z = z0
-    while z > za + 0.25:
-        z = max(z - 0.035, za + 0.25)
-        rmax = K30 * (z - za) - 0.125 - 0.010
-        if rmax <= 0:
-            continue
+def cup_frame(axis):
+    d = unit(axis)
+    e1 = unit(np.cross(d, [1.0, 0.0, 0.0] if abs(d[0]) < 0.9 else [0.0, 1.0, 0.0]))
+    return d, e1, np.cross(d, e1)
+
+
+def cup_rough(apex, axis, top_z, r_tool=0.125, leave=0.010, dz=0.035, over=0.09):
+    """Level passes of a flat end mill in a leaning cone. At each height the cone's section is an ellipse; the tool's centre stays inside
+    it by its radius, and above the cup's floor. Sections only grow with height (the cone leans less than its half angle), so the tool's
+    bottom edge is what limits it. Rings from the middle outward, every link inside the (convex) region."""
+    from shapely.geometry import Polygon
+    d, e1, e2 = cup_frame(axis)
+    ap = np.asarray(apex, float) + 2 * leave * d                    # cone moved in by `leave`: same cone, apex up the axis by leave / sin 30
+    cs, sn = math.cos(T.HALF), math.sin(T.HALF)
+    ph = np.linspace(0, 2 * np.pi, 96, endpoint=False)
+    w = cs * d[:, None] + sn * (np.cos(ph) * e1[:, None] + np.sin(ph) * e2[:, None])     # unit vectors along the wall
+    dxy = math.hypot(d[0], d[1])
+    L, z, at = [], top_z + 0.05, None
+    while True:
+        z -= dz
+        if z <= ap[2] + 1e-6:
+            break
+        sec = Polygon((ap[:2, None] + (z - ap[2]) / w[2] * w[:2]).T)
+        c = CUP_FLOOR + leave - d[2] * (z - apex[2])                # floor: (p - apex) . d >= CUP_FLOOR + leave
+        if dxy > 1e-9:
+            n, t = np.array([d[0], d[1]]) / dxy, np.array([-d[1], d[0]]) / dxy
+            p0 = np.asarray(apex[:2]) + n * c / dxy
+            sec = sec.intersection(Polygon([p0 - 9 * t, p0 + 9 * t, p0 + 9 * t + 9 * n, p0 - 9 * t + 9 * n]))
+        elif c > 0:
+            break
+        reg = sec.buffer(-r_tool)
+        if reg.is_empty or reg.area < 1e-5:
+            break
+        rings, k = [], 0
+        while True:
+            q = reg.buffer(-over * k)
+            if q.is_empty or q.geom_type != "Polygon" or q.area < 1e-5:
+                break
+            rings.append(list(q.exterior.coords)); k += 1
+        c0 = reg.buffer(-over * (len(rings) - 1)).centroid
+        L.append(f"G0 X{c0.x:.4f} Y{c0.y:.4f}" if at is None else f"G1 X{c0.x:.4f} Y{c0.y:.4f} F40")
         L.append(f"G1 Z{z:.4f} F15")
-        r = 0.0
-        while r < rmax:
-            r = min(r + 0.09, rmax)
-            L.append(f"G1 X{cx + r:.4f} Y{cy:.4f} F40")
-            L.append(f"G2 X{cx + r:.4f} Y{cy:.4f} I{-r:.4f} J0 F40")
-        L.append(f"G1 X{cx:.4f} Y{cy:.4f}")
-    L += [f"G0 Z{sz:.3f}", "( apex relief hole, same tool )"] + helix_ring(cx, cy, APEX_D / 2 - 0.125, za + APEX_S[0] + 0.02, za + APEX_S[1], 0.02, 15)
-    L.append(f"G1 X{cx:.4f} Y{cy:.4f} F20")
-    L += [f"G0 Z{sz:.3f}", "M5", "( T2 = 1/8 ball end mill, finish )", "M0 (change to 1/8 ball, re-zero Z on the post)", f"M3 S{RPM_EIGHTH}", "G4 P3"]
-    rb = 0.0625
-    zw_end = za + APEX_D / 2 / K30 - 0.02                          # just past the edge of the relief hole
-    zw = z0 - rb * math.sin(T.HALF)
-    pts, step = 72, 0.004
-    first = True
-    while zw > zw_end:
-        for k in range(pts):
-            zw_k = max(zw - step * k / pts, zw_end)
-            rc = K30 * (zw_k - za) - rb * math.cos(T.HALF)
-            zc = zw_k + rb * math.sin(T.HALF) - rb          # Z of the ball's TIP (the tool is touched off on its tip; until 2026-12-17 this was the centre: 1/16 too high)
-            a = 2 * math.pi * k / pts
-            x, y = cx + rc * math.cos(a), cy + rc * math.sin(a)
-            if first:
-                L += [f"G0 X{x:.4f} Y{y:.4f}", f"G1 Z{zc:.4f} F15"]
-                first = False
-            L.append(f"G1 X{x:.4f} Y{y:.4f} Z{zc:.4f} F35")
-        zw -= step
-    L += g_footer(sz)
+        for ring in reversed(rings):
+            L += [f"G1 X{x:.4f} Y{y:.4f} F40" for x, y in ring]
+        at = z
     return L
+
+
+def cup_finish(apex, axis, top_z, rb=0.0625, ds=0.004, pts=72):
+    """One continuous spiral of a ball end mill down the cone, in rings square to the CONE'S axis (so the step along the wall is even all
+    round), then a spiral in over the floor. The ball's centre runs on the cone moved in by rb. G-code Z is the ball's TIP."""
+    d, e1, e2 = cup_frame(axis)
+    apex = np.asarray(apex, float)
+    sn, cs, k = math.sin(T.HALF), math.cos(T.HALF), K30
+    s_hi = (top_z + 0.03 - apex[2]) / (d[2] - k * math.hypot(d[0], d[1]))      # the whole contact ring is above the block's top
+    s_lo = CUP_FLOOR + 0.002 + rb * (1 - sn)                                   # ball's lowest point 0.002 above the floor
+    def centre(s, a):                                                          # ball centre when it touches the wall at axial s
+        return apex + (s + rb * sn) * d + (s * k - rb * cs) * (math.cos(a) * e1 + math.sin(a) * e2)
+    out, n = [], int(math.ceil((s_hi - s_lo) / ds)) * pts
+    for i in range(n + pts + 1):
+        s = max(s_hi - ds * i / pts, s_lo)
+        out.append(centre(s, 2 * np.pi * i / pts))
+    r0, h, i0 = s_lo * k - rb * cs, s_lo + rb * sn, n + pts
+    m = int(math.ceil(r0 / 0.02)) * pts
+    for i in range(1, m + 1):                                                  # floor: spiral in to the axis at the same height
+        a = 2 * np.pi * (i0 + i) / pts
+        out.append(apex + h * d + r0 * (1 - i / m) * (math.cos(a) * e1 + math.sin(a) * e2))
+    out = np.array(out) - [0, 0, rb]
+    L = [f"G0 X{out[0][0]:.4f} Y{out[0][1]:.4f}", f"G1 Z{out[0][2]:.4f} F15"]
+    L += [f"G1 X{x:.4f} Y{y:.4f} Z{z:.4f} F35" for x, y, z in out[1:]]
+    return L
+
+
+def gcode_cups(title, cups, g):
+    """Corner-block cups, block flat: every cup roughed with the 1/4 flat, ONE tool change, every cup finished with the 1/8 ball.
+    cups = [(apex, axis)] in the program's coordinates, axis pointing out of the cup."""
+    sz = safe_z(g)
+    L = g_header(title, g)
+    L += ["( T1 = 1/4 2FL carbide flat end mill for aluminium, rough; 0.002 in/tooth at 10k rpm )"]
+    for apex, axis in cups:
+        L += [f"G0 Z{sz:.3f}"] + cup_rough(apex, axis, g["top_z"])
+    L += [f"G0 Z{sz:.3f}", "M5", "( T2 = 1/8 ball end mill, finish; stickout at least 0.9 )", "M0 (change to 1/8 ball, re-zero Z on the block's top face)", f"M3 S{RPM_EIGHTH}", "G4 P3"]
+    for apex, axis in cups:
+        L += [f"G0 Z{sz:.3f}"] + cup_finish(apex, axis, g["top_z"])
+    return L + g_footer(sz)
+
+
+def gcode_cup(f, g):
+    """One cup (test_pieces.py: straight cups in the bench-test block)."""
+    return gcode_cups(f"{f['label']}: 60 deg cup, flat floor {CUP_FLOOR:.2f} above the apex", [(np.array(g["feat"], float), np.array(g.get("axis", (0.0, 0.0, 1.0)), float))], g)
+
+
+def flat(feats):
+    """The corner block lying flat, top up: program zero = top face, the corner at -t, -r. Plate frame (t, r, u) = machine axes."""
+    T_, R_, H_ = SOCK_STOCK
+    o = np.array([-T_ / 2, -R_ / 2, H_])
+    cups = [(plate_frame(f, f["point"]) - o, plate_axis(f)) for f in feats]
+    return dict(st=dict(M=np.eye(3), tau=0.0, beta=0.0), origin=o, cups=cups, feat=cups[0][0], top_z=0.0, top_z_at_feat=0.0, body=None, straps=[], zbot=-H_,
+                zero_note="( units inch. Block FLAT in the vise, TOP face up, long side along X, the OUTWARD side (r+) away from you. Zero = the top face, at the LEFT FRONT corner of the untrimmed 3.6 x 2.0 block. Rapids at Z0.5; check every number before cutting )")
 
 
 BORE_TOOL_LOC = 1.5    # the 1/4" 2-flute long end mill's length of cut (GS Tooling/Sowa 101022: 1-1/2 x 4)
@@ -343,7 +404,7 @@ def corner_dxfs():
         X.write(top, 0.05, os.path.join(OUT, f"corner_{b}_op1_top_stud.dxf"), ops=[],
                 notes=["TOP FACE UP, outward side " + ("up" if y_out > 0 else "down"),
                        f"1 x D{STUD_TAP:.3f} stud hole {H_ - STUD_FLOOR:.2f} deep (floor {STUD_FLOOR:.2f} above the underside): 1/4-20 thread insert (STI tap) in the bottom {T.CORNER['screw_tap']:.2f}",
-                       "Cut the corner trim LAST: the fixtures locate on the untrimmed 3.6 x 2.0 block" if b != 90 else "No trim on this one"])
+                       "Cut the corner trim LAST: the cup program is zeroed on the untrimmed 3.6 x 2.0 block" if b != 90 else "No trim on this one"])
         und = prof
         for t, r in MB.BLOCK_SCREWS[b]:
             und = und.cut(cq.Workplane("XY").center(t * IN, y_out * r * IN).circle(0.1005 * IN).extrude(0.1 * IN))
@@ -366,7 +427,8 @@ def stud_r(b):
 def verify(f, g, path):
     """Drives the tool through the file: (a) no point of a tool may lie inside the finished block by more than 0.003 (gouge), nor inside
     the fixture; (b) no rapid below the safe height except straight onto the start; (c) the finished feature's surface must be reached
-    within 0.006 everywhere; (d) tool length needed below the block's highest point. Tool shank beyond the flutes taken as tool diameter."""
+    within 0.006 everywhere; (d) tool length needed below the block's highest point. The shank above the cutting end is tested too, as a
+    cylinder of the tool's diameter 1.4 long (a leaning cup has walls the shank could rub). Corner blocks: g["cups"], no fixture."""
     from OCP.BRepClass3d import BRepClass3d_SolidClassifier
     from OCP.BRepExtrema import BRepExtrema_DistShapeShape
     from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
@@ -405,7 +467,7 @@ def verify(f, g, path):
             rr = np.hypot(w["I"], w["J"])
             seg = np.c_[c[0] + rr * np.cos(a), c[1] + rr * np.sin(a), np.full(49, new[2])]
         else:
-            n = max(1, int(np.ceil(np.linalg.norm(new - cur) / 0.06))) if not ln.startswith("G0") else 1
+            n = max(1, int(np.ceil(np.linalg.norm(new - cur) / (0.02 if ball else 0.06)))) if not ln.startswith("G0") else 1
             seg = cur + (new - cur) * np.linspace(1 / n, 1, n)[:, None]
         pos.append(seg); tool += [(r, ball)] * len(seg)
         cur = new
@@ -418,6 +480,7 @@ def verify(f, g, path):
             pts = [(rr * np.cos(e) * np.cos(q), rr * np.cos(e) * np.sin(q), rr + rr * np.sin(e)) for e in np.radians((-90, -60, -30, 0)) for q in a]
         else:
             pts = [(rr * np.cos(q), rr * np.sin(q), 0.0) for q in a] + [(0.0, 0.0, 0.0)]
+        pts += [(rr * np.cos(q), rr * np.sin(q), h) for h in (0.25, 0.5, 0.75, 1.0, 1.2, 1.4) for q in a]       # shank
         surf.append((P[:, None, :] + np.array(pts)[None]).reshape(-1, 3))
     S = np.vstack(surf)
     _, keep = np.unique(np.round(S / 0.03).astype(int), axis=0, return_index=True)      # thin to a 0.03 grid for the solid test
@@ -433,32 +496,35 @@ def verify(f, g, path):
                 worst = max(worst, d)
         return worst
     gouge = depth_inside(solid.val().Solids()[0].wrapped if hasattr(solid.val(), "Solids") else solid.val().wrapped, W)
-    fixt = depth_inside(g["body"].val().Solids()[0].wrapped, (S[keep] + o) * IN)
+    fixt = depth_inside(g["body"].val().Solids()[0].wrapped, (S[keep] + o) * IN) if g["body"] is not None else 0.0
     # reach: points on the feature (cup cone or bore wall/floor) against the cloud of the tool's cutting points
-    ax_m, ct = np.array(g["feat"]), []
     q = np.linspace(0, 2 * np.pi, 60, endpoint=False)
     T_, R_, H_ = SOCK_STOCK if f["kind"] == "cup" else PAIR_STOCK
-    zz = np.arange(0.42, 1.2, 0.04) if f["kind"] == "cup" else np.arange(0.0, 1.5, 0.05)
-    for z in zz:
-        rr = K30 * z if f["kind"] == "cup" else BORE_D / 2
-        ct += [(ax_m[0] + rr * np.cos(k), ax_m[1] + rr * np.sin(k), ax_m[2] + z) for k in q]
-    ct = np.array(ct)
-    tur = (to_world(ct) - base) @ up.T
     lo, hi = (0.0, H_) if f["kind"] == "cup" else (-H_, 0.0)
-    ok = (np.abs(tur[:, 0]) < T_ / 2) & (np.abs(tur[:, 2]) < R_ / 2) & (tur[:, 1] > lo) & (tur[:, 1] < hi)
-    ct = ct[ok]
-    if f["kind"] == "cup":                                                    # distance from the ball centre's path to the cone = its radius
-        B = pos[(tool[:, 1] == 1) & down] + [0, 0, 0.0625]
-        d = cKDTree(B).query(ct)[0] - 0.0625
+    def in_block(ct):
+        tur = (to_world(ct) - base) @ up.T
+        return ct[(np.abs(tur[:, 0]) < T_ / 2) & (np.abs(tur[:, 2]) < R_ / 2) & (tur[:, 1] > lo) & (tur[:, 1] < hi)]
+    if f["kind"] == "cup":                                                    # distance from the ball centre's path to each cone = its radius
+        B = cKDTree(pos[(tool[:, 1] == 1) & down] + [0, 0, 0.0625])
+        d = []
+        for apex, axis in g["cups"]:
+            dd, e1, e2 = cup_frame(axis)
+            ct = in_block(np.array([apex + z * dd + K30 * z * (np.cos(k) * e1 + np.sin(k) * e2) for z in np.arange(CUP_FLOOR + 0.08, 2.2, 0.04) for k in q]))
+            d.append(B.query(ct)[0] - 0.0625)
+        d = np.concatenate(d)
     else:                                                                     # flat tool: wall reached where some path point at or below has its edge there
+        ax_m = np.array(g["feat"])
+        ct = in_block(np.array([(ax_m[0] + BORE_D / 2 * np.cos(k), ax_m[1] + BORE_D / 2 * np.sin(k), ax_m[2] + z) for z in np.arange(0.0, 1.5, 0.05) for k in q]))
         B = pos[down]
         edge = np.hypot(B[:, 0] - ax_m[0], B[:, 1] - ax_m[1]) + 0.125
         d = np.array([BORE_D / 2 - edge[B[:, 2] <= p[2] + 0.002].max() for p in ct])
     low = pos[:, 2] < g["top_z"] + 0.4
-    strap = min(float(np.min(np.hypot(*(pos[low, :2] - c[:2]).T) - tool[low, 0])) for st in g["straps"] for c in st)
-    return dict(tool_to_strap_clamp_in=round(strap, 3), gouge_in=round(gouge, 4), into_fixture_in=round(fixt, 4), low_rapids=bad_rapid, surface_left_in=round(float(d.max()), 4),
+    strap = min([float(np.min(np.hypot(*(pos[low, :2] - c[:2]).T) - tool[low, 0])) for st in g["straps"] for c in st] or [9.0])
+    cutp, cutr = pos[pos[:, 2] < g["top_z"]], tool[pos[:, 2] < g["top_z"], 0]              # the tool never leaves the block's footprint: the vise jaws are safe
+    edge_in = float(min((cutp[:, 0] - cutr).min(), (T_ - cutp[:, 0] - cutr).min(), (cutp[:, 1] - cutr).min(), (R_ - cutp[:, 1] - cutr).min())) if f["kind"] == "cup" else 9.0
+    return dict(tool_to_strap_clamp_in=round(strap, 3), tool_to_block_side_in=round(edge_in, 3), gouge_in=round(gouge, 4), into_fixture_in=round(fixt, 4), low_rapids=bad_rapid, surface_left_in=round(float(d.max()), 4),
                 tool_below_block_top_in=round(float(g["top_z"] - pos[:, 2].min()), 2), points=int(len(keep)),
-                ok=bool(gouge < 0.003 and fixt < 0.001 and bad_rapid == 0 and strap > 0.05 and abs(d).max() < 0.006))
+                ok=bool(gouge < 0.003 and fixt < 0.001 and bad_rapid == 0 and strap > 0.05 and edge_in > 0.05 and abs(d).max() < 0.006))
 
 
 def pair_top_dxf(t, feats):
@@ -476,7 +542,7 @@ def pair_top_dxf(t, feats):
 
 def main():
     for old in os.listdir(OUT):                                                     # gone with the gib clamps
-        if old.startswith(("socket_", "fixture_socket_", "gib_")):
+        if old.startswith(("socket_", "fixture_socket_", "gib_", "fixture_corner_", "fixture_view")) or re.match(r"corner_(point|back)_[LR]\.nc", old):
             os.remove(os.path.join(OUT, old))
     feats = features()
     # the 330 cups must equal the 210 ones
@@ -485,14 +551,9 @@ def main():
     same = all(np.allclose(a["axis"], b["axis"], atol=1e-6) and np.allclose(a["point"], b["point"], atol=1e-6) for a, b in zip(back, chk))
     feats = [f for f in feats if f["part"] != "corner_back_check"]
     rep = dict(cups_210_equal_330=bool(same), stations=[])
-    for f in feats:
-        g = build(f)
-        tag = f["label"]
-        cq.exporters.export(g["body"], os.path.join(OUT, f"fixture_{tag}.stl"))
-        g["body"].val().exportStep(os.path.join(OUT, f"fixture_{tag}.step"))
-        code = gcode_cup(f, g) if f["kind"] == "cup" else gcode_bore(f, g)
-        open(os.path.join(OUT, f"{tag}.nc"), "w").write("\n".join(code) + "\n")
+    def row(tag, f, g, code, **more):
         a = f["axis"]
+        open(os.path.join(OUT, f"{tag}.nc"), "w").write("\n".join(code) + "\n")
         rep["stations"].append(dict(
             station=tag, part=f["part"], kind=f["kind"],
             axis_in_block_t_u_r=[round(x, 4) for x in a],
@@ -500,24 +561,37 @@ def main():
             lean_az_deg_from_t=round(math.degrees(math.atan2(a[2], a[0] * (1 if a[1] > 0 else 1))), 2),
             point_in_block_t_u_r=[round(x, 3) for x in f["point"]],
             fixture_tilt_deg=round(math.degrees(g["st"]["tau"]), 3), block_rotation_deg=round(math.degrees(g["st"]["beta"]), 2),
-            feature_xyz_from_post_corner=[round(x, 4) for x in g["feat"]],
-            block_top_highest_z=round(g["top_z"], 3), fixture_bottom_z=round(g["zbot"], 3),
+            feature_xyz_from_post_corner=[round(float(x), 4) for x in g["feat"]],
+            block_top_highest_z=round(g["top_z"], 3), fixture_bottom_z=round(g["zbot"], 3), **more,
+            gcode=f"{tag}.nc", gcode_lines=len(code), check=verify(f, g, os.path.join(OUT, f"{tag}.nc"))))
+        print(tag, rep["stations"][-1]["check"], flush=True)
+    for part in ("corner_point", "corner_back"):                                    # both cups of a block in one program, block flat
+        fs = [f for f in feats if f["part"] == part]
+        g = flat(fs)
+        which = "the 90 deg block" if part == "corner_point" else "BOTH the 210 and the 330 block (same cups; their corner trims differ and are cut afterwards)"
+        row(part, fs[0], g, gcode_cups(f"{part}: two 60 deg cups, block flat; for {which}", g["cups"], g),
+            cups_apex_xyz_from_zero=[[round(float(x), 4) for x in c[0]] for c in g["cups"]], cups_axis_xyz=[[round(float(x), 5) for x in c[1]] for c in g["cups"]], fixture="none: vise, block flat")
+    for f in feats:
+        if f["kind"] == "cup":
+            continue
+        g = build(f)
+        tag = f["label"]
+        cq.exporters.export(g["body"], os.path.join(OUT, f"fixture_{tag}.stl"))
+        g["body"].val().exportStep(os.path.join(OUT, f"fixture_{tag}.step"))
+        row(tag, f, g, gcode_bore(f, g),
             block_top_z_at_feature_xy=round(float(g["top_z_at_feat"]), 4),
             block_fence_corner_xyz=[round(float(x), 4) for x in g["fence_corner"]],
             block_top_high_vertex_xyz=[round(float(x), 4) for x in g["high_vertex"]],
-            holddown_holes_xy_0p27=[[round(float(x), 3) for x in h] for h in g["holes"]],
-            gcode=f"{tag}.nc", gcode_lines=len(code), check=verify(f, g, os.path.join(OUT, f"{tag}.nc"))))
-        print(tag, rep["stations"][-1]["check"], flush=True)
+            holddown_holes_xy_0p27=[[round(float(x), 3) for x in h] for h in g["holes"]])
     corner_dxfs()
     pair_holes = {t: [(round(x, 3), round(y, 3), d) for x, y, d in pair_top_dxf(t, feats)] for t in T.TOPS}
     rep["pair_top_face_holes_t_r_dia"] = pair_holes
     rep["tube_bond_length_in"] = round((T.PAIR_H - 0.6 + T.TUBE_PAST_APEX * 0.972) / 0.972, 2)
     rep["ops"] = {
         f"corner block (x3: 90, 210, 330), stock 2-1/4 square bar cut 3.70 (faced to {SOCK_STOCK[0]:.1f} t x {SOCK_STOCK[1]:.1f} r x {BLOCK_H:.2f} u)": [
-            f"Op1 vise, top up: square the stock; 17/64 stud hole {BLOCK_H - STUD_FLOOR:.2f} deep, STI tap and steel 1/4-20 insert in the bottom half inch (corner_<b>_op1 DXF)",
-            "Op2 vise, underside up: #7 holes, tap 1/4-20 for the ring screws (corner_<b>_op2 DXF)",
-            "Op3 / Op4 printed fixture, station L then R: cup + apex hole (corner_point files for the 90 deg block, corner_back for BOTH the 210 and the 330 one)",
-            "Op5 saw and face the outer corner of 210 and 330 (mirror images; outline in the Op1 DXF), then round the top edges R0.20"],
+            f"Op1 vise, top up, block flat: square the stock; 17/64 stud hole {BLOCK_H - STUD_FLOOR:.2f} deep, STI tap and steel 1/4-20 insert in the bottom half inch (corner_<b>_op1 DXF); then, without unclamping, both cups: corner_point.nc for the 90 deg block, corner_back.nc for BOTH the 210 and the 330 one (zero = top face, left front corner). No fixture",
+            "Op2 vise, underside up: #7 holes, tap 1/4-20 for the ring screws (corner_<b>_op2 DXF); this is where 210 and 330 become different blocks",
+            "Op3 saw and face the outer corner of 210 and 330 (mirror images; outline in the Op1 DXF), then round the top edges R0.20"],
         "pair block (x3: 30, 150 mirror, 270), stock 1-3/4 square bar cut 3.70 (faced to 3.6 t x 1.6 r x 1.6 u)": [
             "Op1 vise, top (ring) face up: 0.281 stud hole through at r -0.45, 1 x 1/4 dowel hole reamed 0.50 deep at r +0.35 (1/4 x 3/4 dowel; stud + dowel locate it, rotation slop ±0.6° moves a node 0.008 in), 2 x 1/4 bond vents down to the bore floors (pair_<t> DXF)",
             f"Op2/Op3 printed fixture, block upside down, station L then R: {BORE_D:.3f} blind bore (tube OD + 0.004; re-run after measuring the tubes) to the tube-end floor (.nc files)",
@@ -575,7 +649,7 @@ def sheet():
     ax.set_xlim(-2.4, 2.4); ax.set_ylim(-1.6, 1.4); ax.set_aspect("equal"); ax.axis("off")
     # fixture picture
     import matplotlib.image as mpimg
-    ax = fig.add_axes([0.72, 0.55, 0.27, 0.38]); ax.set_title("Station fixture (printed), block in place: feature axis vertical", fontsize=9)
+    ax = fig.add_axes([0.72, 0.55, 0.27, 0.38]); ax.set_title("Pair-block fixture (printed), block in place: bore axis vertical", fontsize=9)
     pic = os.path.join(OUT, "fixture_view.png")
     if os.path.exists(pic):
         ax.imshow(mpimg.imread(pic))
@@ -590,13 +664,13 @@ def sheet():
         seen.setdefault(key, s["station"])
         rows.append([s["station"], s["kind"], f"{s['fixture_tilt_deg']:.2f}", f"{s['block_rotation_deg']:.2f}",
                      "  ".join(f"{v:.3f}" for v in s["feature_xyz_from_post_corner"]),
-                     f"same fixture as {shared}" if shared else f"fixture_{s['station']}"])
-    tb = ax.table(cellText=rows, colLabels=["station", "feature", "tilt °", "block rot °", "feature X Y Z from post corner", "fixture"],
+                     s.get("fixture") or (f"same fixture as {shared}" if shared else f"fixture_{s['station']}")])
+    tb = ax.table(cellText=rows, colLabels=["station", "feature", "fixture tilt °", "block rot °", "feature X Y Z from the program zero", "fixture"],
                   loc="upper left", cellLoc="left", colWidths=[0.14, 0.07, 0.07, 0.09, 0.30, 0.25])
     tb.auto_set_font_size(False); tb.set_fontsize(8); tb.scale(1, 1.35)
-    ax.text(0, 0.02, f"Cup: 60 deg included, apex at the X Y Z shown, D{APEX_D:.2f} relief hole {APEX_S[0]:+.2f} to {APEX_S[1]:+.2f} from it. Bore: D{BORE_D:.3f} blind, floor at Z shown (= tube end).\n"
-            "Tools (2-flute for aluminium, mist): 1/4 flat long (cup rough, apex hole, pair bores; LOC >= 1.5), 1/8 ball (cup finish). Touch off on the TIP.\n"
-            "Strap clamps: on the end AWAY from the feature and at the middle of the long side.", fontsize=7, va="bottom")
+    ax.text(0, 0.02, f"Cups: 60 deg included, leaning; cut with the block FLAT, both in one program (first cup's apex shown), flat floor {CUP_FLOOR:.2f} up the axis. Bore: D{BORE_D:.3f} blind, floor at Z shown (= tube end).\n"
+            "Tools (2-flute for aluminium, mist): 1/4 flat long (cup rough, pair bores; LOC >= 1.5), 1/8 ball (cup finish, stickout 0.9). Touch off on the TIP.\n"
+            "Pair fixtures: strap clamps on the end AWAY from the feature and at the middle of the long side.", fontsize=7, va="bottom")
     # ops
     ax = fig.add_axes([0.60, 0.05, 0.39, 0.45]); ax.axis("off")
     y = 0.98
@@ -611,7 +685,7 @@ def sheet():
     plt.close(fig)
 
 
-def fixture_view(label="corner_back_L"):
+def fixture_view(label="pair_30_L"):
     """Small 3D picture of one fixture with its block, for the sheet."""
     import matplotlib
     matplotlib.use("Agg")
@@ -634,7 +708,7 @@ def fixture_view(label="corner_back_L"):
     bb = g["body"].val().BoundingBox()
     ax.set_xlim(bb.xmin / IN, bb.xmax / IN); ax.set_ylim(bb.ymin / IN, bb.ymax / IN); ax.set_zlim(bb.zmin / IN, bb.zmin / IN + 5)
     ax.set_box_aspect((bb.xlen, bb.ylen, 5 * IN)); ax.view_init(22, -60); ax.axis("off")
-    ax.set_title(f"{label}: red = cup axis (vertical)", fontsize=8)
+    ax.set_title(f"{label}: red = bore axis (vertical)", fontsize=8)
     fig.savefig(os.path.join(OUT, "fixture_view.png"), dpi=110, bbox_inches="tight"); plt.close(fig)
 
 

@@ -69,9 +69,11 @@ Make ONE first, for test A. Make the other two after it passes.
 """, d="2")
 # ---------------------------------------------------------------- blocks
 p("Corner blocks", """
-Do not cut until the pole length is fixed: the fixtures and G-code stop themselves until then.
-Face to size in the vise. Drill and tap the underside and the stud hole.
-Bolt on the printed left fixture, touch off on its corner post and the block's top, cut the cup. Same again on the right fixture.
+Do not cut until the pole length is fixed: the G-code stops itself until then.
+Face to size, 3.6 x 2.0. Clamp it flat in the vise, top up, long side along X, and mark the side away from you OUT.
+Drill the stud hole. Without unclamping, zero on the top face at the left front corner and run the cup program: corner_point.nc for the 90 block, corner_back.nc for the other two.
+The program roughs both cups with the 1/4 flat, stops for the 1/8 ball (0.9 in stickout), then finishes both. No printed fixture.
+Turn it over, drill and tap the underside. Saw the corner trim of the 210 and 330 blocks last.
 Cut ONE and try it with two plugs and a clamp plate, then cut the other two.
 """, d="1")
 p("Corner clamp test block", """

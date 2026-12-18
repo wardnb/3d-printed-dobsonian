@@ -57,7 +57,7 @@ r(g, "Cell frame", "cell_frame", "cell/cell_frame", 1, "1/2 x 17 x 18 (bought)",
 r(g, "Secondary carrier, gluing jig", "secondary_carrier$", "secondary_holder/carrier secondary_holder/jig_", 3, "ring centre, 1/2 plate", [MILL], 1, TAPE)
 r(g, "Corner clamp plates", "corner_forks", "corner_clamp/corner_clamp_plate", 3, "3/8 x 2-1/2 bar", [MILL], 1, TAPE, "Chamfer the plug slots on the same face")
 g = "Blocks"
-r(g, "Corner blocks", "corner_blocks", "", 3, "2-1/4 square (bought)", [MILL], 5, "vise, then two printed fixtures", "Face two ways, underside taps, two tilted cups. Waits for L")
+r(g, "Corner blocks", "corner_blocks", "", 3, "2-1/4 square (bought)", [MILL], 3, VISE, "Top up: stud hole, then both leaning cups in one 3D program with the block flat (no fixture since 2026-12-18). Underside taps. Corner trim last. Waits for L")
 r(g, "Pair blocks", "pair_blocks", "", 3, "1-3/4 square (bought)", [MILL], 4, "vise, then two printed fixtures", "Waits for L")
 r(g, "Altitude roller blocks", "alt_roller_blocks", "", 4, "1-1/2 x 2 bar", [MILL, DRILL], 4, VISE, "Slot 1.19 deep: 1/4 x 1-1/2 bit. Near cheek 0.625, far cheek 27/64 tapped 1/2-13. The arched top is looks only")
 r(g, "Azimuth roller blocks", "az_roller_blocks", "", 4, "1-1/2 x 2 bar", [MILL, DRILL], 3, VISE, "As above, no saddle")

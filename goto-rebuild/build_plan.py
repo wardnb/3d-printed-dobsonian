@@ -19,7 +19,7 @@ def j(i, title, needs="", parts="", cure=0, how="", check=""):
 j("M1", "MEASURE the birch thickness, every sheet", how="Calipers, four places a sheet. Set `ply` and re-run before cutting any birch.", check="Sheets within 0.010 of each other, or mark which sheet makes what")
 j("M2", "CONFIRM the mirror's focal length (63.2 in assumed, f/3.95 from memory)", how="Torch beside a screen at about 126 in from the mirror: where the returned spot is sharpest, half that distance is the focal length.", check="To 0.1 in. 1 % wrong moves the focus 16 mm, more than the spare travel")
 j("M3", "MEASURE the coma corrector's focal plane above its shoulder", how="When it arrives.", check="To 1 mm; then L is fixed")
-j("M4", "Claude re-runs the model with M1 to M3; then print the block fixtures", "M1 M2 M3", how="New pole lengths, corner and pair fixtures, rod blocks.", check="All checks OK")
+j("M4", "Claude re-runs the model with M1 to M3; then print the block fixtures", "M1 M2 M3", how="New pole lengths, corner-block cup programs, the four pair-block fixtures, rod blocks.", check="All checks OK")
 # ---- bench test: cheap pieces that settle the one joint no calculation can (test B went when the push plates came, 2026-12-17)
 LIM = json.load(open("out/tests/report.json"))["limits"]
 A_ = LIM["A"]

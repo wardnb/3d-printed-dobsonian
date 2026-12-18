@@ -45,10 +45,10 @@ Written by `goto-rebuild/check_all.py` (limits in `check_limits.py`). A pass mea
 | Azimuth gearbox torque margin | 20.5 x | over 3 | pass |
 | Altitude brake margin, heaviest eyepiece | 2.52 x | over 2 | pass |
 | Altitude brake margin, heaviest eyepiece and 2x extender | 1.67 x | over 1.4 | pass |
-| Belt will not skip on its pinion | 1.84 x | over 1.3 | pass |
+| Belt will not skip on its pinion | 1.85 x | over 1.3 | pass |
 | Balance study uses the same tube weight as the model | 0 lb | under 0.2 | pass |
 | Axis position still to correct | 0.04 in | under 0.1 | pass |
-| Tube stays nose heavy with the lightest normal load | 27 in-lb | over 12.1 | pass |
+| Tube stays nose heavy with the lightest normal load | 26.9 in-lb | over 12.1 | pass |
 | Clutch lifts the pinion, in belt tooth depths (0.030 in each) | 4.15 x | over 2 | pass |
 
 ## Goes together
@@ -65,7 +65,7 @@ Written by `goto-rebuild/check_all.py` (limits in `check_limits.py`). A pass mea
 | Screws that bottom out or barely catch | 0  | under 1 | pass |
 | Focus moved by shop errors, 95 % | 0.784 mm | under 2 | pass |
 | Mirror and cell lift out with room to spare | 0.25 in | over 0.2 | pass |
-| G-code: deepest cut into a finished block | 0.0001 in | under 0.003 | pass |
+| G-code: deepest cut into a finished block | 0 in | under 0.003 | pass |
 | Knobs stay in the secondary's shadow | 0.101 in | over 0.05 | pass |
 
 ## Moves and can be reached

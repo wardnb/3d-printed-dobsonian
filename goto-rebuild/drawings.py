@@ -169,8 +169,8 @@ def sheet_corner(pdf):
     d = cup_points(90)[0][2]
     notes(fig, [
         "Frame: origin on the ring under the middle of the two cups; x = tangential (as seen in the top view), z = outward, y = up.",
-        f"Cups: 60 deg included, apex holes D0.44; axes lean {math.degrees(math.acos(abs(d[2]))):.1f} deg (compound): cut on a tilted fixture. Stud: 1/4-20 in the middle of the top face, tap through {T.CORNER['stud_in'] + T.CORNER['top']:.2f} deep, steel insert.",
-        "Ring screws: #7 drill, 1/4-20, from below. Fixtures and G-code (out/joint_machining) are PROVISIONAL until L (secondary to focus) is measured. Do not cut.",
+        f"Cups: 60 deg included, flat floor {T.CUP_FLOOR:.2f} above the apex; axes lean {math.degrees(math.acos(abs(d[2]))):.1f} deg (compound): cut with the block flat, 3D tool path (corner_point.nc / corner_back.nc). Stud: 1/4-20 in the middle of the top face, tap through {T.CORNER['stud_in'] + T.CORNER['top']:.2f} deep, steel insert.",
+        "Ring screws: #7 drill, 1/4-20, from below. G-code (out/joint_machining) are PROVISIONAL until L (secondary to focus) is measured. Do not cut.",
     ], y=0.045)
     pdf.savefig(fig); fig.savefig(os.path.join(OUT, "sheet1_corner_block.png"), dpi=110); plt.close(fig)
 

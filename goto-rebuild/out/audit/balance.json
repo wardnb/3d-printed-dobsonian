@@ -1,8 +1,8 @@
 {
  "tube_lb": 101.1,
- "moment_along_in_lb": 50.0,
+ "moment_along_in_lb": 49.9,
  "moment_across_in_lb": 34.2,
- "moment_light_eyepiece_in_lb": 18.8,
+ "moment_light_eyepiece_in_lb": 18.7,
  "bias_wanted_in_lb": 15.0,
  "mirror_face_below_axis_now_in": 10.99,
  "axis_shift_still_needed_in": 0.04,
@@ -540,7 +540,7 @@
   },
   {
    "part": "corner_blocks",
-   "lb": 3.24,
+   "lb": 3.27,
    "along_in": -1.93,
    "across_in": 0.12,
    "note": ""

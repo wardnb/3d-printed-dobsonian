@@ -27,11 +27,11 @@
  "screw_to_cup_in": 0.494,
  "gcode": {
   "corner_test_cup_left.nc": {
-   "points": 15001,
+   "points": 29425,
    "faults": 0
   },
   "corner_test_cup_right.nc": {
-   "points": 15001,
+   "points": 29425,
    "faults": 0
   }
  },

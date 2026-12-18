@@ -36,6 +36,7 @@ NOSE_D = 0.40
 S_NOSE = (NOSE_D / 2) / math.tan(HALF)         # apex -> nose along the pole axis
 S_SHOULDER = (POLE_OD / 2) / math.tan(HALF)    # apex -> full diameter
 SHANK_L = 1.75
+CUP_FLOOR = 0.22                               # the cup's flat floor, this far up the axis from the apex (plug nose at S_NOSE = 0.35)
 # CORNER CLAMP (2026-12-17) replaces the gib clamps, stubs, collars and board pins: both plugs of a corner have a lip and a groove
 # (positions along the pole axis from the cone's apex); one forked plate, captive on a 1/4-20 stud between the poles, slides outward
 # into both grooves and one ratchet lever on the stud pulls both cones into their cups. Poles off: lift the lever, slide the plate in.
@@ -193,9 +194,10 @@ def cage_ring_sector(t):
 
 
 def cup_cutter(B, d):
-    """60 deg cup and its 0.44 relief hole as ONE turned shape. Cut one after the other, the hole silently failed on the 210 and 330 blocks (2026-12-17)."""
+    """60 deg cup, apex at B, axis d, ending in a flat floor CUP_FLOOR up the axis (the plug's nose stops at S_NOSE, above it). Until
+    2026-12-18 a 0.44 relief hole ran down the axis below the apex; it leans with the cup, so it could only be cut on a tilted fixture."""
     k = math.tan(HALF)
-    prof = cq.Workplane("XY").polyline([(x * IN, y * IN) for x, y in ((0, -0.10), (0.22, -0.10), (0.22, 0.22 / k), (3 * k, 3), (0, 3))]).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    prof = cq.Workplane("XY").polyline([(x * IN, y * IN) for x, y in ((0, CUP_FLOOR), (CUP_FLOOR * k, CUP_FLOOR), (3 * k, 3), (0, 3))]).close().revolve(360, (0, 0, 0), (0, 1, 0))
     d = cq.Vector(*d.toTuple()).normalized()
     x = cq.Vector(1, 0, 0).cross(d).normalized()                                 # prof's axis is +Y: put it on d
     return cq.Workplane("XY").add(prof.val().moved(cq.Plane(origin=v(*B), xDir=x, normal=x.cross(d)).location))

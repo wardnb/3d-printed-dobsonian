@@ -3,7 +3,7 @@
  "solids": 413,
  "tol_in": 0.02,
  "distance_checks": 1608,
- "seconds": 362,
+ "seconds": 364,
  "connected_to_ground": 413,
  "invalid_solids": 0,
  "floating": [],

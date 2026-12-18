@@ -49,9 +49,8 @@ def plug_up(t):
 def block_a(t):
     b = cq.Workplane("XY").box(W * IN, D * IN, H * IN, centered=(True, True, False)).edges("|Z").fillet(0.12 * IN)
     for s in (-1, 1):
-        s0, top = 0.02 / jm.K30, H - APEX
-        b = b.cut(cq.Workplane("XY").add(cq.Solid.makeCone(0.02 * IN, (top + 0.2) * jm.K30 * IN, (top + 0.2 - s0) * IN, cq.Vector(s * t * IN, 0, (APEX + s0) * IN))))
-        b = b.cut(cq.Workplane("XY").center(s * t * IN, 0).circle(jm.APEX_D / 2 * IN).extrude(0.5 * IN).translate((0, 0, (APEX - 0.10) * IN)))
+        s0, top = jm.CUP_FLOOR, H - APEX                    # flat floor, as in the real blocks (no relief hole since 2026-12-18)
+        b = b.cut(cq.Workplane("XY").add(cq.Solid.makeCone(s0 * jm.K30 * IN, (top + 0.2) * jm.K30 * IN, (top + 0.2 - s0) * IN, cq.Vector(s * t * IN, 0, (APEX + s0) * IN))))
     b = b.cut(cq.Workplane("XY").circle(jm.STUD_TAP / 2 * IN).extrude(3 * IN).translate((0, 0, jm.STUD_FLOOR * IN)))
     for x, y in SCREWS:
         b = b.cut(cq.Workplane("XY").center(x * IN, y * IN).circle(0.1005 * IN).extrude(0.42 * IN))
@@ -77,11 +76,8 @@ def gcode(t):
     out = []
     for s, nm in ((-1, "left"), (1, "right")):
         f = dict(label=f"corner test block, {nm} cup")
-        g = dict(feat=(s * t, 0.0, APEX - H), top_z=0.0, top_z_at_feat=0.0, fence_corner=(0, 0, 0), st=dict(tau=0.0))
-        L = [q for q in jm.gcode_cup(f, g) if "datum post" not in q and "Z from the block" not in q and "caliper check" not in q]
-        L = [q.replace("re-zero Z on the post", "re-zero Z on the block's top face") for q in L]
-        L[0] = L[0].replace("; fixture tilt 0.00 deg", "")
-        L.insert(1, "( units inch, zero = MIDDLE OF THE BLOCK'S TOP FACE, 3.20 long side along X )")
+        g = dict(feat=(s * t, 0.0, APEX - H), top_z=0.0, zero_note="( units inch, zero = MIDDLE OF THE BLOCK'S TOP FACE, 3.20 long side along X )")
+        L = jm.gcode_cup(f, g)
         p = f"{OUT}/corner_test_cup_{nm}.nc"
         open(p, "w").write("\n".join(L) + "\n")
         out.append(p)
@@ -144,8 +140,8 @@ def picture(t, blk, plate):
     ds.title_block(fig, "TEST A: corner clamp test block", "6061, last 3.4 in of the 1-3/4 square bar", 1, "sheet 14", date="2026-12-17")
     wp = cq.Workplane("XY").add(blk.val())
     ds.view(fig, [0.04, 0.50, 0.44, 0.40], wp, (0, 0, 1), (0, 1, 0), "TOP",
-            {jm.STUD_TAP: f"stud hole {H - jm.STUD_FLOOR:.2f} deep, 1/4-20 thread insert in the bottom 0.50", jm.APEX_D: "bottom of each cup"}, ignore=(0.201,))
-    ds.view(fig, [0.52, 0.50, 0.44, 0.40], wp, (0, 0, -1), (0, 1, 0), "UNDERSIDE", {0.201: "#7 drill 0.42 deep, tap 1/4-20"}, ignore=(round(jm.STUD_TAP, 3), round(jm.APEX_D, 3)))
+            {jm.STUD_TAP: f"stud hole {H - jm.STUD_FLOOR:.2f} deep, 1/4-20 thread insert in the bottom 0.50"}, ignore=(0.201,))
+    ds.view(fig, [0.52, 0.50, 0.44, 0.40], wp, (0, 0, -1), (0, 1, 0), "UNDERSIDE", {0.201: "#7 drill 0.42 deep, tap 1/4-20"}, ignore=(round(jm.STUD_TAP, 3),))
     ds.view(fig, [0.04, 0.12, 0.44, 0.34], wp, (0, -1, 0), (0, 0, 1), "FRONT")
     ds.text(fig, 0.53, 0.42, [f"Cups: 60 deg cones, {H - APEX:.2f} deep to the apex, at {t:.2f} each side of the middle.", "Cut them with corner_test_cup_left.nc and corner_test_cup_right.nc.",
                               "Zero: middle of the TOP face, long side along X.", "", "Use the real clamp plate, stud, ratchet lever and two real pole plugs."])

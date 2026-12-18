@@ -56,7 +56,7 @@ After: nothing · 1 night(s) of glue
 
 After: M1, M2, M3 · waits for M1, M2, M3
 
-- New pole lengths, corner and pair fixtures, rod blocks.
+- New pole lengths, corner-block cup programs, the four pair-block fixtures, rod blocks.
 - **Check:** All checks OK
 
 ## B1  Ground board: cut, glue
